@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from adapt_vision.data.mvtec_scan import coverage_markdown, scan_mvtec
+from adapt_vision.execution.environment import capture_environment
 
 app = typer.Typer(help="ADAPT-Vision AI komut satırı", no_args_is_help=True)
 
@@ -33,3 +35,15 @@ def scan_mvtec_cmd(
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(report, encoding="utf-8")
     typer.echo(report)
+
+
+@app.command("env")
+def env_cmd(
+    out: Annotated[Path | None, typer.Option(help="JSON çıktı yolu")] = None,
+) -> None:
+    """Yeniden üretim için ortam bilgisini kaydeder (NFR-01)."""
+    text = json.dumps(capture_environment(), indent=2, ensure_ascii=False)
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text + "\n", encoding="utf-8")
+    typer.echo(text)
