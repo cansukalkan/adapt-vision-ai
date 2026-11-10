@@ -2,7 +2,7 @@
 name = "adapt-vision"
 version = "0.1.0"
 description = "Data-Aware Multi-Agent Adaptive Experimentation for Industrial Visual Anomaly Detection"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.12"
 dependencies = [
     "numpy>=1.26",
     "pandas>=2.2",
