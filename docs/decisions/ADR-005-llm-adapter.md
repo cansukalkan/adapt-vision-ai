@@ -9,5 +9,5 @@ LLM yalnız hipotez önerisi ve kaynaklı rapor desteği verir; yer-gerçeği ü
 ## Karar
 `agents/llm.py` içinde `LLMClient` protokolü: `complete(messages, schema, budget) → (parsed, usage)`. Uygulamalar: (1) Anthropic Claude (varsayılan), (2) deterministik kural tabanlı fallback, (3) testler için kayıtlı yanıt oynatıcı (replay). Her çağrının model kimliği, prompt sürümü, token kullanımı ve yanıtı kaydedilir. Fabrika görüntüleri ve belgeler dış sağlayıcıya ancak veri profili izin veriyorsa gönderilir (needs §20).
 
-## Açık karar (Sprint 2)
-Model kimliği, token bütçesi, veri paylaşım profili.
+## Açık karar (Sprint 2) → kapatıldı
+Rol katmanları ve veri paylaşım profili [ADR-009](ADR-009-llm-provider-profile.md) ile belirlendi. Kesin model kimlikleri S4'te, token bütçesi S3 pilotunda sabitlenecek.

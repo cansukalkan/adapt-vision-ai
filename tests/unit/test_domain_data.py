@@ -120,3 +120,18 @@ def test_transform_run_and_dataset_version_require_lineage():
                    license_summary=("CC-BY-NC-SA-4.0",))
     with pytest.raises(ValidationError):
         DatasetVersion(id="ds_v1", manifest_uri="m", manifest_sha256=SHA, license_summary=())
+
+
+def test_annotation_keeps_source_label():
+    assert _annotation(source_label="crack").source_label == "crack"
+    assert _annotation().source_label is None
+
+
+def test_research_view_cannot_contain_final_test():
+    from adapt_vision.domain.data import ResearchSplitView
+
+    ok = _split([SplitAssignment(asset_id="a1", group_id="g1", split=Split.TRAIN)])
+    ResearchSplitView(split=ok, full_split_sha256=SHA)
+    bad = _split([SplitAssignment(asset_id="a2", group_id="g2", split=Split.FINAL_TEST)])
+    with pytest.raises(ValidationError, match="final_test"):
+        ResearchSplitView(split=bad, full_split_sha256=SHA)

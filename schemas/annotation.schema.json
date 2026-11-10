@@ -110,6 +110,18 @@
       "title": "Schema Version",
       "type": "string"
     },
+    "source_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Label"
+    },
     "status": {
       "$ref": "#/$defs/AnnotationStatus"
     },

@@ -12,12 +12,17 @@ from adapt_vision.domain.data import (
     Asset,
     DatasetVersion,
     QualityIssue,
+    ResearchSplitView,
     Source,
     SplitVersion,
     TransformRun,
 )
+from adapt_vision.domain.vision import ModelVersion, Prediction
 
 EXPORTED_MODELS: dict[str, type[BaseModel]] = {
+    "research_split_view": ResearchSplitView,
+    "model_version": ModelVersion,
+    "prediction": Prediction,
     "source": Source,
     "asset": Asset,
     "annotation": Annotation,

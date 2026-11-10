@@ -9,8 +9,12 @@ dependencies = [
     "pillow>=10.0",
     "pyarrow>=15.0",
     "pydantic>=2.7",
+    "tabulate>=0.9",
     "typer>=0.12",
 ]
+
+[project.optional-dependencies]
+vision = ["torch>=2.4", "torchvision>=0.19", "anomalib==2.7.0"]
 
 [project.scripts]
 adapt = "adapt_vision.interfaces.cli:app"

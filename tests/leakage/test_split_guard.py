@@ -51,3 +51,9 @@ def test_evaluator_profile_reads_final_test():
     guard = SplitGuard(SV, AccessProfile.EVALUATOR)
     assert guard.assets_for(Split.FINAL_TEST) == ("ft1",)
     assert guard.split_of("ft1") is Split.FINAL_TEST
+
+
+def test_unknown_asset_is_treated_as_violation(research):
+    """Araştırma görünümünde final kimlikleri yoktur; bilinmeyen varlık da reddedilir."""
+    with pytest.raises(SplitViolation):
+        research.split_of("never_seen")

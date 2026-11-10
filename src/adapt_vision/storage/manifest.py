@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import json
-import os
-import tempfile
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
@@ -13,7 +10,8 @@ from typing import Any
 from pydantic import Field, NonNegativeInt, field_validator, model_validator
 
 from adapt_vision.domain.base import DomainModel, Identifier, Sha256, UtcDatetime
-from adapt_vision.domain.errors import ArtifactMismatch, IdempotencyConflict
+from adapt_vision.domain.errors import ArtifactMismatch
+from adapt_vision.storage.atomic import json_bytes, write_bytes_atomic
 from adapt_vision.storage.hashing import sha256_bytes, sha256_file
 
 
@@ -73,35 +71,12 @@ def build_manifest(
 
 
 def manifest_bytes(manifest: Manifest) -> bytes:
-    payload = manifest.model_dump(mode="json")
-    text = json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False)
-    return (text + "\n").encode("utf-8")
+    return json_bytes(manifest.model_dump(mode="json"))
 
 
 def write_manifest_atomic(manifest: Manifest, path: Path) -> str:
     """Manifesti atomik yazar; aynı içerik no-op, farklı içerik çakışmadır."""
-    data = manifest_bytes(manifest)
-    digest = sha256_bytes(data)
-    if path.exists():
-        existing = sha256_file(path)
-        if existing == digest:
-            return digest
-        raise IdempotencyConflict(
-            f"{path.name} farklı içerikle zaten yayımlanmış",
-            {"path": str(path), "existing_sha256": existing, "new_sha256": digest},
-        )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "wb") as fh:
-            fh.write(data)
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp_name, path)
-    except BaseException:
-        Path(tmp_name).unlink(missing_ok=True)
-        raise
-    return digest
+    return write_bytes_atomic(path, manifest_bytes(manifest))
 
 
 def read_manifest(path: Path, expected_sha256: str | None = None) -> Manifest:

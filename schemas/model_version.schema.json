@@ -1,0 +1,101 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "patchcore",
+        "efficientad"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "preprocessing": {
+      "additionalProperties": true,
+      "title": "Preprocessing",
+      "type": "object"
+    },
+    "run_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold"
+    },
+    "threshold_source": {
+      "anyOf": [
+        {
+          "enum": [
+            "dev_search",
+            "dev_confirm"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold Source"
+    },
+    "weights_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Weights Sha256"
+    },
+    "weights_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Weights Uri"
+    }
+  },
+  "required": [
+    "id",
+    "run_id",
+    "family",
+    "weights_uri",
+    "weights_sha256",
+    "preprocessing",
+    "created_at"
+  ],
+  "title": "ModelVersion",
+  "type": "object"
+}

@@ -55,6 +55,7 @@ class Annotation(DomainModel):
     guideline_version: str = Field(min_length=1)
     status: AnnotationStatus
     label_source: str = Field(min_length=1)
+    source_label: str | None = None  # kaynaktaki ham kusur tipi (ör. MVTec klasör adı)
     created_at: UtcDatetime
 
     @model_validator(mode="after")
@@ -133,3 +134,16 @@ class DatasetVersion(DomainModel):
     parent_version: Identifier | None = None
     transform_ids: tuple[Identifier, ...] = ()
     license_summary: tuple[str, ...] = Field(min_length=1)
+
+
+class ResearchSplitView(DomainModel):
+    """Final test üyeliği çıkarılmış split ve tam split'e hash taahhüdü (needs §19.2)."""
+
+    split: SplitVersion
+    full_split_sha256: Sha256
+
+    @model_validator(mode="after")
+    def _no_final_members(self) -> ResearchSplitView:
+        if self.split.assets_in(Split.FINAL_TEST):
+            raise ValueError("araştırma görünümü final_test üyesi içeremez")
+        return self
