@@ -15,4 +15,5 @@ Bir **sprint** şunlar sağlandığında biter:
 
 - Sprint hedefi ve çıkış kapısı karşılandı veya karşılanmayan maddeler gerekçesiyle backlog'a geri döndü.
 - `graphify update .` çalıştırıldı; grafik özeti `review.md`'ye eklendi.
+- **Temiz klon doğrulaması:** depo sıfırdan klonlanıp normal (editable olmayan) kurulumla kuruldu, tüm modüller içe aktarıldı ve testler geçti. Colab'a gidecek her kod bu kontrolden geçer (Sprint 2 dersi: `.gitignore` bir kaynak paketini sessizce dışlamıştı).
 - `docs/scrum/sprint-N/review.md` ve `retro.md` yazıldı; `product_backlog.md` durumları güncellendi.

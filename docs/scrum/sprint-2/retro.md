@@ -14,6 +14,8 @@
 - Sızıntı kuralı ilk planda yalnız split dosyalarını kapsıyordu; "türev her dosya" kapsamı sonradan eklendi.
 - Küçük ayarlı (128 px, %1 coreset) duman testinin hızına bakıp resmi ayarı (256 px, %10 coreset) CPU'da koşmaya çalıştım; k-center-greedy seçimi ~235 bin yama üzerinde 85 dakikada ilk kategoriyi bile bitiremedi ve durduruldu. Ders: maliyet, ölçeğe göre tahmin edilmeli. Coreset seçimi doğrusal değil, (seçilen × toplam) ile büyüyor. Plandaki Colab GPU yolu (ADR-003) doğruydu.
 
+- **En ciddi hata:** `.gitignore`'daki `data/` kuralı `src/adapt_vision/data/` paketinin 12 dosyasını Sprint 1'den beri git'ten ve wheel'den dışlıyordu. Yerel testler (diskteki dosyalarla) yeşildi; Colab'da `No module named adapt_vision.data` ile ortaya çıktı. Sprint 1'deki "temiz ortamda import" kontrolü yalnız `execution` modüllerini denediği için yakalayamadı. Düzeltme: desenler köke sabitlendi; paketleme sözleşme testleri ve DoD'ye temiz klon doğrulaması eklendi.
+
 ## Sprint 3 için aksiyonlar
 1. EfficientAD adapter'ı için de önce API spike'ı yapılacak (Sprint 2'deki gibi).
 2. Bozulma düzeneğinde (PB-21) türev görüntüler `TransformRun` ile kaydedilecek ve final test havuzu değişmeyecek (needs §12.4).
