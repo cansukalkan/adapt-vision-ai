@@ -28,12 +28,26 @@
 |---|---|---|---|---|---|---|---|
 | tile | **1.0000** | 33 | 13 | 230 | 23 552 | 93.8 | 3.6 |
 | capsule | **0.9773** | 44 | 9 | 219 | 22 425 | 80.3 | 4.9 |
-| metal_nut | **0.9970** | 37 | 9 | 220 | 22 528¹ | ≈80¹ | —¹ |
+| metal_nut | **0.9970** | 37 | 9 | 220 | 22 528 | 80.9 | 2.8 |
 | **Makro ortalama** | **0.9914** | | | | | | |
 
-¹ Yapıştırılan çıktının son satırı kesik geldi. Bellek bankası boyutu coreset ilerleme çubuğundan
-(22 527 + 1) çıkarıldı; diğer iki kategoride de aynı ilişki var. Süreler ise
-`summary.csv` dosyasından tamamlanacak.
+## Hata profili (max-F1 eşiğinde, `dev_search`)
+
+| Kategori | Kusur türü | n | FP | FN |
+|---|---|---|---|---|
+| tile | crack / glue_strip / gray_stroke / oil / rough / good | 7/7/7/7/5/13 | 0 | 0 |
+| capsule | **faulty_imprint** | 9 | 0 | **1** |
+| capsule | **scratch** | 9 | 0 | **1** |
+| capsule | crack / poke / squeeze / good | 9/9/8/9 | 0 | 0 |
+| metal_nut | **good** | 9 | **1** | — |
+| metal_nut | bent / color / flip / scratch | 10/9/9/9 | 0 | 0 |
+
+Toplam 146 görüntüde 3 hata var:
+- capsule'da 2 kaçırılan kusur: biri baskı hatası (`faulty_imprint`), biri çizik. Her ikisi de küçük alanlı ve ince kusurlar.
+- metal_nut'ta 1 yanlış alarm.
+
+Her hücrede 5–13 örnek bulunduğundan oranlar (örneğin %11) tek bir görüntüye karşılık gelir.
+Bu oranlar alt grup karşılaştırması için istatistiksel kanıt sayılmaz, yalnız sayılarıyla raporlanır (needs §7.3).
 
 ## Yorum
 
@@ -53,8 +67,9 @@
 
   Bu, protokoldeki "bozulma altında sağlamlık" eksenini destekliyor.
 - **capsule en zayıf kategori** ve iyileştirme için en çok yer bırakan kategori. Bu, DEC-001'deki
-  beklentiyle uyumlu: küçük ve ince kusurlar, hizalama değişkenliği. Hangi kusur
-  türlerinin kaçırıldığı `error_profile.csv` dosyasından okunacak.
+  beklentiyle uyumlu: küçük ve ince kusurlar, hizalama değişkenliği. Kaçırılan iki kusur
+  da küçük alanlıdır (`faulty_imprint`, `scratch`). Yüksek çözünürlük ya da ince yama
+  ölçeği bu kusurlar için aday iyileştirmelerdir (Sprint 4 eylem kataloğu).
 - **Maliyet:** GPU'da kategori başına fit süresi ≈1.5 dakika, tahmin 5 saniyenin altında.
   Süreyi coreset seçimi belirliyor. CPU'da aynı ayar 85 dakikada bitmemişti (retro), bu da ADR-003'ü doğruluyor.
 

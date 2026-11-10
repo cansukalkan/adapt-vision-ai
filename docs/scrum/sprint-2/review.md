@@ -94,5 +94,4 @@ Sprint 1 grafiği: 474 düğüm, 890 kenar, 43 topluluk. Sprint 2 grafiği:
 ## Sprint 3'e devredilenler
 
 - Bootstrap güven aralıkları: PB-19.
-- Kusur türü bazında FN analizi; capsule öncelikli. Kaynak, Drive'daki `error_profile.csv` dosyaları.
-- metal_nut süre değerleri: `summary.csv` dosyasından tamamlanacak.
+- Hata profilinde 146 görüntüde 3 hata var: capsule'da `faulty_imprint` ve `scratch` türlerinde birer FN, metal_nut'ta 1 FP. Küçük alanlı kusurlar, bozulma deneylerinde öncelikli izlenecek alt grup.
