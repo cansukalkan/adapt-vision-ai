@@ -7,7 +7,7 @@ __pycache__/
 .coverage
 htmlcov/
 .env
-data/
-artifacts/
-mlruns/
+/data/
+/artifacts/
+/mlruns/
 graphify-out/cache/
