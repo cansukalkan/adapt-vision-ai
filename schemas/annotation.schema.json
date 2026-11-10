@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "AnnotationStatus": {
+      "enum": [
+        "unverified",
+        "verified",
+        "disputed",
+        "weak"
+      ],
+      "title": "AnnotationStatus",
+      "type": "string"
+    },
+    "DefectLabel": {
+      "enum": [
+        "crack",
+        "corrosion",
+        "deformation",
+        "scratch",
+        "other",
+        "unknown_anomaly"
+      ],
+      "title": "DefectLabel",
+      "type": "string"
+    },
+    "TopLabel": {
+      "enum": [
+        "normal",
+        "anomaly",
+        "unknown"
+      ],
+      "title": "TopLabel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "annotator": {
+      "minLength": 1,
+      "title": "Annotator",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "defect_label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DefectLabel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "guideline_version": {
+      "minLength": 1,
+      "title": "Guideline Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "label_source": {
+      "minLength": 1,
+      "title": "Label Source",
+      "type": "string"
+    },
+    "mask_available": {
+      "title": "Mask Available",
+      "type": "boolean"
+    },
+    "mask_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mask Sha256"
+    },
+    "mask_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mask Uri"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AnnotationStatus"
+    },
+    "top_label": {
+      "$ref": "#/$defs/TopLabel"
+    }
+  },
+  "required": [
+    "id",
+    "asset_id",
+    "top_label",
+    "mask_available",
+    "annotator",
+    "guideline_version",
+    "status",
+    "label_source",
+    "created_at"
+  ],
+  "title": "Annotation",
+  "type": "object"
+}
