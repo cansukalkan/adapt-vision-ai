@@ -17,14 +17,14 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-07 | MVTec AD dizin tarayıcısı ve kategori/kusur kapsam raporu (kategori seçimi için) | §5.1, §12.2, AC-01 | MUST | 5 | S1 | done |
 | PB-08 | Ortam yakalama + Colab pilot notebook'u (GPU, backbone ileri geçiş süresi) | NFR-01, NFR-07, §25 | MUST | 3 | S1 | done |
 | PB-09 | Protokol v0, literatür matrisi, veri kartı, risk kaydı, ADR'ler | §12.4, §26, AC-17 | MUST | 5 | S1 | done |
-| PB-10 | Veri alımı (ingest): lisans/kaynak kaydı, SHA-256, raw alanı, idempotency | FR-01 | MUST | 5 | S2 | todo |
-| PB-11 | Yapısal + görsel doğrulama, karantina | FR-02, AC-02 | MUST | 5 | S2 | todo |
-| PB-12 | Exact/algısal tekrar tespiti ve grup oluşturma | FR-03, AC-03 | MUST | 5 | S2 | todo |
-| PB-13 | Grup bazlı split üretimi, split kilidi ve hash'i | §5.3, FR-14 | MUST | 5 | S2 | todo |
-| PB-14 | Sürümlü dönüşümler ve lineage zinciri | FR-04, §6.2 | MUST | 5 | S2 | todo |
-| PB-15 | `AnomalyModel` adapter arayüzü + PatchCore (Anomalib) + koordinat geri eşleme | FR-05, FR-06 | MUST | 8 | S2 | todo |
-| PB-16 | PatchCore baseline run'ı ve hata profili (FP/FN alt grupları) | §7.3, FR-07 | MUST | 5 | S2 | todo |
-| PB-17 | LLM sağlayıcı kararı ve veri paylaşım profili (ADR) | §25, NFR-09 | MUST | 2 | S2 | todo |
+| PB-10 | Veri alımı (ingest): lisans/kaynak kaydı, SHA-256, raw alanı, idempotency | FR-01 | MUST | 5 | S2 | done |
+| PB-11 | Yapısal + görsel doğrulama, karantina | FR-02, AC-02 | MUST | 5 | S2 | done |
+| PB-12 | Exact/algısal tekrar tespiti ve grup oluşturma | FR-03, AC-03 | MUST | 5 | S2 | done |
+| PB-13 | Grup bazlı split üretimi, split kilidi ve hash'i | §5.3, FR-14 | MUST | 5 | S2 | done |
+| PB-14 | Sürümlü dönüşümler ve lineage zinciri | FR-04, §6.2 | MUST | 5 | S2 | done |
+| PB-15 | `AnomalyModel` adapter arayüzü + PatchCore (Anomalib) + koordinat geri eşleme | FR-05, FR-06 | MUST | 8 | S2 | done |
+| PB-16 | PatchCore baseline run'ı ve hata profili (FP/FN alt grupları) | §7.3, FR-07 | MUST | 5 | S2 | done |
+| PB-17 | LLM sağlayıcı kararı ve veri paylaşım profili (ADR) | §25, NFR-09 | MUST | 2 | S2 | done |
 | PB-18 | EfficientAD adapter'ı | FR-05, AC-04 | MUST | 5 | S3 | todo |
 | PB-19 | Metrikler: AUROC, AUPRC, pixel-AUROC, AUPRO, eşikli metrikler; grup bootstrap | §13 | MUST | 8 | S3 | todo |
 | PB-20 | Kaynak ölçer (GPU/CPU/duvar süresi/VRAM/token) | §11.2, FR-12 | MUST | 3 | S3 | todo |
