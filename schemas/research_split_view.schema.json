@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "Split": {
+      "enum": [
+        "train",
+        "dev_search",
+        "dev_confirm",
+        "final_test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "SplitAssignment": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "group_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "split": {
+          "$ref": "#/$defs/Split"
+        }
+      },
+      "required": [
+        "asset_id",
+        "group_id",
+        "split"
+      ],
+      "title": "SplitAssignment",
+      "type": "object"
+    },
+    "SplitVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "items": {
+            "$ref": "#/$defs/SplitAssignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        },
+        "dataset_version_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "locked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locked At"
+        },
+        "rules_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rules Hash",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "dataset_version_id",
+        "seed",
+        "rules_hash",
+        "assignments"
+      ],
+      "title": "SplitVersion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Final test üyeliği çıkarılmış split ve tam split'e hash taahhüdü (needs §19.2).",
+  "properties": {
+    "full_split_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Full Split Sha256",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "split": {
+      "$ref": "#/$defs/SplitVersion"
+    }
+  },
+  "required": [
+    "split",
+    "full_split_sha256"
+  ],
+  "title": "ResearchSplitView",
+  "type": "object"
+}

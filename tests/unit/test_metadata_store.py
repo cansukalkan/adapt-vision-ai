@@ -54,3 +54,44 @@ def test_data_persists_across_connections(tmp_path):
         s.put_source(SRC)
     with MetadataStore(db) as s:
         assert s.get_source("mvtec_ad") == SRC
+
+
+def _ann(asset_id="img_1"):
+    from adapt_vision.domain.data import Annotation
+    from adapt_vision.domain.enums import AnnotationStatus, TopLabel
+
+    return Annotation(id=f"ann_{asset_id}", asset_id=asset_id, top_label=TopLabel.NORMAL,
+                      mask_available=False, annotator="mvtec", guideline_version="g",
+                      status=AnnotationStatus.VERIFIED, label_source="dataset_official",
+                      created_at=NOW)
+
+
+def test_annotations_quality_issues_and_dataset_versions(store):
+    from adapt_vision.domain.data import DatasetVersion, QualityIssue
+    from adapt_vision.domain.enums import Disposition, Severity
+
+    store.put_source(SRC)
+    store.put_asset(_asset("img_1"))
+    assert store.put_annotation(_ann()) is True
+    assert store.annotations_for("img_1") == [_ann()]
+    qi = QualityIssue(id="qi_1", asset_id="img_1", check_version="v1", issue_type="decode_error",
+                      severity=Severity.CRITICAL, disposition=Disposition.QUARANTINED)
+    store.put_quality_issue(qi)
+    assert store.quality_issues() == [qi] and store.quality_issues("other") == []
+    dv = DatasetVersion(id="ds_1", manifest_uri="manifests/ds_1.json", manifest_sha256="2" * 64,
+                        license_summary=("CC-BY-NC-SA-4.0",))
+    store.put_dataset_version(dv)
+    assert store.get_dataset_version("ds_1") == dv
+    assert [a.id for a in store.all_assets()] == ["img_1"]
+
+
+def test_transaction_rolls_back_on_error(store):
+    with pytest.raises(RuntimeError):
+        with store.transaction():
+            store.put_source(SRC)
+            raise RuntimeError("boom")
+    assert store.get_source("mvtec_ad") is None
+    with store.transaction():
+        store.put_source(SRC)
+        store.put_asset(_asset("img_1"))
+    assert store.get_asset("img_1") is not None
