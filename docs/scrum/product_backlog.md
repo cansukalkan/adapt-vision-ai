@@ -8,15 +8,15 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 
 | ID | Backlog maddesi | Gereksinim | Öncelik | SP | Sprint | Durum |
 |---|---|---|---|---|---|---|
-| PB-01 | Proje iskeleti, kilitli bağımlılıklar, çalışma zamanı ayarları, veri kökü koruması | NFR-11, ADR-004/007 | MUST | 3 | S1 | todo |
-| PB-02 | Domain sözleşmeleri: enum, hata kodları, UTC zaman, hash tipleri | §16, §17, NFR-01 | MUST | 3 | S1 | todo |
-| PB-03 | Veri varlıkları (Source, Asset, Annotation, SplitVersion, DatasetVersion, QualityIssue, TransformRun) + JSON Schema sözleşmeleri | §16.1, §5.2, FR-04 | MUST | 5 | S1 | todo |
-| PB-04 | İçerik hash'leme, atomik manifest yazımı ve dosya bütünlük doğrulaması | §6.2, FR-04, NFR-01 | MUST | 5 | S1 | todo |
-| PB-05 | Append-only olay günlüğü ve SQLite metadata deposu (idempotent) | §6.2, §17, NFR-04 | MUST | 5 | S1 | todo |
-| PB-06 | SplitGuard: final test erişim engeli + modül import sınırı testi | FR-14, §5.3, AC-14 | MUST | 3 | S1 | todo |
-| PB-07 | MVTec AD dizin tarayıcısı ve kategori/kusur kapsam raporu (kategori seçimi için) | §5.1, §12.2, AC-01 | MUST | 5 | S1 | todo |
-| PB-08 | Ortam yakalama + Colab pilot notebook'u (GPU, backbone ileri geçiş süresi) | NFR-01, NFR-07, §25 | MUST | 3 | S1 | todo |
-| PB-09 | Protokol v0, literatür matrisi, veri kartı, risk kaydı, ADR'ler | §12.4, §26, AC-17 | MUST | 5 | S1 | todo |
+| PB-01 | Proje iskeleti, kilitli bağımlılıklar, çalışma zamanı ayarları, veri kökü koruması | NFR-11, ADR-004/007 | MUST | 3 | S1 | done |
+| PB-02 | Domain sözleşmeleri: enum, hata kodları, UTC zaman, hash tipleri | §16, §17, NFR-01 | MUST | 3 | S1 | done |
+| PB-03 | Veri varlıkları (Source, Asset, Annotation, SplitVersion, DatasetVersion, QualityIssue, TransformRun) + JSON Schema sözleşmeleri | §16.1, §5.2, FR-04 | MUST | 5 | S1 | done |
+| PB-04 | İçerik hash'leme, atomik manifest yazımı ve dosya bütünlük doğrulaması | §6.2, FR-04, NFR-01 | MUST | 5 | S1 | done |
+| PB-05 | Append-only olay günlüğü ve SQLite metadata deposu (idempotent) | §6.2, §17, NFR-04 | MUST | 5 | S1 | done |
+| PB-06 | SplitGuard: final test erişim engeli + modül import sınırı testi | FR-14, §5.3, AC-14 | MUST | 3 | S1 | done |
+| PB-07 | MVTec AD dizin tarayıcısı ve kategori/kusur kapsam raporu (kategori seçimi için) | §5.1, §12.2, AC-01 | MUST | 5 | S1 | done |
+| PB-08 | Ortam yakalama + Colab pilot notebook'u (GPU, backbone ileri geçiş süresi) | NFR-01, NFR-07, §25 | MUST | 3 | S1 | done |
+| PB-09 | Protokol v0, literatür matrisi, veri kartı, risk kaydı, ADR'ler | §12.4, §26, AC-17 | MUST | 5 | S1 | done |
 | PB-10 | Veri alımı (ingest): lisans/kaynak kaydı, SHA-256, raw alanı, idempotency | FR-01 | MUST | 5 | S2 | todo |
 | PB-11 | Yapısal + görsel doğrulama, karantina | FR-02, AC-02 | MUST | 5 | S2 | todo |
 | PB-12 | Exact/algısal tekrar tespiti ve grup oluşturma | FR-03, AC-03 | MUST | 5 | S2 | todo |
