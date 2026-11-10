@@ -116,3 +116,21 @@ def prepare_cmd(
 def bundle_cmd(split_id: Annotated[str, typer.Option(help="Kilitli split kimliği")]) -> None:
     """Colab için final test içermeyen araştırma paketi (zip) üretir."""
     typer.echo(str(build_research_bundle(Settings.from_env(), split_id)))
+
+
+@app.command("baseline")
+def baseline_cmd(
+    bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
+    category: Annotated[str, typer.Option(help="Kategori")],
+    out: Annotated[Path, typer.Option(help="Çıktı dizini")],
+    seed: Annotated[int, typer.Option(help="Model tohumu")] = 0,
+) -> None:
+    """PatchCore baseline'ı: train'de fit, dev_search'te değerlendirme (vision extra gerekir)."""
+    from adapt_vision.data.bundle import open_bundle
+    from adapt_vision.execution.baseline import run_baseline
+    from adapt_vision.vision.patchcore import PatchCoreConfig
+
+    metrics = run_baseline(open_bundle(bundle_dir), category=category, config=PatchCoreConfig(),
+                           seed=seed, out_dir=out)
+    keys = ("category", "image_auroc", "n_pos", "n_neg", "fit_seconds", "predict_seconds")
+    typer.echo(json.dumps({k: metrics[k] for k in keys}, indent=2, ensure_ascii=False))
