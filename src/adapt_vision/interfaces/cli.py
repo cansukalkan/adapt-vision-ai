@@ -11,7 +11,7 @@ import typer
 
 from adapt_vision.config import Settings
 from adapt_vision.data.bundle import build_research_bundle
-from adapt_vision.data.dedup import find_duplicates
+from adapt_vision.data.dedup import find_duplicates, suggest_thresholds
 from adapt_vision.data.ingest_mvtec import ingest_mvtec
 from adapt_vision.data.mvtec_scan import coverage_markdown, scan_mvtec
 from adapt_vision.data.pipeline import PrepareConfig, prepare_mvtec
@@ -23,6 +23,14 @@ from adapt_vision.storage.metadata import MetadataStore
 CategoriesOpt = Annotated[str, typer.Option(help="Virgülle ayrılmış kategoriler")]
 ArchiveOpt = Annotated[str, typer.Option(help="Kaynak arşivin SHA-256 değeri")]
 AcquiredOpt = Annotated[str, typer.Option(help="Edinim zamanı, ISO 8601 + saat dilimi")]
+
+def parse_thresholds(text: str) -> int | dict[str, int]:
+    """'4' → 4; 'tile=25,capsule=4' → {'tile': 25, 'capsule': 4}."""
+    if "=" not in text:
+        return int(text)
+    pairs = (item.split("=", 1) for item in text.split(",") if item.strip())
+    return {key.strip(): int(value) for key, value in pairs}
+
 
 app = typer.Typer(help="ADAPT-Vision AI komut satırı", no_args_is_help=True)
 
@@ -77,6 +85,10 @@ def dedup_stats_cmd(
     stats = dup.groups.groupby("category").nn_distance.describe(
         percentiles=[0.01, 0.05, 0.1, 0.5])
     typer.echo(stats.to_markdown())
+    suggested = suggest_thresholds(dup.groups)
+    typer.echo("")
+    typer.echo("DEC-002 önerilen eşikler (0,25 × medyan): "
+               + ",".join(f"{k}={v}" for k, v in sorted(suggested.items())))
 
 
 @app.command("prepare")
@@ -85,14 +97,16 @@ def prepare_cmd(
     archive_sha256: ArchiveOpt,
     acquired_at: AcquiredOpt,
     seed: Annotated[int, typer.Option(help="Split tohumu")],
-    max_distance: Annotated[int, typer.Option(help="Yakın tekrar dHash eşiği (DEC-002)")],
+    max_distance: Annotated[
+        str, typer.Option(help="dHash eşiği: '4' veya 'tile=25,capsule=4' (DEC-002)")
+    ],
     split_id: Annotated[str, typer.Option(help="Kilitlenecek split kimliği")],
 ) -> None:
     """Alım → doğrulama → tekrar → split kilidi → araştırma sürümü (needs §6.1)."""
     settings = Settings.from_env()
     config = PrepareConfig(categories=tuple(categories.split(",")), archive_sha256=archive_sha256,
                            acquired_at=datetime.fromisoformat(acquired_at), seed=seed,
-                           max_distance=max_distance, split_id=split_id)
+                           max_distance=parse_thresholds(max_distance), split_id=split_id)
     summary = prepare_mvtec(settings, config, trace_id=f"prepare_{split_id}",
                             now=datetime.now(UTC))
     typer.echo((summary.report_dir / "summary.md").read_text(encoding="utf-8"))

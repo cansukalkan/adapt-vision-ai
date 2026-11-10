@@ -63,3 +63,19 @@ def test_excluded_assets_are_ignored_and_distance_is_validated(dup_tree):
     assert "c1_train_good_exact" not in set(result.groups.asset_id)
     with pytest.raises(ValueError):
         find_duplicates(raw, idx, max_distance=-1)
+
+
+def test_per_category_thresholds_and_relative_rule(dup_tree):
+    """DEC-002: eşik kategori bazında, kategorinin doğal benzerlik dağılımına göredir."""
+    from adapt_vision.data.dedup import suggest_thresholds
+
+    raw, idx = dup_tree
+    strict = find_duplicates(raw, idx, max_distance={"c1": 0, "c2": 0})
+    g = strict.groups.set_index("asset_id")
+    assert g.loc["c1_train_good_1", "dup_group_id"] == g.loc["c1_train_good_near", "dup_group_id"]
+    with pytest.raises(ValueError, match="c2"):
+        find_duplicates(raw, idx, max_distance={"c1": 4})
+    groups = pd.DataFrame({"category": ["a"] * 4 + ["b"] * 2,
+                           "nn_distance": [100, 102, 6, 98, 16.0, 17.0]})
+    assert suggest_thresholds(groups) == {"a": 24, "b": 4}
+    assert suggest_thresholds(groups, ratio=0.5) == {"a": 49, "b": 8}

@@ -34,10 +34,18 @@ def test_prepare_and_bundle_commands(mvtec_settings, monkeypatch):
     stats = runner.invoke(app, ["dedup-stats", *common])
     assert stats.exit_code == 0, stats.output
     assert "bottle" in stats.output
-    result = runner.invoke(app, ["prepare", *common, "--seed", "42", "--max-distance", "4",
+    result = runner.invoke(app, ["prepare", *common, "--seed", "42",
+                                 "--max-distance", "bottle=4,metal_nut=4",
                                  "--split-id", "split_cli"])
     assert result.exit_code == 0, result.output
     assert "Veri hazırlık raporu" in result.output
     bundle = runner.invoke(app, ["bundle", "--split-id", "split_cli"])
     assert bundle.exit_code == 0, bundle.output
     assert bundle.output.strip().endswith("research_split_cli.zip")
+
+
+def test_parse_thresholds():
+    from adapt_vision.interfaces.cli import parse_thresholds
+
+    assert parse_thresholds("4") == 4
+    assert parse_thresholds("tile=25, capsule=4") == {"tile": 25, "capsule": 4}
