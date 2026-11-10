@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "Disposition": {
+      "enum": [
+        "flagged",
+        "quarantined",
+        "accepted"
+      ],
+      "title": "Disposition",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "check_version": {
+      "minLength": 1,
+      "title": "Check Version",
+      "type": "string"
+    },
+    "disposition": {
+      "$ref": "#/$defs/Disposition"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "issue_type": {
+      "minLength": 1,
+      "title": "Issue Type",
+      "type": "string"
+    },
+    "measurement": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Measurement"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    }
+  },
+  "required": [
+    "id",
+    "asset_id",
+    "check_version",
+    "issue_type",
+    "severity",
+    "disposition"
+  ],
+  "title": "QualityIssue",
+  "type": "object"
+}

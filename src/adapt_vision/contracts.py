@@ -1,0 +1,39 @@
+"""Dışa aktarılan JSON Schema sözleşmeleri kaydı (DoD madde 4)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from adapt_vision.domain.data import (
+    Annotation,
+    Asset,
+    DatasetVersion,
+    QualityIssue,
+    Source,
+    SplitVersion,
+    TransformRun,
+)
+
+EXPORTED_MODELS: dict[str, type[BaseModel]] = {
+    "source": Source,
+    "asset": Asset,
+    "annotation": Annotation,
+    "quality_issue": QualityIssue,
+    "transform_run": TransformRun,
+    "split_version": SplitVersion,
+    "dataset_version": DatasetVersion,
+}
+
+
+def export_json_schemas(out_dir: Path) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name, model in sorted(EXPORTED_MODELS.items()):
+        path = out_dir / f"{name}.schema.json"
+        text = json.dumps(model.model_json_schema(), indent=2, sort_keys=True, ensure_ascii=False)
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
+        written.append(path)
+    return written

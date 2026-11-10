@@ -1,0 +1,75 @@
+# Deney Protokolü — v0 (TASLAK, dondurulmadı)
+
+**Sürüm:** 0.1 · **Tarih:** 2026-11-10 · **Dondurma hedefi:** Sprint 5 başı (Hafta 9; needs §25)
+**Kural:** Bu belgedeki her değişiklik `docs/decisions/` altında `decision_id`, gerekçe, etkilenen gereksinim ve **sonuç görülüp görülmediği** bilgisiyle kaydedilir. Sonuç görüldükten sonra yapılan değişiklikler *keşifsel* olarak etiketlenir (needs §25).
+
+## 1. Araştırma soruları ve hipotezler (needs §3)
+
+| Soru | Hipotez (H1) | Karşılaştırma | Ana ölçüt |
+|---|---|---|---|
+| RQ1 | Eşit kaynak bütçesinde veri+model eylemlerinin adaptif seçimi (D-BADE) model-only ve sabit karma plana göre daha iyi kalite–maliyet dengesi sağlar | E1, E2, E3, E4 | Final macro image-AUROC; best-so-far kalite–maliyet eğrisi alanı |
+| RQ2 | Dinamik uzman aktivasyonu, tüm ajanları her tur çalıştırmaya göre benzer kalitede daha düşük maliyet sağlar | B3, B4, B5, B6 | Toplam maliyet (token + GPU-s) ve kalite farkı |
+| RQ3 | Veri kalite sinyalleri karar politikasına yararlı bilgi sağlar | B5 vs. “kalite sinyali yok” ablation | Kalite–maliyet eğrisi alanı |
+| RQ4 | Kanıt doğrulayıcı, desteklenmeyen bakım iddialarını azaltır | Doğrulayıcı açık/kapalı | Desteklenmeyen iddia oranı (insan değerlendirmesi) |
+| RQ5 | Kontrollü kaymalarda kazanım temiz koşul kalitesi korunarak elde edilir | Temiz / bozulmuş / görülmemiş şiddet | Temiz gerileme ≤ tolerans; bozulmuş koşulda AUROC farkı |
+
+**H0 her soru için:** fark yok veya pratik eşdeğerlik marjı içinde. Olumsuz veya eşit sonuç geçerli tez sonucudur (needs §2.1/7).
+
+## 2. Veri rejimi ve bölme kuralları (needs §5.3)
+
+1. Önce kaynak örnekler gruplanır (parça/oturum/yakın tekrar), sonra bölünür, en son türev üretilir.
+2. Bölmeler: `train` (yalnız normal), `dev_search`, `dev_confirm`, `final_test`. Bir grup tek bölmededir; `SplitVersion` doğrulayıcısı ve `SplitGuard` bunu zorunlu kılar (FR-14).
+3. MVTec AD resmi test kümesinden geliştirme örneği ayrıldığı için **resmi benchmark protokolünden sapılır**; sonuçlar leaderboard sayılarıyla doğrudan karşılaştırılmaz.
+4. Anormal örneklerin geliştirme/final ayrımı deneyden **önce** yapılır; oranlar: **[karar: S2, PB-13]**.
+5. Her yöntemin eriştiği etiket ve örnek sayısı raporlanır; anormal etiketli geliştirme kullanıldığı için yöntemler “tam etiketsiz” olarak adlandırılmaz.
+6. Normalizasyon, PCA, kalibrasyon yalnız izinli bölmelerde fit edilir.
+
+## 3. Metrikler (needs §11.2, §13)
+
+- **Ana kalite (Q):** geliştirme kategorileri üzerinde macro image-AUROC.
+- **Koruma ölçütleri:** pixel-AUROC, AUPRO (FPR ∈ [0, 0,30]), temiz koşul AUROC.
+- **Eşikli metrikler:** eşik yalnız `dev_confirm`/kalibrasyon verisinde sabitlenir; testte eşik araması yasaktır.
+- **Maliyet vektörü:** `gpu_seconds, cpu_seconds, llm_input_tokens, llm_output_tokens, wall_seconds, storage_bytes, annotation_minutes`; başarısız işler dahil.
+
+## 4. D-BADE kabul ve durma (needs §11.4) — önerilen, pilot sonrası dondurulacak
+
+| Parametre | Öneri | Karar sprinti |
+|---|---|---|
+| Minimum geliştirme kazanımı | 0,005 AUROC | S3 (Hafta 6) |
+| Temiz koşul gerileme toleransı | ≤ 0,01 mutlak | S3 |
+| Ardışık kazanımsız deney ile durma | 3 | S3 |
+| Politika/koşul/tekrar başına pahalı fit sınırı | 8 | S3 (pilot maliyetten sonra) |
+| GPU bütçesi (politika/koşul/tekrar) | 2 GPU-saat | S3 |
+| Token bütçesi | pilot ölçümüne göre | S3 |
+| `beta`, `epsilon`, keşif kotası | pilot geliştirme görevinde | S5 başı |
+| Rol aktivasyon sınırları | ≤6 rol, ≤2 yeniden analiz, araç başına 1 tekrar | S4 sonu |
+
+## 5. Deney matrisi (needs §12)
+
+- **E ekseni:** E0 (adaptasyon yok), E1 (data-only), E2 (model-only HPO), E3 (sabit karma), E4 (D-BADE).
+- **B ekseni (aynı karma katalog):** B0 sabit sıra, B1 random, B2 Optuna/TPE, B3 tek LLM ajanı, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE, B6 kural tabanlı.
+- **Kategoriler:** sonuç görülmeden seçilen 3 MVTec AD kategorisi **[karar: S1 sonu, `adapt scan-mvtec` raporu ve `docs/data_card.md` §4 ölçütleriyle]**.
+- **Modeller:** PatchCore, EfficientAD.
+- **Koşullar:** temiz; aydınlatma, blur, çözünürlük kaybı × 2 şiddet; görülmemiş şiddet dış dayanıklılık testi.
+- **Seed:** ≥3 (kaynak uygunsa 5).
+- Ortak koşullar tek yürütüm (E3≡B0, E4≡B5); deney sayısı şişirilmez.
+
+## 6. Ablation (needs §12.3)
+
+Kalite sinyalleri yok · maliyet terimi yok (sert bütçe korunur) · dinamik routing yok · çok ajan yok · kanıt doğrulayıcı yok. Bütçe ve izin kapıları hiçbir ablation'da kaldırılmaz.
+
+## 7. İstatistik planı (needs §13)
+
+- Politika farkları kategori × bozulma × seed üzerinde **eşleştirilmiş** hesaplanır.
+- Ortalama, standart sapma, %95 güven aralığı; bootstrap **grup düzeyinde** (parça/oturum).
+- Çoklu karşılaştırma: Holm düzeltmesi; önceden belirtilmemiş analizler “keşifsel”.
+- Etki büyüklüğü ve fark CI'ı p-değerinden önce yorumlanır; 3 seed ile güçlü genelleme iddiası kurulmaz.
+- Pratik eşdeğerlik marjı: **[karar: S3]**.
+
+## 8. Dondurma ve final değerlendirme (needs §12.4)
+
+1. Split, katalog, prompt sürümleri, seed'ler, bütçe ve metrikler bu dosyanın v1.0'ında dondurulur; dosya hash'i kaydedilir.
+2. Arama yalnız `dev_search` kullanır; geliştirme sorgu sayısı raporlanır [S6].
+3. `dev_confirm` bir kez kullanılır.
+4. Seçilen adaylar ve kod/veri hash'leri finalden önce kilitlenir; final değerlendirme tek paket script'tir ve yalnız evaluator profiliyle çalışır.
+5. Final sonuçlarına bakılarak yöntem, kategori veya seed seçilmez.
