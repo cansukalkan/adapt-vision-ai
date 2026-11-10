@@ -8,10 +8,13 @@ from adapt_vision.storage.hashing import (
     sha256_json,
 )
 
+EMPTY_SHA = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ABC_SHA = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
 
 def test_sha256_known_vectors():
-    assert sha256_bytes(b"") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    assert sha256_bytes(b"abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    assert sha256_bytes(b"") == EMPTY_SHA
+    assert sha256_bytes(b"abc") == ABC_SHA
 
 
 def test_sha256_file_matches_bytes(tmp_path):

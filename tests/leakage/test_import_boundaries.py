@@ -44,9 +44,12 @@ def test_only_evaluation_package_imports_final_evaluator():
 
 def test_scanner_detects_absolute_and_relative_forms():
     pkg = ["adapt_vision", "agents"]
-    assert any(map(_is_forbidden, imported_modules(
-        "from adapt_vision.evaluation.final import run", pkg)))
-    assert any(map(_is_forbidden, imported_modules("from adapt_vision.evaluation import final", pkg)))
-    assert any(map(_is_forbidden, imported_modules("from ..evaluation import final", pkg)))
-    assert any(map(_is_forbidden, imported_modules("import adapt_vision.evaluation.final", pkg)))
+    forbidden_forms = [
+        "from adapt_vision.evaluation.final import run",
+        "from adapt_vision.evaluation import final",
+        "from ..evaluation import final",
+        "import adapt_vision.evaluation.final",
+    ]
+    for source in forbidden_forms:
+        assert any(map(_is_forbidden, imported_modules(source, pkg))), source
     assert not any(map(_is_forbidden, imported_modules("from ..evaluation import metrics", pkg)))

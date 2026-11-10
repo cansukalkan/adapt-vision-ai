@@ -73,7 +73,8 @@ def build_manifest(
 
 
 def manifest_bytes(manifest: Manifest) -> bytes:
-    text = json.dumps(manifest.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)
+    payload = manifest.model_dump(mode="json")
+    text = json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False)
     return (text + "\n").encode("utf-8")
 
 

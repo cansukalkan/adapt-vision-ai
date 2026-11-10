@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from adapt_vision.domain.errors import ArtifactMismatch, IdempotencyConflict
 from adapt_vision.storage.hashing import sha256_bytes
 from adapt_vision.storage.manifest import (
+    Manifest,
     ManifestEntry,
     build_manifest,
     manifest_bytes,
@@ -37,6 +38,12 @@ def test_build_manifest_hashes_sorted_entries(tree):
 def test_entry_path_must_be_relative_posix(bad):
     with pytest.raises(ValidationError):
         ManifestEntry(path=bad, sha256="0" * 64, size_bytes=0)
+
+
+def test_manifest_rejects_duplicate_paths():
+    entry = ManifestEntry(path="a.png", sha256="0" * 64, size_bytes=1)
+    with pytest.raises(ValidationError, match="yinelenen"):
+        Manifest(manifest_id="ds_v1", created_at=NOW, entries=(entry, entry))
 
 
 def test_write_is_atomic_idempotent_and_conflict_safe(tree, tmp_path):
