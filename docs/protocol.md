@@ -48,7 +48,7 @@
 
 - **E ekseni:** E0 (adaptasyon yok), E1 (data-only), E2 (model-only HPO), E3 (sabit karma), E4 (D-BADE).
 - **B ekseni (aynı karma katalog):** B0 sabit sıra, B1 random, B2 Optuna/TPE, B3 tek LLM ajanı, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE, B6 kural tabanlı.
-- **Kategoriler:** sonuç görülmeden seçilen 3 MVTec AD kategorisi **[karar: S1 sonu, `adapt scan-mvtec` raporu ve `docs/data_card.md` §4 ölçütleriyle]**.
+- **Kategoriler:** `tile`, `capsule`, `metal_nut` — sonuç görülmeden, veri kartı §4 kuralıyla seçildi ([DEC-001](decisions/DEC-001-category-selection.md)).
 - **Modeller:** PatchCore, EfficientAD.
 - **Koşullar:** temiz; aydınlatma, blur, çözünürlük kaybı × 2 şiddet; görülmemiş şiddet dış dayanıklılık testi.
 - **Seed:** ≥3 (kaynak uygunsa 5).

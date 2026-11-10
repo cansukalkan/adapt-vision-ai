@@ -6,7 +6,7 @@
 
 | ID | Risk | O / E | Tetikleyici (erken uyarı) | Önleme ve fallback | Sprint | Durum |
 |---|---|---|---|---|---|---|
-| R01 | Üç kusur türü için veri yetersizliği | Y / Y | Tarama raporunda corrosion adayı yok | Kapsam matrisi; anomali görevini koru, semantik iddiayı daralt | S1 | izleniyor |
+| R01 | Üç kusur türü için veri yetersizliği | Y / Y | Tarama raporunda corrosion adayı yok | Kapsam matrisi; anomali görevini koru, semantik iddiayı daralt | S1 | **gerçekleşti (korozyon)** — çatlak/deformasyon mevcut; korozyon iddiasından çekinilir (DEC-001) |
 | R02 | Kapsamın platform projesine dönüşmesi | Y / Y | Sprint hedefi dışı iş > %20 SP | Modüler monolit, haftalık çıkış kapıları, YAGNI | Tümü | izleniyor |
 | R03 | Final/geliştirme sızıntısı | O / Çok Y | Leakage testi kırmızı | Grup split, `SplitGuard`, hash kilidi, import sınırı testi | S1–S6 | azaltıldı (S1 kapısı kuruldu) |
 | R04 | Validation'a adaptif aşırı uyum | Y / Y | dev_search sorgu sayısı plandan fazla | Sınırlı sorgu, tek seferlik dev_confirm, dondurulmuş final | S5 | açık |
@@ -18,7 +18,7 @@
 | R10 | Risk skorunun yanlış yorumlanması | O / Y | UI'da skor/olasılık karışması | Alanları ayrı adlandır; risk modülü veri kapısı | S4/S6 | açık |
 | R11 | Sentetik deneyden saha genellemesi | Y / Y | Metinde saha iddiası | Gerçek/sentetik rapor ayrımı | S6 | açık |
 | R12 | Yeniden üretilemeyen API/LLM çıktısı | Y / O | Replay ile farklı karar | Prompt/yanıt logu, model kimliği, replay | S4 | açık |
-| R13 | Lisans veya veri paylaşım sorunu | O / Y | Lisans dosyası belirsiz | Veri kartı; veri yerine manifest/kod paylaşımı | S1 | izleniyor |
+| R13 | Lisans veya veri paylaşım sorunu | O / Y | Lisans dosyası belirsiz | Veri kartı; veri yerine manifest/kod paylaşımı | S1 | azaltıldı — MVTec lisansı CC BY-NC-SA 4.0 teyit edildi; veri depoya girmez |
 | R14 | Anlamlı üstünlük bulunmaması | O / O | Pilot farklar marj içinde | Negatif sonuç kabulü; koşul analizi | S6 | açık |
 | R15 | Sensör-zaman eşleme hatası | O / Y | — (modül kapalı) | Füzyon kapısı, available_at kontrolü | — | kapandı (kapsam dışı) |
 | R16 | OneDrive senkronizasyonunun hash bütünlüğünü bozması | O / Y | Veri kökü OneDrive altında | ADR-004: `Settings` reddeder; venv dışarıda | S1 | azaltıldı |

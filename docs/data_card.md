@@ -6,7 +6,7 @@
 
 | Kaynak | Rol | Lisans | Erişim | Durum |
 |---|---|---|---|---|
-| MVTec AD [S1] | Ana benchmark | İndirilen paketteki lisans dosyasından kaydedilecek (yaygın olarak CC BY-NC-SA 4.0 bildirilir; **teyit edilecek**) | Resmi sayfa, lisans kabulü | İndirilecek (PO aksiyonu) |
+| MVTec AD [S1] | Ana benchmark | **CC BY-NC-SA 4.0** (paketteki `license.txt` ve `readme.txt` ile teyit edildi; © 2019 MVTec Software GmbH; ticari olmayan kullanım) | Resmi sayfa, lisans kabulü | **Edinildi** 2026-11-10 · arşiv `mvtec_anomaly_detection.tar.xz` (5 264 982 680 bayt) SHA-256 `cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d` · konum `ADAPT_DATA_ROOT/raw/mvtec_ad/` |
 | VisA [S2] | İkinci alan (SHOULD) | Veri CC BY 4.0; kod lisansı ayrı | Resmi depo | Sprint 6'da değerlendirilecek |
 | MVTec AD 2 [S3] | Opsiyonel dış değerlendirme | Resmi koşullar | Resmi sayfa | Kapsam dışı (şimdilik) |
 | Sentetik bozulmalar | Kontrollü stres | Proje üretimi | — | Sprint 3 |
@@ -15,15 +15,19 @@ Kaynağı veya lisansı bilinmeyen veri yayın paketine girmez (needs §6.1). Ha
 
 ## 2. MVTec AD yapısı (beklenen)
 
-15 kategori (10 nesne, 5 doku). Her kategoride `train/good` (yalnız normal), `test/good` ve `test/<kusur_tipi>`, piksel maskeleri `ground_truth/<kusur_tipi>/*_mask.png`. Gerçek sayılar `adapt scan-mvtec` ile ölçülür ve `docs/data_coverage_mvtec.md` dosyasına yazılır; bu belgede tahmin edilmez.
+15 kategori (10 nesne, 5 doku). Her kategoride `train/good` (yalnız normal), `test/good` ve `test/<kusur_tipi>`, piksel maskeleri `ground_truth/<kusur_tipi>/*_mask.png`.
+
+**Ölçülen (2026-11-10, `adapt scan-mvtec`):** 6612 PNG = 3629 eğitim (normal) + 1725 test (467 normal, 1258 anormal) + 1258 maske; tüm kategorilerde maske kapsamı 1,0. Ayrıntı: [`data_coverage_mvtec.md`](data_coverage_mvtec.md). Atıf için readme ayrıca CVPR 2019 sürümünü gösterir (Bergmann, Fauser, Sattlegger, Steger).
+
+**Seçilen ana kategoriler:** `tile`, `capsule`, `metal_nut` — gerekçe [DEC-001](decisions/DEC-001-category-selection.md).
 
 ## 3. Hedef kusur kapsam matrisi (needs §5.1)
 
 | Hedef | Gereken etiket | MVTec AD'de durum | Karar |
 |---|---|---|---|
-| Çatlak | Görüntü etiketi + maske | Bazı kategorilerde adı “crack” olan kusur tipleri bulunması beklenir; tarama raporuyla teyit edilecek | Anahtar kelime adayı doğrulanırsa `crack` alt etiketi; aksi hâlde genel anomali |
-| Korozyon | Uzman doğrulamalı sınıf/maske | Doğrudan korozyon sınıfı **beklenmiyor**; renk değişimi kusurları korozyon sayılmaz | Korozyon iddiasından çekinme; alan verisi yoksa yalnız gösterim düzeyi |
-| Deformasyon | Sınıf/maske veya referans geometri | “bent/squeeze” benzeri tipler aday; fiziksel miktar çıkarılmaz | Görsel şekil anomalisi |
+| Çatlak | Görüntü etiketi + maske | **Teyit edildi:** `crack` tipi capsule, hazelnut, pill, tile'da; maskeli | Seçilenlerde tile/crack, capsule/crack → `crack` adayı (adlandırma düzeyinde) |
+| Korozyon | Uzman doğrulamalı sınıf/maske | **Yok** (tarama: hiçbir kategoride rust/corrosion/oxid tipi yok); `color` tipleri korozyon sayılmaz | Korozyon iddiasından çekinme; R01 gerçekleşti |
+| Deformasyon | Sınıf/maske veya referans geometri | **Teyit edildi:** bent/squeeze/fold tipleri 7 kategoride | Seçilenlerde capsule/squeeze, metal_nut/bent → görsel şekil anomalisi; fiziksel miktar yok |
 | Diğer anomali | Normal/anormal + maske | Tüm kategoriler | Genel tespit/lokalizasyon (ana ölçülen görev) |
 
 ## 4. Kategori seçim kuralı (sonuç görülmeden, önceden kayıtlı)

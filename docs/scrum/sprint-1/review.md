@@ -52,7 +52,7 @@ uv run adapt scan-mvtec <mvtec_kök> --out docs/data_coverage_mvtec.md
 
 ## Açık PO aksiyonları (çıkış kapısı için)
 
-1. **MVTec AD indir** (lisansı kabul et), `ADAPT_DATA_ROOT/raw/mvtec_ad/` altına aç; `uv run adapt scan-mvtec ... --out docs/data_coverage_mvtec.md` çalıştır. → Kategori seçimi `docs/data_card.md` §4 kuralıyla yapılacak.
+1. ~~MVTec AD indir~~ → **Tamamlandı (2026-11-10).** Sayılar resmi rakamlarla birebir (3629/1725/1258); lisans CC BY-NC-SA 4.0 teyit edildi; kapsam raporu `docs/data_coverage_mvtec.md`; kategoriler **tile, capsule, metal_nut** ([DEC-001](../../decisions/DEC-001-category-selection.md)). Çıkış kapısındaki "üç kusur türü için destek durumu" karşılandı: çatlak ✓, deformasyon ✓, korozyon ✗ (çekimser).
 2. **GitHub'a push** (özel depo) ve `notebooks/colab_pilot.ipynb` dosyasını GPU runtime'da çalıştır → `env.json`, `pilot_timing.json`.
 3. Protokol v0 ve kategori seçim ölçütlerini danışmanla gözden geçir.
 
