@@ -6,6 +6,7 @@ from pathlib import Path
 SETUP = r'''import importlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 from getpass import getpass
@@ -20,26 +21,37 @@ print("Python", sys.version)
 
 drive.mount("/content/drive")
 assert os.path.isfile(BUNDLE_ZIP), f"Önce paketi Drive'a yükleyin: {BUNDLE_ZIP}"
-if not os.path.isdir(os.path.join(REPO_DIR, ".git")):
-    # Özel depo: salt okunur token sorulur, ekranda görünmez ve kaydedilmez.
-    token = getpass("GitHub token (salt okunur): ").strip()
-    url = f"https://{token}@github.com/{REPO}.git"
-    del token
-    clone = subprocess.run(["git", "clone", "-q", url, REPO_DIR], capture_output=True, text=True)
-    del url
-    if clone.returncode != 0:
-        safe = re.sub(r"https://[^@\s]+@", "https://***@", clone.stderr)
-        raise RuntimeError("Klonlama başarısız (token/izinleri kontrol edin):\n" + safe)
-    subprocess.run(["git", "-C", REPO_DIR, "remote", "set-url", "origin",
-                    f"https://github.com/{REPO}.git"], check=True)
+# Her çalıştırmada temiz klon: eski bir oturumdaki bayat kod asla kullanılmaz.
+shutil.rmtree(REPO_DIR, ignore_errors=True)
+# Özel depo: salt okunur token sorulur, ekranda görünmez ve kaydedilmez.
+token = getpass("GitHub token (salt okunur): ").strip()
+url = f"https://{token}@github.com/{REPO}.git"
+del token
+clone = subprocess.run(["git", "clone", "-q", url, REPO_DIR], capture_output=True, text=True)
+del url
+if clone.returncode != 0:
+    safe = re.sub(r"https://[^@\s]+@", "https://***@", clone.stderr)
+    raise RuntimeError("Klonlama başarısız (token/izinleri kontrol edin):\n" + safe)
+subprocess.run(["git", "-C", REPO_DIR, "remote", "set-url", "origin",
+                f"https://github.com/{REPO}.git"], check=True)
+commit = subprocess.run(["git", "-C", REPO_DIR, "rev-parse", "--short", "HEAD"],
+                        capture_output=True, text=True, check=True).stdout.strip()
+print("Depo commit:", commit)
 
 # Colab'ın önceden kurulu torch/torchvision'ı korunur; yalnız proje + anomalib kurulur.
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", REPO_DIR, "anomalib==2.7.0"],
-               check=True)
+pip = [sys.executable, "-m", "pip", "install", "-q"]
+subprocess.run([*pip, REPO_DIR, "anomalib==2.7.0"], check=True)
+# Aynı sürüm numarası önceden kuruluysa pip atlayabilir: proje kodu zorla yenilenir.
+subprocess.run([*pip, "--force-reinstall", "--no-deps", REPO_DIR], check=True)
+for module in [m for m in sys.modules if m == "adapt_vision" or m.startswith("adapt_vision.")]:
+    del sys.modules[module]
 os.chdir(REPO_DIR)
 importlib.invalidate_caches()
 adapt_vision = importlib.import_module("adapt_vision")
-print("adapt_vision", adapt_vision.__version__, "kuruldu")
+for required in ("adapt_vision.data.bundle", "adapt_vision.execution.baseline",
+                 "adapt_vision.vision.patchcore"):
+    importlib.import_module(required)  # eksik modül varsa burada, açık biçimde düşer
+print("adapt_vision", adapt_vision.__version__, "kuruldu:", adapt_vision.__file__)
 '''
 
 EXTRACT = r'''import shutil
