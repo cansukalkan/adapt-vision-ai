@@ -57,6 +57,15 @@
 - **Kategoriler:** `tile`, `capsule`, `metal_nut` — sonuç görülmeden, veri kartı §4 kuralıyla seçildi ([DEC-001](decisions/DEC-001-category-selection.md)).
 - **Modeller:** PatchCore, EfficientAD.
 - **Koşullar:** temiz; aydınlatma, blur, çözünürlük kaybı × 2 şiddet; görülmemiş şiddet dış dayanıklılık testi.
+- **Bozulma kataloğu `corruptions_v1`** (`data/corruptions.py`; sonuç görülmeden sabitlendi; şiddetler model giriş ölçeği 256 px'e göredir):
+
+  | Tür | Şiddet 1 (dev) | Şiddet 2 (dev) | Şiddet 3 (görülmemiş, dış test) |
+  |---|---|---|---|
+  | Aydınlatma (soldan sağa kazanç rampası) | 0,65→1,00 | 0,45→0,85 | 0,30→0,70 |
+  | Blur (Gauss σ, 256 px ölçeğinde) | 1,0 | 2,0 | 3,5 |
+  | Çözünürlük kaybı (efektif uzun kenar) | 128 px | 64 px | 40 px |
+
+  Bozulmalar yalnız değerlendirme görüntülerine uygulanır ve geometriyi değiştirmez; maskeler aynen kullanılır. Türev görüntü `TransformRun` ile parent'a bağlanır ve aynı grup kimliğini taşır. Şiddet 3, `require_dev` ile geliştirmede engellenir.
 - **Seed:** ≥3 (kaynak uygunsa 5).
 - Ortak koşullar tek yürütüm (E3≡B0, E4≡B5); deney sayısı şişirilmez.
 
