@@ -28,6 +28,12 @@
 
 - **Ana kalite (Q):** geliştirme kategorileri üzerinde macro image-AUROC.
 - **Koruma ölçütleri:** pixel-AUROC, AUPRO (FPR ∈ [0, 0,30]), temiz koşul AUROC.
+- **Uygulama ayrıntıları (Sprint 3):**
+  - Piksel metrikleri, uzun kenarı 256 olan değerlendirme çözünürlüğünde hesaplanır (`evaluation/pixel.py`, `EVAL_SIDE`). Harita bilinear, maske nearest ile küçültülür.
+  - AUPRO'da kusur bölgeleri 8-komşulukla belirlenir. Eğri FPR 0,30'a kadar integre edilir ve 0,30'a bölünür.
+  - Maskesi olmayan kusurlu görüntüler piksel metriklerine girmez; sayıları raporlanır.
+- **AUPRC:** adım fonksiyonlu ortalama kesinlik. Prevalans (pozitif/negatif sayısı) yanında verilir.
+- **Güven aralığı:** `group_bootstrap_v1`. Tekrar grubu düzeyinde 2000 yeniden örneklem alınır; yüzdelik %95 aralık raporlanır. Tek sınıflı yeniden örneklemler atlanır ve sayısı raporlanır.
 - **Eşikli metrikler:** eşik yalnız `dev_confirm`/kalibrasyon verisinde sabitlenir; testte eşik araması yasaktır.
 - **Maliyet vektörü:** `gpu_seconds, cpu_seconds, llm_input_tokens, llm_output_tokens, wall_seconds, storage_bytes, annotation_minutes`; başarısız işler dahil.
 

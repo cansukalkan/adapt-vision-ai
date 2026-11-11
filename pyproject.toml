@@ -9,6 +9,7 @@ dependencies = [
     "pillow>=10.0",
     "pyarrow>=15.0",
     "pydantic>=2.7",
+    "scipy>=1.13",
     "tabulate>=0.9",
     "typer>=0.12",
 ]
@@ -20,7 +21,12 @@ vision = ["torch>=2.4", "torchvision>=0.19", "anomalib==2.7.0"]
 adapt = "adapt_vision.interfaces.cli:app"
 
 [dependency-groups]
-dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "scikit-learn>=1.5",
+]
 
 [build-system]
 requires = ["hatchling"]
