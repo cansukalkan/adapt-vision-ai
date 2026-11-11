@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "description": "Bir işin gerçek tüketimi. Kaynaklar aynı birime çevrilip toplanmaz (needs §11.2).",
+  "properties": {
+    "annotation_minutes": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Annotation Minutes",
+      "type": "number"
+    },
+    "cpu_seconds": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Cpu Seconds",
+      "type": "number"
+    },
+    "device": {
+      "enum": [
+        "cpu",
+        "cuda"
+      ],
+      "title": "Device",
+      "type": "string"
+    },
+    "failed": {
+      "default": false,
+      "title": "Failed",
+      "type": "boolean"
+    },
+    "gpu_seconds": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Gpu Seconds",
+      "type": "number"
+    },
+    "llm_input_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Llm Input Tokens",
+      "type": "integer"
+    },
+    "llm_output_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Llm Output Tokens",
+      "type": "integer"
+    },
+    "peak_vram_bytes": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Peak Vram Bytes"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "storage_bytes": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Storage Bytes",
+      "type": "integer"
+    },
+    "wall_seconds": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Wall Seconds",
+      "type": "number"
+    }
+  },
+  "required": [
+    "device"
+  ],
+  "title": "ResourceUsage",
+  "type": "object"
+}

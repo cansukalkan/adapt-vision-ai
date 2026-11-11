@@ -17,6 +17,7 @@ from adapt_vision.domain.data import (
     SplitVersion,
     TransformRun,
 )
+from adapt_vision.domain.resources import ResourceUsage
 from adapt_vision.domain.vision import ModelVersion, Prediction
 
 EXPORTED_MODELS: dict[str, type[BaseModel]] = {
@@ -30,6 +31,7 @@ EXPORTED_MODELS: dict[str, type[BaseModel]] = {
     "transform_run": TransformRun,
     "split_version": SplitVersion,
     "dataset_version": DatasetVersion,
+    "resource_usage": ResourceUsage,
 }
 
 
