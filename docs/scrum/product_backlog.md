@@ -25,12 +25,12 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-15 | `AnomalyModel` adapter arayüzü + PatchCore (Anomalib) + koordinat geri eşleme | FR-05, FR-06 | MUST | 8 | S2 | done |
 | PB-16 | PatchCore baseline run'ı ve hata profili (FP/FN alt grupları) | §7.3, FR-07 | MUST | 5 | S2 | done |
 | PB-17 | LLM sağlayıcı kararı ve veri paylaşım profili (ADR) | §25, NFR-09 | MUST | 2 | S2 | done |
-| PB-18 | EfficientAD adapter'ı | FR-05, AC-04 | MUST | 5 | S3 | todo |
-| PB-19 | Metrikler: AUROC, AUPRC, pixel-AUROC, AUPRO, eşikli metrikler; grup bootstrap | §13 | MUST | 8 | S3 | todo |
-| PB-20 | Kaynak ölçer (GPU/CPU/duvar süresi/VRAM/token) | §11.2, FR-12 | MUST | 3 | S3 | todo |
-| PB-21 | Kontrollü bozulma düzeneği (ışık, blur, çözünürlük; 2 şiddet + görülmemiş) | §12.2, RQ5 | MUST | 5 | S3 | todo |
-| PB-22 | Kalite profili ve drift özeti | FR-07, §6.2 | MUST | 5 | S3 | todo |
-| PB-23 | Dondurulabilir eylem kataloğu (D/M/A/Stop) + pilot maliyet ölçümü | §11.1, FR-10 | MUST | 5 | S3 | todo |
+| PB-18 | EfficientAD adapter'ı | FR-05, AC-04 | MUST | 5 | S3 | in_progress |
+| PB-19 | Metrikler: AUROC, AUPRC, pixel-AUROC, AUPRO, eşikli metrikler; grup bootstrap | §13 | MUST | 8 | S3 | in_progress |
+| PB-20 | Kaynak ölçer (GPU/CPU/duvar süresi/VRAM/token) | §11.2, FR-12 | MUST | 3 | S3 | in_progress |
+| PB-21 | Kontrollü bozulma düzeneği (ışık, blur, çözünürlük; 2 şiddet + görülmemiş) | §12.2, RQ5 | MUST | 5 | S3 | in_progress |
+| PB-22 | Kalite profili ve drift özeti | FR-07, §6.2 | MUST | 5 | S3 | in_progress |
+| PB-23 | Dondurulabilir eylem kataloğu (D/M/A/Stop) + pilot maliyet ölçümü | §11.1, FR-10 | MUST | 5 | S3 | in_progress |
 | PB-24 | Job kaydı, worker, timeout, checkpoint, bütçe defteri (rezerv/uzlaştırma) | FR-12, NFR-03/04, AC-07 | MUST | 8 | S4 | todo |
 | PB-25 | Politika arayüzü + B0 sabit, B1 random, B2 Optuna/TPE, B6 kural | FR-13, AC-11 | MUST | 8 | S4 | todo |
 | PB-26 | Mesaj sözleşmesi, LLM adapter'ı, prompt registry, kural tabanlı fallback | §10.2, ADR-005 | MUST | 5 | S4 | todo |
@@ -48,7 +48,7 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-38 | Streamlit: Muayene, Kanıt/İnceleme, Veri Sağlığı, Sonuç Karşılaştırma | §18, NFR-10 | MUST | 5 | S6 | todo |
 | PB-39 | Yeniden üretim paketi (3 run temiz ortamda) ve dışa aktarım | FR-19, NFR-02, AC-10 | MUST | 5 | S6 | todo |
 | PB-40 | Veri kartı/model kartları, teslim paketi, demo senaryosu | §24.4 | MUST | 3 | S6 | todo |
-| PB-41 | Klasik referans (sabit özellik + outlier) | §7.1 | SHOULD | 3 | S3 | todo |
+| PB-41 | Klasik referans (sabit özellik + outlier) | §7.1 | SHOULD | 3 | S3 | in_progress |
 | PB-42 | İkinci veri seti (VisA) doğrulaması | §5.1, AC-20 | SHOULD | 8 | S6 | todo |
 | PB-43 | Sensör füzyonu (veri kapısı açılırsa) | FR-20, AC-18 | COULD | 13 | — | todo |
 | PB-44 | Risk modeli (veri kapısı açılırsa) | FR-21, AC-19 | COULD | 13 | — | todo |
