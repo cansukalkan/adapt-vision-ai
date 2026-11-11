@@ -47,3 +47,14 @@ Bu kural model sonuçlarına bakılmadan uygulanır. Kurala bakmadan seçim değ
 - Ekipman kimliği yok → grup kimlikleri hash/yakın benzerlik ile türetilecek; metadata sınırlılığı raporlanacak.
 - Açık benchmark olduğu için ImageNet ön eğitim kontaminasyonu tamamen dışlanamaz (needs §5.3).
 - Laboratuvar çekim koşulları gerçek fabrika koşullarını temsil etmez; saha genellemesi iddia edilmez.
+
+## Harici ön eğitim varlıkları (Sprint 3)
+
+| Varlık | Kaynak | Kullanım | Lisans / koşul |
+|---|---|---|---|
+| EfficientAD teacher ağırlıkları (`pretrained_teacher_small/medium.pth`) | Anomalib sürüm varlığı `efficientad_pretrained_weights.zip` | Donuk teacher (ADR-010) | Anomalib deposu Apache-2.0; ağırlıklar ImageNet üzerinde damıtılmış |
+| Imagenette (`imagenette2`) | fast.ai | Yalnız EfficientAD ceza terimi; değerlendirilmez, dağıtılmaz | ImageNet alt kümesi; ticari olmayan araştırma koşulları |
+| ResNet-18 ImageNet1K_V1 | torchvision | Drift için sabit encoder | torchvision (BSD-3) ağırlıkları; ImageNet koşulları |
+| WideResNet-50-2 | timm / Anomalib | PatchCore backbone'u | ImageNet ön eğitimi |
+
+Her koşu, kullanılan ağırlığın SHA-256'sını veya kimliğini `metrics.json` dosyasına yazar.

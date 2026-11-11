@@ -35,6 +35,7 @@ class PatchCoreConfig(DomainModel):
 
 class PatchCoreAdapter:
     family = "patchcore"
+    localizes = True
 
     def __init__(self, config: PatchCoreConfig, *, seed: int) -> None:
         self.config = config
@@ -66,8 +67,8 @@ class PatchCoreAdapter:
         self._fitted = True
         if self.device.type == "cuda":
             torch.cuda.synchronize()
-        return FitReport(len(images), int(self._model.memory_bank.shape[0]),
-                         time.perf_counter() - start)
+        return FitReport(n_images=len(images), seconds=time.perf_counter() - start,
+                         memory_bank_size=int(self._model.memory_bank.shape[0]))
 
     def predict(self, images: Sequence[np.ndarray]) -> list[ModelOutput]:
         if not self._fitted:

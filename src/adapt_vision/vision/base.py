@@ -20,12 +20,15 @@ class ModelOutput:
 @dataclass(frozen=True)
 class FitReport:
     n_images: int
-    memory_bank_size: int
     seconds: float
+    memory_bank_size: int | None = None  # PatchCore
+    train_steps: int | None = None  # EfficientAD
+    final_loss: float | None = None
 
 
 class AnomalyModel(Protocol):
     family: str
+    localizes: bool  # piksel haritası anlamlı mı (klasik referans: hayır)
 
     def fit(self, images: Sequence[np.ndarray]) -> FitReport: ...
 
