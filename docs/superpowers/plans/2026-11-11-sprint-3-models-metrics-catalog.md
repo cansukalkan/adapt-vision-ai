@@ -3982,8 +3982,6 @@ def freeze_catalog_cmd(
     pilot_ref: Annotated[str, typer.Option(help="Pilot koşusu kimliği")],
 ) -> None:
     """Eylem kataloğu v1'i pilot maliyetiyle dondurur ve SHA-256'sını yazdırır (DEC-003)."""
-    from datetime import UTC, datetime
-
     import pandas as pd
 
     from adapt_vision.execution.catalog import build_catalog_v1, catalog_sha256
@@ -3997,7 +3995,7 @@ def freeze_catalog_cmd(
     typer.echo(f"{out} {catalog_sha256(frozen)}")
 ```
 
-`cli.py` içinde `json` ve `Path` zaten import edilmiş. Edilmemişse ekle.
+`cli.py` içinde `json`, `Path`, `UTC` ve `datetime` modül düzeyinde zaten import edilmiştir.
 
 - [ ] **Step 4: Run tests**
 
@@ -4065,9 +4063,7 @@ assets = ModelAssets(teacher_dir=TEACHER_DIR, penalty_paths=tuple(PENALTY))
 embedder = ImageEmbedder(pre_trained=True)
 '''
 
-MAIN = r'''import json
-
-import pandas as pd
+MAIN = r'''import pandas as pd
 import torch
 
 from adapt_vision.data.corruptions import dev_conditions
@@ -4117,15 +4113,19 @@ cells = [
 
 **Ne yapar:**
 1. Paketi açar ve hash'lerini doğrular.
-2. EfficientAD teacher ağırlıklarını ve Imagenette ceza görüntülerini indirir; SHA-256'larını yazdırır.
-3. **Ana koşular:** klasik referans, PatchCore ve EfficientAD × 3 kategori. Her koşu temiz koşulu ve 6 dev bozulma koşulunu kapsar.
-4. **Pilot:** capsule'da katalogdaki her pahalı eylem bir kez koşulur, ayrıca EfficientAD adım ızgarası ölçülür. Ardından matris fizibilitesi hesaplanır.
+2. EfficientAD teacher ağırlıklarını ve Imagenette ceza görüntülerini indirir;
+   SHA-256'larını yazdırır.
+3. **Ana koşular:** klasik referans, PatchCore ve EfficientAD × 3 kategori.
+   Her koşu temiz koşulu ve 6 dev bozulma koşulunu kapsar.
+4. **Pilot:** capsule'da katalogdaki her pahalı eylem bir kez koşulur, ayrıca
+   EfficientAD adım ızgarası ölçülür. Ardından matris fizibilitesi hesaplanır.
 
 - Yalnız `dev_search` kullanılır. `dev_confirm` ve görülmemiş şiddet (3) kullanılmaz (needs §12.4).
 - Oturum koparsa **Run all** yeniden çalıştırılabilir: tamamlanan koşular Drive'dan yüklenir.
 - Süre tahmini: ana koşular ~45 dk, pilot ~1,5 saat (T4).
 
-**Önkoşul:** `research_split_mvtec3_v1.zip` → Drive `adapt-vision/bundles/`. **Çalışma zamanı:** T4 GPU.
+**Önkoşul:** `research_split_mvtec3_v1.zip` → Drive `adapt-vision/bundles/`.
+**Çalışma zamanı:** T4 GPU.
 """),
     ("code", SETUP),
     ("code", EXTRACT),

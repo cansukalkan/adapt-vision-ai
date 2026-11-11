@@ -49,3 +49,42 @@ def test_parse_thresholds():
 
     assert parse_thresholds("4") == 4
     assert parse_thresholds("tile=25, capsule=4") == {"tile": 25, "capsule": 4}
+
+
+def test_experiment_command_runs_classic_reference(contents, tmp_path):
+    out = tmp_path / "exp"
+    result = runner.invoke(app, [
+        "experiment", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
+        "--family", "classic", "--out", str(out), "--no-dev-corruptions"])
+    assert result.exit_code == 0, result.output
+    summary = json.loads(result.output)
+    assert summary["family"] == "classic" and summary["conditions"] == ["clean"]
+    assert (out / "metrics.json").is_file()
+    bad = runner.invoke(app, ["experiment", "--bundle-dir", str(contents.root.parent),
+                              "--category", "bottle", "--family", "yok", "--out", str(out)])
+    assert bad.exit_code != 0
+
+
+def test_feasibility_and_freeze_catalog_commands(tmp_path):
+    import pandas as pd
+
+    from adapt_vision.execution.catalog import build_catalog_v1
+
+    rows = [{"family": family, "action_id": "baseline", "status": "ok", "gpu_seconds": 100.0,
+             "cpu_seconds": 1.0, "wall_seconds": 110.0, "storage_bytes": 10}
+            for family in ("patchcore", "efficientad")]
+    rows += [{"family": "any", "action_id": action.id, "status": "ok", "gpu_seconds": 10.0,
+              "cpu_seconds": 1.0, "wall_seconds": 11.0, "storage_bytes": 1}
+             for action in build_catalog_v1().actions]
+    pilot = tmp_path / "pilot_costs.csv"
+    pd.DataFrame(rows).to_csv(pilot, index=False)
+    feas = runner.invoke(app, ["feasibility", "--pilot-csv", str(pilot)])
+    assert feas.exit_code == 0, feas.output
+    assert "patchcore" in feas.output and "efficientad" in feas.output
+    out = tmp_path / "action_catalog_v1.json"
+    frozen = runner.invoke(app, ["freeze-catalog", "--pilot-csv", str(pilot), "--out", str(out),
+                                 "--pilot-ref", "pilot_capsule_seed0"])
+    assert frozen.exit_code == 0, frozen.output
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["frozen_at"] and data["pilot_ref"] == "pilot_capsule_seed0"
+    assert len(frozen.output.strip().split()[-1]) == 64  # katalog SHA-256'sı yazdırılır

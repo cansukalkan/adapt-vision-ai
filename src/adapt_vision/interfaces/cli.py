@@ -134,3 +134,67 @@ def baseline_cmd(
                            seed=seed, out_dir=out)
     keys = ("category", "image_auroc", "n_pos", "n_neg", "fit_seconds", "predict_seconds")
     typer.echo(json.dumps({k: metrics[k] for k in keys}, indent=2, ensure_ascii=False))
+
+
+@app.command("experiment")
+def experiment_cmd(
+    bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
+    category: Annotated[str, typer.Option(help="Kategori")],
+    family: Annotated[str, typer.Option(help="patchcore | efficientad | classic")],
+    out: Annotated[Path, typer.Option(help="Çıktı dizini")],
+    seed: Annotated[int, typer.Option(help="Model tohumu")] = 0,
+    dev_corruptions: Annotated[bool, typer.Option(help="6 dev bozulma koşulu")] = True,
+    teacher_dir: Annotated[Path | None, typer.Option(help="EfficientAD teacher dizini")] = None,
+    penalty_dir: Annotated[Path | None, typer.Option(help="Imagenette ceza görüntüleri")] = None,
+) -> None:
+    """Tek deney: train'de fit, dev_search'te temiz + dev bozulma koşulları (needs §12.2)."""
+    from adapt_vision.data.bundle import open_bundle
+    from adapt_vision.data.corruptions import dev_conditions
+    from adapt_vision.execution.catalog import initial_config
+    from adapt_vision.execution.experiment import ModelAssets, image_files, run_experiment
+
+    if family not in ("patchcore", "efficientad", "classic"):
+        raise typer.BadParameter(f"bilinmeyen aile: {family}")
+    assets = ModelAssets(teacher_dir=teacher_dir,
+                         penalty_paths=tuple(image_files(penalty_dir)) if penalty_dir else ())
+    m = run_experiment(open_bundle(bundle_dir), category=category, config=initial_config(family),
+                       seed=seed, out_dir=out, assets=assets,
+                       conditions=dev_conditions() if dev_corruptions else ())
+    summary = {"category": m["category"], "family": m["family"],
+               "conditions": list(m["results"]),
+               "image_auroc": {n: r.get("image_auroc") for n, r in m["results"].items()},
+               "resources": {k: m["resources"][k]
+                             for k in ("device", "gpu_seconds", "cpu_seconds", "wall_seconds")}}
+    typer.echo(json.dumps(summary, indent=2, ensure_ascii=False))
+
+
+@app.command("feasibility")
+def feasibility_cmd(
+    pilot_csv: Annotated[Path, typer.Option(help="run_pilot çıktısı pilot_costs.csv")],
+) -> None:
+    """Deney matrisi fizibilitesi: koşu başına GPU-saat ve bütçe uyumu (S3 çıkış kapısı)."""
+    import pandas as pd
+
+    from adapt_vision.evaluation.feasibility import MatrixSpec, estimate_matrix
+
+    typer.echo(estimate_matrix(pd.read_csv(pilot_csv), MatrixSpec()).to_markdown(index=False))
+
+
+@app.command("freeze-catalog")
+def freeze_catalog_cmd(
+    pilot_csv: Annotated[Path, typer.Option(help="run_pilot çıktısı pilot_costs.csv")],
+    out: Annotated[Path, typer.Option(help="Dondurulmuş katalog JSON yolu")],
+    pilot_ref: Annotated[str, typer.Option(help="Pilot koşusu kimliği")],
+) -> None:
+    """Eylem kataloğu v1'i pilot maliyetiyle dondurur ve SHA-256'sını yazdırır (DEC-003)."""
+    import pandas as pd
+
+    from adapt_vision.execution.catalog import build_catalog_v1, catalog_sha256
+    from adapt_vision.execution.pilot import freeze_from_pilot
+    from adapt_vision.storage.atomic import json_bytes, write_bytes_atomic
+
+    frozen = freeze_from_pilot(build_catalog_v1(), pd.read_csv(pilot_csv),
+                               now=datetime.now(UTC), pilot_ref=pilot_ref)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_bytes_atomic(out, json_bytes(frozen.model_dump(mode="json")))
+    typer.echo(f"{out} {catalog_sha256(frozen)}")
