@@ -4,7 +4,8 @@ import numpy as np
 from PIL import Image
 
 from adapt_vision.data.ingest_mvtec import ingest_mvtec
-from adapt_vision.data.validate import laplacian_variance, validate_index
+from adapt_vision.data.quality import laplacian_variance
+from adapt_vision.data.validate import validate_index
 from adapt_vision.domain.enums import Disposition, Severity
 from adapt_vision.storage.events import EventLog
 from adapt_vision.storage.metadata import MetadataStore

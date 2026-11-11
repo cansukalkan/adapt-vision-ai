@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
+from adapt_vision.data.quality import gray_quality
 from adapt_vision.domain.data import QualityIssue
 from adapt_vision.domain.enums import Disposition, Severity
 from adapt_vision.storage.hashing import content_id, sha256_file
@@ -35,12 +36,6 @@ class ValidationResult:
     @property
     def flagged(self) -> frozenset[str]:
         return frozenset(i.asset_id for i in self.issues if i.severity is Severity.WARNING)
-
-
-def laplacian_variance(gray: np.ndarray) -> float:
-    g = gray.astype(np.float64)
-    lap = 4 * g[1:-1, 1:-1] - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]
-    return float(lap.var())
 
 
 def _issue(asset_id: str, issue_type: str, severity: Severity) -> QualityIssue:
@@ -111,12 +106,9 @@ def validate_index(raw_dir: Path, index: pd.DataFrame) -> ValidationResult:
                 found.append(("unsupported_mode", Severity.CRITICAL))
             size = img.size
             gray = np.asarray(img.convert("L"))
-        measurements.append({
-            "asset_id": row.asset_id,
-            "blur_laplacian_var": laplacian_variance(gray),
-            "brightness_mean": float(gray.mean() / 255.0),
-            "clipped_fraction": float(((gray <= 2) | (gray >= 253)).mean()),
-        })
+        q = gray_quality(gray)
+        measurements.append({"asset_id": row.asset_id,
+                             **{k: q[k] for k in MEASUREMENT_COLUMNS[1:]}})
         if row.top_label == "anomaly":
             found.extend(_check_mask(raw_dir, row, size))
         issues.extend(_issue(row.asset_id, t, s) for t, s in found)

@@ -13,8 +13,8 @@ from adapt_vision.data.corruptions import (
     dev_conditions,
     heldout_conditions,
 )
+from adapt_vision.data.quality import laplacian_variance
 from adapt_vision.data.transforms import lineage
-from adapt_vision.data.validate import laplacian_variance
 
 NOW = datetime(2026, 11, 10, tzinfo=UTC)
 
