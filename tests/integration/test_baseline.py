@@ -1,28 +1,16 @@
 import json
-from datetime import UTC, datetime
 
 import pandas as pd
 import pytest
 
 pytest.importorskip("anomalib")
 
-from adapt_vision.data.bundle import build_research_bundle, extract_bundle  # noqa: E402
-from adapt_vision.data.pipeline import PrepareConfig, prepare_mvtec  # noqa: E402
 from adapt_vision.domain.vision import ModelVersion  # noqa: E402
 from adapt_vision.execution.baseline import run_baseline  # noqa: E402
 from adapt_vision.vision.patchcore import PatchCoreConfig  # noqa: E402
 
-AT = datetime(2026, 11, 10, tzinfo=UTC)
 CFG = PatchCoreConfig(backbone="resnet18", pre_trained=False, image_size=32, coreset_ratio=0.5,
                       batch_size=4, device="cpu")
-
-
-@pytest.fixture
-def contents(mvtec_settings, tmp_path):
-    prepare_mvtec(mvtec_settings, PrepareConfig(
-        categories=("bottle", "metal_nut"), archive_sha256="c" * 64, acquired_at=AT, seed=42,
-        max_distance=4, split_id="split_b"), trace_id="t", now=AT)
-    return extract_bundle(build_research_bundle(mvtec_settings, "split_b"), tmp_path / "bundle")
 
 
 def test_baseline_writes_traceable_outputs(contents, tmp_path):

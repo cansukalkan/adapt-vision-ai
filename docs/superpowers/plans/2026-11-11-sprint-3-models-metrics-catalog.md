@@ -3117,7 +3117,7 @@ def test_patchcore_run_reports_localization_and_threshold_transfer(contents, tmp
                        embedder=ImageEmbedder(pre_trained=False, image_size=32, device="cpu"))
     clean = m["results"]["clean"]
     assert 0.0 <= clean["pixel_auroc"] <= 1.0 and 0.0 <= clean["aupro"] <= 1.0
-    assert clean["n_pixel_images"] >= 3  # maskesiz kusurlu görüntü dışarıda kalır
+    assert clean["n_pixel_images"] == 2  # 3 dev görüntüsünden maskesiz kusurlu olan dışarıda
     assert m["results"][cond.name]["at_threshold"]["threshold"] == m["threshold"]
     assert m["drift"]["clean"]["embedding"]["status"] in {"insufficient_samples", "no_drift",
                                                           "drift"}

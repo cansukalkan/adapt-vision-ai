@@ -33,7 +33,7 @@ interfaces → agents/policies/evaluation → execution → vision/data/analysis
 - **`data/`**: ingest, validate, quarantine, dedup, split, transform, lineage. Raw alana yalnız ingest yazar.
 - **`vision/`**: `AnomalyModel` protokolü (`fit`, `predict` → `Prediction` + ısı haritası), Anomalib adapter'ları, koordinat geri eşleme, eşik/kalibrasyon.
 - **`analysis/`**: kalite profili, hata profili, drift.
-- **`evaluation/`**: metrikler, grup bootstrap, final evaluator (ayrı giriş noktası, ayrı veri kökü).
+- **`evaluation/`**: metrikler, grup bootstrap, final evaluator (ayrı giriş noktası, ayrı veri kökü). Metrik, piksel ve bootstrap modülleri saf fonksiyonlardır ve `execution/` tarafından da kullanılabilir (Sprint 2 `baseline.py`, Sprint 3 `experiment.py`). Yalnız `evaluation/final.py` en üst katmandadır ve import yasağı ona uygulanır.
 - **`execution/`**: job kaydı, worker, kaynak ölçer, bütçe defteri (rezerv/uzlaştırma), timeout, checkpoint.
 - **`policies/`**: `SelectionPolicy` protokolü; fixed, random, optuna, rule, dbade.
 - **`agents/`**: supervisor durum makinesi, roller, prompt registry, LLM adapter, mesaj sözleşmesi (§10.2), karar izi kaydı.
