@@ -9,7 +9,7 @@ from pydantic import model_validator
 from adapt_vision.domain.base import DomainModel, Identifier, Sha256, UtcDatetime
 from adapt_vision.domain.enums import TopLabel
 
-ModelFamily = Literal["patchcore", "efficientad"]
+ModelFamily = Literal["patchcore", "efficientad", "classic"]
 
 
 class ModelVersion(DomainModel):

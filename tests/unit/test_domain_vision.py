@@ -25,3 +25,10 @@ def test_prediction_abstention_requires_reason():
     with pytest.raises(ValidationError, match="abstention"):
         Prediction(id="p1", asset_id="img_1", model_id="m", score=0.1, map_uri=None,
                    abstention=True)
+
+
+def test_model_family_includes_classic_reference():
+    """needs §7.1: klasik referans ayrı bir aile olarak kaydedilir."""
+    mv = ModelVersion(id="m", run_id="r", family="classic", weights_uri=None, weights_sha256=None,
+                      preprocessing={}, created_at=NOW)
+    assert mv.family == "classic"

@@ -9,7 +9,8 @@
     "family": {
       "enum": [
         "patchcore",
-        "efficientad"
+        "efficientad",
+        "classic"
       ],
       "title": "Family",
       "type": "string"
