@@ -7,7 +7,6 @@ Anomalib backbone'u her forward'da `eval()` moduna alır; BatchNorm istatistikle
 
 from __future__ import annotations
 
-import random
 import time
 from collections.abc import Iterator, Sequence
 from pathlib import Path
@@ -15,15 +14,12 @@ from pathlib import Path
 import numpy as np
 import torch
 from anomalib.models.image.patchcore.torch_model import PatchcoreModel
-from PIL import Image
 
-from adapt_vision.data.transforms import PadInfo, ResizePadSpec, map_to_original, resize_pad
+from adapt_vision.data.transforms import PadInfo, map_to_original
 from adapt_vision.domain.base import DomainModel
 from adapt_vision.storage.hashing import sha256_file
 from adapt_vision.vision.base import FitReport, ModelOutput
-
-IMAGENET_MEAN = (0.485, 0.456, 0.406)
-IMAGENET_STD = (0.229, 0.224, 0.225)
+from adapt_vision.vision.common import padded_batches, resolve_device, seed_everything
 
 
 class PatchCoreConfig(DomainModel):
@@ -37,52 +33,30 @@ class PatchCoreConfig(DomainModel):
     device: str = "auto"
 
 
-def _seed_everything(seed: int) -> None:
-    """Anomalib KCenterGreedy, SparseRandomProjection(random_state=None) ile NumPy'nin global
-    RNG'sini kullanır; yalnız torch seed'i coreset seçimini tekrarlanabilir yapmaz (NFR-01)."""
-    random.seed(seed)
-    np.random.seed(seed)  # noqa: NPY002 — üçüncü taraf kod global RNG'ye bağlı
-    torch.manual_seed(seed)
-
-
-def _resolve_device(name: str) -> torch.device:
-    if name == "auto":
-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    return torch.device(name)
-
-
 class PatchCoreAdapter:
     family = "patchcore"
 
     def __init__(self, config: PatchCoreConfig, *, seed: int) -> None:
         self.config = config
         self.seed = seed
-        self.device = _resolve_device(config.device)
+        self.device = resolve_device(config.device)
         torch.manual_seed(seed)
         self._model = PatchcoreModel(
             layers=list(config.layers), backbone=config.backbone,
             pre_trained=config.pre_trained, num_neighbors=config.num_neighbors,
         ).to(self.device)
         self._fitted = False
-        self._mean = torch.tensor(IMAGENET_MEAN, device=self.device).view(1, 3, 1, 1)
-        self._std = torch.tensor(IMAGENET_STD, device=self.device).view(1, 3, 1, 1)
 
     def _batches(self, images: Sequence[np.ndarray]) -> Iterator[tuple[torch.Tensor, list]]:
-        spec = ResizePadSpec(target=self.config.image_size)
-        for start in range(0, len(images), self.config.batch_size):
-            tensors, infos = [], []
-            for arr in images[start: start + self.config.batch_size]:
-                padded, info = resize_pad(Image.fromarray(arr).convert("RGB"), spec, is_mask=False)
-                tensors.append(torch.from_numpy(np.asarray(padded, dtype=np.float32) / 255.0))
-                infos.append(info)
-            x = torch.stack(tensors).permute(0, 3, 1, 2).to(self.device)
-            yield (x - self._mean) / self._std, infos
+        return padded_batches(images, image_size=self.config.image_size,
+                              batch_size=self.config.batch_size, device=self.device,
+                              normalize=True)
 
     def fit(self, images: Sequence[np.ndarray]) -> FitReport:
         if not images:
             raise ValueError("fit için en az bir normal görüntü gerekli")
         start = time.perf_counter()
-        _seed_everything(self.seed)
+        seed_everything(self.seed)
         self._model.train()
         with torch.no_grad():
             for x, _ in self._batches(images):
