@@ -5,7 +5,7 @@ import pytest
 
 from adapt_vision.domain.actions import ActionCatalog, ActionSpec
 from adapt_vision.domain.enums import ActionFamily
-from adapt_vision.execution.catalog import build_catalog_v1
+from adapt_vision.execution.catalog import build_catalog_v1, initial_config
 from adapt_vision.execution.pilot import (
     PILOT_COLUMNS,
     freeze_from_pilot,
@@ -40,6 +40,9 @@ def test_pilot_plan_has_baseline_applicable_actions_and_step_grid():
     assert not any(a.startswith(("a_", "stop")) for _, a, _ in plan)
     grid = next(c for f, a, c in plan if a == "ead_steps_2500")
     assert grid.model["train_steps"] == 2500
+    base_steps = initial_config("efficientad").model["train_steps"]
+    again = pilot_plan(build_catalog_v1(), ("efficientad",), ead_step_grid=(2500, base_steps))
+    assert f"ead_steps_{base_steps}" not in {a for _, a, _ in again}  # baseline ile aynı koşu
 
 
 def test_run_pilot_measures_every_run_and_resumes(contents, tmp_path, monkeypatch):

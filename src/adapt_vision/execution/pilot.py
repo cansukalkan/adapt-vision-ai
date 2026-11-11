@@ -53,10 +53,10 @@ def pilot_plan(
         plan.append((family, "baseline", base))
         plan += [(family, a.id, apply_action(base, a)) for a in catalog.actions
                  if a.expensive and applicable(a, family)]
-        if family == "efficientad":
+        if family == "efficientad":  # temel adım sayısı zaten "baseline" satırı
             plan += [(family, f"ead_steps_{n}",
                       base.model_copy(update={"model": {**base.model, "train_steps": n}}))
-                     for n in ead_step_grid]
+                     for n in ead_step_grid if n != base.model["train_steps"]]
     return plan
 
 

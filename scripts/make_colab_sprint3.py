@@ -81,17 +81,43 @@ main.to_csv(OUT / "main_summary.csv", index=False)
 main.round(4)
 '''
 
-PILOT = r'''from adapt_vision.evaluation.feasibility import MatrixSpec, estimate_matrix
+PILOT = r'''# Aşama A: PatchCore pilotu + EfficientAD adım ızgarası (capsule).
+# EfficientAD eylemleri, adım sayısı DEC-003'te sabitlendikten sonra o adımda ölçülür (aşama B).
+import json
+
 from adapt_vision.execution.catalog import build_catalog_v1
 from adapt_vision.execution.pilot import run_pilot
 
 PILOT_OUT = Path(DRIVE) / "runs" / "sprint3_pilot_capsule_seed0"
-pilot = run_pilot(contents, category="capsule", catalog=build_catalog_v1(),
-                  families=("patchcore", "efficientad"), seed=0, out_dir=PILOT_OUT,
-                  conditions=dev_conditions(), assets=assets, embedder=embedder,
-                  ead_step_grid=(2500, 5000))
-print(estimate_matrix(pilot, MatrixSpec()).round(3).to_string())
-pilot.round(4)
+pilot_pc = run_pilot(contents, category="capsule", catalog=build_catalog_v1(),
+                     families=("patchcore",), seed=0, out_dir=PILOT_OUT,
+                     conditions=dev_conditions(), assets=assets, embedder=embedder)
+base = initial_config("efficientad")
+grid = []
+for n in (2500, 5000):
+    cfg = base.model_copy(update={"model": {**base.model, "train_steps": n}})
+    m = run_or_resume(contents, category="capsule", config=cfg, seed=0,
+                      out_dir=PILOT_OUT / "efficientad" / f"ead_steps_{n}",
+                      conditions=dev_conditions(), assets=assets, embedder=embedder,
+                      n_bootstrap=500)
+    grid.append((n, m))
+    print("efficientad steps", n, "tamam")
+grid.append((base.model["train_steps"], json.loads(
+    (OUT / "efficientad" / "capsule" / "metrics.json").read_text(encoding="utf-8"))))
+
+
+def dev_mean(results):
+    vals = [v["image_auroc"] for k, v in results.items() if k != "clean"]
+    return sum(vals) / len(vals)
+
+
+ead_grid = pd.DataFrame([{
+    "train_steps": n, "clean_auroc": m["results"]["clean"]["image_auroc"],
+    "mean_dev_auroc": dev_mean(m["results"]), "aupro": m["results"]["clean"].get("aupro"),
+    "fit_s": m["fit"]["seconds"], "gpu_s": m["resources"]["gpu_seconds"]} for n, m in grid])
+ead_grid.to_csv(PILOT_OUT / "ead_step_grid.csv", index=False)
+print(pilot_pc.round(4).to_string())
+ead_grid.round(4)
 '''
 
 cells = [
@@ -103,12 +129,14 @@ cells = [
    SHA-256'larını yazdırır.
 3. **Ana koşular:** klasik referans, PatchCore ve EfficientAD × 3 kategori.
    Her koşu temiz koşulu ve 6 dev bozulma koşulunu kapsar.
-4. **Pilot:** capsule'da katalogdaki her pahalı eylem bir kez koşulur, ayrıca
-   EfficientAD adım ızgarası ölçülür. Ardından matris fizibilitesi hesaplanır.
+4. **Pilot, aşama A:** capsule'da PatchCore için katalogdaki her pahalı eylem bir kez
+   koşulur; EfficientAD için adım ızgarası (2500, 5000; 10 000 ana koşudan) ölçülür.
+   EfficientAD eylemleri, adım sayısı DEC-003'te sabitlendikten sonra koşulur (aşama B).
 
 - Yalnız `dev_search` kullanılır. `dev_confirm` ve görülmemiş şiddet (3) kullanılmaz (needs §12.4).
 - Oturum koparsa **Run all** yeniden çalıştırılabilir: tamamlanan koşular Drive'dan yüklenir.
-- Süre tahmini: ana koşular ~45 dk, pilot ~1,5 saat (T4).
+- Ölçülen süre (T4): ana koşular ~1,5 saat (EfficientAD koşusu başına ~27 dk);
+  aşama A ~30 dk.
 
 **Önkoşul:** `research_split_mvtec3_v1.zip` → Drive `adapt-vision/bundles/`.
 **Çalışma zamanı:** T4 GPU.
@@ -121,12 +149,12 @@ cells = [
     ("markdown", """## Sonraki adım
 
 Claude'a şunları iletin:
-1. Ana tablo (`main_summary.csv`);
-2. Fizibilite tablosu;
-3. Pilot tablosu (`sprint3_pilot_capsule_seed0/pilot_costs.csv`);
-4. ASSETS hücresinin yazdırdığı SHA-256 satırları.
+1. PatchCore pilot tablosu (yukarıda yazdırılan);
+2. EfficientAD adım ızgarası tablosu (`ead_step_grid.csv`);
+3. ASSETS hücresinin yazdırdığı SHA-256 satırları.
 
-Bunlarla DEC-003 (katalog dondurma, bütçe, toleranslar) yazılacak.
+Bunlarla EfficientAD adım sayısı sabitlenir; aşama B (EfficientAD eylemleri) ve
+DEC-003 (katalog dondurma, bütçe, toleranslar) ardından gelir.
 """),
 ]
 
