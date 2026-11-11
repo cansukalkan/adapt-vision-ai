@@ -47,3 +47,12 @@ class Disposition(StrEnum):
     FLAGGED = "flagged"
     QUARANTINED = "quarantined"
     ACCEPTED = "accepted"
+
+
+class ActionFamily(StrEnum):
+    """needs §11.1 eylem aileleri."""
+
+    DATA = "D"
+    MODEL = "M"
+    ANALYSIS = "A"
+    STOP = "STOP"

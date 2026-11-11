@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "ActionFamily": {
+      "description": "needs §11.1 eylem aileleri.",
+      "enum": [
+        "D",
+        "M",
+        "A",
+        "STOP"
+      ],
+      "title": "ActionFamily",
+      "type": "string"
+    },
+    "ActionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "additionalProperties": true,
+          "title": "Changes",
+          "type": "object"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "expensive": {
+          "title": "Expensive",
+          "type": "boolean"
+        },
+        "family": {
+          "$ref": "#/$defs/ActionFamily"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "model_family": {
+          "anyOf": [
+            {
+              "enum": [
+                "patchcore",
+                "efficientad",
+                "classic"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Family"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "upper_cost": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Upper Cost",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "description",
+        "expensive"
+      ],
+      "title": "ActionSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionSpec"
+      },
+      "minItems": 1,
+      "title": "Actions",
+      "type": "array"
+    },
+    "frozen_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frozen At"
+    },
+    "pilot_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pilot Ref"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "actions"
+  ],
+  "title": "ActionCatalog",
+  "type": "object"
+}

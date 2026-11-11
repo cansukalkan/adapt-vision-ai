@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from adapt_vision.domain.actions import ActionCatalog
 from adapt_vision.domain.data import (
     Annotation,
     Asset,
@@ -32,6 +33,7 @@ EXPORTED_MODELS: dict[str, type[BaseModel]] = {
     "split_version": SplitVersion,
     "dataset_version": DatasetVersion,
     "resource_usage": ResourceUsage,
+    "action_catalog": ActionCatalog,
 }
 
 
