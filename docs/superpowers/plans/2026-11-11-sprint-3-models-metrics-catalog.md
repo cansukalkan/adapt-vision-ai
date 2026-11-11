@@ -3810,10 +3810,9 @@ def run_pilot(
             first_baseline = run_dir
 
     idx = contents.index[contents.index.category == category]
-    images = [(a, load_rgb(contents.root / u)) for a, u in
-              zip(idx.asset_id, idx.raw_uri, strict=True)
-              if a in set(idx[idx.split.isin([Split.TRAIN.value,
-                                               Split.DEV_SEARCH.value])].asset_id)]
+    keep = idx[idx.split.isin([Split.TRAIN.value, Split.DEV_SEARCH.value])]
+    images = [(a, load_rgb(contents.root / u))
+              for a, u in zip(keep.asset_id, keep.raw_uri, strict=True)]
 
     def quality_work() -> None:
         table = quality_table(images)
