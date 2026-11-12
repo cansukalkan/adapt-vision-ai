@@ -58,3 +58,12 @@ Bu kural model sonuçlarına bakılmadan uygulanır. Kurala bakmadan seçim değ
 | WideResNet-50-2 | timm / Anomalib | PatchCore backbone'u | ImageNet ön eğitimi |
 
 Her koşu, kullanılan ağırlığın SHA-256'sını veya kimliğini `metrics.json` dosyasına yazar.
+
+**S3 koşusunda doğrulanan SHA-256 değerleri** (Colab ASSETS hücresi, 2026-11-12):
+
+| Dosya | SHA-256 |
+|---|---|
+| `pretrained_teacher_small.pth` | `a16ded54719674435576aee641152616a640dfc6dc2b83115dab6e226610ae7d` |
+| `pretrained_teacher_medium.pth` | `f7356663c8e00ada12ae01fb8c8aad0a1de2f800f8eadf252a46d29bbdfdf718` |
+| `imagenette2.tgz` (9 469 train görüntüsü) | `6cbfac238434d89fe99e651496f0812ebc7a10fa62bd42d6874042bf01de4efd` |
+| ResNet-18 | torchvision `resnet18-f37072fd.pth` (dosya adındaki hash öneki) |
