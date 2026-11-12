@@ -143,3 +143,10 @@ Bağlayıcı sınırlar değişmez:
 - Geçici hatadaki "bir tekrar", SDK'nın geri çekilmeli tekrarıdır (`max_retries=1`). Geçit ardından sonraki modele geçer (§3).
 - Sunucu tarafı red yedeği (`fallbacks="default"`, beta `server-side-fallback-2026-07-01`) açıktır. Yanıtı veren model `LLMCallRecord.model_used` alanına yazılır; birincil modelden farklıysa durum `fallback` olarak kaydedilir.
 - Yeni hata kodları: `PERMISSION_DENIED` (izinsiz kenar, rol uyuşmazlığı, imza) ve `STALE_STATE` (bayat öneri).
+
+## Uygulama notu (S4B2, 2026-11-12)
+- **MCP yolu (§1'den sapma):** Ajanlar araçları MCP istemci oturumu yerine doğrudan aynı `ToolGateway` ile çağırır. Gerekçe: MCP 2.x istemcisi asenkrondur; deney döngüsü eşzamanlı ve deterministiktir. İş mantığı, izin ve şema denetimi tek yerdedir. MCP sunucusu (`interfaces/mcp_server.py`) aynı geçidi sarar; iki yolun aynı sonucu verdiği `tests/integration/test_mcp_server.py` ile kanıtlanır.
+- **MCP 2.x:** `FastMCP` yerine `MCPServer` kullanılır. Her araç tek bir `arguments` nesnesi alır; girdi şeması açıklamadadır. Yalnız salt okur üç araç sunulur: `quality_signal`, `experiment_summary`, `action_catalog`.
+- **TAG:** `quality_flag` sinyali artık `plan.experiment` yeteneğini de gerektirir; kalite kaymasında Planner veri eylemi önerir.
+- **Roller:** S4'te dört rol vardır: Data Reliability, Vision Analysis, Failure Analysis, Planner. Evidence Research, Maintenance Support ve Judge S5'te gelecek (PB-28/50).
+- **Planner sınırı:** Planner'ın LLM şemasındaki eylem kimliği katalogdan üretilen `enum`'dur. Ayrıca kodla süzülür. Uydurma kimlik kural fallback'ine düşer.
