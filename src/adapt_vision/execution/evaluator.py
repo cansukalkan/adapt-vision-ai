@@ -50,6 +50,11 @@ def timeout_seconds(cost: Mapping[str, float]) -> float | None:
     return limit if limit > 0 else None
 
 
+def cache_path(cache_root: Path, category: str, seed: int, config_key: str) -> Path:
+    """Ortak önbellek yolu: yapılandırma × kategori × seed (DEC-003 §4)."""
+    return cache_root / category / f"seed{seed}" / config_key[:16]
+
+
 @dataclass(frozen=True)
 class Evaluation:
     metrics: dict[str, Any]
@@ -126,7 +131,7 @@ class CachedEvaluator:
                         "assets": assets, "embedder": embedder, "n_bootstrap": n_bootstrap}
 
     def path_for(self, config: ExperimentConfig) -> Path:
-        return self.cache_root / self.category / f"seed{self.seed}" / config.key()[:16]
+        return cache_path(self.cache_root, self.category, self.seed, config.key())
 
     def __call__(self, config: ExperimentConfig, *, timeout: float | None = None) -> Evaluation:
         out_dir = self.path_for(config)
