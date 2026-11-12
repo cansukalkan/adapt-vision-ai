@@ -1,0 +1,377 @@
+{
+  "$defs": {
+    "PolicyRunSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "minProperties": 1,
+          "title": "Budget",
+          "type": "object"
+        },
+        "catalog_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Catalog Sha256",
+          "type": "string"
+        },
+        "category": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Category",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "patchcore",
+            "efficientad",
+            "classic"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "max_fits": {
+          "default": 8,
+          "exclusiveMinimum": 0,
+          "title": "Max Fits",
+          "type": "integer"
+        },
+        "policy_id": {
+          "enum": [
+            "e0",
+            "e1",
+            "e2",
+            "b0",
+            "b1",
+            "b2",
+            "b6"
+          ],
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "target": {
+          "enum": [
+            "clean",
+            "lighting",
+            "blur",
+            "resolution"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "tolerances": {
+          "$ref": "#/$defs/Tolerances"
+        }
+      },
+      "required": [
+        "policy_id",
+        "family",
+        "category",
+        "target",
+        "seed",
+        "catalog_sha256",
+        "budget"
+      ],
+      "title": "PolicyRunSpec",
+      "type": "object"
+    },
+    "StepRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "action_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Action Ids",
+          "type": "array"
+        },
+        "aupro": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aupro"
+        },
+        "cache_hit": {
+          "default": false,
+          "title": "Cache Hit",
+          "type": "boolean"
+        },
+        "clean_auroc": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clean Auroc"
+        },
+        "config_key": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config Key"
+        },
+        "cost": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Cost",
+          "type": "object"
+        },
+        "incumbent_q": {
+          "title": "Incumbent Q",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "fit",
+            "analysis"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "q_target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q Target"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "spent_after": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Spent After",
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "invalid",
+            "failed",
+            "analysis"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "step": {
+          "exclusiveMinimum": 0,
+          "title": "Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "action_ids",
+        "status",
+        "cost",
+        "rationale",
+        "incumbent_q",
+        "spent_after"
+      ],
+      "title": "StepRecord",
+      "type": "object"
+    },
+    "Tolerances": {
+      "additionalProperties": false,
+      "description": "DEC-003 §5 kabul ve durma toleransları.",
+      "properties": {
+        "aupro_drop": {
+          "default": 0.02,
+          "minimum": 0,
+          "title": "Aupro Drop",
+          "type": "number"
+        },
+        "clean_regression": {
+          "default": 0.01,
+          "minimum": 0,
+          "title": "Clean Regression",
+          "type": "number"
+        },
+        "min_gain": {
+          "default": 0.005,
+          "minimum": 0,
+          "title": "Min Gain",
+          "type": "number"
+        },
+        "patience": {
+          "default": 3,
+          "exclusiveMinimum": 0,
+          "title": "Patience",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "Tolerances",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    },
+    "incumbent_action_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Incumbent Action Ids",
+      "type": "array"
+    },
+    "incumbent_config_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Incumbent Config Key",
+      "type": "string"
+    },
+    "incumbent_q": {
+      "title": "Incumbent Q",
+      "type": "number"
+    },
+    "initial_aupro": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Initial Aupro"
+    },
+    "initial_clean_auroc": {
+      "title": "Initial Clean Auroc",
+      "type": "number"
+    },
+    "initial_config_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Initial Config Key",
+      "type": "string"
+    },
+    "initial_q": {
+      "title": "Initial Q",
+      "type": "number"
+    },
+    "n_fits": {
+      "minimum": 0,
+      "title": "N Fits",
+      "type": "integer"
+    },
+    "run_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec": {
+      "$ref": "#/$defs/PolicyRunSpec"
+    },
+    "spent": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Spent",
+      "type": "object"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/StepRecord"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "stop_reason": {
+      "enum": [
+        "policy_stop",
+        "max_fits",
+        "patience",
+        "no_feasible_action",
+        "budget_exhausted"
+      ],
+      "title": "Stop Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "spec",
+    "started_at",
+    "finished_at",
+    "initial_config_key",
+    "initial_q",
+    "initial_clean_auroc",
+    "initial_aupro",
+    "incumbent_action_ids",
+    "incumbent_config_key",
+    "incumbent_q",
+    "steps",
+    "spent",
+    "n_fits",
+    "stop_reason"
+  ],
+  "title": "PolicyRunResult",
+  "type": "object"
+}

@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "Tolerances": {
+      "additionalProperties": false,
+      "description": "DEC-003 §5 kabul ve durma toleransları.",
+      "properties": {
+        "aupro_drop": {
+          "default": 0.02,
+          "minimum": 0,
+          "title": "Aupro Drop",
+          "type": "number"
+        },
+        "clean_regression": {
+          "default": 0.01,
+          "minimum": 0,
+          "title": "Clean Regression",
+          "type": "number"
+        },
+        "min_gain": {
+          "default": 0.005,
+          "minimum": 0,
+          "title": "Min Gain",
+          "type": "number"
+        },
+        "patience": {
+          "default": 3,
+          "exclusiveMinimum": 0,
+          "title": "Patience",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "Tolerances",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "minProperties": 1,
+      "title": "Budget",
+      "type": "object"
+    },
+    "catalog_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Catalog Sha256",
+      "type": "string"
+    },
+    "category": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Category",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "patchcore",
+        "efficientad",
+        "classic"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "max_fits": {
+      "default": 8,
+      "exclusiveMinimum": 0,
+      "title": "Max Fits",
+      "type": "integer"
+    },
+    "policy_id": {
+      "enum": [
+        "e0",
+        "e1",
+        "e2",
+        "b0",
+        "b1",
+        "b2",
+        "b6"
+      ],
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "target": {
+      "enum": [
+        "clean",
+        "lighting",
+        "blur",
+        "resolution"
+      ],
+      "title": "Target",
+      "type": "string"
+    },
+    "tolerances": {
+      "$ref": "#/$defs/Tolerances"
+    }
+  },
+  "required": [
+    "policy_id",
+    "family",
+    "category",
+    "target",
+    "seed",
+    "catalog_sha256",
+    "budget"
+  ],
+  "title": "PolicyRunSpec",
+  "type": "object"
+}

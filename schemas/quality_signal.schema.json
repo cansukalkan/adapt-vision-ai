@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "description": "DEC-004 §1: hedef koşul ↔ aynı dev_search görüntülerinin temiz hâli (göreli drift).",
+  "properties": {
+    "drifted_features": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Drifted Features",
+      "type": "array"
+    },
+    "n_images": {
+      "minimum": 0,
+      "title": "N Images",
+      "type": "integer"
+    },
+    "per_condition": {
+      "additionalProperties": {
+        "enum": [
+          "drift",
+          "no_drift",
+          "insufficient_samples",
+          "not_applicable"
+        ],
+        "type": "string"
+      },
+      "title": "Per Condition",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "drift",
+        "no_drift",
+        "insufficient_samples",
+        "not_applicable"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target": {
+      "enum": [
+        "clean",
+        "lighting",
+        "blur",
+        "resolution"
+      ],
+      "title": "Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "target",
+    "status",
+    "n_images"
+  ],
+  "title": "QualitySignal",
+  "type": "object"
+}

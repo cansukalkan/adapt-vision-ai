@@ -18,6 +18,7 @@ from adapt_vision.domain.data import (
     SplitVersion,
     TransformRun,
 )
+from adapt_vision.domain.policy import PolicyRunResult, PolicyRunSpec, QualitySignal
 from adapt_vision.domain.resources import ResourceUsage
 from adapt_vision.domain.vision import ModelVersion, Prediction
 
@@ -34,6 +35,9 @@ EXPORTED_MODELS: dict[str, type[BaseModel]] = {
     "dataset_version": DatasetVersion,
     "resource_usage": ResourceUsage,
     "action_catalog": ActionCatalog,
+    "policy_run_spec": PolicyRunSpec,
+    "policy_run_result": PolicyRunResult,
+    "quality_signal": QualitySignal,
 }
 
 
