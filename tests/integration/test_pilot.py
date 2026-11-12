@@ -81,3 +81,21 @@ def test_upper_costs_take_worst_family_and_freeze_catalog():
     frozen = freeze_from_pilot(_small_catalog(), pilot, now=NOW, pilot_ref="p", safety=1.5)
     assert frozen.frozen_at == NOW and frozen.get("d_small").upper_cost["gpu_seconds"] == 7.5
     assert frozen.get("a_quality_profile").upper_cost["cpu_seconds"] == 4.5
+
+
+def test_freeze_for_search_family_drops_other_family_model_actions():
+    """DEC-003: yalnız arama ailesine uygulanabilen D/M eylemleri dondurulur; A ve stop kalır."""
+    pytest.importorskip("anomalib")
+    catalog = build_catalog_v1()
+    ids = {a.id for a in catalog.actions}
+    pilot = pd.DataFrame([{"family": "patchcore", "action_id": a, "status": "ok",
+                           "gpu_seconds": 1.0, "cpu_seconds": 1.0, "wall_seconds": 1.0,
+                           "storage_bytes": 1} for a in sorted(ids)])
+    with pytest.raises(ValueError, match="m_ead_medium"):
+        freeze_from_pilot(catalog, pilot[~pilot.action_id.str.startswith("m_ead")],
+                          now=NOW, pilot_ref="p")
+    frozen = freeze_from_pilot(catalog, pilot[~pilot.action_id.str.startswith("m_ead")],
+                               now=NOW, pilot_ref="p", families=("patchcore",))
+    kept = {a.id for a in frozen.actions}
+    assert kept == ids - {"m_ead_medium", "m_ead_steps_long"}
+    assert {"a_quality_profile", "a_error_subgroups", "stop", "d_resize_320"} <= kept

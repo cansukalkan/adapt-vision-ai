@@ -1,0 +1,167 @@
+{
+  "actions": [
+    {
+      "changes": {
+        "preprocess.illumination": "gain_normalize"
+      },
+      "description": "Görüntü başına küresel parlaklık normalizasyonu (train + çıkarım)",
+      "expensive": true,
+      "family": "D",
+      "id": "d_illum_gain",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 258.55740000000003,
+        "gpu_seconds": 263.1678,
+        "storage_bytes": 366927388.5,
+        "wall_seconds": 263.1678
+      }
+    },
+    {
+      "changes": {
+        "preprocess.illumination": "flatfield"
+      },
+      "description": "Düşük frekanslı aydınlatma alanı düzeltmesi (flat-field)",
+      "expensive": true,
+      "family": "D",
+      "id": "d_illum_flatfield",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 1471.4155500000002,
+        "gpu_seconds": 1484.76915,
+        "storage_bytes": 366927459.0,
+        "wall_seconds": 1484.76915
+      }
+    },
+    {
+      "changes": {
+        "preprocess.augmentation": "photometric"
+      },
+      "description": "Train'e fotometrik augmentasyon kopyası (kazanç 0,8–1,2, hafif blur)",
+      "expensive": true,
+      "family": "D",
+      "id": "d_aug_photometric",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 661.64505,
+        "gpu_seconds": 671.1534,
+        "storage_bytes": 573605466.0,
+        "wall_seconds": 671.1534
+      }
+    },
+    {
+      "changes": {
+        "model.image_size": 320
+      },
+      "description": "Giriş çözünürlüğü 320 px (resize/pad seçimi)",
+      "expensive": true,
+      "family": "D",
+      "id": "d_resize_320",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 443.3865,
+        "gpu_seconds": 450.87854999999996,
+        "storage_bytes": 483187258.5,
+        "wall_seconds": 450.87854999999996
+      }
+    },
+    {
+      "changes": {
+        "model.coreset_ratio": 0.01
+      },
+      "description": "PatchCore coreset oranı 0,01",
+      "expensive": true,
+      "family": "M",
+      "id": "m_pc_coreset_001",
+      "model_family": "patchcore",
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 113.13345000000001,
+        "gpu_seconds": 115.25475,
+        "storage_bytes": 180920820.0,
+        "wall_seconds": 115.25475
+      }
+    },
+    {
+      "changes": {
+        "model.coreset_ratio": 0.25
+      },
+      "description": "PatchCore coreset oranı 0,25",
+      "expensive": true,
+      "family": "M",
+      "id": "m_pc_coreset_025",
+      "model_family": "patchcore",
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 427.0974,
+        "gpu_seconds": 433.5078,
+        "storage_bytes": 676944441.0,
+        "wall_seconds": 433.5078
+      }
+    },
+    {
+      "changes": {
+        "model.num_neighbors": 3
+      },
+      "description": "PatchCore komşu sayısı 3",
+      "expensive": true,
+      "family": "M",
+      "id": "m_pc_neighbors_3",
+      "model_family": "patchcore",
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 229.02540000000002,
+        "gpu_seconds": 235.72920000000002,
+        "storage_bytes": 366927403.5,
+        "wall_seconds": 235.72920000000002
+      }
+    },
+    {
+      "changes": {},
+      "description": "Train ve dev_search kalite profili + drift özeti",
+      "expensive": false,
+      "family": "A",
+      "id": "a_quality_profile",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 9.30705,
+        "gpu_seconds": 0.0,
+        "storage_bytes": 0.0,
+        "wall_seconds": 9.5226
+      }
+    },
+    {
+      "changes": {},
+      "description": "Kusur türü ve kalite alt grubu bazında FP/FN profili",
+      "expensive": false,
+      "family": "A",
+      "id": "a_error_subgroups",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {
+        "cpu_seconds": 0.020399999999999998,
+        "gpu_seconds": 0.0,
+        "storage_bytes": 0.0,
+        "wall_seconds": 0.0276
+      }
+    },
+    {
+      "changes": {},
+      "description": "Uygun aday yok veya fayda/maliyet koşulu sağlanmıyor",
+      "expensive": false,
+      "family": "STOP",
+      "id": "stop",
+      "model_family": null,
+      "schema_version": "1.0",
+      "upper_cost": {}
+    }
+  ],
+  "frozen_at": "2026-11-12T06:40:14.141076Z",
+  "pilot_ref": "sprint3_pilot_capsule_seed0",
+  "schema_version": "1.0",
+  "version": "actions_v1"
+}

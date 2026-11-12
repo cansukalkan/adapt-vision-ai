@@ -4,6 +4,10 @@ Pilot maliyetinden önbelleksiz (naive) GPU-saat üst tahmini ve politika koşus
 uyumu hesaplanır. Ortak cache yöntemler arasında eşit uygulanır; bütçeden düşülen sanal
 maliyeti değiştirmez (needs §11.4). Bu yüzden bütçe uyumu cache'siz maliyetle sınanır.
 Deney maliyeti = bir `run_experiment` (fit + tüm dev koşullarında değerlendirme).
+
+Bütçe birimi bir politika koşusudur: politika × kategori × hedef koşul × seed (protokol §4
+"politika/koşul/tekrar"; istatistik birimi kategori × bozulma × seed, protokol §7). En kötü
+durum her fit'in en pahalı eylem olduğunu, beklenen durum eylemlerin ortalama maliyetini varsayar.
 """
 
 from __future__ import annotations
@@ -28,26 +32,28 @@ class MatrixSpec(DomainModel):
     safety: float = Field(default=1.5, ge=1)
 
 
-def _experiment_upper(pilot: pd.DataFrame, family: str, safety: float) -> float:
+def _experiment_costs(pilot: pd.DataFrame, family: str, safety: float) -> pd.Series:
     rows = pilot[(pilot.family == family) & ~pilot.action_id.str.startswith("ead_steps_")]
     if rows.empty:
         raise ValueError(f"pilot tablosunda {family} satırı yok")
-    cost = rows.gpu_seconds.where(rows.gpu_seconds > 0, rows.wall_seconds)
-    return float(cost.max()) * safety
+    return rows.gpu_seconds.where(rows.gpu_seconds > 0, rows.wall_seconds) * safety
 
 
 def estimate_matrix(pilot: pd.DataFrame, spec: MatrixSpec) -> pd.DataFrame:
-    runs = spec.policies * spec.target_conditions * spec.seeds
+    runs = spec.policies * spec.categories * spec.target_conditions * spec.seeds
+    budget = spec.gpu_budget_seconds_per_run
     rows = []
     for family in spec.families:
-        upper = _experiment_upper(pilot, family, spec.safety)
-        run_upper = spec.fits_per_run * spec.categories * upper
+        costs = _experiment_costs(pilot, family, spec.safety)
+        upper, mean = float(costs.max()), float(costs.mean())
+        worst_run, expected_run = spec.fits_per_run * upper, spec.fits_per_run * mean
         rows.append({
-            "family": family, "experiment_upper_s": upper, "run_upper_gpu_h": run_upper / 3600,
-            "budget_gpu_h": spec.gpu_budget_seconds_per_run / 3600,
-            "within_budget": run_upper <= spec.gpu_budget_seconds_per_run,
-            "max_fits_within_budget": math.floor(
-                spec.gpu_budget_seconds_per_run / (spec.categories * upper)),
-            "runs": runs, "naive_total_gpu_h": runs * run_upper / 3600,
+            "family": family, "experiment_upper_s": upper, "experiment_mean_s": mean,
+            "run_worst_gpu_h": worst_run / 3600, "run_expected_gpu_h": expected_run / 3600,
+            "budget_gpu_h": budget / 3600,
+            "within_budget_worst": worst_run <= budget,
+            "within_budget_expected": expected_run <= budget,
+            "max_fits_worst": math.floor(budget / upper),
+            "runs": runs, "naive_total_gpu_h": runs * expected_run / 3600,
         })
     return pd.DataFrame(rows)

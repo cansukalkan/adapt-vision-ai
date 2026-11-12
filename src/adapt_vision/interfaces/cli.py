@@ -185,6 +185,8 @@ def freeze_catalog_cmd(
     pilot_csv: Annotated[Path, typer.Option(help="run_pilot çıktısı pilot_costs.csv")],
     out: Annotated[Path, typer.Option(help="Dondurulmuş katalog JSON yolu")],
     pilot_ref: Annotated[str, typer.Option(help="Pilot koşusu kimliği")],
+    family: Annotated[list[str] | None, typer.Option(
+        help="Arama ailesi (tekrarlanabilir); verilmezse tüm aileler")] = None,
 ) -> None:
     """Eylem kataloğu v1'i pilot maliyetiyle dondurur ve SHA-256'sını yazdırır (DEC-003)."""
     import pandas as pd
@@ -194,7 +196,8 @@ def freeze_catalog_cmd(
     from adapt_vision.storage.atomic import json_bytes, write_bytes_atomic
 
     frozen = freeze_from_pilot(build_catalog_v1(), pd.read_csv(pilot_csv),
-                               now=datetime.now(UTC), pilot_ref=pilot_ref)
+                               now=datetime.now(UTC), pilot_ref=pilot_ref,
+                               families=tuple(family) if family else None)
     out.parent.mkdir(parents=True, exist_ok=True)
     write_bytes_atomic(out, json_bytes(frozen.model_dump(mode="json")))
     typer.echo(f"{out} {catalog_sha256(frozen)}")

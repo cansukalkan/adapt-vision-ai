@@ -24,7 +24,7 @@ from adapt_vision.data.bundle import BundleContents
 from adapt_vision.data.corruptions import CorruptionSpec
 from adapt_vision.data.quality import QUALITY_FEATURES
 from adapt_vision.domain.actions import ActionCatalog
-from adapt_vision.domain.enums import Split
+from adapt_vision.domain.enums import ActionFamily, Split
 from adapt_vision.domain.vision import ModelFamily
 from adapt_vision.execution import experiment
 from adapt_vision.execution.catalog import (
@@ -147,9 +147,22 @@ def upper_costs_from_pilot(
     return costs
 
 
+def for_families(catalog: ActionCatalog, families: Sequence[ModelFamily]) -> ActionCatalog:
+    """Arama ailelerinin hiçbirine uygulanamayan D/M eylemlerini çıkarır (DEC-003 kapsam kararı).
+
+    Analiz ve stop eylemleri aileden bağımsızdır ve korunur.
+    """
+    kept = tuple(a for a in catalog.actions
+                 if a.family not in (ActionFamily.DATA, ActionFamily.MODEL)
+                 or any(applicable(a, f) for f in families))
+    return ActionCatalog.model_validate({**catalog.model_dump(), "actions": kept})
+
+
 def freeze_from_pilot(
     catalog: ActionCatalog, pilot: pd.DataFrame, *, now: datetime, pilot_ref: str,
-    safety: float = 1.5,
+    safety: float = 1.5, families: Sequence[ModelFamily] | None = None,
 ) -> ActionCatalog:
+    if families is not None:
+        catalog = for_families(catalog, families)
     priced = with_upper_costs(catalog, upper_costs_from_pilot(pilot, catalog), safety=safety)
     return freeze(priced, now=now, pilot_ref=pilot_ref)

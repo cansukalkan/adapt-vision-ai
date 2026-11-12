@@ -45,6 +45,19 @@ def test_flatfield_removes_lighting_ramp():
         normalize_illumination(lit, "bogus")
 
 
+@pytest.mark.parametrize("shape", [(64, 128), (257, 190)])
+def test_flatfield_background_matches_direct_gaussian(shape):
+    """FFT ile hesaplanan arka plan, doğrudan Gaussian filtresiyle aynıdır (yalnız hız farkı)."""
+    from scipy import ndimage
+
+    from adapt_vision.data.preprocess import _flatfield_background
+
+    luma = np.random.default_rng(3).uniform(20, 230, shape)
+    sigma = max(shape) / 8
+    ref = ndimage.gaussian_filter(luma, sigma=sigma, mode="nearest")
+    assert np.abs(_flatfield_background(luma, sigma) - ref).max() < 1e-9
+
+
 def test_augmentation_adds_seeded_train_copies_only():
     imgs = [_img(0), _img(1), _img(2)]
     cfg = PreprocessConfig(augmentation="photometric", augment_copies=2)

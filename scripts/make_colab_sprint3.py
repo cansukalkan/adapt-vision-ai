@@ -120,6 +120,20 @@ print(pilot_pc.round(4).to_string())
 ead_grid.round(4)
 '''
 
+DRIFT = r'''# Yalnız okur: ana PatchCore koşularının drift özeti (kalite özellikleri + gömme PCA).
+drift_rows = []
+for category in ("tile", "capsule", "metal_nut"):
+    saved = json.loads((OUT / "patchcore" / category / "metrics.json").read_text(encoding="utf-8"))
+    for cond, d in saved["drift"].items():
+        emb = d.get("embedding") or {}
+        drift_rows.append({"category": category, "condition": cond,
+                           "quality": d["quality"]["status"],
+                           "quality_features": ",".join(d["quality"]["drifted_features"]),
+                           "embedding": emb.get("status"),
+                           "n_ref": d["quality"]["n_reference"], "n_tgt": d["quality"]["n_target"]})
+print(pd.DataFrame(drift_rows).to_string())
+'''
+
 cells = [
     ("markdown", """# ADAPT-Vision AI — Sprint 3: model aileleri, bozulmalar ve pilot (dev_search)
 
@@ -146,10 +160,11 @@ cells = [
     ("code", ASSETS),
     ("code", MAIN),
     ("code", PILOT),
+    ("code", DRIFT),
     ("markdown", """## Sonraki adım
 
 Claude'a şunları iletin:
-1. PatchCore pilot tablosu (yukarıda yazdırılan);
+1. PatchCore pilot tablosu ve drift tablosu (yukarıda yazdırılan);
 2. EfficientAD adım ızgarası tablosu (`ead_step_grid.csv`);
 3. ASSETS hücresinin yazdırdığı SHA-256 satırları.
 
