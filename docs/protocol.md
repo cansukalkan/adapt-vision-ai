@@ -49,6 +49,8 @@
 | GPU bütçesi (politika koşusu başına, önbelleksiz sanal maliyet) | 2 GPU-saat | DEC-003 |
 | Eylem kataloğu | `actions_v1`, SHA-256 `b5df7964…e8ea`, `configs/action_catalog_v1.json` | DEC-003 |
 | EfficientAD eğitim adımı | 10 000 | DEC-003 |
+| Kalite sinyali | Göreli drift (hedef ↔ temiz dev) | DEC-004 §1 |
+| Hedef skoru Q | Q(clean) temiz AUROC; Q(tür) s1–s2 ortalaması | DEC-004 §2 |
 | Token bütçesi | S4 ajan pilotunda ölçülür, S5 dondurmasından önce | DEC-003 §6 (ertelendi) |
 | `beta`, `epsilon`, keşif kotası | pilot geliştirme görevinde | S5 başı |
 | Rol aktivasyon sınırları | ≤6 rol, ≤2 yeniden analiz, araç başına 1 tekrar | S4 sonu |
@@ -59,6 +61,7 @@
 - **B ekseni (aynı karma katalog):** B0 sabit sıra, B1 random, B2 Optuna/TPE, B3 tek LLM ajanı, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE, B6 kural tabanlı.
 - **Kategoriler:** `tile`, `capsule`, `metal_nut` — sonuç görülmeden, veri kartı §4 kuralıyla seçildi ([DEC-001](decisions/DEC-001-category-selection.md)).
 - **Modeller:** PatchCore (arama ailesi: E1–E4, B0–B6) ve EfficientAD (E0 referansı + final; arama bütçesine sığmaz). Ayrıntı: DEC-003 §4.
+- **Politika koşusu ve baseline politikaları:** E0 ortak başlangıç, aday ve rezerv kuralı, kabul/durma, yeniden oynatma; E0, E1, E2, B0, B1, B2, B6 tanımları: [DEC-004](decisions/DEC-004-policy-run-protocol.md).
 - **Koşullar:** temiz; aydınlatma, blur, çözünürlük kaybı × 2 şiddet; görülmemiş şiddet dış dayanıklılık testi.
 - **Bozulma kataloğu `corruptions_v1`** (`data/corruptions.py`; sonuç görülmeden sabitlendi; şiddetler model giriş ölçeği 256 px'e göredir):
 

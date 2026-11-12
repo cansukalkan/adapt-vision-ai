@@ -2248,7 +2248,7 @@ def test_policy_runs_end_to_end_with_shared_cache_and_replay(contents, tmp_path,
 
 def test_policy_run_cli_e0(contents, tmp_path):
     result = CliRunner().invoke(app, [
-        "policy-run", "--bundle-dir", str(contents.root), "--category", "bottle",
+        "policy-run", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
         "--target", "clean", "--policy", "e0", "--family", "classic",
         "--catalog", str(ROOT / "configs" / "action_catalog_v1.json"),
         "--cache-dir", str(tmp_path / "cache"), "--out", str(tmp_path / "run"),
@@ -2328,9 +2328,9 @@ def policy_run_cmd(
         "configs/action_catalog_v1.json"),
     family: Annotated[str, typer.Option(help="Model ailesi")] = "patchcore",
     seed: Annotated[int, typer.Option(help="Politika/model tohumu")] = 0,
-    budget: Annotated[list[str] | None, typer.Option(help="anahtar=değer (tekrarlanabilir)")] = None,
+    budget: Annotated[list[str] | None, typer.Option(help="anahtar=değer, tekrarlanır")] = None,
     max_fits: Annotated[int, typer.Option(help="Pahalı fit sınırı")] = 8,
-    isolate: Annotated[bool, typer.Option(help="Deneyleri ayrı süreçte, zaman aşımıyla koş")] = False,
+    isolate: Annotated[bool, typer.Option(help="Ayrı süreç + zaman aşımı (Colab)")] = False,
 ) -> None:
     """Tek politika koşusu: politika × kategori × hedef × seed (DEC-004)."""
     from adapt_vision.data.bundle import open_bundle

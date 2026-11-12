@@ -32,6 +32,17 @@ def parse_thresholds(text: str) -> int | dict[str, int]:
     return {key.strip(): int(value) for key, value in pairs}
 
 
+def parse_budget(items: list[str]) -> dict[str, float]:
+    """`anahtar=değer` listesini bütçe vektörüne çevirir (needs §11.2)."""
+    budget: dict[str, float] = {}
+    for item in items:
+        key, sep, value = item.partition("=")
+        if not sep:
+            raise ValueError(f"bütçe 'anahtar=değer' biçiminde olmalı: {item}")
+        budget[key.strip()] = float(value)
+    return budget
+
+
 app = typer.Typer(help="ADAPT-Vision AI komut satırı", no_args_is_help=True)
 
 
@@ -201,3 +212,51 @@ def freeze_catalog_cmd(
     out.parent.mkdir(parents=True, exist_ok=True)
     write_bytes_atomic(out, json_bytes(frozen.model_dump(mode="json")))
     typer.echo(f"{out} {catalog_sha256(frozen)}")
+
+
+@app.command("policy-run")
+def policy_run_cmd(
+    bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
+    category: Annotated[str, typer.Option(help="Kategori")],
+    target: Annotated[str, typer.Option(help="clean | lighting | blur | resolution")],
+    policy: Annotated[str, typer.Option(help="e0 | e1 | e2 | b0 | b1 | b2 | b6")],
+    cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği (DEC-003 §4)")],
+    out: Annotated[Path, typer.Option(help="Politika koşusu çıktı dizini")],
+    catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
+        "configs/action_catalog_v1.json"),
+    family: Annotated[str, typer.Option(help="Model ailesi")] = "patchcore",
+    seed: Annotated[int, typer.Option(help="Politika/model tohumu")] = 0,
+    budget: Annotated[list[str] | None, typer.Option(help="anahtar=değer, tekrarlanır")] = None,
+    max_fits: Annotated[int, typer.Option(help="Pahalı fit sınırı")] = 8,
+    isolate: Annotated[bool, typer.Option(help="Ayrı süreç + zaman aşımı (Colab)")] = False,
+) -> None:
+    """Tek politika koşusu: politika × kategori × hedef × seed (DEC-004)."""
+    from adapt_vision.data.bundle import open_bundle
+    from adapt_vision.data.corruptions import dev_conditions
+    from adapt_vision.domain.actions import ActionCatalog
+    from adapt_vision.domain.policy import PolicyRunSpec
+    from adapt_vision.execution.catalog import catalog_sha256
+    from adapt_vision.execution.evaluator import CachedEvaluator
+    from adapt_vision.execution.quality_signal import quality_signal
+    from adapt_vision.policies.registry import build_policy
+    from adapt_vision.policies.runner import run_policy
+
+    contents = open_bundle(bundle_dir)
+    frozen = ActionCatalog.model_validate_json(catalog.read_text(encoding="utf-8"))
+    try:
+        limits = parse_budget(budget or ["gpu_seconds=7200"])
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    spec = PolicyRunSpec(policy_id=policy, family=family, category=category, target=target,
+                         seed=seed, catalog_sha256=catalog_sha256(frozen), budget=limits,
+                         max_fits=max_fits)
+    evaluator = CachedEvaluator(contents, category=category, seed=seed, cache_root=cache_dir,
+                                conditions=dev_conditions(), isolate=isolate)
+    result = run_policy(spec, build_policy(policy), catalog=frozen, evaluate=evaluator,
+                        out_dir=out, analyze=lambda: quality_signal(
+                            contents, category=category, target=spec.target))
+    typer.echo(json.dumps({
+        "run_id": result.run_id, "stop_reason": result.stop_reason, "n_fits": result.n_fits,
+        "initial_q": result.initial_q, "incumbent_q": result.incumbent_q,
+        "incumbent_actions": list(result.incumbent_action_ids), "spent": result.spent},
+        indent=2, ensure_ascii=False))

@@ -31,8 +31,8 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-21 | Kontrollü bozulma düzeneği (ışık, blur, çözünürlük; 2 şiddet + görülmemiş) | §12.2, RQ5 | MUST | 5 | S3 | done |
 | PB-22 | Kalite profili ve drift özeti | FR-07, §6.2 | MUST | 5 | S3 | done |
 | PB-23 | Dondurulabilir eylem kataloğu (D/M/A/Stop) + pilot maliyet ölçümü | §11.1, FR-10 | MUST | 5 | S3 | done |
-| PB-24 | Job kaydı, worker, timeout, checkpoint, bütçe defteri (rezerv/uzlaştırma) | FR-12, NFR-03/04, AC-07 | MUST | 8 | S4 | todo |
-| PB-25 | Politika arayüzü + B0 sabit, B1 random, B2 Optuna/TPE, B6 kural | FR-13, AC-11 | MUST | 8 | S4 | todo |
+| PB-24 | Job kaydı, worker, timeout, checkpoint, bütçe defteri (rezerv/uzlaştırma) | FR-12, NFR-03/04, AC-07 | MUST | 8 | S4 | done |
+| PB-25 | Politika arayüzü + B0 sabit, B1 random, B2 Optuna/TPE, B6 kural | FR-13, AC-11 | MUST | 8 | S4 | done |
 | PB-26 | Mesaj sözleşmesi, LLM adapter'ı, ModelRouter (model zinciri), prompt registry, token bütçe kapısı, kural tabanlı fallback | §10.2, ADR-005/011 | MUST | 8 | S4 | todo |
 | PB-27 | Supervisor durum makinesi + koşullu roller + karar izi kaydı | FR-08/09, AC-05 | MUST | 8 | S4 | todo |
 | PB-28 | Kanıt koleksiyonu, RAG (FTS5 + yoğun vektör, hibrit erişim), claim–evidence doğrulayıcı, çekimserlik | FR-15/16, AC-08, ADR-011 | MUST | 8 | S4 | todo |
