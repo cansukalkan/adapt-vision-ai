@@ -1,17 +1,17 @@
 # Graph Report - ADAPT-Vision AI  (2026-11-12)
 
 ## Corpus Check
-- 169 files · ~93,513 words
+- 252 files · ~140,329 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: (none) 3, .ipynb 3, .example 1)
 
 ## Summary
-- 1367 nodes · 3689 edges · 115 communities (89 shown, 26 thin omitted)
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 516 edges (avg confidence: 0.93)
+- 2077 nodes · 6279 edges · 141 communities (109 shown, 32 thin omitted)
+- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 1149 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ba0ba5b7`
+- Built from commit: `e4b9ca44`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,14 +22,14 @@
 - Split
 - Deney Protokolü — v0 (TASLAK, dondurulmadı)
 - Settings
-- transforms.py
+- collections_abc
 - test_domain_data.py
-- hashing.py
+- roles.py
 - ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi
 - test_import_boundaries.py
-- Dosya haritası
+- File Structure
 - ADR-001 — PatchCore ve EfficientAD için Anomalib, kendi adapter arayüzümüzün arkasında
-- ADR-002 — Ajan orkestrasyonu için açık deterministik durum makinesi
+- ADR-011 — Ajan altyapısı: MCP, A2A, LLM yönlendirme, RAG, CAG, sözleşme, güvenlik, TAG, bağlantı, Judge
 - Sprint 2 — PatchCore Baseline Sonuçları (yalnız `dev_search`)
 - 11. D-BADE algoritması
 - 12. Deney, baseline ve ablation protokolü
@@ -50,28 +50,28 @@
 - adapt-vision
 - pandas
 - synthetic.py
-- metrics.py
+- PolicyState
 - json
-- baseline_cmd
+- cli.py
 - classic.py
-- run_baseline
+- AgentCard
 - collections_abc
 - cli.py
 - PatchCoreAdapter
 - dedup.py
-- dedup_stats_cmd
-- AnomalyModel
+- supervisor.py
+- Dosya haritası
 - ResourceMeter
-- pilot.py
-- Sprint 2 Planning — Veri Pipeline'ı ve PatchCore Baseline
+- research_tools.py
+- DEC-001-category-selection.md
 - Veri Kartı
-- Literatür Matrisi
 - README.md
-- Sprint 1 Review — Temel Altyapı
-- DomainModel
-- ADR-003 — Ağır işler Colab/Kaggle GPU'da, kod ve testler yerelde
-- DEC-001 — Ana deney kategorilerinin seçimi
-- catalog.py
+- ADAPT-Vision AI
+- run_policy
+- pydantic
+- runner.py
+- DEC-003-catalog-budget-tolerances.md
+- Dosya haritası
 - Sprint 1 Retrospektif
 - EfficientAdAdapter
 - Veri hazırlık raporu — split_mvtec3_v1
@@ -79,27 +79,27 @@
 - pipeline.py
 - corruptions.py
 - preprocess.py
-- sha256_file
+- validate.py
 - numpy
 - image_auroc
-- split_lock.py
-- pil
+- ActionCatalog
+- test_ingest_mvtec.py
 - EventLog
-- Dosya haritası
+- run_case
 - Karar
 - pytest
 - ingest_mvtec.py
-- Global Constraints
+- AdaptError
 - freeze_from_pilot
 - test_split_guard.py
 - test_split_lock.py
-- data.py
-- quality_profile.py
+- File Structure
+- LLMUsage
 - test_domain_base.py
-- split.py
+- domain/agents.py
 - test_split.py
-- test_corruptions.py
-- test_metrics.py
+- test_llm_gateway.py
+- PromptRegistry
 - test_pipeline.py
 - ADR-010 — EfficientAD eğitim döngüsü, quantile kaynağı ve harici varlıklar
 - DEC-003 — Eylem kataloğu, EfficientAD adım sayısı, bütçe, toleranslar ve matris kapsamı
@@ -107,53 +107,74 @@
 - test_actions.py
 - test_experiment.py
 - Sprint 1 Planning — Temel Altyapı
-- Sprint 2 Review — Veri Pipeline'ı ve PatchCore Baseline
-- 6. Veri mühendisliği ve lineage
+- BudgetLedger
+- TpeSearch
+- bundle.py
+- test_roles.py
+- test_policies_simple.py
+- LLMGateway
+- mvtec_scan.py
+- DomainModel
+- AgentTask
+- trace_view.py
+- test_agent_contracts.py
+- test_llm_clients.py
+- test_trace_view.py
+- test_policy_contracts.py
+- 2026-11-12-sprint-4b1-agent-foundation.md
+- check_vector
+- test_supervisor.py
+- test_packaging.py
+- Sprint 3 Review — EfficientAD, Metrikler, Bozulmalar ve Eylem Kataloğu
+- ADR-004 — Veri ve artefakt kökü git ve bulut senkronizasyonu dışında
+- DEC-004 — Politika koşusu protokolü, kalite sinyali ve baseline politikaları
+- Sprint 3 Retrospektif
+- main
 
 ## God Nodes (most connected - your core abstractions)
-1. `Dosya haritası` - 62 edges
-2. `DomainModel` - 60 edges
-3. `MetadataStore` - 50 edges
-4. `Settings` - 43 edges
-5. `prepare_mvtec()` - 34 edges
-6. `ingest_mvtec()` - 32 edges
-7. `run_experiment()` - 29 edges
-8. `sha256_file()` - 29 edges
-9. `run_baseline()` - 28 edges
-10. `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` - 28 edges
+1. `DomainModel` - 88 edges
+2. `Dosya haritası` - 62 edges
+3. `run_policy()` - 51 edges
+4. `MetadataStore` - 51 edges
+5. `File Structure` - 49 edges
+6. `Settings` - 44 edges
+7. `File Structure` - 42 edges
+8. `EventLog` - 41 edges
+9. `run_case()` - 40 edges
+10. `AdaptError` - 39 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 2: Görüntü ve piksel metrikleri (PB-19, birinci kısım)` --references--> `validate_scores()`  [INFERRED]
-  docs/superpowers/plans/2026-11-11-sprint-3-models-metrics-catalog.md → src/adapt_vision/evaluation/metrics.py
-- `3. Eylem kataloğu `actions_v1` (dondurulmuş)` --references--> `build_catalog_v1()`  [INFERRED]
-  docs/decisions/DEC-003-catalog-budget-tolerances.md → src/adapt_vision/execution/catalog.py
-- `Sprint backlog` --references--> `run_or_resume()`  [INFERRED]
-  docs/scrum/sprint-3/planning.md → src/adapt_vision/execution/experiment.py
-- `Yapılandırma` --references--> `PatchCoreConfig`  [INFERRED]
-  docs/scrum/sprint-2/baseline_results.md → src/adapt_vision/vision/patchcore.py
-- `Girdiler (Sprint 2'den)` --references--> `TransformRun`  [INFERRED]
-  docs/scrum/sprint-3/planning.md → src/adapt_vision/domain/data.py
+- `2. A2A (ajanlar arası iletişim)` --references--> `CaseState`  [INFERRED]
+  docs/decisions/ADR-011-agent-infrastructure.md → src/adapt_vision/agents/state.py
+- `7. Sertifika ve güvenlik (Zero-Trust)` --references--> `ToolGateway`  [INFERRED]
+  docs/decisions/ADR-011-agent-infrastructure.md → src/adapt_vision/agents/tools.py
+- `Riskler` --references--> `SplitViolation`  [INFERRED]
+  docs/scrum/sprint-3/planning.md → src/adapt_vision/domain/errors.py
+- `Tamamlanan backlog maddeleri` --references--> `SplitViolation`  [INFERRED]
+  docs/scrum/sprint-3/review.md → src/adapt_vision/domain/errors.py
+- `Task 7: Uçtan uca hazırlık, araştırma paketi ve CLI (gerçek veriyle)` --references--> `ArtifactMismatch`  [INFERRED]
+  docs/superpowers/plans/2026-11-10-sprint-2-data-pipeline-baseline.md → src/adapt_vision/domain/errors.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (115 total, 26 thin omitted)
+## Communities (141 total, 32 thin omitted)
 
 ### Community 0 - "MetadataStore"
-Cohesion: 0.14
-Nodes (11): Asset, Source, MetadataStore, _ann(), _asset(), test_annotations_quality_issues_and_dataset_versions(), test_assets_require_existing_source_and_are_queryable_by_hash(), test_conflicting_payload_for_same_id_is_rejected() (+3 more)
+Cohesion: 0.12
+Nodes (17): Task 3: Veri varlıkları ve JSON Schema sözleşmeleri (PB-03), 16.1. Temel varlıklar, Annotation, Asset, DatasetVersion, QualityIssue, Source, TransformRun (+9 more)
 
 ### Community 1 - "capture_environment"
-Cohesion: 0.30
-Nodes (5): capture_environment(), _git(), _git_info(), _package_versions(), _torch_info()
+Cohesion: 0.14
+Nodes (11): ADR-003 — Ağır işler Colab/Kaggle GPU'da, kod ve testler yerelde, Bağlam, Karar, Sonuçlar, capture_environment(), _git(), _git_info(), _package_versions() (+3 more)
 
 ### Community 2 - "bundle.py"
 Cohesion: 0.09
-Nodes (20): Task 1: Atomik yazım, depo genişletmesi ve yeni sözleşmeler, build_research_bundle(), extract_bundle(), open_bundle(), ArtifactMismatch, build_manifest(), Manifest, manifest_bytes() (+12 more)
+Nodes (20): Task 2: MVTec AD alımı (PB-10, FR-01), Task 5: Grup bazlı split, kilitleme ve araştırma görünümü (PB-13, FR-14), _replace(), replace_bytes_atomic(), write_bytes_atomic(), sha256_bytes(), build_manifest(), Manifest (+12 more)
 
 ### Community 3 - "Split"
-Cohesion: 0.20
-Nodes (5): Task 6: SplitGuard ve modül import sınırı (PB-06), AccessProfile, SplitGuard, Split, SplitViolation
+Cohesion: 0.10
+Nodes (16): Açık PO aksiyonları (çıkış kapısı için), Bilgi grafiği (graphify, commit `539dc26`), Demo, Kalite ölçümleri, Plandan sapmalar, Sprint 1 Review — Temel Altyapı, Tamamlanan backlog maddeleri, Bilgi grafiği (graphify) (+8 more)
 
 ### Community 4 - "Deney Protokolü — v0 (TASLAK, dondurulmadı)"
 Cohesion: 0.22
@@ -161,43 +182,43 @@ Nodes (9): 1. Araştırma soruları ve hipotezler (needs §3), 2. Veri rejimi ve
 
 ### Community 5 - "Settings"
 Cohesion: 0.12
-Nodes (15): ADR-004 — Veri ve artefakt kökü git ve bulut senkronizasyonu dışında, Bağlam, Karar, Sonuçlar, Task 1: Proje iskeleti ve çalışma zamanı ayarları (PB-01), ConfigError, is_cloud_synced(), _nested() (+7 more)
+Nodes (17): Task 1: Proje iskeleti ve çalışma zamanı ayarları (PB-01), ConfigError, is_cloud_synced(), _nested(), Settings, _final_root(), final_split_path(), load_full_split() (+9 more)
 
-### Community 6 - "transforms.py"
-Cohesion: 0.20
-Nodes (11): Tamamlanan backlog maddeleri, Task 6: Ortak görsel yardımcılar ve sabit encoder embedding'i (PB-22, drift girdisi), apply_resize_pad(), compute_pad_info(), lineage(), map_to_original(), PadInfo, point_to_original() (+3 more)
+### Community 6 - "collections_abc"
+Cohesion: 0.12
+Nodes (13): Task 6: Ortak görsel yardımcılar ve sabit encoder embedding'i (PB-22, drift girdisi), Task 8: Klasik referans (PB-41), apply_resize_pad(), compute_pad_info(), map_to_original(), PadInfo, point_to_original(), resize_pad() (+5 more)
 
 ### Community 7 - "test_domain_data.py"
 Cohesion: 0.24
 Nodes (14): SplitAssignment, _annotation(), _asset(), _split(), test_annotation_keeps_source_label(), test_asset_validates_hash_and_dimensions(), test_defect_label_only_for_anomaly(), test_missing_mask_is_not_a_normal_mask() (+6 more)
 
-### Community 8 - "hashing.py"
-Cohesion: 0.17
-Nodes (8): write_bytes_atomic(), canonical_json(), sha256_bytes(), sha256_json(), test_canonical_json_is_order_independent_and_strict(), test_content_id_is_deterministic_and_unambiguous(), test_sha256_file_matches_bytes(), test_sha256_known_vectors()
+### Community 8 - "roles.py"
+Cohesion: 0.14
+Nodes (24): Self-Review, Task 3: Roller, promptlar ve TAG güncellemesi, _ask(), call_tool(), DataReliability, default_roles(), _dump(), _experiment_args() (+16 more)
 
 ### Community 9 - "ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi"
-Cohesion: 0.13
-Nodes (15): 13. Metrikler ve istatistiksel analiz, 14. Fonksiyonel gereksinimler, 15. Fonksiyonel olmayan gereksinimler, 17. Arayüzler ve araç sözleşmeleri, 18. Kullanıcı arayüzü, 1. Amaç ve problem tanımı, 20. Güvenlik ve kontrollü otomasyon, 21. Test ve doğrulama planı (+7 more)
+Cohesion: 0.12
+Nodes (17): 13. Metrikler ve istatistiksel analiz, 14. Fonksiyonel gereksinimler, 15. Fonksiyonel olmayan gereksinimler, 17. Arayüzler ve araç sözleşmeleri, 18. Kullanıcı arayüzü, 1. Amaç ve problem tanımı, 20. Güvenlik ve kontrollü otomasyon, 21. Test ve doğrulama planı (+9 more)
 
 ### Community 10 - "test_import_boundaries.py"
 Cohesion: 0.39
 Nodes (5): imported_modules(), _is_forbidden(), _package_of(), test_only_evaluation_package_imports_final_evaluator(), test_scanner_detects_absolute_and_relative_forms()
 
-### Community 11 - "Dosya haritası"
-Cohesion: 0.29
-Nodes (7): Dosya haritası, Task 11: LLM sağlayıcı kararı (PB-17, ADR-009), Task 12: Sprint kapanışı, Task 4: Tekrar tespiti ve gruplama (PB-12, FR-03), Task 6: Dönüşümler, koordinat geri eşleme, lineage ve veri sürümü yayımı (PB-14, FR-04, FR-06), Task 7: Uçtan uca hazırlık, araştırma paketi ve CLI (gerçek veriyle), Task 9: Metrikler ve hata profili (PB-16, FR-07, needs §7.3, §13)
+### Community 11 - "File Structure"
+Cohesion: 0.10
+Nodes (22): File Structure, Self-Review, Sprint 4A — Deney Platformu ve Baseline Politikaları Implementation Plan, Task 1: Politika koşusu sözleşmeleri, Task 2: Bütçe defteri, Task 9: Politika koşusu döngüsü, Task 5: Karar izi ekranı, deney konsolu ve CLI, Tolerances (+14 more)
 
 ### Community 12 - "ADR-001 — PatchCore ve EfficientAD için Anomalib, kendi adapter arayüzümüzün arkasında"
 Cohesion: 0.33
 Nodes (5): ADR-001 — PatchCore ve EfficientAD için Anomalib, kendi adapter arayüzümüzün arkasında, Bağlam, Karar, Reddedilen alternatifler, Sonuçlar
 
-### Community 13 - "ADR-002 — Ajan orkestrasyonu için açık deterministik durum makinesi"
-Cohesion: 0.33
-Nodes (5): ADR-002 — Ajan orkestrasyonu için açık deterministik durum makinesi, Bağlam, Karar, Reddedilen alternatifler, Sonuçlar
+### Community 13 - "ADR-011 — Ajan altyapısı: MCP, A2A, LLM yönlendirme, RAG, CAG, sözleşme, güvenlik, TAG, bağlantı, Judge"
+Cohesion: 0.14
+Nodes (11): ADR-002 — Ajan orkestrasyonu için açık deterministik durum makinesi, Bağlam, Karar, Reddedilen alternatifler, Sonuçlar, ADR-011 — Ajan altyapısı: MCP, A2A, LLM yönlendirme, RAG, CAG, sözleşme, güvenlik, TAG, bağlantı, Judge, Bağlam, Sonuçlar (+3 more)
 
 ### Community 14 - "Sprint 2 — PatchCore Baseline Sonuçları (yalnız `dev_search`)"
 Cohesion: 0.06
-Nodes (26): ADR-005 — LLM erişimi adapter üzerinden; kural tabanlı fallback zorunlu, Açık karar (Sprint 2) → kapatıldı, Bağlam, Karar, ADR-009 — LLM sağlayıcısı, rol katmanları ve veri paylaşım profili, Karar, Sonuçlar, 1. Split oranları (+18 more)
+Nodes (26): 1. Split oranları, 2. Yakın tekrar eşiği, 3. Sınırlılıklar (tezde raporlanacak), DEC-002 — Split oranları ve yakın tekrar eşiği, Eşik, Hata profili (max-F1 eşiğinde, `dev_search`), Sonuçlar, Sprint 2 — PatchCore Baseline Sonuçları (yalnız `dev_search`) (+18 more)
 
 ### Community 15 - "11. D-BADE algoritması"
 Cohesion: 0.40
@@ -248,227 +269,227 @@ Cohesion: 0.67
 Nodes (3): 10.1. Dinamik davranışın somut tanımı, 10.2. Mesaj sözleşmesi, 10. Ajanlar ve dinamik orkestrasyon
 
 ### Community 27 - "16. Veri modelleri ve sözleşmeler"
-Cohesion: 0.50
-Nodes (4): 16.1. Temel varlıklar, 16.2. İlişki diyagramı, 16.3. Örnek kayıtlar, 16. Veri modelleri ve sözleşmeler
+Cohesion: 0.67
+Nodes (3): 16.2. İlişki diyagramı, 16.3. Örnek kayıtlar, 16. Veri modelleri ve sözleşmeler
 
 ### Community 28 - "19. Teknoloji kararları ve repo yapısı"
 Cohesion: 0.67
 Nodes (3): 19.1. Asgari teknoloji seti, 19.2. Önerilen depo, 19. Teknoloji kararları ve repo yapısı
 
 ### Community 34 - "pandas"
-Cohesion: 0.09
-Nodes (20): drift_summary(), DriftReport, holm(), pca_features(), CategoryStats, coverage_markdown(), coverage_table(), DefectTypeStats (+12 more)
+Cohesion: 0.07
+Nodes (26): Task 3: Göreli kalite sinyali, drift_summary(), DriftConfig, DriftReport, holm(), pca_features(), _q05(), _q95() (+18 more)
 
 ### Community 43 - "synthetic.py"
-Cohesion: 0.09
-Nodes (17): Task 7: MVTec AD kapsam tarayıcısı ve CLI (PB-07), mvtec_root(), mvtec_settings(), _source_files(), test_built_wheel_contains_every_module(), test_every_source_file_is_tracked_by_git(), make_mvtec_tree(), smooth_rgb() (+9 more)
+Cohesion: 0.11
+Nodes (13): mvtec_root(), mvtec_settings(), make_mvtec_tree(), smooth_rgb(), write_mask(), write_png(), write_rgb(), dup_tree() (+5 more)
 
-### Community 44 - "metrics.py"
-Cohesion: 0.23
-Nodes (6): average_precision(), confusion_at(), threshold_max_f1(), threshold_metrics(), validate_scores(), test_threshold_and_confusion()
+### Community 44 - "PolicyState"
+Cohesion: 0.16
+Nodes (11): Task 6: E0, E1, B0 ve B1 politikaları, Task 8: B6 kural tabanlı yönlendirici, StepRecord, PolicyState, Proposal, FixedOrder, next_in_order(), NoAdaptation (+3 more)
 
 ### Community 45 - "json"
-Cohesion: 0.14
-Nodes (8): export_json_schemas(), test_committed_schema_matches_model(), test_export_writes_one_file_per_model(), test_env_command_writes_json(), test_experiment_command_runs_classic_reference(), test_feasibility_and_freeze_catalog_commands(), test_environment_has_reproducibility_fields(), test_environment_never_captures_env_var_values()
+Cohesion: 0.11
+Nodes (11): Task 10: Politika kaydı, CLI ve uçtan uca doğrulama, export_json_schemas(), parse_thresholds(), test_committed_schema_matches_model(), test_export_writes_one_file_per_model(), test_agent_case_cli_runs_rule_mode_on_cached_incumbent(), test_env_command_writes_json(), test_experiment_command_runs_classic_reference() (+3 more)
 
-### Community 46 - "baseline_cmd"
-Cohesion: 0.24
-Nodes (6): baseline_cmd(), bundle_cmd(), env_cmd(), feasibility_cmd(), freeze_catalog_cmd(), scan_mvtec_cmd()
+### Community 46 - "cli.py"
+Cohesion: 0.12
+Nodes (16): image_files(), agent_case_cmd(), baseline_cmd(), bundle_cmd(), dedup_stats_cmd(), env_cmd(), experiment_cmd(), feasibility_cmd() (+8 more)
 
 ### Community 47 - "classic.py"
-Cohesion: 0.17
-Nodes (12): FitReport, ModelOutput, classic_features(), ClassicAdapter, ClassicConfig, _defect(), fitted(), _normal() (+4 more)
+Cohesion: 0.19
+Nodes (10): classic_features(), ClassicAdapter, ClassicConfig, _defect(), fitted(), _normal(), test_classic_validates_usage(), test_defect_scores_higher_and_map_is_constant() (+2 more)
 
-### Community 48 - "run_baseline"
-Cohesion: 0.25
-Nodes (3): run_baseline(), test_baseline_writes_traceable_outputs(), test_single_class_dev_split_reports_undefined_auroc()
+### Community 48 - "AgentCard"
+Cohesion: 0.13
+Nodes (15): Global Constraints, Self-Review, Sprint 4B1 — Ajan Temeli Implementation Plan, Task 8: Ajan kaydı ve izinli mesaj hattı, AgentRegistry, envelope(), MessageBus, A2AEnvelope (+7 more)
 
 ### Community 49 - "collections_abc"
-Cohesion: 0.13
+Cohesion: 0.16
 Nodes (7): Task 7: EfficientAD adapter'ı (PB-18), padded_batches(), resolve_device(), seed_everything(), ImageEmbedder, test_padded_batches_resize_pad_and_optionally_normalize(), test_seed_everything_fixes_numpy_global_and_torch()
 
 ### Community 50 - "cli.py"
-Cohesion: 0.16
-Nodes (10): Task 13: CLI komutları, Colab Sprint 3 notebook'u ve temiz klon doğrulaması, estimate_matrix(), _experiment_costs(), MatrixSpec, image_files(), experiment_cmd(), main(), _pilot() (+2 more)
+Cohesion: 0.25
+Nodes (7): Task 13: CLI komutları, Colab Sprint 3 notebook'u ve temiz klon doğrulaması, estimate_matrix(), _experiment_costs(), MatrixSpec, _pilot(), test_budget_unit_is_one_category_and_worst_vs_expected(), test_cpu_rows_fall_back_to_wall_seconds_and_missing_family_errors()
 
 ### Community 51 - "PatchCoreAdapter"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (7): PatchCoreAdapter, _defect(), fitted(), _normal(), test_defect_scores_higher_and_map_is_in_original_coordinates(), test_predict_before_fit_fails(), test_save_load_roundtrip_and_determinism()
 
 ### Community 52 - "dedup.py"
 Cohesion: 0.17
 Nodes (7): dhash(), DuplicateResult, find_duplicates(), _limit_for(), pairwise_hamming(), suggest_thresholds(), _UnionFind
 
-### Community 53 - "dedup_stats_cmd"
-Cohesion: 0.24
-Nodes (4): dedup_stats_cmd(), parse_thresholds(), prepare_cmd(), test_parse_thresholds()
+### Community 53 - "supervisor.py"
+Cohesion: 0.11
+Nodes (11): Task 7: TAG yönlendirmesi, Task 4: Supervisor ve karar izi, Activation, CaseFacts, derive_signals(), TagGraph, TagGraphSpec, test_activation_is_dynamic_with_reasons_and_differs_by_scenario() (+3 more)
 
-### Community 54 - "AnomalyModel"
-Cohesion: 0.13
-Nodes (11): Product Backlog — ADAPT-Vision AI, Task 8: `AnomalyModel` protokolü ve PatchCore adapter'ı (PB-15, FR-05, FR-06), 1. Mimari kararlar (ADR özeti), 2. Modül sınırları, 3. Veri akışı, 4. Hata yönetimi, 5. Test stratejisi, 6. Scrum çerçevesi (+3 more)
+### Community 54 - "Dosya haritası"
+Cohesion: 0.07
+Nodes (24): Product Backlog — ADAPT-Vision AI, Tamamlanan backlog maddeleri, Dosya haritası, Global Constraints, Sprint 2 — Veri Pipeline'ı ve PatchCore Baseline Implementation Plan, Task 11: LLM sağlayıcı kararı (PB-17, ADR-009), Task 12: Sprint kapanışı, Task 1: Atomik yazım, depo genişletmesi ve yeni sözleşmeler (+16 more)
 
 ### Community 55 - "ResourceMeter"
 Cohesion: 0.09
-Nodes (17): Global Constraints, Self-Review, Sprint 3 — EfficientAD, Metrik Altyapısı, Bozulma Düzeneği ve Eylem Kataloğu Implementation Plan, ResourceUsage, total_usage(), _cuda_peak(), _cuda_reset_peak(), _cuda_sync() (+9 more)
+Nodes (18): Global Constraints, Self-Review, Sprint 3 — EfficientAD, Metrik Altyapısı, Bozulma Düzeneği ve Eylem Kataloğu Implementation Plan, Task 4: Ortak önbellek, üst maliyet ve süreç izolasyonu, ResourceUsage, total_usage(), _cuda_peak(), _cuda_reset_peak() (+10 more)
 
-### Community 56 - "pilot.py"
-Cohesion: 0.16
-Nodes (6): Task 10: Colab baseline koşusu (PB-16), error_profile(), _measured(), _row(), run_pilot(), load_rgb()
+### Community 56 - "research_tools.py"
+Cohesion: 0.06
+Nodes (44): Task 1: Araç geçidi ve araştırma araçları, build_research_tools(), CatalogArgs, CatalogEntry, CatalogListing, ConditionSummary, ExperimentArgs, ExperimentSummary (+36 more)
 
-### Community 57 - "Sprint 2 Planning — Veri Pipeline'ı ve PatchCore Baseline"
-Cohesion: 0.22
-Nodes (7): Girdiler (Sprint 1'den), Product Owner aksiyonları, Riskler, Sprint 2 Planning — Veri Pipeline'ı ve PatchCore Baseline, Sprint backlog, Global Constraints, Sprint 2 — Veri Pipeline'ı ve PatchCore Baseline Implementation Plan
+### Community 57 - "DEC-001-category-selection.md"
+Cohesion: 0.14
+Nodes (10): DEC-001 — Ana deney kategorilerinin seçimi, Kapsam sonucu (veri kartı §3 güncellemesi), Karar, Sınırlılıklar, Önceden kayıtlı kuralın uygulanması (veri kartı §4), Girdiler (Sprint 1'den), Product Owner aksiyonları, Riskler (+2 more)
 
 ### Community 58 - "Veri Kartı"
 Cohesion: 0.13
 Nodes (12): 1. Kaynak envanteri, 2. MVTec AD yapısı (beklenen), 3. Hedef kusur kapsam matrisi (needs §5.1), 4. Kategori seçim kuralı (sonuç görülmeden, önceden kayıtlı), 5. Bilinen sınırlılıklar, Harici ön eğitim varlıkları (Sprint 3), Veri Kartı, 1. Temiz koşul (+4 more)
 
-### Community 59 - "Literatür Matrisi"
-Cohesion: 0.33
-Nodes (5): A. Veri setleri ve modeller (needs §26'da kontrol edilmiş kaynaklar), B. Karşılaştırma ekseni — tarama kuyruğu, C. Özgünlük sınırı (taslak), Literatür Matrisi, Sütun tanımları
+### Community 59 - "README.md"
+Cohesion: 0.20
+Nodes (6): A. Veri setleri ve modeller (needs §26'da kontrol edilmiş kaynaklar), B. Karşılaştırma ekseni — tarama kuyruğu, C. Özgünlük sınırı (taslak), Literatür Matrisi, Sütun tanımları, Risk Kaydı
 
-### Community 60 - "README.md"
-Cohesion: 0.22
-Nodes (6): Risk Kaydı, ADAPT-Vision AI, Depo yapısı, Hızlı başlangıç, Proje yönetimi (Scrum), Temel belgeler
-
-### Community 61 - "Sprint 1 Review — Temel Altyapı"
-Cohesion: 0.29
-Nodes (7): Açık PO aksiyonları (çıkış kapısı için), Bilgi grafiği (graphify, commit `539dc26`), Demo, Kalite ölçümleri, Plandan sapmalar, Sprint 1 Review — Temel Altyapı, Tamamlanan backlog maddeleri
-
-### Community 62 - "DomainModel"
-Cohesion: 0.11
-Nodes (10): DomainModel, _to_utc(), ModelVersion, Prediction, TimingResult, EfficientAdConfig, PatchCoreConfig, test_model_family_includes_classic_reference() (+2 more)
-
-### Community 63 - "ADR-003 — Ağır işler Colab/Kaggle GPU'da, kod ve testler yerelde"
+### Community 60 - "ADAPT-Vision AI"
 Cohesion: 0.40
-Nodes (4): ADR-003 — Ağır işler Colab/Kaggle GPU'da, kod ve testler yerelde, Bağlam, Karar, Sonuçlar
+Nodes (5): ADAPT-Vision AI, Depo yapısı, Hızlı başlangıç, Proje yönetimi (Scrum), Temel belgeler
 
-### Community 64 - "DEC-001 — Ana deney kategorilerinin seçimi"
-Cohesion: 0.25
-Nodes (5): DEC-001 — Ana deney kategorilerinin seçimi, Kapsam sonucu (veri kartı §3 güncellemesi), Karar, Sınırlılıklar, Önceden kayıtlı kuralın uygulanması (veri kartı §4)
+### Community 61 - "run_policy"
+Cohesion: 0.16
+Nodes (12): _analysis_step(), run_policy(), FakeEvaluator, ids_key(), spec(), test_b0_accepts_gain_and_stops_on_patience(), test_b6_analysis_step_is_charged_but_not_a_fit(), test_budget_filters_candidates_and_exhausts() (+4 more)
 
-### Community 65 - "catalog.py"
+### Community 62 - "pydantic"
+Cohesion: 0.12
+Nodes (8): _to_utc(), catalog_sha256(), freeze(), test_applicability_follows_model_family(), test_catalog_v1_covers_all_action_families(), test_experiment_config_is_frozen(), test_initial_configs_and_keys(), test_upper_costs_and_freeze()
+
+### Community 63 - "runner.py"
+Cohesion: 0.14
+Nodes (9): PolicyRunResult, PolicyRunSpec, QualitySignal, SelectionPolicy, Candidate, build_policy(), policy_run_id(), test_policy_runs_end_to_end_with_shared_cache_and_replay() (+1 more)
+
+### Community 64 - "DEC-003-catalog-budget-tolerances.md"
+Cohesion: 0.23
+Nodes (4): Girdiler (Sprint 3'ten), Riskler, Sprint 4 Planning — Deney Platformu, Baseline Politikaları ve Ajan Çekirdeği, Sprint backlog
+
+### Community 65 - "Dosya haritası"
 Cohesion: 0.15
-Nodes (18): Task 12: Pilot maliyet, katalog dondurma ve matris fizibilitesi (PB-23), ActionCatalog, ActionSpec, ActionFamily, applicable(), apply_action(), build_catalog_v1(), catalog_sha256() (+10 more)
+Nodes (20): Dosya haritası, Task 10: Eylem kataloğu sözleşmesi ve katalog v1 (PB-23, ikinci kısım), Task 12: Pilot maliyet, katalog dondurma ve matris fizibilitesi (PB-23), Task 14: Colab koşusu, DEC-003 ve sprint kapanışı (PO aksiyonu + belge), Task 1: Kaynak kullanımı sözleşmesi ve kaynak ölçer (PB-20), Task 9: Veri eylemleri için ön işleme (PB-23, birinci kısım), Task 5: Hedef skoru, kabul kapısı, aday kuralı ve politika arayüzü, ActionSpec (+12 more)
 
 ### Community 66 - "Sprint 1 Retrospektif"
 Cohesion: 0.40
 Nodes (4): İyi giden, İyileştirilecek, Sprint 1 Retrospektif, Sprint 2 için aksiyonlar
 
 ### Community 67 - "EfficientAdAdapter"
-Cohesion: 0.13
-Nodes (11): EfficientAdAdapter, penalty_tensor(), fitted(), _normal(), penalty(), test_fit_is_deterministic_on_cpu_for_same_seed(), test_fit_requires_penalty_and_two_images(), test_fit_trains_student_with_frozen_teacher_and_train_quantiles() (+3 more)
+Cohesion: 0.12
+Nodes (12): EfficientAdAdapter, EfficientAdConfig, penalty_tensor(), fitted(), _normal(), penalty(), test_fit_is_deterministic_on_cpu_for_same_seed(), test_fit_requires_penalty_and_two_images() (+4 more)
 
 ### Community 68 - "Veri hazırlık raporu — split_mvtec3_v1"
 Cohesion: 0.50
 Nodes (3): Araştırma bölmeleri (final_test hariç), En yakın komşu dHash mesafesi (final test hariç, kategori bazında), Veri hazırlık raporu — split_mvtec3_v1
 
 ### Community 74 - "experiment.py"
-Cohesion: 0.15
-Nodes (15): DriftConfig, BundleContents, adapter_config(), ExperimentConfig, build_model(), _embedding_drift(), _finite(), _mask_for() (+7 more)
+Cohesion: 0.10
+Nodes (18): Task 10: Colab baseline koşusu (PB-16), error_profile(), BundleContents, ModelVersion, run_baseline(), _embedding_drift(), _finite(), _mask_for() (+10 more)
 
 ### Community 75 - "pipeline.py"
-Cohesion: 0.13
-Nodes (13): Task 3: Veri varlıkları ve JSON Schema sözleşmeleri (PB-03), Task 11: Deney koşucusu (PB-19/20/21/22 birleşimi), locked_final_reports(), prepare_mvtec(), PrepareConfig, PrepareSummary, research_index_path(), research_version_id() (+5 more)
+Cohesion: 0.15
+Nodes (11): Task 11: Deney koşucusu (PB-19/20/21/22 birleşimi), locked_final_reports(), prepare_mvtec(), PrepareConfig, PrepareSummary, research_index_path(), research_version_id(), _threshold_record() (+3 more)
 
 ### Community 76 - "corruptions.py"
-Cohesion: 0.14
-Nodes (15): Task 4: Kontrollü bozulma düzeneği (PB-21), catalog_sha256(), corruption_asset_id(), corruption_run(), CorruptionKind, CorruptionRole, CorruptionSpec, dev_conditions() (+7 more)
+Cohesion: 0.10
+Nodes (26): Task 4: Kontrollü bozulma düzeneği (PB-21), Task 2: Sürümlü prompt kaydı, apply_corruption(), catalog_sha256(), corruption_asset_id(), corruption_run(), CorruptionKind, CorruptionRole (+18 more)
 
 ### Community 77 - "preprocess.py"
-Cohesion: 0.18
-Nodes (16): Task 10: Eylem kataloğu sözleşmesi ve katalog v1 (PB-23, ikinci kısım), augment_train(), _flatfield_background(), normalize_illumination(), preprocess_eval(), preprocess_train(), PreprocessConfig, _scale() (+8 more)
+Cohesion: 0.19
+Nodes (15): augment_train(), _flatfield_background(), normalize_illumination(), preprocess_eval(), preprocess_train(), PreprocessConfig, _scale(), _gap() (+7 more)
 
-### Community 78 - "sha256_file"
-Cohesion: 0.18
-Nodes (13): Bilgi grafiği (graphify), Task 2: MVTec AD alımı (PB-10, FR-01), Task 3: Bütünlük doğrulaması ve karantina (PB-11, FR-02, AC-02), _check_mask(), _decode(), _issue(), validate_index(), ValidationResult (+5 more)
+### Community 78 - "validate.py"
+Cohesion: 0.11
+Nodes (20): Task 3: Bütünlük doğrulaması ve karantina (PB-11, FR-02, AC-02), Task 5: Kalite ölçümleri, kalite profili ve drift özeti (PB-22), gray_quality(), image_quality(), laplacian_variance(), to_gray(), _check_mask(), _decode() (+12 more)
 
 ### Community 79 - "numpy"
 Cohesion: 0.23
 Nodes (13): _area_up_to(), aupro(), _pairs(), pixel_auroc(), pro_curve(), to_eval_resolution(), _condition_metrics(), test_aupro_extremes() (+5 more)
 
 ### Community 80 - "image_auroc"
-Cohesion: 0.19
-Nodes (12): BootstrapCI, group_bootstrap(), macro_group_bootstrap(), _Part, _part(), image_auroc(), _data(), test_bootstrap_is_deterministic_and_brackets_estimate() (+4 more)
+Cohesion: 0.08
+Nodes (25): Task 2: Görüntü ve piksel metrikleri (PB-19, birinci kısım), Task 3: Grup düzeyi bootstrap (PB-19, ikinci kısım), BootstrapCI, group_bootstrap(), macro_group_bootstrap(), _Part, _part(), average_precision() (+17 more)
 
-### Community 81 - "split_lock.py"
-Cohesion: 0.18
-Nodes (10): Task 5: Grup bazlı split, kilitleme ve araştırma görünümü (PB-13, FR-14), _final_root(), final_split_path(), load_full_split(), load_research_split(), lock_split(), LockedSplit, research_split_path() (+2 more)
+### Community 81 - "ActionCatalog"
+Cohesion: 0.20
+Nodes (11): Task 7: TPE politikaları (B2, E2), ActionCatalog, compose(), configurable(), neighbors(), ordered(), with_action(), search_space() (+3 more)
 
-### Community 82 - "pil"
-Cohesion: 0.18
-Nodes (11): _ingest(), test_ingest_is_idempotent(), test_ingest_registers_images_masks_and_annotations(), test_license_must_be_present_and_expected(), test_undecodable_file_is_indexed_but_not_registered(), test_unknown_category_is_rejected(), store(), _index() (+3 more)
+### Community 82 - "test_ingest_mvtec.py"
+Cohesion: 0.42
+Nodes (7): _ingest(), test_ingest_is_idempotent(), test_ingest_registers_images_masks_and_annotations(), test_license_must_be_present_and_expected(), test_undecodable_file_is_indexed_but_not_registered(), test_unknown_category_is_rejected(), store()
 
 ### Community 83 - "EventLog"
-Cohesion: 0.20
-Nodes (7): Event, EventLog, make_event(), test_append_and_read_roundtrip(), test_event_type_must_be_dotted_lowercase(), test_missing_log_reads_empty(), test_torn_final_line_is_ignored_but_mid_file_corruption_fails()
+Cohesion: 0.16
+Nodes (8): _event(), Event, EventLog, make_event(), test_append_and_read_roundtrip(), test_event_type_must_be_dotted_lowercase(), test_missing_log_reads_empty(), test_torn_final_line_is_ignored_but_mid_file_corruption_fails()
 
-### Community 84 - "Dosya haritası"
-Cohesion: 0.18
-Nodes (14): Dosya haritası, Task 14: Colab koşusu, DEC-003 ve sprint kapanışı (PO aksiyonu + belge), Task 1: Kaynak kullanımı sözleşmesi ve kaynak ölçer (PB-20), Task 2: Görüntü ve piksel metrikleri (PB-19, birinci kısım), Task 3: Grup düzeyi bootstrap (PB-19, ikinci kısım), Task 5: Kalite ölçümleri, kalite profili ve drift özeti (PB-22), Task 8: Klasik referans (PB-41), Task 9: Veri eylemleri için ön işleme (PB-23, birinci kısım) (+6 more)
+### Community 84 - "run_case"
+Cohesion: 0.15
+Nodes (15): File Structure, Global Constraints, Sprint 4B2 — Araçlar, MCP, Supervisor + Roller, Karar İzi Ekranı Implementation Plan, Task 2: MCP sunucusu, Task 6: Belgeler ve backlog, CaseSpec, case_facts(), CaseResult (+7 more)
 
 ### Community 85 - "Karar"
-Cohesion: 0.12
-Nodes (15): 10. Judge (değerlendirme ve doğrulama ajanı), 1. MCP (Model Context Protocol), 2. A2A (ajanlar arası iletişim), 3. LLM orkestrasyonu, 4. RAG, 5. CAG (önbellek destekli üretim), 6. Sözleşmeler, 7. Sertifika ve güvenlik (Zero-Trust) (+7 more)
+Cohesion: 0.20
+Nodes (10): 10. Judge (değerlendirme ve doğrulama ajanı), 1. MCP (Model Context Protocol), 2. A2A (ajanlar arası iletişim), 3. LLM orkestrasyonu, 4. RAG, 5. CAG (önbellek destekli üretim), 7. Sertifika ve güvenlik (Zero-Trust), 8. TAG (görev dağıtım grafı ve yetenek etiketleme) (+2 more)
 
 ### Community 86 - "pytest"
-Cohesion: 0.18
-Nodes (8): test_experiment_config_is_frozen(), test_ontology_is_only_a_keyword_candidate(), test_scan_counts_images_defects_and_masks(), test_scan_rejects_root_without_categories(), test_apply_records_lineage(), test_mask_roundtrip_keeps_defect_location(), test_pad_info_preserves_aspect_ratio(), test_point_mapping_inverts_forward_transform()
+Cohesion: 0.10
+Nodes (16): test_streamlit_app_handles_empty_root(), test_envelope_carries_needs_10_2_fields_and_checks_costs(), test_model_family_includes_classic_reference(), test_model_version_records_preprocessing_and_threshold_source(), test_prediction_abstention_requires_reason(), test_content_id_is_deterministic_and_unambiguous(), test_sha256_file_matches_bytes(), test_sha256_known_vectors() (+8 more)
 
 ### Community 87 - "ingest_mvtec.py"
-Cohesion: 0.23
-Nodes (6): _image_info(), ingest_mvtec(), IngestResult, _iter_images(), read_license_id(), Annotation
+Cohesion: 0.20
+Nodes (11): Bilgi grafiği (graphify), Task 2: Domain temel tipleri, enum'lar ve hata kodları (PB-02), _image_info(), ingest_mvtec(), IngestResult, _iter_images(), read_license_id(), AnnotationStatus (+3 more)
 
-### Community 88 - "Global Constraints"
-Cohesion: 0.19
-Nodes (7): Global Constraints, Task 10: Sprint kapanış doğrulaması ve graphify, Task 4: İçerik hash'leme ve atomik manifest (PB-04), Task 5: Append-only olay günlüğü ve SQLite metadata deposu (PB-05), Task 9: Tez protokol ve karar belgeleri (PB-09), AdaptError, IdempotencyConflict
+### Community 88 - "AdaptError"
+Cohesion: 0.13
+Nodes (6): CaseState, AdaptError, SplitViolation, proposal(), test_case_state_applies_versioned_proposals_with_role_permissions(), test_adapt_error_serializes_structured_payload()
 
 ### Community 89 - "freeze_from_pilot"
-Cohesion: 0.19
-Nodes (7): for_families(), freeze_from_pilot(), upper_costs_from_pilot(), _small_catalog(), test_freeze_for_search_family_drops_other_family_model_actions(), test_run_pilot_measures_every_run_and_resumes(), test_upper_costs_take_worst_family_and_freeze_catalog()
+Cohesion: 0.16
+Nodes (11): for_families(), freeze_from_pilot(), _measured(), pilot_plan(), _row(), run_pilot(), upper_costs_from_pilot(), _small_catalog() (+3 more)
 
 ### Community 90 - "test_split_guard.py"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (6): research(), test_research_profile_cannot_list_final_test(), test_research_profile_cannot_resolve_final_asset(), test_research_profile_reads_development_splits(), test_string_split_value_is_also_guarded(), test_unknown_asset_is_treated_as_violation()
 
 ### Community 91 - "test_split_lock.py"
-Cohesion: 0.17
-Nodes (5): test_lock_is_idempotent_and_full_split_verifies_commitment(), test_lock_requires_final_root(), test_research_side_never_contains_final_ids(), test_json_bytes_is_canonical_and_newline_terminated(), test_write_bytes_atomic_is_idempotent_and_conflict_safe()
+Cohesion: 0.22
+Nodes (4): settings(), test_lock_is_idempotent_and_full_split_verifies_commitment(), test_lock_requires_final_root(), test_research_side_never_contains_final_ids()
 
-### Community 92 - "data.py"
-Cohesion: 0.38
-Nodes (7): Task 2: Domain temel tipleri, enum'lar ve hata kodları (PB-02), AnnotationStatus, AssetType, DefectLabel, Disposition, TopLabel, test_label_and_split_vocabularies_match_needs()
+### Community 92 - "File Structure"
+Cohesion: 0.15
+Nodes (14): 6. Sözleşmeler, File Structure, Task 1: Ajan sözleşmeleri ve hata kodları, Task 3: Model yönlendirici, Task 4: LLM istemcileri, Task 5: LLM geçidi, estimate_tokens(), LLMClient (+6 more)
 
-### Community 93 - "quality_profile.py"
-Cohesion: 0.26
-Nodes (6): _q05(), _q95(), quality_profile(), quality_table(), quality_work(), test_quality_profile_summarizes_per_group_and_feature()
+### Community 93 - "LLMUsage"
+Cohesion: 0.18
+Nodes (8): AnthropicClient, LLMError, LLMErrorKind, LLMResponse, ReplayClient, LLMUsage, CountingClient, test_replay_records_once_then_replays_without_inner()
 
 ### Community 94 - "test_domain_base.py"
-Cohesion: 0.27
-Nodes (9): ErrorCode, _Probe, test_adapt_error_serializes_structured_payload(), test_aware_datetime_is_normalized_to_utc(), test_domain_model_forbids_extra_fields_and_is_frozen(), test_error_codes_match_needs_section_17(), test_identifier_rejects_unsafe_values(), test_naive_datetime_is_rejected() (+1 more)
+Cohesion: 0.26
+Nodes (7): _Probe, test_aware_datetime_is_normalized_to_utc(), test_domain_model_forbids_extra_fields_and_is_frozen(), test_error_codes_match_needs_section_17(), test_identifier_rejects_unsafe_values(), test_naive_datetime_is_rejected(), test_sha256_requires_lowercase_hex_64()
 
-### Community 95 - "split.py"
-Cohesion: 0.25
-Nodes (4): allocate_counts(), build_split(), SplitResult, _stratum_rng()
+### Community 95 - "domain/agents.py"
+Cohesion: 0.12
+Nodes (5): ModelRouter, ModelsConfig, Route, test_config_requires_complete_valid_tiers(), test_repo_config_routes_tiers_to_model_chains()
 
 ### Community 96 - "test_split.py"
 Cohesion: 0.29
 Nodes (6): _build(), _fixture(), test_allocate_counts_largest_remainder(), test_split_is_deterministic_and_seed_sensitive(), test_split_respects_groups_strata_and_exclusions(), test_train_must_be_normal_only()
 
-### Community 97 - "test_corruptions.py"
-Cohesion: 0.36
-Nodes (7): apply_corruption(), _gray(), test_blur_and_resolution_remove_detail_monotonically(), test_corruptions_preserve_shape_dtype_and_are_deterministic(), test_lighting_ramp_darkens_left_more_and_grows_with_severity(), test_resolution_is_noop_when_image_is_already_smaller(), _textured()
+### Community 97 - "test_llm_gateway.py"
+Cohesion: 0.19
+Nodes (11): call(), Finding, ok(), prompts(), Scripted, test_exhausted_chain_uses_rule_fallback_or_abstains(), test_primary_success_is_recorded_and_logged(), test_refusal_or_transient_moves_to_next_model() (+3 more)
 
-### Community 98 - "test_metrics.py"
-Cohesion: 0.20
-Nodes (5): test_auroc_hand_computed_examples(), test_auroc_matches_pairwise_definition_on_random_data(), test_auroc_undefined_for_single_class(), test_average_precision_matches_hand_computed_and_sklearn(), test_threshold_metrics_reports_counts_and_rates()
+### Community 98 - "PromptRegistry"
+Cohesion: 0.18
+Nodes (6): PromptRegistry, PromptTemplate, test_registry_picks_latest_or_pinned_version_and_hashes(), test_render_requires_exact_variables_and_keeps_json_braces(), test_system_text_is_a_static_cache_prefix_and_file_names_must_match(), _write()
 
 ### Community 99 - "test_pipeline.py"
 Cohesion: 0.33
 Nodes (4): _config(), test_bundle_excludes_final_test_and_verifies(), test_derived_research_files_never_contain_final_ids(), test_prepare_end_to_end_and_idempotent()
 
 ### Community 100 - "ADR-010 — EfficientAD eğitim döngüsü, quantile kaynağı ve harici varlıklar"
-Cohesion: 0.25
+Cohesion: 0.33
 Nodes (6): ADR-010 — EfficientAD eğitim döngüsü, quantile kaynağı ve harici varlıklar, Bağlam, Güncelleme (2026-11-12, DEC-003), Karar, Reddedilen alternatifler, Sonuçlar
 
 ### Community 101 - "DEC-003 — Eylem kataloğu, EfficientAD adım sayısı, bütçe, toleranslar ve matris kapsamı"
@@ -476,44 +497,124 @@ Cohesion: 0.25
 Nodes (8): 1. EfficientAD adım sayısı: 10 000, 2. Bütçe birimi ve bütçe, 3. Eylem kataloğu `actions_v1` (dondurulmuş), 4. Matris kapsamı, 5. Kabul ve durma toleransları (protokol §4), 6. Token bütçesi: ertelendi (S4), DEC-003 — Eylem kataloğu, EfficientAD adım sayısı, bütçe, toleranslar ve matris kapsamı, Etkilenen belgeler
 
 ### Community 102 - "time_callable"
-Cohesion: 0.29
-Nodes (4): Task 8: Ortam yakalama, zamanlama ölçümü ve Colab pilot notebook'u (PB-08), time_callable(), test_time_callable_rejects_invalid_counts(), test_time_callable_uses_only_measured_iterations()
+Cohesion: 0.27
+Nodes (4): time_callable(), TimingResult, test_time_callable_rejects_invalid_counts(), test_time_callable_uses_only_measured_iterations()
 
 ### Community 104 - "test_actions.py"
-Cohesion: 0.36
+Cohesion: 0.43
 Nodes (4): _m(), test_action_spec_enforces_family_rules(), test_catalog_requires_unique_ids_and_single_stop(), test_upper_cost_uses_budget_keys()
 
 ### Community 105 - "test_experiment.py"
-Cohesion: 0.25
-Nodes (4): test_failed_run_is_recorded_with_its_cost(), test_image_files_lists_images_case_insensitively(), test_patchcore_run_reports_localization_and_threshold_transfer(), test_run_or_resume_skips_completed_runs()
+Cohesion: 0.18
+Nodes (6): test_augmentation_only_grows_train_set(), test_classic_run_covers_clean_and_dev_conditions(), test_failed_run_is_recorded_with_its_cost(), test_image_files_lists_images_case_insensitively(), test_patchcore_run_reports_localization_and_threshold_transfer(), test_run_or_resume_skips_completed_runs()
 
 ### Community 106 - "Sprint 1 Planning — Temel Altyapı"
 Cohesion: 0.29
 Nodes (5): Product Owner aksiyonları (sprint içinde), Riskler, Sprint 1 Planning — Temel Altyapı, Sprint backlog, Sprint 1 — Temel Altyapı Implementation Plan
 
-### Community 107 - "Sprint 2 Review — Veri Pipeline'ı ve PatchCore Baseline"
+### Community 107 - "BudgetLedger"
+Cohesion: 0.23
+Nodes (7): BudgetLedger, Reservation, _vector(), test_over_budget_reservation_is_structured_error(), test_overshoot_is_recorded_and_blocks_later_reservations(), test_reserve_and_settle_respect_vector_limit(), test_settle_twice_and_bad_vectors_fail()
+
+### Community 108 - "TpeSearch"
+Cohesion: 0.21
+Nodes (8): TpeSearch, feed(), state(), test_e2_exhausts_small_model_space_then_stops(), test_search_space_is_derived_from_catalog(), test_tpe_is_deterministic_and_never_repeats_a_config(), run(), test_unaffordable_proposal_is_told_as_failed()
+
+### Community 115 - "bundle.py"
+Cohesion: 0.28
+Nodes (8): build_research_bundle(), extract_bundle(), open_bundle(), ArtifactMismatch, read_manifest(), verify_manifest_files(), test_read_verifies_expected_hash(), test_publish_writes_manifest_and_record()
+
+### Community 116 - "test_roles.py"
+Cohesion: 0.19
+Nodes (8): Scripted, ctx(), reply(), test_data_reliability_reports_relative_drift(), test_failure_analysis_rule_fallback_separates_data_and_model_hypotheses(), test_planner_llm_choice_is_constrained_to_catalog(), test_planner_rule_fallback_follows_quality_signal_and_catalog(), test_repo_prompts_render_with_role_variables()
+
+### Community 117 - "test_policies_simple.py"
+Cohesion: 0.20
+Nodes (7): sig(), test_rule_order_maps_signal_to_actions(), test_rule_policy_asks_for_quality_signal_first(), state(), test_e0_stops_without_adaptation(), test_fixed_orders_follow_dec004_and_skip_unavailable(), test_random_search_is_seeded_by_seed_and_step()
+
+### Community 118 - "LLMGateway"
 Cohesion: 0.29
-Nodes (7): Baseline sonucu (yalnız `dev_search`, geliştirme amaçlı), Demo, Gerçek veri, Kalite ölçümleri, Plandan sapmalar, Sprint 2 Review — Veri Pipeline'ı ve PatchCore Baseline, Sprint 3'e devredilenler
+Nodes (4): _Attempt, LLMGateway, LLMOutcome, _short()
+
+### Community 119 - "mvtec_scan.py"
+Cohesion: 0.27
+Nodes (8): CategoryStats, coverage_markdown(), coverage_table(), DefectTypeStats, _images(), scan_category(), scan_mvtec(), suggest_ontology()
+
+### Community 120 - "DomainModel"
+Cohesion: 0.19
+Nodes (11): Global Constraints, Task 10: Sprint kapanış doğrulaması ve graphify, Task 4: İçerik hash'leme ve atomik manifest (PB-04), Task 5: Append-only olay günlüğü ve SQLite metadata deposu (PB-05), Task 6: SplitGuard ve modül import sınırı (PB-06), Task 7: MVTec AD kapsam tarayıcısı ve CLI (PB-07), Task 8: Ortam yakalama, zamanlama ölçümü ve Colab pilot notebook'u (PB-08), Task 9: Tez protokol ve karar belgeleri (PB-09) (+3 more)
+
+### Community 121 - "AgentTask"
+Cohesion: 0.31
+Nodes (4): Task 6: Sürümlü vaka durumu ve görev panosu, TaskBoard, AgentTask, test_task_board_lifecycle_and_handoff()
+
+### Community 122 - "trace_view.py"
+Cohesion: 0.30
+Nodes (5): CaseView, find_cases(), find_policy_runs(), load_case(), policy_steps()
+
+### Community 123 - "test_agent_contracts.py"
+Cohesion: 0.20
+Nodes (5): _card(), test_agent_card_requires_controlled_capability_tags(), test_llm_call_record_and_new_error_codes(), test_task_transitions_follow_a2a_lifecycle(), test_tool_result_is_ok_xor_error_and_usage_counts_virtual_input()
+
+### Community 124 - "test_llm_clients.py"
+Cohesion: 0.21
+Nodes (4): FakeSDK, _resp(), test_errors_map_to_retry_classes_without_leaking_bodies(), test_request_shape_caches_system_and_binds_json_schema()
+
+### Community 125 - "test_trace_view.py"
+Cohesion: 0.29
+Nodes (4): test_streamlit_app_renders_trace_and_console(), make_case(), make_policy_run(), test_loaders_read_cases_and_policy_runs()
+
+### Community 126 - "test_policy_contracts.py"
+Cohesion: 0.24
+Nodes (6): _spec(), test_quality_signal_statuses(), test_spec_defaults_follow_dec003(), test_spec_rejects_invalid_budget(), test_spec_rejects_unknown_policy_and_target(), test_step_record_requires_known_cost_keys_and_an_action()
+
+### Community 127 - "2026-11-12-sprint-4b1-agent-foundation.md"
+Cohesion: 0.22
+Nodes (7): ADR-005 — LLM erişimi adapter üzerinden; kural tabanlı fallback zorunlu, Açık karar (Sprint 2) → kapatıldı, Bağlam, Karar, ADR-009 — LLM sağlayıcısı, rol katmanları ve veri paylaşım profili, Karar, Sonuçlar
+
+### Community 129 - "test_supervisor.py"
+Cohesion: 0.33
+Nodes (5): run(), test_missing_incumbent_evidence_stops_the_case(), test_static_ablation_runs_every_registered_role(), test_three_scenarios_route_differently(), test_trace_records_every_decision_handoff_and_skip()
+
+### Community 130 - "test_packaging.py"
+Cohesion: 0.57
+Nodes (3): _source_files(), test_built_wheel_contains_every_module(), test_every_source_file_is_tracked_by_git()
+
+### Community 131 - "Sprint 3 Review — EfficientAD, Metrikler, Bozulmalar ve Eylem Kataloğu"
+Cohesion: 0.33
+Nodes (6): Colab sonucu (yalnız `dev_search`, seed 0), Demo, Kabul edilmeyen / ertelenen, Kalite ölçümleri, Sprint 3 Review — EfficientAD, Metrikler, Bozulmalar ve Eylem Kataloğu, Tamamlanan backlog maddeleri
+
+### Community 132 - "ADR-004 — Veri ve artefakt kökü git ve bulut senkronizasyonu dışında"
+Cohesion: 0.40
+Nodes (4): ADR-004 — Veri ve artefakt kökü git ve bulut senkronizasyonu dışında, Bağlam, Karar, Sonuçlar
+
+### Community 133 - "DEC-004 — Politika koşusu protokolü, kalite sinyali ve baseline politikaları"
+Cohesion: 0.40
+Nodes (5): 1. Kalite sinyali: göreli drift, 2. Hedef skoru Q, 3. Politika koşusu, 4. Baseline politikaları (needs §12.1), DEC-004 — Politika koşusu protokolü, kalite sinyali ve baseline politikaları
+
+### Community 134 - "Sprint 3 Retrospektif"
+Cohesion: 0.40
+Nodes (5): Bulgu → tasarım değişikliği, İyi giden, İyileştirilecek, Sprint 3 Retrospektif, Sprint 4 için aksiyonlar
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `adapt-vision`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 472 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 664 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` connect `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` to `6. Veri mühendisliği ve lineage`, `19. Teknoloji kararları ve repo yapısı`, `11. D-BADE algoritması`, `12. Deney, baseline ve ablation protokolü`, `24. Kabul ölçütleri ve teslim paketi`, `4. Kullanıcılar ve uçtan uca senaryolar`, `5. Veri stratejisi ve etiketleme`, `7. CV, DL ve ML bileşenleri`, `8. Sensör füzyonu ve bakım karar desteği`, `9. Sistem mimarisi`, `10. Ajanlar ve dinamik orkestrasyon`, `16. Veri modelleri ve sözleşmeler`, `README.md`, `2. Kapsam, öncelikler ve sınırlar`?**
-  _High betweenness centrality (0.096) - this node is a cross-community bridge._
-- **Are the 47 inferred relationships involving `Dosya haritası` (e.g. with `drift_summary()` and `DriftConfig`) actually correct?**
-  _`Dosya haritası` has 47 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `DomainModel` connect `DomainModel` to `MetadataStore`, `bundle.py`, `Split`, `collections_abc`, `test_domain_data.py`, `roles.py`, `File Structure`, `pandas`, `PolicyState`, `classic.py`, `AgentCard`, `cli.py`, `supervisor.py`, `Dosya haritası`, `ResourceMeter`, `pydantic`, `runner.py`, `Dosya haritası`, `EfficientAdAdapter`, `experiment.py`, `corruptions.py`, `preprocess.py`, `ActionCatalog`, `EventLog`, `run_case`, `ingest_mvtec.py`, `File Structure`, `LLMUsage`, `test_domain_base.py`, `domain/agents.py`, `PromptRegistry`, `time_callable`, `mvtec_scan.py`, `AgentTask`?**
+  _High betweenness centrality (0.100) - this node is a cross-community bridge._
+- **Are the 10 inferred relationships involving `DomainModel` (e.g. with `Bilgi grafiği (graphify, commit `539dc26`)` and `Bilgi grafiği (graphify)`) actually correct?**
+  _`DomainModel` has 10 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `adapt-vision` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `MetadataStore` be split into smaller, more focused modules?**
-  _Cohesion score 0.1354723707664884 - nodes in this community are weakly interconnected._
-- **Why does `16.1. Temel varlıklar` connect `16. Veri modelleri ve sözleşmeler` to `MetadataStore`, `transforms.py`, `pipeline.py`, `sha256_file`, `split_lock.py`, `ingest_mvtec.py`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
-- **Are the 7 inferred relationships involving `DomainModel` (e.g. with `Bilgi grafiği (graphify, commit `539dc26`)` and `Bilgi grafiği (graphify)`) actually correct?**
-  _`DomainModel` has 7 INFERRED edges - model-reasoned connections that need verification._
-- **Should `bundle.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.09487179487179487 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12025901942645699 - nodes in this community are weakly interconnected._
+- **Why does `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` connect `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` to `README.md`, `11. D-BADE algoritması`, `12. Deney, baseline ve ablation protokolü`, `24. Kabul ölçütleri ve teslim paketi`, `4. Kullanıcılar ve uçtan uca senaryolar`, `5. Veri stratejisi ve etiketleme`, `7. CV, DL ve ML bileşenleri`, `8. Sensör füzyonu ve bakım karar desteği`, `9. Sistem mimarisi`, `10. Ajanlar ve dinamik orkestrasyon`, `16. Veri modelleri ve sözleşmeler`, `19. Teknoloji kararları ve repo yapısı`, `2. Kapsam, öncelikler ve sınırlar`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Are the 47 inferred relationships involving `Dosya haritası` (e.g. with `drift_summary()` and `DriftConfig`) actually correct?**
+  _`Dosya haritası` has 47 INFERRED edges - model-reasoned connections that need verification._
+- **Should `capture_environment` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
