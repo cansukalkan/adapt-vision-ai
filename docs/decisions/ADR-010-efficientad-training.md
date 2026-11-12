@@ -28,3 +28,6 @@
 ## Reddedilen alternatifler
 - **Lightning `Engine` + `val_dataloader = train'in bir kesiti`:** Yapılandırma Anomalib datamodule'üne bağlanır ve kendi split/lineage sözleşmemizi aşar.
 - **Ceza teriminin kapatılması:** Yöntemden sapma olur ve ikinci ailenin literatürle karşılaştırılabilirliğini bozar.
+
+## Güncelleme (2026-11-12, DEC-003)
+S3 adım ızgarası (2500 / 5000 / 10 000) ön-kayıtlı kuralla değerlendirildi; 10 000 adım korundu. EfficientAD arama ailesi değil, E0 referansıdır (DEC-003 §4).

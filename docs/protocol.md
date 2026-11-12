@@ -37,16 +37,19 @@
 - **Eşikli metrikler:** eşik yalnız `dev_confirm`/kalibrasyon verisinde sabitlenir; testte eşik araması yasaktır.
 - **Maliyet vektörü:** `gpu_seconds, cpu_seconds, llm_input_tokens, llm_output_tokens, wall_seconds, storage_bytes, annotation_minutes`; başarısız işler dahil.
 
-## 4. D-BADE kabul ve durma (needs §11.4) — önerilen, pilot sonrası dondurulacak
+## 4. D-BADE kabul ve durma (needs §11.4) — S3 değerleri [DEC-003](decisions/DEC-003-catalog-budget-tolerances.md)
 
-| Parametre | Öneri | Karar sprinti |
+| Parametre | Değer | Karar |
 |---|---|---|
-| Minimum geliştirme kazanımı | 0,005 AUROC | S3 (Hafta 6) |
-| Temiz koşul gerileme toleransı | ≤ 0,01 mutlak | S3 |
-| Ardışık kazanımsız deney ile durma | 3 | S3 |
-| Politika/koşul/tekrar başına pahalı fit sınırı | 8 | S3 (pilot maliyetten sonra) |
-| GPU bütçesi (politika/koşul/tekrar) | 2 GPU-saat | S3 |
-| Token bütçesi | pilot ölçümüne göre | S3 |
+| Minimum geliştirme kazanımı | 0,005 AUROC | DEC-003 |
+| Temiz koşul gerileme toleransı | ≤ 0,01 mutlak | DEC-003 |
+| Lokalizasyon koruması | AUPRO düşüşü ≤ 0,02 | DEC-003 |
+| Ardışık kazanımsız deney ile durma | 3 | DEC-003 |
+| Politika koşusu (politika × kategori × hedef koşul × seed) başına pahalı fit sınırı | 8 | DEC-003 |
+| GPU bütçesi (politika koşusu başına, önbelleksiz sanal maliyet) | 2 GPU-saat | DEC-003 |
+| Eylem kataloğu | `actions_v1`, SHA-256 `b5df7964…e8ea`, `configs/action_catalog_v1.json` | DEC-003 |
+| EfficientAD eğitim adımı | 10 000 | DEC-003 |
+| Token bütçesi | S4 ajan pilotunda ölçülür, S5 dondurmasından önce | DEC-003 §6 (ertelendi) |
 | `beta`, `epsilon`, keşif kotası | pilot geliştirme görevinde | S5 başı |
 | Rol aktivasyon sınırları | ≤6 rol, ≤2 yeniden analiz, araç başına 1 tekrar | S4 sonu |
 
@@ -55,7 +58,7 @@
 - **E ekseni:** E0 (adaptasyon yok), E1 (data-only), E2 (model-only HPO), E3 (sabit karma), E4 (D-BADE).
 - **B ekseni (aynı karma katalog):** B0 sabit sıra, B1 random, B2 Optuna/TPE, B3 tek LLM ajanı, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE, B6 kural tabanlı.
 - **Kategoriler:** `tile`, `capsule`, `metal_nut` — sonuç görülmeden, veri kartı §4 kuralıyla seçildi ([DEC-001](decisions/DEC-001-category-selection.md)).
-- **Modeller:** PatchCore, EfficientAD.
+- **Modeller:** PatchCore (arama ailesi: E1–E4, B0–B6) ve EfficientAD (E0 referansı + final; arama bütçesine sığmaz). Ayrıntı: DEC-003 §4.
 - **Koşullar:** temiz; aydınlatma, blur, çözünürlük kaybı × 2 şiddet; görülmemiş şiddet dış dayanıklılık testi.
 - **Bozulma kataloğu `corruptions_v1`** (`data/corruptions.py`; sonuç görülmeden sabitlendi; şiddetler model giriş ölçeği 256 px'e göredir):
 
@@ -79,7 +82,7 @@ Kalite sinyalleri yok · maliyet terimi yok (sert bütçe korunur) · dinamik ro
 - Ortalama, standart sapma, %95 güven aralığı; bootstrap **grup düzeyinde** (parça/oturum).
 - Çoklu karşılaştırma: Holm düzeltmesi; önceden belirtilmemiş analizler “keşifsel”.
 - Etki büyüklüğü ve fark CI'ı p-değerinden önce yorumlanır; 3 seed ile güçlü genelleme iddiası kurulmaz.
-- Pratik eşdeğerlik marjı: **[karar: S3]**.
+- Pratik eşdeğerlik marjı: **0,01 AUROC** (DEC-003 §5).
 
 ## 8. Dondurma ve final değerlendirme (needs §12.4)
 
