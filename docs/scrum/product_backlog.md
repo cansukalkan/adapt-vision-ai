@@ -33,7 +33,7 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-23 | Dondurulabilir eylem kataloğu (D/M/A/Stop) + pilot maliyet ölçümü | §11.1, FR-10 | MUST | 5 | S3 | done |
 | PB-24 | Job kaydı, worker, timeout, checkpoint, bütçe defteri (rezerv/uzlaştırma) | FR-12, NFR-03/04, AC-07 | MUST | 8 | S4 | done |
 | PB-25 | Politika arayüzü + B0 sabit, B1 random, B2 Optuna/TPE, B6 kural | FR-13, AC-11 | MUST | 8 | S4 | done |
-| PB-26 | Mesaj sözleşmesi, LLM adapter'ı, ModelRouter (model zinciri), prompt registry, token bütçe kapısı, kural tabanlı fallback | §10.2, ADR-005/011 | MUST | 8 | S4 | todo |
+| PB-26 | Mesaj sözleşmesi, LLM adapter'ı, ModelRouter (model zinciri), prompt registry, token bütçe kapısı, kural tabanlı fallback | §10.2, ADR-005/011 | MUST | 8 | S4 | done |
 | PB-27 | Supervisor durum makinesi + koşullu roller + karar izi kaydı | FR-08/09, AC-05 | MUST | 8 | S4 | todo |
 | PB-28 | Kanıt koleksiyonu, RAG (FTS5 + yoğun vektör, hibrit erişim), claim–evidence doğrulayıcı, çekimserlik | FR-15/16, AC-08, ADR-011 | MUST | 8 | S4 | todo |
 | PB-29 | Streamlit: Ajan Karar İzi + Deney Konsolu ekranları | §18, FR-11 | MUST | 5 | S4 | todo |
@@ -52,9 +52,9 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-42 | İkinci veri seti (VisA) doğrulaması | §5.1, AC-20 | SHOULD | 8 | S6 | todo |
 | PB-43 | Sensör füzyonu (veri kapısı açılırsa) | FR-20, AC-18 | COULD | 13 | — | todo |
 | PB-44 | Risk modeli (veri kapısı açılırsa) | FR-21, AC-19 | COULD | 13 | — | todo |
-| PB-45 | Ajan sözleşmeleri: AgentCard, A2AEnvelope, AgentTask, ToolCall/Result, LLMCallRecord, RetrievalResult, JudgeVerdict, CapabilityToken + JSON Schema | §10.2, §16, ADR-011 §6 | MUST | 3 | S4 | todo |
-| PB-46 | A2A bus: görev yaşam döngüsü, görev aktarımı, sürümlü CaseState senkronizasyonu, olay günlüğü | §10, ADR-011 §2 | MUST | 5 | S4 | todo |
-| PB-47 | TAG: yetenek etiket sözlüğü + görev dağıtım grafı, sinyal → rol aktivasyonu | §10.1, §12.3, ADR-011 §8 | MUST | 3 | S4 | todo |
+| PB-45 | Ajan sözleşmeleri: AgentCard, A2AEnvelope, AgentTask, ToolCall/Result, LLMCallRecord, RetrievalResult, JudgeVerdict, CapabilityToken + JSON Schema | §10.2, §16, ADR-011 §6 | MUST | 3 | S4 | done |
+| PB-46 | A2A bus: görev yaşam döngüsü, görev aktarımı, sürümlü CaseState senkronizasyonu, olay günlüğü | §10, ADR-011 §2 | MUST | 5 | S4 | done |
+| PB-47 | TAG: yetenek etiket sözlüğü + görev dağıtım grafı, sinyal → rol aktivasyonu | §10.1, §12.3, ADR-011 §8 | MUST | 3 | S4 | done |
 | PB-48 | MCP: ToolSpec kaydı, ToolGateway, MCP sunucusu (in-memory + stdio) | §17, ADR-011 §1 | MUST | 5 | S4 | todo |
 | PB-49 | Güvenlik: Ed25519 ajan kimliği, imzalı mesaj, kısa ömürlü yetki tokenı, imzalı onay | §20, NFR-09, ADR-011 §7 | MUST | 5 | S4 | todo |
 | PB-50 | Judge ajanı: deterministik denetim + rubrikli LLM-as-a-Judge, accept/revise/abstain | FR-16, §21, ADR-011 §10 | MUST | 5 | S4 | todo |

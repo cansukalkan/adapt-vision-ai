@@ -61,7 +61,7 @@
 
 **Files:**
 - Create: `src/adapt_vision/domain/agents.py`
-- Modify: `src/adapt_vision/domain/errors.py` (iki kod), `src/adapt_vision/contracts.py` (8 model)
+- Modify: `src/adapt_vision/domain/errors.py` (iki kod), `src/adapt_vision/contracts.py` (8 model), `tests/unit/test_domain_base.py` (hata kodu izlenebilirlik testi: needs §17 ∪ ADR-011 kaynaklarıyla)
 - Test: `tests/unit/test_agent_contracts.py`
 
 **Interfaces:**

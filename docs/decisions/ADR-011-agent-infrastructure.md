@@ -136,3 +136,10 @@ Bağlayıcı sınırlar değişmez:
 - (−) S4 kapsamı büyür (yaklaşık +30 SP). Ölçülen hız yaklaşık 34 SP/sprint olduğundan, S4 planlamasında kapsam düşürme kapısı uygulanır (needs §22). Önce PB-52'nin ağ profilleri (HTTP + mTLS, WebSocket), ardından PB-53'ün genişletilmesi ertelenir. Sözleşme, A2A, TAG, LLM fallback, MCP, güvenlik çekirdeği ve Judge korunur.
 - (−) Bağımlılık eklenir: `mcp`, `PyJWT`, `cryptography`, yerel gömme modeli. S4'te uv kilidine eklenir (ADR-007).
 - (−) Prompt önbelleği ve yedek model, yeniden üretimi karmaşıklaştırır. Azaltma: sanal maliyet kaydı, sapma kaydı, replay istemcisi.
+
+## Uygulama notu (S4B1, 2026-11-12)
+- Yapılandırma dosyaları YAML yerine JSON'dur (`configs/agents/models.json`, `configs/agents/tag_graph_v1.json`). Yeni bağımlılık gerekmedi.
+- Süreç içi iletim `deque` ile eşzamanlıdır; deneyler tek iş parçacığında koştuğu için asyncio gerekmedi (§9).
+- Geçici hatadaki "bir tekrar", SDK'nın geri çekilmeli tekrarıdır (`max_retries=1`). Geçit ardından sonraki modele geçer (§3).
+- Sunucu tarafı red yedeği (`fallbacks="default"`, beta `server-side-fallback-2026-07-01`) açıktır. Yanıtı veren model `LLMCallRecord.model_used` alanına yazılır; birincil modelden farklıysa durum `fallback` olarak kaydedilir.
+- Yeni hata kodları: `PERMISSION_DENIED` (izinsiz kenar, rol uyuşmazlığı, imza) ve `STALE_STATE` (bayat öneri).

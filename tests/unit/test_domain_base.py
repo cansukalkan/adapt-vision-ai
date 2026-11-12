@@ -59,10 +59,12 @@ def test_label_and_split_vocabularies_match_needs():
 
 
 def test_error_codes_match_needs_section_17():
-    assert {c.value for c in ErrorCode} == {
-        "INVALID_SCHEMA", "QUALITY_BLOCKED", "SPLIT_VIOLATION", "BUDGET_EXCEEDED",
-        "INSUFFICIENT_EVIDENCE", "TOOL_TIMEOUT", "ARTIFACT_MISMATCH", "IDEMPOTENCY_CONFLICT",
-    }
+    """Her kodun kaynağı belgeli: needs §17 (+ spec §4 IDEMPOTENCY_CONFLICT), ADR-011 §2/§7."""
+    needs_17 = {"INVALID_SCHEMA", "QUALITY_BLOCKED", "SPLIT_VIOLATION", "BUDGET_EXCEEDED",
+                "INSUFFICIENT_EVIDENCE", "TOOL_TIMEOUT", "ARTIFACT_MISMATCH",
+                "IDEMPOTENCY_CONFLICT"}
+    adr_011 = {"PERMISSION_DENIED", "STALE_STATE"}
+    assert {c.value for c in ErrorCode} == needs_17 | adr_011
 
 
 def test_adapt_error_serializes_structured_payload():
