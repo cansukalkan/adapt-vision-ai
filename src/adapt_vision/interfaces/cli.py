@@ -260,3 +260,91 @@ def policy_run_cmd(
         "initial_q": result.initial_q, "incumbent_q": result.incumbent_q,
         "incumbent_actions": list(result.incumbent_action_ids), "spent": result.spent},
         indent=2, ensure_ascii=False))
+
+
+@app.command("agent-case")
+def agent_case_cmd(
+    bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
+    category: Annotated[str, typer.Option(help="Kategori")],
+    target: Annotated[str, typer.Option(help="clean | lighting | blur | resolution")],
+    cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği")],
+    out: Annotated[Path, typer.Option(help="Vaka çıktı dizini")],
+    catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
+        "configs/action_catalog_v1.json"),
+    config_dir: Annotated[Path, typer.Option(help="configs/ kökü")] = Path("configs"),
+    family: Annotated[str, typer.Option(help="Model ailesi")] = "patchcore",
+    seed: Annotated[int, typer.Option(help="Tohum")] = 0,
+    config_key: Annotated[str | None, typer.Option(help="Incumbent (varsayılan E0)")] = None,
+    llm: Annotated[str, typer.Option(help="rule | replay | anthropic")] = "rule",
+    replay_dir: Annotated[Path | None, typer.Option(help="LLM yanıt kaydı dizini")] = None,
+    static: Annotated[bool, typer.Option(help="Ablation: dinamik routing yok")] = False,
+) -> None:
+    """Bir ajan teşhis döngüsü: sinyaller, koşullu roller, karar izi (needs §10.1)."""
+    from adapt_vision.agents.gateway import LLMGateway
+    from adapt_vision.agents.llm import AnthropicClient, ReplayClient
+    from adapt_vision.agents.models import ModelRouter
+    from adapt_vision.agents.prompts import PromptRegistry
+    from adapt_vision.agents.research_tools import (
+        PERMISSIONS,
+        ResearchContext,
+        build_research_tools,
+    )
+    from adapt_vision.agents.roles import CaseSpec, default_roles
+    from adapt_vision.agents.routing import TagGraph
+    from adapt_vision.agents.supervisor import run_case
+    from adapt_vision.agents.tools import ToolGateway
+    from adapt_vision.data.bundle import open_bundle
+    from adapt_vision.domain.actions import ActionCatalog
+    from adapt_vision.execution.catalog import initial_config
+    from adapt_vision.storage.events import EventLog
+
+    if llm not in ("rule", "replay", "anthropic"):
+        raise typer.BadParameter(f"bilinmeyen LLM kipi: {llm}")
+    if llm != "rule" and replay_dir is None:
+        raise typer.BadParameter("--replay-dir gerekli (yanıtlar yeniden üretim için saklanır)")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "trace.jsonl").unlink(missing_ok=True)
+    log = EventLog(out / "trace.jsonl")
+    frozen = ActionCatalog.model_validate_json(catalog.read_text(encoding="utf-8"))
+    tools = ToolGateway(build_research_tools(ResearchContext(open_bundle(bundle_dir), cache_dir,
+                                                             frozen)), PERMISSIONS, log=log)
+    gateway = None
+    if llm != "rule":
+        router = ModelRouter.load(config_dir / "agents" / "models.json")
+        inner = (AnthropicClient(server_side_fallback=router.config.server_side_fallback)
+                 if llm == "anthropic" else None)
+        gateway = LLMGateway(ReplayClient(replay_dir, inner), router,
+                             PromptRegistry(config_dir / "prompts"), log=log)
+    spec = CaseSpec(category=category, target=target, seed=seed, family=family,
+                    config_key=config_key or initial_config(family).key())
+    result = run_case(spec, roles=default_roles(), tools=tools,
+                      graph=TagGraph.load(config_dir / "agents" / "tag_graph_v1.json"),
+                      out_dir=out, log=log, gateway=gateway, static=static)
+    typer.echo(json.dumps({"case_id": result.case_id, "signals": list(result.signals),
+                           "active": list(result.activation.active),
+                           "skipped": result.activation.skipped,
+                           "plan": result.state.get("plan", [])}, indent=2, ensure_ascii=False))
+
+
+@app.command("mcp-serve")
+def mcp_serve_cmd(
+    bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
+    cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği")],
+    catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
+        "configs/action_catalog_v1.json"),
+) -> None:
+    """MCP sunucusu (stdio): salt okur araştırma araçları (ADR-011 §1)."""
+    from adapt_vision.agents.research_tools import (
+        PERMISSIONS,
+        ResearchContext,
+        build_research_tools,
+    )
+    from adapt_vision.agents.tools import ToolGateway
+    from adapt_vision.data.bundle import open_bundle
+    from adapt_vision.domain.actions import ActionCatalog
+    from adapt_vision.interfaces.mcp_server import build_mcp_server
+
+    frozen = ActionCatalog.model_validate_json(catalog.read_text(encoding="utf-8"))
+    gateway = ToolGateway(build_research_tools(ResearchContext(open_bundle(bundle_dir),
+                                                               cache_dir, frozen)), PERMISSIONS)
+    build_mcp_server(gateway).run("stdio")
