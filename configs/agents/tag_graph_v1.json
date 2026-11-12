@@ -3,7 +3,7 @@
   "max_roles": 6,
   "always": ["supervisor"],
   "signals": {
-    "quality_flag": ["quality.drift", "quality.profile"],
+    "quality_flag": ["quality.drift", "quality.profile", "plan.experiment"],
     "dev_failure": ["failure.fp_fn", "failure.hypothesis", "plan.experiment"],
     "evidence_gap": ["evidence.retrieval", "validate.claim", "maintenance.priority"],
     "tool_conflict": ["validate.claim", "vision.heatmap"],

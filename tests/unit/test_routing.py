@@ -41,7 +41,7 @@ def test_activation_is_dynamic_with_reasons_and_differs_by_scenario():
     assert clean.active == ("supervisor.v1", "vision_analysis.v1")
     assert "gerekli yetenek yok" in clean.skipped["planner.v1"]
     quality = GRAPH.activate(derive_signals(CaseFacts(quality_status="drift")), CARDS)
-    assert quality.active == ("supervisor.v1", "data_reliability.v1")
+    assert quality.active == ("supervisor.v1", "data_reliability.v1", "planner.v1")
     failure = GRAPH.activate(derive_signals(CaseFacts(false_negatives=2)), CARDS)
     assert failure.active == ("supervisor.v1", "failure_analysis.v1", "planner.v1")
     assert len({clean.active, quality.active, failure.active}) == 3
