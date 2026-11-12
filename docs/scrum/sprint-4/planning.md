@@ -12,7 +12,8 @@
 
 **Uygulama planları:**
 - Aşama A: [`2026-11-12-sprint-4a-platform-policies.md`](../../superpowers/plans/2026-11-12-sprint-4a-platform-policies.md)
-- Aşama B: Aşama A bittikten sonra, Aşama A'nın arayüzleri üzerinden yazılır (writing-plans: bağımsız alt sistem başına ayrı plan).
+- Aşama B1 (ajan temeli: PB-45, PB-26, PB-46, PB-47): [`2026-11-12-sprint-4b1-agent-foundation.md`](../../superpowers/plans/2026-11-12-sprint-4b1-agent-foundation.md)
+- Aşama B2 (MCP, Supervisor + roller, Streamlit: PB-48, PB-27, PB-29): B1'in arayüzleri üzerinden yazılır.
 
 ## Girdiler (Sprint 3'ten)
 - **Dondurulmuş katalog:** `actions_v1`, `b5df7964…`, PatchCore arama ailesi. Toleranslar ve bütçe DEC-003'tedir.
