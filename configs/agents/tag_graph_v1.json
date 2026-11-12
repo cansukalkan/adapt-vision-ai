@@ -1,0 +1,25 @@
+{
+  "version": "tag_graph_v1",
+  "max_roles": 6,
+  "always": ["supervisor"],
+  "signals": {
+    "quality_flag": ["quality.drift", "quality.profile"],
+    "dev_failure": ["failure.fp_fn", "failure.hypothesis", "plan.experiment"],
+    "evidence_gap": ["evidence.retrieval", "validate.claim", "maintenance.priority"],
+    "tool_conflict": ["validate.claim", "vision.heatmap"],
+    "clean_case": ["vision.score"]
+  },
+  "edges": [
+    ["supervisor", "data_reliability"], ["supervisor", "vision_analysis"],
+    ["supervisor", "failure_analysis"], ["supervisor", "planner"],
+    ["supervisor", "evidence_research"], ["supervisor", "maintenance_support"],
+    ["supervisor", "judge"], ["supervisor", "dbade"],
+    ["data_reliability", "supervisor"], ["vision_analysis", "supervisor"],
+    ["failure_analysis", "supervisor"], ["planner", "supervisor"],
+    ["evidence_research", "supervisor"], ["maintenance_support", "supervisor"],
+    ["judge", "supervisor"], ["dbade", "supervisor"], ["runner", "supervisor"],
+    ["vision_analysis", "failure_analysis"], ["data_reliability", "planner"],
+    ["failure_analysis", "planner"], ["planner", "dbade"], ["dbade", "runner"],
+    ["evidence_research", "judge"], ["maintenance_support", "judge"]
+  ]
+}
