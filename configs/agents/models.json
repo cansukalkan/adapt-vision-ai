@@ -1,0 +1,10 @@
+{
+  "version": "models_v1",
+  "tiers": {
+    "reasoning": ["claude-opus-5-5", "claude-sonnet-5-5"],
+    "light": ["claude-sonnet-5-5", "claude-haiku-5-5"]
+  },
+  "effort": {"reasoning": "medium", "light": "low"},
+  "max_output_tokens": {"reasoning": 8000, "light": 2000},
+  "server_side_fallback": true
+}
