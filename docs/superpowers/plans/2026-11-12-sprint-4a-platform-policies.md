@@ -1783,7 +1783,8 @@ git commit -m "feat(policies): B6 kural tabanlı yönlendirici, göreli kalite s
 
 **Files:**
 - Create: `src/adapt_vision/policies/runner.py`
-- Test: `tests/unit/test_runner.py`
+- Modify: `src/adapt_vision/storage/atomic.py` (`replace_bytes_atomic`: türev çıktıyı atomik yeniden yazar; `write_bytes_atomic` yayın semantiğini korur)
+- Test: `tests/unit/test_runner.py`, `tests/unit/test_atomic.py`
 
 **Interfaces:**
 - Consumes:
@@ -1986,7 +1987,7 @@ from adapt_vision.execution.resources import ResourceMeter
 from adapt_vision.policies.base import PolicyState, Proposal, SelectionPolicy
 from adapt_vision.policies.candidates import compose, neighbors, ordered
 from adapt_vision.policies.objective import Outcome, accepts, outcome
-from adapt_vision.storage.atomic import json_bytes, write_bytes_atomic
+from adapt_vision.storage.atomic import json_bytes, replace_bytes_atomic
 from adapt_vision.storage.events import EventLog, make_event
 from adapt_vision.storage.hashing import content_id, sha256_json
 
@@ -2143,7 +2144,7 @@ def run_policy(
     log.append(make_event("policy.finished", run_id, run_id, attributes={
         "stop_reason": stop, "n_fits": n_fits, "incumbent_q": state.incumbent_q,
         "incumbent_actions": ",".join(state.incumbent_ids)}))
-    write_bytes_atomic(out_dir / "result.json", json_bytes(result.model_dump(mode="json")))
+    replace_bytes_atomic(out_dir / "result.json", json_bytes(result.model_dump(mode="json")))
     return result
 ```
 

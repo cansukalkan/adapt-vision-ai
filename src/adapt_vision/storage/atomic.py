@@ -28,6 +28,17 @@ def write_bytes_atomic(path: Path, data: bytes) -> str:
             f"{path.name} farklı içerikle zaten yayımlanmış",
             {"path": str(path), "existing_sha256": existing, "new_sha256": digest},
         )
+    _replace(path, data)
+    return digest
+
+
+def replace_bytes_atomic(path: Path, data: bytes) -> str:
+    """Türev çıktıyı atomik olarak yeniden yazar (yayın değildir; kısmi dosya görünmez)."""
+    _replace(path, data)
+    return sha256_bytes(data)
+
+
+def _replace(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     try:
@@ -39,4 +50,3 @@ def write_bytes_atomic(path: Path, data: bytes) -> str:
     except BaseException:
         Path(tmp_name).unlink(missing_ok=True)
         raise
-    return digest
