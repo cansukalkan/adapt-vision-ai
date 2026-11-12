@@ -33,9 +33,9 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-23 | Dondurulabilir eylem kataloğu (D/M/A/Stop) + pilot maliyet ölçümü | §11.1, FR-10 | MUST | 5 | S3 | in_progress |
 | PB-24 | Job kaydı, worker, timeout, checkpoint, bütçe defteri (rezerv/uzlaştırma) | FR-12, NFR-03/04, AC-07 | MUST | 8 | S4 | todo |
 | PB-25 | Politika arayüzü + B0 sabit, B1 random, B2 Optuna/TPE, B6 kural | FR-13, AC-11 | MUST | 8 | S4 | todo |
-| PB-26 | Mesaj sözleşmesi, LLM adapter'ı, prompt registry, kural tabanlı fallback | §10.2, ADR-005 | MUST | 5 | S4 | todo |
+| PB-26 | Mesaj sözleşmesi, LLM adapter'ı, ModelRouter (model zinciri), prompt registry, token bütçe kapısı, kural tabanlı fallback | §10.2, ADR-005/011 | MUST | 8 | S4 | todo |
 | PB-27 | Supervisor durum makinesi + koşullu roller + karar izi kaydı | FR-08/09, AC-05 | MUST | 8 | S4 | todo |
-| PB-28 | Kanıt koleksiyonu, pasaj erişimi, claim–evidence doğrulayıcı, çekimserlik | FR-15/16, AC-08 | MUST | 8 | S4 | todo |
+| PB-28 | Kanıt koleksiyonu, RAG (FTS5 + yoğun vektör, hibrit erişim), claim–evidence doğrulayıcı, çekimserlik | FR-15/16, AC-08, ADR-011 | MUST | 8 | S4 | todo |
 | PB-29 | Streamlit: Ajan Karar İzi + Deney Konsolu ekranları | §18, FR-11 | MUST | 5 | S4 | todo |
 | PB-30 | D-BADE skorlayıcı, kabul/durma kapıları, ampirik fayda/maliyet güncellemesi | §11, FR-11, AC-06 | MUST | 8 | S5 | todo |
 | PB-31 | B3 tek ajan, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE | §12.1 | MUST | 5 | S5 | todo |
@@ -52,5 +52,14 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-42 | İkinci veri seti (VisA) doğrulaması | §5.1, AC-20 | SHOULD | 8 | S6 | todo |
 | PB-43 | Sensör füzyonu (veri kapısı açılırsa) | FR-20, AC-18 | COULD | 13 | — | todo |
 | PB-44 | Risk modeli (veri kapısı açılırsa) | FR-21, AC-19 | COULD | 13 | — | todo |
+| PB-45 | Ajan sözleşmeleri: AgentCard, A2AEnvelope, AgentTask, ToolCall/Result, LLMCallRecord, RetrievalResult, JudgeVerdict, CapabilityToken + JSON Schema | §10.2, §16, ADR-011 §6 | MUST | 3 | S4 | todo |
+| PB-46 | A2A bus: görev yaşam döngüsü, görev aktarımı, sürümlü CaseState senkronizasyonu, olay günlüğü | §10, ADR-011 §2 | MUST | 5 | S4 | todo |
+| PB-47 | TAG: yetenek etiket sözlüğü + görev dağıtım grafı, sinyal → rol aktivasyonu | §10.1, §12.3, ADR-011 §8 | MUST | 3 | S4 | todo |
+| PB-48 | MCP: ToolSpec kaydı, ToolGateway, MCP sunucusu (in-memory + stdio) | §17, ADR-011 §1 | MUST | 5 | S4 | todo |
+| PB-49 | Güvenlik: Ed25519 ajan kimliği, imzalı mesaj, kısa ömürlü yetki tokenı, imzalı onay | §20, NFR-09, ADR-011 §7 | MUST | 5 | S4 | todo |
+| PB-50 | Judge ajanı: deterministik denetim + rubrikli LLM-as-a-Judge, accept/revise/abstain | FR-16, §21, ADR-011 §10 | MUST | 5 | S4 | todo |
+| PB-51 | CAG: prompt önbelleği (sabit önek), içerik adresli yanıt/gömme önbelleği, sanal maliyet kaydı | §11.4, ADR-011 §5 | MUST | 3 | S5 | todo |
+| PB-52 | Transport: SQLite kalıcı kuyruk (ack/retry/dead-letter); MCP HTTP + mTLS; WebSocket olay akışı | §9.2, §17, ADR-011 §9 | SHOULD | 5 | S5 | todo |
+| PB-53 | Judge kalibrasyonu: insan etiketli set (≥50), Judge–insan uyumu (Cohen κ) | §21, ADR-011 §10 | MUST | 3 | S5 | todo |
 
 **Kapsam düşürme kapısı (Hafta 7, S4 ortası):** veri+model pipeline'ı bitmediyse PB-42/43/44, gelişmiş UI (PB-38'in yarısı) ertelenir; PB-15/18, veri bütünlüğü, D-BADE ve adil karşılaştırma korunur (needs §22).

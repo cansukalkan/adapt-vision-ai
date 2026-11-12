@@ -19,6 +19,7 @@ Her kararın tam kaydı `docs/decisions/ADR-XXX-*.md` altındadır.
 | 006 | Metadata **SQLite**, analitik tablolar **Parquet**, deney kaydı **MLflow (dosya tabanlı)**, olay günlüğü append-only JSONL | needs §6.1/§19.1 asgari set; tek makine, broker yok | PostgreSQL/Kafka (ölçeğe gereksiz) |
 | 007 | Bağımlılıklar **uv** ile `pyproject.toml` + `uv.lock`; Colab için `requirements.lock` export | Tek komutlu kurulum ve kilitli sürümler (NFR-11). Torch/Anomalib `vision` extra'sında; çekirdek testler bunlarsız çalışır | Conda ortamı (yeniden üretimi zor) |
 | 008 | Her sprint sonunda **graphify** ile proje bilgi grafiği güncellenir (`graphify update .`), `graphify-out/` raporu sprint review'a eklenir | Mimari bağımlılıkları görünür kılar; tez "sistem mimarisi" bölümü için kanıt | — |
+| 011 | Ajan altyapısı: MCP araç sunucusu, A2A bus + AgentCard, ModelRouter + fallback, hibrit RAG, CAG (prompt + yanıt önbelleği, sanal maliyet), sözleşmeler, Ed25519 imza + yetki tokenı (ağ profilinde mTLS), TAG grafı, in-process/SQLite kuyruk/MCP-HTTP/WebSocket transport, iki aşamalı Judge | PO gereksinimi (2026-11-12); tek makinede ek sunucusuz, kapılar deterministik kalır | gRPC + Protobuf, harici broker (ölçeğe gereksiz) |
 
 ## 2. Modül sınırları
 
@@ -69,8 +70,8 @@ TDD (önce kırmızı test). Katmanlar `needs.md` §21 tablosuna birebir karşı
 | S1 | 1–2 | Temel: proje iskeleti, domain sözleşmeleri, storage çekirdeği, hash/manifest, protokol v0, literatür matrisi, veri kartı & kapsam matrisi, kategori seçim aracı, Colab ortam/pilot notebook'u | Testli domain + manifest; protokol v0; veri kapsam kararı |
 | S2 | 3–4 | Veri pipeline'ı (ingest→karantina→dedup→split kilidi→lineage) + PatchCore adapter + baseline + hata profili; LLM sağlayıcı kararı | İdempotent pipeline, sızıntı negatif testleri, ilk baseline |
 | S3 | 5–6 | EfficientAD, metrik altyapısı, kaynak ölçer, bozulma düzeneği, eylem kataloğu, pilot maliyet | Matris fizibilitesi; katalog/bütçe/tolerans kararı |
-| S4 | 7–8 | Execution (job, bütçe defteri), baseline politikaları (B0, B1, B2, B6), Supervisor + roller + kanıt doğrulama, Streamlit karar izi ekranı | Kapsam düşürme kapısı; ≥3 farklı yönlendirme izi |
-| S5 | 9–10 | D-BADE, kabul/durma kapıları, B3/B4/B5, protokol dondurma, ana tekrarlı deneyler | Dondurma kaydı; E0–E4/B ekseni sonuçları |
+| S4 | 7–8 | Execution (job, bütçe defteri), baseline politikaları (B0, B1, B2, B6), ajan altyapısı (ADR-011: sözleşme, A2A, TAG, LLM router, MCP, güvenlik, Judge, RAG), Supervisor + roller, Streamlit karar izi ekranı | Kapsam düşürme kapısı; ≥3 farklı yönlendirme izi |
+| S5 | 9–10 | CAG, transport, Judge kalibrasyonu (dondurmadan önce); D-BADE, kabul/durma kapıları, B3/B4/B5, protokol dondurma, ana tekrarlı deneyler | Dondurma kaydı; E0–E4/B ekseni sonuçları |
 | S6 | 11–12 | Ablation, istatistik, final değerlendirme, UI tamamlanması, yeniden üretim, teslim paketi | AC-01…AC-17 |
 
 ## 7. Kapsam dışı (YAGNI)
