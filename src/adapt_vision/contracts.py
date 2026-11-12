@@ -8,6 +8,16 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from adapt_vision.domain.actions import ActionCatalog
+from adapt_vision.domain.agents import (
+    A2AEnvelope,
+    AgentCard,
+    AgentDecision,
+    AgentTask,
+    CapabilityToken,
+    LLMCallRecord,
+    ToolCall,
+    ToolResult,
+)
 from adapt_vision.domain.data import (
     Annotation,
     Asset,
@@ -38,6 +48,14 @@ EXPORTED_MODELS: dict[str, type[BaseModel]] = {
     "policy_run_spec": PolicyRunSpec,
     "policy_run_result": PolicyRunResult,
     "quality_signal": QualitySignal,
+    "agent_card": AgentCard,
+    "agent_task": AgentTask,
+    "a2a_envelope": A2AEnvelope,
+    "tool_call": ToolCall,
+    "tool_result": ToolResult,
+    "llm_call_record": LLMCallRecord,
+    "capability_token": CapabilityToken,
+    "agent_decision": AgentDecision,
 }
 
 

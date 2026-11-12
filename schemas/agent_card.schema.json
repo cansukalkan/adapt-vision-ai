@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "capabilities": {
+      "items": {
+        "pattern": "^[a-z]+(\\.[a-z_]+)+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "input_schema": {
+      "minLength": 1,
+      "title": "Input Schema",
+      "type": "string"
+    },
+    "output_schema": {
+      "minLength": 1,
+      "title": "Output Schema",
+      "type": "string"
+    },
+    "public_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Public Key"
+    },
+    "role": {
+      "enum": [
+        "supervisor",
+        "data_reliability",
+        "vision_analysis",
+        "failure_analysis",
+        "planner",
+        "evidence_research",
+        "maintenance_support",
+        "judge",
+        "dbade",
+        "runner"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tier": {
+      "enum": [
+        "reasoning",
+        "light",
+        "none"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "role",
+    "version",
+    "tier",
+    "capabilities",
+    "input_schema",
+    "output_schema"
+  ],
+  "title": "AgentCard",
+  "type": "object"
+}

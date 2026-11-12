@@ -17,6 +17,9 @@ dependencies = [
 
 [project.optional-dependencies]
 vision = ["torch>=2.4", "torchvision>=0.19", "anomalib==2.7.0"]
+agents = [
+    "anthropic>=1.0",
+]
 
 [project.scripts]
 adapt = "adapt_vision.interfaces.cli:app"
