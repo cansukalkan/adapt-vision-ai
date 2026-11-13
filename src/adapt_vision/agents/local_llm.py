@@ -41,6 +41,7 @@ class LocalHFClient:
         self.model_name = model_name
         self.revision = revision
         self.quantize_4bit = quantize_4bit
+        self.precision: str | None = None
         self._generate = generate
 
     def _load(self) -> Generate:
@@ -50,12 +51,15 @@ class LocalHFClient:
 
         revision = self.revision or model_info(self.model_name).sha
         kwargs: dict[str, Any] = {"revision": revision, "device_map": "auto"}
-        if self.quantize_4bit:
+        cuda = torch.cuda.is_available()
+        if self.quantize_4bit and cuda:
             kwargs["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4",
                 bnb_4bit_compute_dtype=torch.float16)
-        else:
-            kwargs["torch_dtype"] = torch.float16
+            self.precision = "nf4"
+        else:  # CUDA yoksa (yerel CPU) 4-bit yok: bfloat16; aynı tokenizer, aynı token sayımı
+            kwargs["dtype"] = torch.float16 if cuda else torch.bfloat16
+            self.precision = "float16" if cuda else "bfloat16-cpu"
         tokenizer = AutoTokenizer.from_pretrained(self.model_name, revision=revision)
         model = AutoModelForCausalLM.from_pretrained(self.model_name, **kwargs)
         model.eval()

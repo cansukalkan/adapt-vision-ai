@@ -342,7 +342,8 @@ def agent_case_cmd(
                            "skipped": result.activation.skipped,
                            "plan": result.state.get("plan", []),
                            "status": result.state.get("status"),
-                           "llm_revision": local.revision if local else None},
+                           "llm_revision": local.revision if local else None,
+                           "llm_precision": local.precision if local else None},
                           indent=2, ensure_ascii=False))
 
 
