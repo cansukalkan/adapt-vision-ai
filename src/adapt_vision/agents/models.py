@@ -26,6 +26,7 @@ class ModelsConfig(DomainModel):
     effort: dict[LLMTier, Effort]
     max_output_tokens: dict[LLMTier, PositiveInt]
     server_side_fallback: bool = True
+    revisions: dict[str, str] = Field(default_factory=dict)  # yerel model → Hub commit (DEC-005)
 
     @model_validator(mode="after")
     def _complete(self) -> ModelsConfig:

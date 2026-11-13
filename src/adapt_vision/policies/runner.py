@@ -112,6 +112,7 @@ def run_policy(
     state = PolicyState(spec=spec, catalog=catalog, initial=initial, incumbent_q=base.q,
                         evaluated={initial.key(): base.q})
     ledger = BudgetLedger(spec.budget)
+    state.ledger = ledger
     n_fits = stale = unaffordable = 0
     stop: StopReason | None = None
     while stop is None:

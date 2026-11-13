@@ -47,3 +47,23 @@ def test_policy_run_cli_e0(contents, tmp_path):
     assert result.exit_code == 0, result.output
     summary = json.loads(result.output)
     assert summary["stop_reason"] == "policy_stop" and summary["n_fits"] == 0
+
+
+@pytest.mark.parametrize("policy_id", ["b3", "b4", "b5"])
+def test_agent_policy_cli_runs_with_rule_fallback_and_writes_cases(contents, tmp_path, policy_id):
+    """DEC-005: B3–B5 uçtan uca; aday kaynağı ajan vakası, vakalar koşu altında saklanır."""
+    out = tmp_path / "run"
+    result = CliRunner().invoke(app, [
+        "policy-run", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
+        "--target", "lighting", "--policy", policy_id, "--family", "classic",
+        "--catalog", str(ROOT / "configs" / "action_catalog_v1.json"),
+        "--config-dir", str(ROOT / "configs"), "--cache-dir", str(tmp_path / "cache"),
+        "--out", str(out), "--budget", "wall_seconds=1000000",
+        "--budget", "llm_input_tokens=60000", "--budget", "llm_output_tokens=60000",
+        "--max-fits", "2"])
+    assert result.exit_code == 0, result.output
+    summary = json.loads(result.output)
+    assert summary["n_fits"] <= 2 and summary["stop_reason"] in (
+        "policy_stop", "max_fits", "patience", "no_feasible_action", "budget_exhausted")
+    assert (out / "cases" / "case_01" / "case.json").is_file()
+    assert summary["spent"]["llm_input_tokens"] == 0  # kural kipi: LLM çağrısı yok

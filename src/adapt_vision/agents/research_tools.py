@@ -177,6 +177,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "planner": frozenset({"action_catalog"}),
     "evidence_research": frozenset({"evidence_search"}),
     "judge": frozenset({"action_catalog", "evidence_verify"}),
+    "single_agent": frozenset({"quality_signal", "experiment_summary", "action_catalog"}),
     "mcp_client": READ_TOOLS,
 }
 

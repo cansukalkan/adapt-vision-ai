@@ -16,7 +16,7 @@ from adapt_vision.domain.resources import BUDGET_KEYS
 from adapt_vision.domain.vision import ModelFamily
 
 Target = Literal["clean", "lighting", "blur", "resolution"]
-PolicyId = Literal["e0", "e1", "e2", "b0", "b1", "b2", "b6"]
+PolicyId = Literal["e0", "e1", "e2", "b0", "b1", "b2", "b3", "b4", "b5", "b6"]
 StopReason = Literal["policy_stop", "max_fits", "patience", "no_feasible_action",
                      "budget_exhausted"]
 StepStatus = Literal["accepted", "rejected", "invalid", "failed", "analysis"]

@@ -55,7 +55,7 @@ from adapt_vision.storage.events import EventLog
 
 SUPERVISOR = make_card("supervisor", ("orchestrate.route",), "none", "case_spec", "case_result")
 PIPELINE: tuple[RoleId, ...] = ("data_reliability", "vision_analysis", "failure_analysis",
-                                "evidence_research", "planner")
+                                "evidence_research", "planner", "single_agent")
 VERDICT_STATUS = {"revise": "judge_revise", "abstain": "judge_abstain"}
 
 

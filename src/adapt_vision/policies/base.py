@@ -12,6 +12,7 @@ from typing import Protocol
 
 from adapt_vision.domain.actions import ActionCatalog
 from adapt_vision.domain.policy import PolicyRunSpec, QualitySignal, StepRecord
+from adapt_vision.execution.budget import BudgetLedger
 from adapt_vision.execution.catalog import ExperimentConfig
 from adapt_vision.policies.candidates import Candidate
 
@@ -41,6 +42,7 @@ class PolicyState:
     history: list[StepRecord] = field(default_factory=list)
     quality: QualitySignal | None = None
     candidates: list[Candidate] = field(default_factory=list)
+    ledger: BudgetLedger | None = None  # ajan danışmanları LLM tokenını buradan düşer
 
     @property
     def step(self) -> int:

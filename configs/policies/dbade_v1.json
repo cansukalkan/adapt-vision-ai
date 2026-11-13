@@ -1,0 +1,23 @@
+{
+  "version": "dbade_v1",
+  "beta": 1.0,
+  "epsilon": 0.05,
+  "n0": 2.0,
+  "explore": [
+    "D",
+    "M"
+  ],
+  "priors": {
+    "D": {
+      "mu": 0.0477,
+      "sigma": 0.023563,
+      "n": 4
+    },
+    "M": {
+      "mu": -0.036867,
+      "sigma": 0.031129,
+      "n": 3
+    }
+  },
+  "prior_source": "docs/scrum/sprint-3/pilot_costs.csv (capsule, patchcore, seed 0, dev_search)"
+}

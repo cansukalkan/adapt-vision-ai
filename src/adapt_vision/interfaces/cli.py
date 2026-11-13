@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
@@ -219,7 +219,7 @@ def policy_run_cmd(
     bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
     category: Annotated[str, typer.Option(help="Kategori")],
     target: Annotated[str, typer.Option(help="clean | lighting | blur | resolution")],
-    policy: Annotated[str, typer.Option(help="e0 | e1 | e2 | b0 | b1 | b2 | b6")],
+    policy: Annotated[str, typer.Option(help="e0 | e1 | e2 | b0 | b1 | b2 | b3 | b4 | b5 | b6")],
     cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği (DEC-003 §4)")],
     out: Annotated[Path, typer.Option(help="Politika koşusu çıktı dizini")],
     catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
@@ -229,8 +229,12 @@ def policy_run_cmd(
     budget: Annotated[list[str] | None, typer.Option(help="anahtar=değer, tekrarlanır")] = None,
     max_fits: Annotated[int, typer.Option(help="Pahalı fit sınırı")] = 8,
     isolate: Annotated[bool, typer.Option(help="Ayrı süreç + zaman aşımı (Colab)")] = False,
+    llm: Annotated[str, typer.Option(help="B3–B5 ajanları: rule | local | replay")] = "rule",
+    replay_dir: Annotated[Path | None, typer.Option(help="LLM yanıt kaydı dizini")] = None,
+    evidence_db: Annotated[Path | None, typer.Option(help="Kanıt koleksiyonu")] = None,
+    config_dir: Annotated[Path, typer.Option(help="configs/ kökü")] = Path("configs"),
 ) -> None:
-    """Tek politika koşusu: politika × kategori × hedef × seed (DEC-004)."""
+    """Tek politika koşusu: politika × kategori × hedef × seed (DEC-004, DEC-005)."""
     from adapt_vision.data.bundle import open_bundle
     from adapt_vision.data.corruptions import dev_conditions
     from adapt_vision.domain.actions import ActionCatalog
@@ -238,13 +242,17 @@ def policy_run_cmd(
     from adapt_vision.execution.catalog import catalog_sha256
     from adapt_vision.execution.evaluator import CachedEvaluator
     from adapt_vision.execution.quality_signal import quality_signal
-    from adapt_vision.policies.registry import build_policy
+    from adapt_vision.policies.registry import AGENT_POLICIES, build_policy
     from adapt_vision.policies.runner import run_policy
 
+    if llm not in ("rule", "local", "replay"):
+        raise typer.BadParameter(f"bilinmeyen LLM kipi: {llm}")
+    if llm != "rule" and replay_dir is None:
+        raise typer.BadParameter("--replay-dir gerekli (yanıtlar yeniden üretim için saklanır)")
     contents = open_bundle(bundle_dir)
     frozen = ActionCatalog.model_validate_json(catalog.read_text(encoding="utf-8"))
     try:
-        limits = parse_budget(budget or ["gpu_seconds=7200"])
+        limits = parse_budget(budget or list(DEFAULT_BUDGET))
     except ValueError as exc:
         raise typer.BadParameter(str(exc)) from exc
     spec = PolicyRunSpec(policy_id=policy, family=family, category=category, target=target,
@@ -252,7 +260,14 @@ def policy_run_cmd(
                          max_fits=max_fits)
     evaluator = CachedEvaluator(contents, category=category, seed=seed, cache_root=cache_dir,
                                 conditions=dev_conditions(), isolate=isolate)
-    result = run_policy(spec, build_policy(policy), catalog=frozen, evaluate=evaluator,
+    advisor = None
+    if policy in AGENT_POLICIES:
+        advisor = build_advisor(policy, contents=contents, category=category, target=target,
+                                seed=seed, family=family, cache_dir=cache_dir, catalog=frozen,
+                                out_root=out / "cases", llm=llm, replay_dir=replay_dir,
+                                evidence_db=evidence_db, config_dir=config_dir)
+    result = run_policy(spec, build_policy(policy, advisor=advisor), catalog=frozen,
+                        evaluate=evaluator,
                         out_dir=out, analyze=lambda: quality_signal(
                             contents, category=category, target=spec.target))
     typer.echo(json.dumps({
@@ -260,6 +275,43 @@ def policy_run_cmd(
         "initial_q": result.initial_q, "incumbent_q": result.incumbent_q,
         "incumbent_actions": list(result.incumbent_action_ids), "spent": result.spent},
         indent=2, ensure_ascii=False))
+
+
+def build_advisor(policy: str, *, contents: Any, category: str, target: str, seed: int,
+                  family: str, cache_dir: Path, catalog: Any, out_root: Path, llm: str,
+                  replay_dir: Path | None, evidence_db: Path | None, config_dir: Path) -> Any:
+    """B3–B5 için ajan danışmanı: araçlar, TAG grafı ve (isteğe bağlı) yerel LLM geçidi."""
+    from adapt_vision.agents.advisor import case_advisor
+    from adapt_vision.agents.gateway import LLMGateway
+    from adapt_vision.agents.llm import ReplayClient
+    from adapt_vision.agents.local_llm import LocalHFClient
+    from adapt_vision.agents.models import ModelRouter
+    from adapt_vision.agents.prompts import PromptRegistry
+    from adapt_vision.agents.research_tools import (
+        PERMISSIONS,
+        ResearchContext,
+        build_research_tools,
+    )
+    from adapt_vision.agents.routing import TagGraph
+    from adapt_vision.agents.tools import ToolGateway
+    from adapt_vision.evidence.store import EvidenceStore
+    from adapt_vision.policies.registry import ADVISOR_MODE
+
+    evidence = EvidenceStore(evidence_db) if evidence_db else None
+    tools = ToolGateway(build_research_tools(ResearchContext(contents, cache_dir, catalog,
+                                                             evidence)), PERMISSIONS)
+    gateway = None
+    if llm != "rule":
+        router = ModelRouter.load(config_dir / "agents" / "models_local.json")
+        name = router.route("reasoning").models[0]
+        inner = (LocalHFClient(model_name=name, revision=router.config.revisions.get(name))
+                 if llm == "local" else None)
+        gateway = LLMGateway(ReplayClient(replay_dir, inner), router,
+                             PromptRegistry(config_dir / "prompts"))
+    return case_advisor(ADVISOR_MODE[policy], category=category, target=target, seed=seed,
+                        family=family, tools=tools,
+                        graph=TagGraph.load(config_dir / "agents" / "tag_graph_v1.json"),
+                        out_root=out_root, gateway=gateway)
 
 
 @app.command("agent-case")
@@ -327,7 +379,9 @@ def agent_case_cmd(
         if llm == "anthropic":
             inner = AnthropicClient(server_side_fallback=router.config.server_side_fallback)
         elif llm == "local":
-            inner = local = LocalHFClient(model_name=router.route("reasoning").models[0])
+            name = router.route("reasoning").models[0]
+            inner = local = LocalHFClient(model_name=name,
+                                          revision=router.config.revisions.get(name))
         gateway = LLMGateway(ReplayClient(replay_dir, inner), router,
                              PromptRegistry(config_dir / "prompts"), log=log)
     spec = CaseSpec(category=category, target=target, seed=seed, family=family,
@@ -371,6 +425,8 @@ def mcp_serve_cmd(
     build_mcp_server(gateway).run("stdio")
 
 
+# DEC-005: bütün politikalara aynı bütçe vektörü (GPU + LLM token).
+DEFAULT_BUDGET = ("gpu_seconds=7200", "llm_input_tokens=60000", "llm_output_tokens=60000")
 DEFAULT_EVIDENCE_DOCS = ("docs/protocol.md", "docs/data_card.md")
 
 

@@ -2,16 +2,20 @@ import pytest
 
 from adapt_vision.domain.policy import PolicyId
 from adapt_vision.interfaces.cli import parse_budget
-from adapt_vision.policies.registry import POLICY_IDS, build_policy
+from adapt_vision.policies.registry import AGENT_POLICIES, POLICY_IDS, build_policy
 
 
 def test_registry_covers_every_policy_id():
-    """DEC-004 §4: E0, E1, E2, B0, B1, B2, B6; B5/B3/B4 S5'te."""
+    """DEC-004 §4, DEC-005: E0–E2, B0–B6; B3–B5 ajan danışmanı ister."""
     assert set(POLICY_IDS) == set(PolicyId.__args__)
     for policy_id in POLICY_IDS:
-        assert build_policy(policy_id).id == policy_id
+        advisor = (lambda req: None) if policy_id in AGENT_POLICIES else None
+        assert build_policy(policy_id, advisor=advisor).id == policy_id
+    for policy_id in AGENT_POLICIES:
+        with pytest.raises(ValueError, match="danışman"):
+            build_policy(policy_id)
     with pytest.raises(ValueError):
-        build_policy("b5")
+        build_policy("b7")
 
 
 def test_parse_budget():

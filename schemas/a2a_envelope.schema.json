@@ -79,7 +79,8 @@
         "maintenance_support",
         "judge",
         "dbade",
-        "runner"
+        "runner",
+        "single_agent"
       ],
       "title": "Role",
       "type": "string"

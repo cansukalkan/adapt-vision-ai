@@ -20,6 +20,7 @@
     ["judge", "supervisor"], ["dbade", "supervisor"], ["runner", "supervisor"],
     ["vision_analysis", "failure_analysis"], ["data_reliability", "planner"],
     ["failure_analysis", "planner"], ["planner", "dbade"], ["dbade", "runner"],
-    ["evidence_research", "judge"], ["maintenance_support", "judge"]
+    ["evidence_research", "judge"], ["maintenance_support", "judge"],
+    ["supervisor", "single_agent"], ["single_agent", "supervisor"]
   ]
 }

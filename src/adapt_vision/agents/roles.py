@@ -280,6 +280,55 @@ class EvidenceResearch:
                           tuple(calls))
 
 
+class SingleAgent:
+    """B3: tek LLM ajanı (needs §12.1). Aynı araçlara ve kataloğa erişir; teşhis ve planı tek
+    çağrıda üretir. Uzman ayrışması ve Judge yoktur; ayrışmanın etkisi B4 ile ölçülür."""
+
+    card = make_card("single_agent", ("plan.experiment",), "reasoning", "case_spec",
+                     "candidate_plan")
+    prompt_id = "single_agent.plan"
+
+    def handle(self, ctx: RoleContext) -> RoleOutput:
+        token = ctx.capability_token
+        q_res = call_tool(ctx.tools, self.card, "quality_signal",
+                          {"category": ctx.spec.category, "target": ctx.spec.target},
+                          ctx.trace_id, token)
+        e_res = call_tool(ctx.tools, self.card, "experiment_summary", _experiment_args(ctx.spec),
+                          ctx.trace_id, token)
+        c_res = call_tool(ctx.tools, self.card, "action_catalog", {"family": ctx.spec.family},
+                          ctx.trace_id, token)
+        calls = (q_res.call_id, e_res.call_id, c_res.call_id)
+        quality, summary, listing = _require(q_res), _require(e_res), _require(c_res)
+        allowed = [a["id"] for a in listing["actions"]]
+        if not allowed:
+            return RoleOutput({"quality_findings": quality, "experiment_candidates": []},
+                              "uygulanabilir eylem yok", calls)
+        schema = plan_schema(allowed)
+        signal = QualitySignal.model_validate(quality)
+
+        def fallback() -> BaseModel:
+            order = [a for a in rule_order(signal) if a in allowed]
+            order += [a for a in allowed if a not in order]
+            return schema(candidates=[{"action_id": a, "rationale": "kural (B6 sırası, DEC-004)"}
+                                      for a in order[:MAX_CANDIDATES]])
+
+        plan, record = _ask(ctx, self.card, self.prompt_id, {
+            "category": ctx.spec.category, "target": ctx.spec.target,
+            "quality": _dump(quality), "summary": _dump(summary),
+            "catalog": _dump(listing["actions"])}, schema, fallback)
+        items: list[dict[str, str]] = []
+        for c in plan.candidates:
+            if c.action_id in allowed and all(i["action_id"] != c.action_id for i in items):
+                items.append({"action_id": c.action_id, "rationale": c.rationale})
+        if not items:
+            items = [{"action_id": c.action_id, "rationale": c.rationale}
+                     for c in fallback().candidates]
+        items = items[:MAX_CANDIDATES]
+        chosen = ", ".join(i["action_id"] for i in items)
+        return RoleOutput({"quality_findings": quality, "experiment_candidates": items},
+                          f"{len(items)} aday: {chosen} ({_source(record)})", calls, record)
+
+
 def default_roles() -> dict[RoleId, Role]:
     return {"data_reliability": DataReliability(), "vision_analysis": VisionAnalysis(),
             "failure_analysis": FailureAnalysis(), "evidence_research": EvidenceResearch(),

@@ -33,6 +33,7 @@ WRITABLE: dict[RoleId, frozenset[str]] = {
     "judge": frozenset({"verdicts"}),
     "dbade": frozenset({"selected_action"}),
     "runner": frozenset({"experiment_results"}),
+    "single_agent": frozenset({"quality_findings", "experiment_candidates"}),
 }
 
 

@@ -17,7 +17,7 @@ from adapt_vision.domain.policy import check_vector
 Capability = Annotated[str, StringConstraints(pattern=r"^[a-z]+(\.[a-z_]+)+$")]
 RoleId = Literal["supervisor", "data_reliability", "vision_analysis", "failure_analysis",
                  "planner", "evidence_research", "maintenance_support", "judge", "dbade",
-                 "runner"]
+                 "runner", "single_agent"]
 Tier = Literal["reasoning", "light", "none"]
 TaskState = Literal["submitted", "working", "input_required", "completed", "failed", "rejected",
                     "canceled"]

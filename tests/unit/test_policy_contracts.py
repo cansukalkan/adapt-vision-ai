@@ -31,7 +31,7 @@ def test_spec_rejects_invalid_budget(budget):
 
 def test_spec_rejects_unknown_policy_and_target():
     with pytest.raises(ValidationError):
-        _spec(policy_id="b5")
+        _spec(policy_id="b7")
     with pytest.raises(ValidationError):
         _spec(target="noise")
 
