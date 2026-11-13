@@ -9,7 +9,7 @@
     "docs/protocol.md": "924765cc79c5a4657a7aa81cff68e9d8038a6191639b6a6186dcff4e6f3fa25b",
     "docs/decisions/DEC-003-catalog-budget-tolerances.md": "7a15af40111a4a486ec7a45ff37ccfe0aceac44e46316452595f4fff71baa72b",
     "docs/decisions/DEC-004-policy-run-protocol.md": "ccb7cb0633e81b159af51ca27d420938b5bd1bf3c306ecfd7046d5b9e8e09dbb",
-    "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md": "98a42b17d070c1da2495b51b618efece674854e8244a65ba5f11cd6b103884d6"
+    "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md": "e858e27f3efe1ddfe0b45dc7e82061cbb895e582c7f45eb77e1a1c18b42507a4"
   },
   "prompts": {
     "configs/prompts/failure_analysis.hypotheses/v1.json": "fd6866c2f10eaf4b299c0a6c148f259678d5b44c7b758cc4f6c09904545895f7",
@@ -43,45 +43,48 @@
       "blur",
       "resolution"
     ],
-    "seeds": [
-      0,
-      1,
-      2
-    ],
     "family": "patchcore",
-    "e_axis": {
-      "policies": [
-        "e0",
-        "e1",
-        "e2",
-        "b0",
-        "b5"
-      ],
-      "categories": [
-        "tile",
-        "capsule",
-        "metal_nut"
-      ]
-    },
-    "b_axis": {
-      "policies": [
-        "b0",
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6"
-      ],
-      "categories": [
-        "capsule"
-      ]
-    },
-    "aliases": {
-      "e3": "b0",
-      "e4": "b5"
-    },
-    "efficientad_reference": "E0 yalnız (DEC-003 §1); seed 1–2 ek koşu",
+    "runs": [
+      {
+        "categories": [
+          "capsule"
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "policies": [
+          "e0",
+          "e1",
+          "e2",
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6"
+        ]
+      },
+      {
+        "categories": [
+          "tile",
+          "metal_nut"
+        ],
+        "seeds": [
+          0
+        ],
+        "policies": [
+          "e0",
+          "e1",
+          "e2",
+          "b0",
+          "b5"
+        ]
+      }
+    ],
+    "efficientad_reference": "E0 yalnız, S3 seed 0 (DEC-003 §1); ek koşu yok",
     "split": "dev_search",
     "severities": [
       1,

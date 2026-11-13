@@ -85,22 +85,24 @@ score(a)         = pay / (ε + cost_fraction)        pay ≥ 0
 | Kategori | tile, capsule, metal_nut (DEC-001) |
 | Hedef | clean, lighting, blur, resolution; şiddet 1–2 (dev_search) |
 | Seed | 0, 1, 2 (needs §12.2: en az 3) |
-| Aile | PatchCore (katalog, DEC-003). EfficientAD yalnız E0 referansı; seed 1–2 eklenir |
-| E ekseni | e0, e1, e2, b0 ≡ e3, b5 ≡ e4: **bütün kategoriler** × 4 hedef × 3 seed |
-| B ekseni | b1, b2, b3, b4, b6 (+ b0, b5 ortak): **capsule** × 4 hedef × 3 seed |
+| Aile | PatchCore (katalog, DEC-003). EfficientAD yalnız E0 referansıdır; S3 seed 0 sonucu kullanılır, ek koşu yok (her koşu ~27 dk) |
+| capsule | E ve B ekseni: e0, e1, e2, b0 ≡ e3, b1, b2, b3, b4, b5 ≡ e4, b6 × 4 hedef × **3 seed** |
+| tile, metal_nut | E ekseni: e0, e1, e2, b0, b5 × 4 hedef × **seed 0** |
 
-**Yürütme sırası:** seed 0'da bütün kategoriler, sonra seed 1, sonra seed 2. Her seed içinde politika ve hedef sırası sabittir; ortak önbellek tekrarları ücretsiz yapar.
+**Yürütme:** iki oturum, gece boyunca bırakılabilir.
+- Oturum A: capsule seed 1 + tile ve metal_nut seed 0.
+- Oturum B: capsule seed 2 + capsule seed 0'ın eksik politikaları (b3, b4, b5 ve çözünürlükte b1, b2, b6).
+- Ortak önbellek tekrarları ücretsiz yapar; kopmada Run all kaldığı yerden sürer.
 
-**B ekseni neden yalnız capsule (kaynak kararı, PO, 2026-11-13; ana sonuç görülmeden):**
-- Tam çapraz matris yaklaşık 30–45 T4 GPU-saati tutuyordu; Colab kaynağına sığmadı.
-- needs §12.2 E0–E4'ü ana politikalar olarak bütün koşullarda ister. B ekseninin ise "aynı karma uzayda analizini" ister ve büyük matrisin tek kategoriyle sınanmasına izin verir.
-- Capsule seçildi, çünkü S3'te bozulma düşüşü en büyük kategori capsule'dur (blur s2 −0,40, çözünürlük s2 −0,62). tile ve metal_nut'ta PatchCore bozulmalara büyük ölçüde dayanıklıdır (düşüş ≤ 0,11); seçici farkı orada ölçülemeyecek kadar küçük olurdu.
-- Çıkarım sınırı: B ekseni bulguları capsule ile sınırlıdır ve raporda öyle yazılır.
-
-**Ek düşürme** (yine yetmezse, önceden kayıtlı): temiz hedef, seed 1–2'de yalnız e0 ve b5 ile koşar.
+**Kapsam kararı (kaynak, PO, 2026-11-13; ana sonuç görülmeden):**
+- Tam çapraz matris yaklaşık 30–45 T4 GPU-saati, ilk daraltma yaklaşık 15 saat tutuyordu; ikisi de PO'nun ayırabileceği süreyi aştı.
+- **Bilimsel karşılaştırma capsule'dadır.** S3'te bozulma düşüşü en büyük kategori capsule'dur (blur s2 −0,40, çözünürlük s2 −0,62). Burada E ve B eksenlerinin tamamı 3 seed ile koşar (needs §12.2: en az 3 seed).
+- **tile ve metal_nut bir genelleme denetimidir.** PatchCore orada tavana yakındır: temiz AUROC 1,000 ve 0,997, bozulma düşüşü ≤ 0,11. E ekseni seed 0 ile koşar.
+- **Sapma:** needs §12.2'nin "en az 3 seed" koşulu bu iki kategoride sağlanmaz. Bu kategorilerde seed varyansı raporlanmaz; yalnız betimsel sonuç verilir.
+- **Çıkarım sınırı:** seçici karşılaştırması (B ekseni) ve seed'e dayalı güven aralıkları yalnız capsule için geçerlidir. Raporda öyle yazılır.
 
 **Süre tahmini:**
-- capsule (B ve E): seed başına ~35 benzersiz deney. Seed 0'ın 38'i hazırdır; seed 1–2 için ~70 deney.
-- tile ve metal_nut (E): patience erken durdurur; (kategori, seed) başına ~12 deney, toplam ~72.
-- Yaklaşık 150 deney × ~350 s ≈ **15 T4 GPU-saati**. B3–B5 LLM overhead'i (~36 koşu) ≈ 2–3 saat.
-- Notebook 6–8 saatlik oturumlara bölünür: oturum 1 seed 0, oturum 2 seed 1, oturum 3 seed 2. Kopmada Run all kaldığı yerden sürer.
+- capsule seed 1–2: seed başına ~35 benzersiz deney, toplam ~70. Seed 0'ın eksikleri ~10.
+- tile ve metal_nut seed 0: patience erken durdurur; kategori başına ~12 deney, toplam ~24.
+- Yaklaşık 105 deney × ~350 s ≈ **10 T4 GPU-saati**. B3–B5 LLM overhead'i (36 koşu) ≈ 2 saat.
+- Oturum başına yaklaşık 5–6 saat; ikisi de gece başlatılıp sabah bitmiş bulunabilir.
