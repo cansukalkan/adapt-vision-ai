@@ -150,3 +150,15 @@ Bağlayıcı sınırlar değişmez:
 - **TAG:** `quality_flag` sinyali artık `plan.experiment` yeteneğini de gerektirir; kalite kaymasında Planner veri eylemi önerir.
 - **Roller:** S4'te dört rol vardır: Data Reliability, Vision Analysis, Failure Analysis, Planner. Evidence Research, Maintenance Support ve Judge S5'te gelecek (PB-28/50).
 - **Planner sınırı:** Planner'ın LLM şemasındaki eylem kimliği katalogdan üretilen `enum`'dur. Ayrıca kodla süzülür. Uydurma kimlik kural fallback'ine düşer.
+
+## Uygulama notu (S5A, 2026-11-13)
+- **RAG (§4'ten sapma):** Yoğun anlamsal gömme yerine TF-IDF kosinüs kullanılır; korpus küçük ve Türkçe, ek bağımlılık gerekmiyor. Hibrit erişim BM25 (FTS5) + TF-IDF + RRF (k=60) şeklindedir. Korpus `adapt evidence-index` ile protokol, veri kartı ve karar kayıtlarından kurulur. Final kökü altındaki belgeler reddedilir.
+- **İddia–kanıt denetimi:** sözcükseldir (`min_overlap` 0,2). Anlamsal tutarlılık Judge'ın LLM aşamasındadır. Kanıtı olmayan iddia çekimserliğe (`abstain`) gider.
+- **Judge:** TAG'de `always` rolüdür, yani her döngüde açık kapıdır. Deterministik aşama şunları denetler: katalog, hedef koşul, belirsizlik, final/heldout atfı ve kanıt desteği. Başarısız çıktı LLM'e gitmez. `revise` ve `abstain` planı düşürür (`judge_revise` / `judge_abstain`); yeniden planlama döngüsü açılmaz ve S6'da değerlendirilecek. "Kanıt doğrulayıcı yok" ablation'ı `agent-case --no-judge` ile koşulur.
+- **Güvenlik:** Vaka başına isteğe bağlıdır (`agent-case --keys-dir`). Etkin olduğunda:
+  - kartlar Ed25519 açık anahtarı taşır;
+  - bütün mesajlar imzalanır ve veri yolunda doğrulanır;
+  - her role izinli araçlarıyla sınırlı 10 dakikalık EdDSA JWT verilir;
+  - araç geçidi her çağrıda tokenı denetler.
+  Anahtarlar repo dışında tutulur.
+- **CAG:** yanıt önbelleği içerik adresli `ReplayClient`'tır. Sabit sistem öneki sağlayıcı önbelleğine (Anthropic) işaretlenir. Yerel modelde KV önek önbelleği ölçülmüş bir ihtiyaç doğmadıkça uygulanmaz. Önbellek isabetinde de sanal maliyet düşülür; bu davranış `tests/unit/test_cag.py` ile sabittir.

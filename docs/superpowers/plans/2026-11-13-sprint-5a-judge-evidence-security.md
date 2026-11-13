@@ -1480,7 +1480,7 @@ class Out(BaseModel):
 
 
 def test_cached_response_is_charged_its_virtual_cost(tmp_path):
-    """needs §11.4 / ADR-011 §5: önbellek (replay) bütçe avantajı sağlamaz; sanal maliyet düşülür."""
+    """needs §11.4 / ADR-011 §5: önbellek bütçe avantajı sağlamaz; sanal maliyet düşülür."""
     prompt_dir = tmp_path / "prompts" / "judge.verdict"
     prompt_dir.mkdir(parents=True)
     (prompt_dir / "v1.json").write_text(json.dumps({
