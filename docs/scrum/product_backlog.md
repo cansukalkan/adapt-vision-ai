@@ -37,9 +37,9 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-27 | Supervisor durum makinesi + koşullu roller + karar izi kaydı | FR-08/09, AC-05 | MUST | 8 | S4 | done |
 | PB-28 | Kanıt koleksiyonu, RAG (FTS5 + yoğun vektör, hibrit erişim), claim–evidence doğrulayıcı, çekimserlik | FR-15/16, AC-08, ADR-011 | MUST | 8 | S4 | done |
 | PB-29 | Streamlit: Ajan Karar İzi + Deney Konsolu ekranları | §18, FR-11 | MUST | 5 | S4 | done |
-| PB-30 | D-BADE skorlayıcı, kabul/durma kapıları, ampirik fayda/maliyet güncellemesi | §11, FR-11, AC-06 | MUST | 8 | S5 | todo |
-| PB-31 | B3 tek ajan, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE (arama ailesi PatchCore, DEC-003) | §12.1 | MUST | 5 | S5 | todo |
-| PB-32 | E0–E4 deney matrisi (EfficientAD E0 referansı, DEC-003 §4), ön kayıt (dondurma) dosyası | §12, AC-12/14 | MUST | 5 | S5 | todo |
+| PB-30 | D-BADE skorlayıcı, kabul/durma kapıları, ampirik fayda/maliyet güncellemesi | §11, FR-11, AC-06 | MUST | 8 | S5 | done |
+| PB-31 | B3 tek ajan, B4 statik çok ajan, B5 dinamik çok ajan + D-BADE (arama ailesi PatchCore, DEC-003) | §12.1 | MUST | 5 | S5 | done |
+| PB-32 | E0–E4 deney matrisi (EfficientAD E0 referansı, DEC-003 §4), ön kayıt (dondurma) dosyası | §12, AC-12/14 | MUST | 5 | S5 | done |
 | PB-33 | Ana tekrarlı deneylerin Colab'da yürütülmesi (≥3 seed) | AC-12 | MUST | 8 | S5 | todo |
 | PB-34 | İnsan incelemesi kaydı ve model terfi/rollback | FR-17, FR-18, AC-09 | MUST | 5 | S5 | todo |
 | PB-35 | Ablation çalıştırmaları | §12.3, AC-13 | MUST | 5 | S6 | todo |

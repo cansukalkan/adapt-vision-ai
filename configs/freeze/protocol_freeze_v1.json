@@ -1,0 +1,93 @@
+{
+  "version": "protocol_freeze_v1",
+  "decision": "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md",
+  "files": {
+    "configs/action_catalog_v1.json": "88cf0684560fbd743698afa3bd544914a0eec1a01e6e773b997cd994213edbf8",
+    "configs/policies/dbade_v1.json": "79a8a94dfa67dff7a81b36f7424f72f311b82bee6be00670a8d2cd504dcac06e",
+    "configs/agents/tag_graph_v1.json": "37d4bf566cc62fb0ea774e1bb54cf08ec2fcb70cc9f7fb17577f753fa86a4bf5",
+    "configs/agents/models_local.json": "8f024c6dffa1f9d17d3d6133562ac70fd37d076ec63bdba08701e5af2816a642",
+    "docs/protocol.md": "924765cc79c5a4657a7aa81cff68e9d8038a6191639b6a6186dcff4e6f3fa25b",
+    "docs/decisions/DEC-003-catalog-budget-tolerances.md": "7a15af40111a4a486ec7a45ff37ccfe0aceac44e46316452595f4fff71baa72b",
+    "docs/decisions/DEC-004-policy-run-protocol.md": "ccb7cb0633e81b159af51ca27d420938b5bd1bf3c306ecfd7046d5b9e8e09dbb",
+    "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md": "f5c320773b7a7dd22e766aac90e54a9475b1a42b92e8e833e40ea4871b3efe59"
+  },
+  "prompts": {
+    "configs/prompts/failure_analysis.hypotheses/v1.json": "fd6866c2f10eaf4b299c0a6c148f259678d5b44c7b758cc4f6c09904545895f7",
+    "configs/prompts/judge.verdict/v1.json": "e470696d6b09806c8db2212f0b25defceeec49773f58f67ecb6ce4cd334fc84b",
+    "configs/prompts/planner.candidates/v1.json": "880bbce53b839e1f2ef09e5a63ef99ca603f9a1f7250c95a71721012d5dcc7b8",
+    "configs/prompts/single_agent.plan/v1.json": "4340adf06c36fdf893c33c96b61136f30ea7a5abac34d936b3fa7af7446dae01"
+  },
+  "code": {
+    "packages": [
+      "agents",
+      "data",
+      "domain",
+      "evidence",
+      "execution",
+      "policies",
+      "storage",
+      "vision"
+    ],
+    "n_files": 80,
+    "sha256": "c57c5f02f95e2cbe3bfe9f7e71b95f6024a057f6d4439d66615083458cd3f304"
+  },
+  "matrix": {
+    "categories": [
+      "tile",
+      "capsule",
+      "metal_nut"
+    ],
+    "targets": [
+      "clean",
+      "lighting",
+      "blur",
+      "resolution"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "family": "patchcore",
+    "policies": [
+      "e0",
+      "e1",
+      "e2",
+      "b0",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b6"
+    ],
+    "aliases": {
+      "e3": "b0",
+      "e4": "b5"
+    },
+    "efficientad_reference": "E0 yalnız (DEC-003 §1); seed 1–2 ek koşu",
+    "split": "dev_search",
+    "severities": [
+      1,
+      2
+    ]
+  },
+  "budget": {
+    "gpu_seconds": 7200.0,
+    "llm_input_tokens": 60000.0,
+    "llm_output_tokens": 60000.0
+  },
+  "max_fits": 8,
+  "tolerances": {
+    "min_gain": 0.005,
+    "clean_regression": 0.01,
+    "aupro_drop": 0.02,
+    "patience": 3
+  },
+  "llm": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "precision": "nf4 (Colab T4)",
+    "decoding": "greedy"
+  }
+}

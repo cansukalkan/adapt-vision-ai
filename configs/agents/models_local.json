@@ -6,5 +6,6 @@
   },
   "effort": {"reasoning": "medium", "light": "low"},
   "max_output_tokens": {"reasoning": 1024, "light": 512},
-  "server_side_fallback": false
+  "server_side_fallback": false,
+  "revisions": {"Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28"}
 }

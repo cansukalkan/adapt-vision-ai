@@ -28,3 +28,7 @@
 - (−) 7B model Claude'dan zayıftır; şema hatası ve kural fallback'i daha sık olabilir. Hepsi `LLMCallRecord.status` ile ölçülür ve tezde sınırlılık olarak raporlanır. B5 ↔ B6 karşılaştırması "küçük açık model + kural güvenlik ağı" olarak yorumlanır.
 - (−) LLM, deneylerle aynı GPU'yu paylaşır. Model yükleme süresi (indirme ve 4-bit dönüşüm) bir kerelik ve ölçülür.
 - **Bağımlılıklar:** `transformers`, `accelerate` ve `bitsandbytes` yalnız Colab'da kurulur (notebook). Yerel testler sahte üreticiyle koşar, bu paketleri gerektirmez.
+
+## Not (S5B, 2026-11-13)
+- **CPU kipi:** CUDA yoksa `LocalHFClient` modeli 4-bit yerine bfloat16 ile yükler ve `precision` alanına yazar (`agent-case` çıktısında `llm_precision`). Token sayımı aynı tokenizer'la yapılır. Deneylerde kullanılan kip Colab T4 + nf4'tür.
+- **Sürüm pini:** `models_local.json` → `revisions` (DEC-005 §3). Yerel ağ 15 GB'lık ağırlığı indirmeye yetmediği için token pilotunun yalnız girdi tarafı yerelde ölçüldü ([S5.0 raporu](../scrum/sprint-5/validation_and_token_pilot.md)).
