@@ -357,3 +357,22 @@ def mcp_serve_cmd(
     gateway = ToolGateway(build_research_tools(ResearchContext(open_bundle(bundle_dir),
                                                                cache_dir, frozen)), PERMISSIONS)
     build_mcp_server(gateway).run("stdio")
+
+
+DEFAULT_EVIDENCE_DOCS = ("docs/protocol.md", "docs/data_card.md")
+
+
+@app.command("evidence-index")
+def evidence_index_cmd(
+    db: Annotated[Path, typer.Option(help="Kanıt koleksiyonu (SQLite)")],
+    doc: Annotated[list[Path] | None, typer.Option(help="Belge (tekrarlanabilir)")] = None,
+    forbid: Annotated[list[Path] | None, typer.Option(help="Alınmayacak kök (final)")] = None,
+) -> None:
+    """Onaylı belgelerden kanıt koleksiyonu kurar (needs §10; ADR-011 §4)."""
+    from adapt_vision.evidence.store import EvidenceStore
+
+    docs = doc or [Path(d) for d in DEFAULT_EVIDENCE_DOCS] + sorted(
+        Path("docs/decisions").glob("*.md"))
+    store = EvidenceStore(db)
+    added = sum(store.ingest(d, source=d.as_posix(), forbidden=forbid or ()) for d in docs)
+    typer.echo(json.dumps({"added": added, "passages": len(store.passages())}))
