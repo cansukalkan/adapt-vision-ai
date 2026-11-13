@@ -44,10 +44,12 @@ def test_trace_records_every_decision_handoff_and_skip(tmp_path):
     assert active == {"supervisor.v1", "data_reliability.v1", "failure_analysis.v1",
                       "planner.v1"}
     skipped = [d for d in res.decisions if not d.activated]
-    assert [d.agent_id for d in skipped] == ["vision_analysis.v1"]
+    assert [d.agent_id for d in skipped] == ["vision_analysis.v1",
+                                             "evidence_research.v1"]
     assert skipped[0].reason == "gerekli yetenek yok"
     sup = next(d for d in res.decisions if d.agent_id == "supervisor.v1")
-    assert sup.alternatives == ("vision_analysis.v1",) and sup.output["status"] == "planned"
+    assert sup.alternatives == ("evidence_research.v1", "vision_analysis.v1")
+    assert sup.output["status"] == "planned"
     assert res.state["plan"][0] == "d_resize_320"
     events = log.read_all()
     senders = [(e.attributes["sender"], e.attributes["recipient"]) for e in events
@@ -65,7 +67,7 @@ def test_trace_records_every_decision_handoff_and_skip(tmp_path):
 def test_static_ablation_runs_every_registered_role(tmp_path):
     """needs §12.3: 'dinamik routing yok' aynı rolleri her döngüde çalıştırır."""
     res, _ = run(tmp_path, static=True)
-    assert len(res.activation.active) == 5 and not res.activation.skipped
+    assert len(res.activation.active) == 6 and not res.activation.skipped
 
 
 def test_missing_incumbent_evidence_stops_the_case(tmp_path):

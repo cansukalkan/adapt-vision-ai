@@ -1179,7 +1179,7 @@ Expected: FAIL, `ImportError: SecurityContext`
 
 <!-- file: src/adapt_vision/agents/supervisor.py -->
 ```python
-"""Supervisor: deterministik durum makinesi, koşullu roller ve kapılar (needs §10; ADR-002, ADR-011).
+"""Supervisor: deterministik durum makinesi, koşullu roller ve kapılar (ADR-002, ADR-011).
 
 Bir döngü beş adımdır:
 1. Vaka gerçekleri araçlardan okunur: göreli kalite sinyali ve incumbent deney özeti.

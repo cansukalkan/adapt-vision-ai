@@ -280,9 +280,13 @@ def agent_case_cmd(
         help="Model zinciri (varsayılan: local → models_local.json, diğer → models.json)")] = None,
     replay_dir: Annotated[Path | None, typer.Option(help="LLM yanıt kaydı dizini")] = None,
     static: Annotated[bool, typer.Option(help="Ablation: dinamik routing yok")] = False,
+    evidence_db: Annotated[Path | None, typer.Option(help="Kanıt koleksiyonu")] = None,
+    no_judge: Annotated[bool, typer.Option(help="Ablation: kanıt doğrulayıcı yok")] = False,
+    keys_dir: Annotated[Path | None, typer.Option(help="Ajan anahtarları (repo dışı)")] = None,
 ) -> None:
     """Bir ajan teşhis döngüsü: sinyaller, koşullu roller, karar izi (needs §10.1)."""
     from adapt_vision.agents.gateway import LLMGateway
+    from adapt_vision.agents.judge import Judge
     from adapt_vision.agents.llm import AnthropicClient, ReplayClient
     from adapt_vision.agents.local_llm import LocalHFClient
     from adapt_vision.agents.models import ModelRouter
@@ -294,10 +298,12 @@ def agent_case_cmd(
     )
     from adapt_vision.agents.roles import CaseSpec, default_roles
     from adapt_vision.agents.routing import TagGraph
-    from adapt_vision.agents.supervisor import run_case
+    from adapt_vision.agents.security import KeyStore
+    from adapt_vision.agents.supervisor import SecurityContext, run_case
     from adapt_vision.agents.tools import ToolGateway
     from adapt_vision.data.bundle import open_bundle
     from adapt_vision.domain.actions import ActionCatalog
+    from adapt_vision.evidence.store import EvidenceStore
     from adapt_vision.execution.catalog import initial_config
     from adapt_vision.storage.events import EventLog
 
@@ -309,8 +315,10 @@ def agent_case_cmd(
     (out / "trace.jsonl").unlink(missing_ok=True)
     log = EventLog(out / "trace.jsonl")
     frozen = ActionCatalog.model_validate_json(catalog.read_text(encoding="utf-8"))
+    evidence = EvidenceStore(evidence_db) if evidence_db else None
     tools = ToolGateway(build_research_tools(ResearchContext(open_bundle(bundle_dir), cache_dir,
-                                                             frozen)), PERMISSIONS, log=log)
+                                                             frozen, evidence)),
+                        PERMISSIONS, log=log)
     gateway, local = None, None
     if llm != "rule":
         default = "models_local.json" if llm == "local" else "models.json"
@@ -326,11 +334,14 @@ def agent_case_cmd(
                     config_key=config_key or initial_config(family).key())
     result = run_case(spec, roles=default_roles(), tools=tools,
                       graph=TagGraph.load(config_dir / "agents" / "tag_graph_v1.json"),
-                      out_dir=out, log=log, gateway=gateway, static=static)
+                      out_dir=out, log=log, gateway=gateway, static=static,
+                      judge=None if no_judge else Judge(),
+                      security=SecurityContext(KeyStore(keys_dir)) if keys_dir else None)
     typer.echo(json.dumps({"case_id": result.case_id, "signals": list(result.signals),
                            "active": list(result.activation.active),
                            "skipped": result.activation.skipped,
                            "plan": result.state.get("plan", []),
+                           "status": result.state.get("status"),
                            "llm_revision": local.revision if local else None},
                           indent=2, ensure_ascii=False))
 
