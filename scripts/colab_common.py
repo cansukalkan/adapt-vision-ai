@@ -22,6 +22,10 @@ assert os.path.isfile(BUNDLE_ZIP), f"Önce paketi Drive'a yükleyin: {BUNDLE_ZIP
 shutil.rmtree(REPO_DIR, ignore_errors=True)
 # Özel depo: salt okunur token sorulur, ekranda görünmez ve kaydedilmez.
 token = getpass("GitHub token (salt okunur): ").strip()
+if not re.fullmatch(r"(github_pat_|ghp_)[A-Za-z0-9_]{20,}", token):
+    del token  # hatalı yapıştırma ekrana ya da hata iletisine asla yazılmaz
+    raise ValueError("Token biçimi geçersiz: 'github_pat_' ile başlayan token'ı yapıştırın "
+                     "(panoda başka bir metin olabilir). Hücreyi yeniden çalıştırın.")
 url = f"https://{token}@github.com/{REPO}.git"
 del token
 clone = subprocess.run(["git", "clone", "-q", url, REPO_DIR], capture_output=True, text=True)
