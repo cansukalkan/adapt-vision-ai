@@ -52,8 +52,9 @@ class ToolRegistry:
 
 class ToolGateway:
     def __init__(self, registry: ToolRegistry, permissions: Mapping[str, frozenset[str]], *,
-                 log: EventLog | None = None) -> None:
+                 log: EventLog | None = None, token_verifier: Any = None) -> None:
         self.registry, self.permissions, self.log = registry, permissions, log
+        self.token_verifier = token_verifier  # PB-49: her çağrıda yetki tokenı doğrulanır
 
     def _run(self, call: ToolCall, caller_role: str) -> BaseModel:
         spec = self.registry.get(call.tool)
@@ -62,6 +63,8 @@ class ToolGateway:
         if call.tool not in self.permissions.get(caller_role, frozenset()):
             raise AdaptError(ErrorCode.PERMISSION_DENIED,
                              f"{caller_role} bu aracı çağıramaz: {call.tool}")
+        if self.token_verifier is not None:
+            self.token_verifier.check(call.capability_token, tool=call.tool, subject=call.caller)
         try:
             args = spec.input_model.model_validate(call.arguments)
         except ValidationError as exc:

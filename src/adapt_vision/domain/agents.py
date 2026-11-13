@@ -99,6 +99,7 @@ class ToolCall(DomainModel):
     arguments: dict[str, Any] = Field(default_factory=dict)
     caller: Identifier
     task_id: Identifier | None = None
+    capability_token: str | None = None  # PB-49: Supervisor'ın verdiği EdDSA JWT
 
 
 class ToolResult(DomainModel):

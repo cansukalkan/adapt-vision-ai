@@ -16,6 +16,18 @@
       "title": "Caller",
       "type": "string"
     },
+    "capability_token": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Capability Token"
+    },
     "schema_version": {
       "const": "1.0",
       "default": "1.0",
