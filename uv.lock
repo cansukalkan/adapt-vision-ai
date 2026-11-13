@@ -29,7 +29,9 @@ dependencies = [
 [package.optional-dependencies]
 agents = [
     { name = "anthropic" },
+    { name = "cryptography" },
     { name = "mcp" },
+    { name = "pyjwt" },
 ]
 ui = [
     { name = "streamlit" },
@@ -52,6 +54,7 @@ dev = [
 requires-dist = [
     { name = "anomalib", marker = "extra == 'vision'", specifier = "==2.7.0" },
     { name = "anthropic", marker = "extra == 'agents'", specifier = ">=1.0" },
+    { name = "cryptography", marker = "extra == 'agents'", specifier = ">=42" },
     { name = "mcp", marker = "extra == 'agents'", specifier = ">=1.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "optuna", specifier = ">=4.0" },
@@ -59,6 +62,7 @@ requires-dist = [
     { name = "pillow", specifier = ">=10.0" },
     { name = "pyarrow", specifier = ">=15.0" },
     { name = "pydantic", specifier = ">=2.7" },
+    { name = "pyjwt", marker = "extra == 'agents'", specifier = ">=2.8" },
     { name = "scipy", specifier = ">=1.13" },
     { name = "streamlit", marker = "extra == 'ui'", specifier = ">=1.40" },
     { name = "tabulate", specifier = ">=0.9" },
