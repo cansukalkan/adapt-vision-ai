@@ -47,10 +47,15 @@ summary.round(4)
 '''
 
 TOKENS = r'''# Token pilotu (DEC-003 §6, ADR-012): yerel açık model; API anahtarı gerekmez.
+# Doğrulama hücresinden bağımsız: yalnız kurulum + paket hücrelerinden sonra da koşar.
 import json
 import subprocess
 
+import pandas as pd
+
 from adapt_vision.storage.events import EventLog
+
+CACHE = Path(DRIVE) / "cache"
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.45",
                 "accelerate", "bitsandbytes"], check=True)
