@@ -1,0 +1,13 @@
+target,input_tokens,max_output_tokens,head
+clean,896,1024,Kategori: capsule Hedef koşul: clean İncumbent deney özeti (
+clean,891,1024,Hedef koşul: clean Göreli kalite sinyali: yok Hipotezler: [{
+clean,709,1024,"Hedef koşul: clean Önerilen plan: [{""action_id"": ""m_pc_cores"
+lighting,970,1024,Kategori: capsule Hedef koşul: lighting İncumbent deney özet
+lighting,1060,1024,"Hedef koşul: lighting Göreli kalite sinyali: {""drifted_featu"
+lighting,798,1024,"Hedef koşul: lighting Önerilen plan: [{""action_id"": ""d_illum"
+blur,959,1024,Kategori: capsule Hedef koşul: blur İncumbent deney özeti (k
+blur,1039,1024,"Hedef koşul: blur Göreli kalite sinyali: {""drifted_features"""
+blur,788,1024,"Hedef koşul: blur Önerilen plan: [{""action_id"": ""d_resize_32"
+resolution,959,1024,Kategori: capsule Hedef koşul: resolution İncumbent deney öz
+resolution,1039,1024,"Hedef koşul: resolution Göreli kalite sinyali: {""drifted_fea"
+resolution,788,1024,"Hedef koşul: resolution Önerilen plan: [{""action_id"": ""d_res"
