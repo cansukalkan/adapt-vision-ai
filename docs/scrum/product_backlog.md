@@ -61,5 +61,6 @@ Durum: `todo` · `in_progress` · `done` · `blocked` · `dropped` (kapsam düş
 | PB-51 | CAG: prompt önbelleği (sabit önek), içerik adresli yanıt/gömme önbelleği, sanal maliyet kaydı | §11.4, ADR-011 §5 | MUST | 3 | S5 | done |
 | PB-52 | Transport: SQLite kalıcı kuyruk (ack/retry/dead-letter); MCP HTTP + mTLS; WebSocket olay akışı | §9.2, §17, ADR-011 §9 | SHOULD | 5 | S5 | todo |
 | PB-53 | Judge kalibrasyonu: insan etiketli set (≥50), Judge–insan uyumu (Cohen κ) | §21, ADR-011 §10 | MUST | 3 | S5 | todo |
+| PB-54 | Ajan Ofisi: izometrik 3B görünüm; her rol bir oda, aktif/atlanan rol vurgusu, `trace.jsonl`'dan mesaj/araç/LLM olaylarının zaman çizelgesiyle yeniden oynatılması (PO isteği, 2026-11-13) | §18, FR-11 | SHOULD | 5 | S6 | todo |
 
 **Kapsam düşürme kapısı (Hafta 7, S4 ortası):** veri+model pipeline'ı bitmediyse PB-42/43/44, gelişmiş UI (PB-38'in yarısı) ertelenir; PB-15/18, veri bütünlüğü, D-BADE ve adil karşılaştırma korunur (needs §22).
