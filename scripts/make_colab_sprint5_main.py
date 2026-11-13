@@ -6,13 +6,15 @@ from pathlib import Path
 from colab_common import EXTRACT, SETUP
 
 PREPARE = r'''# Ajanlar için yerel LLM paketleri ve kanıt koleksiyonu (ADR-012, DEC-005)
+import shutil
 import subprocess
 from importlib.metadata import version
 
-gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
-                     capture_output=True, text=True)
-print("GPU:", gpu.stdout.strip() or "YOK")
-assert gpu.returncode == 0 and gpu.stdout.strip(), (
+smi = shutil.which("nvidia-smi")
+gpu = subprocess.run([smi, "--query-gpu=name,memory.total", "--format=csv,noheader"],
+                     capture_output=True, text=True) if smi else None
+print("GPU:", (gpu.stdout.strip() if gpu else "") or "YOK")
+assert gpu is not None and gpu.returncode == 0 and gpu.stdout.strip(), (
     "Bu oturuma GPU bağlı değil. Çalışma zamanı > Çalışma zamanını bağlantısını kes ve sil, "
     "sonra T4 GPU ile yeniden bağlanın. Colab GPU kotası dolduysa birkaç saat sonra deneyin.")
 # Colab'ın CUDA'lı torch'u korunur: paketler torch'u değiştiremez (kısıt dosyası).
