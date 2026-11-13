@@ -1,6 +1,7 @@
 """ADAPT-Vision AI konsolu: Ajan Karar İzi ve Deney Konsolu (needs §18, FR-11; PB-29).
 
-Çalıştırma: `uv run --extra ui streamlit run src/adapt_vision/interfaces/streamlit_app.py`.
+Çalıştırma: `scripts\arayuz.cmd` (çift tık) ya da
+`uv run --extra ui streamlit run src/adapt_vision/interfaces/streamlit_app.py`.
 Kök dizin `ADAPT_RUNS_ROOT` ortam değişkeninden ya da kenar çubuğundan seçilir. Ekranlar yalnız
 kayıtlı çıktıları okur; deney başlatmaz, veri değiştirmez.
 """
