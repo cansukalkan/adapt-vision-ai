@@ -23,6 +23,8 @@ from adapt_vision.domain.enums import ActionFamily
 from adapt_vision.domain.errors import AdaptError, ArtifactMismatch, ErrorCode
 from adapt_vision.domain.policy import QualitySignal, Target
 from adapt_vision.domain.vision import ModelFamily
+from adapt_vision.evidence.store import EvidenceStore, Retrieved
+from adapt_vision.evidence.verify import ClaimCheck, verify_claim
 from adapt_vision.execution.catalog import applicable, catalog_sha256
 from adapt_vision.execution.evaluator import cache_path
 from adapt_vision.execution.quality_signal import quality_signal
@@ -79,6 +81,49 @@ class ResearchContext:
     contents: BundleContents | None
     cache_root: Path
     catalog: ActionCatalog
+    evidence: EvidenceStore | None = None
+
+
+class EvidenceSearchArgs(_Model):
+    query: str = Field(min_length=1)
+    k: int = Field(default=3, ge=1, le=10)
+
+
+class EvidenceHits(_Model):
+    hits: list[Retrieved]
+
+
+class ClaimInput(_Model):
+    claim_id: str
+    claim: str
+    evidence_ids: list[str]
+
+
+class EvidenceVerifyArgs(_Model):
+    claims: list[ClaimInput]
+
+
+class EvidenceVerdicts(_Model):
+    checks: list[ClaimCheck]
+    passages: dict[str, str]
+
+
+def _store(ctx: ResearchContext) -> EvidenceStore:
+    if ctx.evidence is None:
+        raise AdaptError(ErrorCode.INSUFFICIENT_EVIDENCE, "kanıt koleksiyonu yüklü değil")
+    return ctx.evidence
+
+
+def search_evidence(ctx: ResearchContext, args: EvidenceSearchArgs) -> EvidenceHits:
+    return EvidenceHits(hits=_store(ctx).search(args.query, k=args.k))
+
+
+def verify_evidence(ctx: ResearchContext, args: EvidenceVerifyArgs) -> EvidenceVerdicts:
+    store = _store(ctx)
+    checks = [verify_claim(c.claim_id, c.claim, c.evidence_ids, store) for c in args.claims]
+    ids = sorted({i for c in args.claims for i in c.evidence_ids})
+    return EvidenceVerdicts(checks=checks,
+                            passages={p.passage_id: p.text[:400] for p in store.get(ids)})
 
 
 def summarize_experiment(ctx: ResearchContext, args: ExperimentArgs) -> ExperimentSummary:
@@ -122,13 +167,16 @@ def _signal(ctx: ResearchContext, args: QualitySignalArgs) -> QualitySignal:
     return quality_signal(ctx.contents, category=args.category, target=args.target)
 
 
-READ_TOOLS = frozenset({"quality_signal", "experiment_summary", "action_catalog"})
+READ_TOOLS = frozenset({"quality_signal", "experiment_summary", "action_catalog",
+                        "evidence_search", "evidence_verify"})
 PERMISSIONS: dict[str, frozenset[str]] = {
     "supervisor": READ_TOOLS,
     "data_reliability": frozenset({"quality_signal"}),
     "vision_analysis": frozenset({"experiment_summary"}),
     "failure_analysis": frozenset({"experiment_summary"}),
     "planner": frozenset({"action_catalog"}),
+    "evidence_research": frozenset({"evidence_search"}),
+    "judge": frozenset({"action_catalog", "evidence_verify"}),
     "mcp_client": READ_TOOLS,
 }
 
@@ -145,4 +193,8 @@ def build_research_tools(ctx: ResearchContext) -> ToolRegistry:
     reg.register(ToolSpec("action_catalog",
                           "Dondurulmuş katalogda aileye uygulanabilir D/M eylemleri "
                           "(DEC-003 §3).", CatalogArgs, lambda a: list_catalog(ctx, a)))
+    reg.register(ToolSpec("evidence_search", "Onaylı belgelerde hibrit kanıt araması (FR-15).",
+                          EvidenceSearchArgs, lambda a: search_evidence(ctx, a)))
+    reg.register(ToolSpec("evidence_verify", "İddia–kanıt sözcüksel denetimi (FR-16).",
+                          EvidenceVerifyArgs, lambda a: verify_evidence(ctx, a)))
     return reg

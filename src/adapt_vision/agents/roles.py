@@ -54,6 +54,7 @@ class RoleContext:
     trace_id: str
     state: Mapping[str, Any]
     ledger: BudgetLedger | None = None
+    capability_token: str | None = None
 
 
 @dataclass(frozen=True)
@@ -78,9 +79,9 @@ def make_card(role: RoleId, caps: tuple[str, ...], tier: Tier, input_schema: str
 
 
 def call_tool(tools: ToolGateway, agent: AgentCard, tool: str, arguments: dict[str, Any],
-              trace_id: str) -> ToolResult:
+              trace_id: str, token: str | None = None) -> ToolResult:
     call = ToolCall(call_id=f"tool_{uuid.uuid4().hex}", tool=tool, arguments=arguments,
-                    caller=agent.id)
+                    caller=agent.id, capability_token=token)
     return tools.call(call, caller_role=agent.role, trace_id=trace_id)
 
 
@@ -121,7 +122,8 @@ class DataReliability:
 
     def handle(self, ctx: RoleContext) -> RoleOutput:
         res = call_tool(ctx.tools, self.card, "quality_signal",
-                        {"category": ctx.spec.category, "target": ctx.spec.target}, ctx.trace_id)
+                        {"category": ctx.spec.category, "target": ctx.spec.target}, ctx.trace_id,
+                        ctx.capability_token)
         data = _require(res)
         drifted = ", ".join(data["drifted_features"]) or "-"
         return RoleOutput({"quality_findings": data},
@@ -134,7 +136,8 @@ class VisionAnalysis:
 
     def handle(self, ctx: RoleContext) -> RoleOutput:
         res = call_tool(ctx.tools, self.card, "experiment_summary", _experiment_args(ctx.spec),
-                        ctx.trace_id)
+                        ctx.trace_id,
+                        ctx.capability_token)
         data = _require(res)
         conds = {n: data["conditions"][n] for n in target_conditions(ctx.spec.target)
                  if n in data["conditions"]}
@@ -188,7 +191,8 @@ class FailureAnalysis:
 
     def handle(self, ctx: RoleContext) -> RoleOutput:
         res = call_tool(ctx.tools, self.card, "experiment_summary", _experiment_args(ctx.spec),
-                        ctx.trace_id)
+                        ctx.trace_id,
+                        ctx.capability_token)
         summary = _require(res)
         quality = ctx.state.get("quality_findings")
 
@@ -220,7 +224,8 @@ class Planner:
 
     def handle(self, ctx: RoleContext) -> RoleOutput:
         res = call_tool(ctx.tools, self.card, "action_catalog", {"family": ctx.spec.family},
-                        ctx.trace_id)
+                        ctx.trace_id,
+                        ctx.capability_token)
         listing = _require(res)
         allowed = [a["id"] for a in listing["actions"]]
         if not allowed:
@@ -255,6 +260,27 @@ class Planner:
                           record)
 
 
+class EvidenceResearch:
+    card = make_card("evidence_research", ("evidence.retrieval",), "none", "hypothesis_set",
+                     "evidence_links")
+
+    def handle(self, ctx: RoleContext) -> RoleOutput:
+        links: list[dict[str, Any]] = []
+        calls: list[str] = []
+        for index, hyp in enumerate(ctx.state.get("hypotheses") or [], start=1):
+            res = call_tool(ctx.tools, self.card, "evidence_search",
+                            {"query": hyp["statement"], "k": 2}, ctx.trace_id,
+                            ctx.capability_token)
+            calls.append(res.call_id)
+            hits = (res.data or {}).get("hits", []) if res.ok else []
+            links.append({"claim_id": f"h{index}", "claim": hyp["statement"],
+                          "evidence_ids": [h["passage"]["passage_id"] for h in hits]})
+        found = sum(len(link["evidence_ids"]) for link in links)
+        return RoleOutput({"evidence": links}, f"{len(links)} iddia, {found} pasaj",
+                          tuple(calls))
+
+
 def default_roles() -> dict[RoleId, Role]:
     return {"data_reliability": DataReliability(), "vision_analysis": VisionAnalysis(),
-            "failure_analysis": FailureAnalysis(), "planner": Planner()}
+            "failure_analysis": FailureAnalysis(), "evidence_research": EvidenceResearch(),
+            "planner": Planner()}

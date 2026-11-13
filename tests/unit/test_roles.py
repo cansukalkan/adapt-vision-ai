@@ -39,7 +39,7 @@ def test_repo_prompts_render_with_role_variables():
     assert PROMPTS.get("planner.candidates").variables == {
         "target", "quality", "hypotheses", "catalog"}
     assert set(default_roles()) == {"data_reliability", "vision_analysis", "failure_analysis",
-                                    "planner"}
+                                    "evidence_research", "planner"}
 
 
 def test_data_reliability_reports_relative_drift():

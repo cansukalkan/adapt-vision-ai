@@ -6,11 +6,15 @@ from adapt_vision.agents.research_tools import (
     PERMISSIONS,
     CatalogArgs,
     ConditionSummary,
+    EvidenceSearchArgs,
+    EvidenceVerifyArgs,
     ExperimentArgs,
     ExperimentSummary,
     QualitySignalArgs,
     ResearchContext,
     list_catalog,
+    search_evidence,
+    verify_evidence,
 )
 from adapt_vision.agents.tools import ToolGateway, ToolRegistry, ToolSpec
 from adapt_vision.domain.errors import AdaptError, ErrorCode
@@ -21,7 +25,7 @@ CONDITIONS = ("clean", "lighting_s1", "lighting_s2")
 
 
 def fake_tools(*, quality="no_drift", feats=(), fn=0, fp=0, auroc=0.9, evidence=True,
-               log=None):
+               log=None, store=None):
     reg = ToolRegistry()
 
     def summary(args):
@@ -38,6 +42,11 @@ def fake_tools(*, quality="no_drift", feats=(), fn=0, fp=0, auroc=0.9, evidence=
     reg.register(ToolSpec("experiment_summary", "e", ExperimentArgs, summary))
     reg.register(ToolSpec("action_catalog", "c", CatalogArgs, lambda a: list_catalog(
         ResearchContext(None, Path("."), CATALOG), a)))
+    rctx = ResearchContext(None, Path("."), CATALOG, store)
+    reg.register(ToolSpec("evidence_search", "s", EvidenceSearchArgs,
+                          lambda a: search_evidence(rctx, a)))
+    reg.register(ToolSpec("evidence_verify", "v", EvidenceVerifyArgs,
+                          lambda a: verify_evidence(rctx, a)))
     return ToolGateway(reg, PERMISSIONS, log=log)
 
 

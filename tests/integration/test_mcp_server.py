@@ -33,7 +33,8 @@ def test_mcp_exposes_read_only_tools_through_the_same_gateway(contents, tmp_path
             return names, good, bad
 
     names, good, bad = asyncio.run(main())
-    assert names == {"quality_signal", "experiment_summary", "action_catalog"}
+    assert names == {"quality_signal", "experiment_summary", "action_catalog",
+                     "evidence_search", "evidence_verify"}
     direct = gw.call(ToolCall(call_id="d", tool="experiment_summary", arguments=args,
                               caller="supervisor.v1"), caller_role="supervisor", trace_id="t")
     assert not good.is_error and good.structured_content["data"] == direct.data

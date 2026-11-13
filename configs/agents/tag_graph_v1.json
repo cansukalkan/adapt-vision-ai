@@ -1,7 +1,7 @@
 {
   "version": "tag_graph_v1",
   "max_roles": 6,
-  "always": ["supervisor"],
+  "always": ["supervisor", "judge"],
   "signals": {
     "quality_flag": ["quality.drift", "quality.profile", "plan.experiment"],
     "dev_failure": ["failure.fp_fn", "failure.hypothesis", "plan.experiment"],
