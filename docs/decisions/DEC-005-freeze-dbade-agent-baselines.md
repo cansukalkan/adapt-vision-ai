@@ -86,14 +86,21 @@ score(a)         = pay / (ε + cost_fraction)        pay ≥ 0
 | Hedef | clean, lighting, blur, resolution; şiddet 1–2 (dev_search) |
 | Seed | 0, 1, 2 (needs §12.2: en az 3) |
 | Aile | PatchCore (katalog, DEC-003). EfficientAD yalnız E0 referansı; seed 1–2 eklenir |
-| Politika | e0, e1, e2, b0 ≡ e3, b1, b2, b3, b4, b5 ≡ e4, b6 |
+| E ekseni | e0, e1, e2, b0 ≡ e3, b5 ≡ e4: **bütün kategoriler** × 4 hedef × 3 seed |
+| B ekseni | b1, b2, b3, b4, b6 (+ b0, b5 ortak): **capsule** × 4 hedef × 3 seed |
 
 **Yürütme sırası:** seed 0'da bütün kategoriler, sonra seed 1, sonra seed 2. Her seed içinde politika ve hedef sırası sabittir; ortak önbellek tekrarları ücretsiz yapar.
 
-**Önceden kayıtlı kapsam düşürme** (Colab kaynağı yetmezse, sonuç görülmeden):
-1. B ekseni karşılaştırma politikaları (b1, b2, b3, b4, b6) seed 1–2'de yalnız capsule'da koşar. E ekseni (e0, e1, e2, b0, b5) bütün kategorilerde 3 seed ile korunur.
-2. Bu da yetmezse temiz hedef seed 1–2'de yalnız e0 ve b5 ile koşar.
+**B ekseni neden yalnız capsule (kaynak kararı, PO, 2026-11-13; ana sonuç görülmeden):**
+- Tam çapraz matris yaklaşık 30–45 T4 GPU-saati tutuyordu; Colab kaynağına sığmadı.
+- needs §12.2 E0–E4'ü ana politikalar olarak bütün koşullarda ister. B ekseninin ise "aynı karma uzayda analizini" ister ve büyük matrisin tek kategoriyle sınanmasına izin verir.
+- Capsule seçildi, çünkü S3'te bozulma düşüşü en büyük kategori capsule'dur (blur s2 −0,40, çözünürlük s2 −0,62). tile ve metal_nut'ta PatchCore bozulmalara büyük ölçüde dayanıklıdır (düşüş ≤ 0,11); seçici farkı orada ölçülemeyecek kadar küçük olurdu.
+- Çıkarım sınırı: B ekseni bulguları capsule ile sınırlıdır ve raporda öyle yazılır.
 
-Hangi düzeyin uygulandığı sonuç tablosunda belirtilir.
+**Ek düşürme** (yine yetmezse, önceden kayıtlı): temiz hedef, seed 1–2'de yalnız e0 ve b5 ile koşar.
 
-**Süre tahmini:** (kategori, seed) başına yaklaşık 40–50 benzersiz deney. Capsule seed 0'ın 38 deneyi önbellekte. Toplam yaklaşık 350–400 deney × ~300–450 s ≈ **30–45 T4 GPU-saati**. Buna B3–B5 LLM overhead'i eklenir: yaklaşık 100 koşu × birkaç danışma × ~1–2 dk. Kopmada Run all yeterlidir. PB-33 notebook'u seed başına ayrı hücreyle ilerler.
+**Süre tahmini:**
+- capsule (B ve E): seed başına ~35 benzersiz deney. Seed 0'ın 38'i hazırdır; seed 1–2 için ~70 deney.
+- tile ve metal_nut (E): patience erken durdurur; (kategori, seed) başına ~12 deney, toplam ~72.
+- Yaklaşık 150 deney × ~350 s ≈ **15 T4 GPU-saati**. B3–B5 LLM overhead'i (~36 koşu) ≈ 2–3 saat.
+- Notebook 6–8 saatlik oturumlara bölünür: oturum 1 seed 0, oturum 2 seed 1, oturum 3 seed 2. Kopmada Run all kaldığı yerden sürer.
