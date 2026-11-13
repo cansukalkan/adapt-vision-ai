@@ -7,9 +7,20 @@ from colab_common import EXTRACT, SETUP
 
 PREPARE = r'''# Ajanlar için yerel LLM paketleri ve kanıt koleksiyonu (ADR-012, DEC-005)
 import subprocess
+from importlib.metadata import version
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.45",
-                "accelerate", "bitsandbytes"], check=True)
+gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
+                     capture_output=True, text=True)
+print("GPU:", gpu.stdout.strip() or "YOK")
+assert gpu.returncode == 0 and gpu.stdout.strip(), (
+    "Bu oturuma GPU bağlı değil. Çalışma zamanı > Çalışma zamanını bağlantısını kes ve sil, "
+    "sonra T4 GPU ile yeniden bağlanın. Colab GPU kotası dolduysa birkaç saat sonra deneyin.")
+# Colab'ın CUDA'lı torch'u korunur: paketler torch'u değiştiremez (kısıt dosyası).
+pins = Path("/content/torch_pins.txt")
+pins.write_text("".join(f"{p}=={version(p)}\n" for p in ("torch", "torchvision")))
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-c", str(pins),
+                "transformers>=4.45", "accelerate", "bitsandbytes"], check=True)
+print("torch", version("torch"))
 EVIDENCE = Path("/content/evidence.db")
 EVIDENCE.unlink(missing_ok=True)
 subprocess.run(["adapt", "evidence-index", "--db", str(EVIDENCE)], check=True)
