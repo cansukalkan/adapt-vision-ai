@@ -46,28 +46,28 @@ print("benzersiz deney:", sum(1 for _ in (CACHE / "capsule" / "seed0").iterdir()
 summary.round(4)
 '''
 
-TOKENS = r'''# Token pilotu (DEC-003 §6): anahtar ekranda görünmez, dosyaya ve loga yazılmaz.
+TOKENS = r'''# Token pilotu (DEC-003 §6, ADR-012): yerel açık model; API anahtarı gerekmez.
 import json
 import subprocess
 
 from adapt_vision.storage.events import EventLog
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "anthropic>=1.0"], check=True)
-os.environ["ANTHROPIC_API_KEY"] = getpass("Anthropic API anahtarı: ").strip()
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.45",
+                "accelerate", "bitsandbytes"], check=True)
 CASES = Path(DRIVE) / "runs" / "sprint5_agent_pilot_capsule_seed0"
 REPLAY = Path(DRIVE) / "llm_replay"
-try:
-    for target in ("clean", "lighting", "blur", "resolution"):
-        out = CASES / target
-        done = subprocess.run([
-            "adapt", "agent-case", "--bundle-dir", "/content/bundle", "--category", "capsule",
-            "--target", target, "--cache-dir", str(CACHE), "--out", str(out),
-            "--llm", "anthropic", "--replay-dir", str(REPLAY)], capture_output=True, text=True)
-        if done.returncode != 0:
-            raise RuntimeError(f"{target}: agent-case başarısız\n{done.stderr[-2000:]}")
-        print(target, json.loads(done.stdout)["active"], flush=True)
-finally:
-    del os.environ["ANTHROPIC_API_KEY"]
+revisions = set()
+for target in ("clean", "lighting", "blur", "resolution"):
+    done = subprocess.run([
+        "adapt", "agent-case", "--bundle-dir", "/content/bundle", "--category", "capsule",
+        "--target", target, "--cache-dir", str(CACHE), "--out", str(CASES / target),
+        "--llm", "local", "--replay-dir", str(REPLAY)], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise RuntimeError(f"{target}: agent-case başarısız\n{done.stderr[-2000:]}")
+    summary = json.loads(done.stdout)
+    revisions.add(summary["llm_revision"])
+    print(target, summary["active"], summary["plan"], flush=True)
+print("model revizyonu:", revisions)
 calls = [{"target": t, **e.attributes}
          for t in ("clean", "lighting", "blur", "resolution")
          for e in EventLog(CASES / t / "trace.jsonl").read_all() if e.event_type == "llm.call"]
@@ -84,17 +84,18 @@ cells = [
 2. **Politika doğrulaması (needs §12.2).** Capsule'da 7 baseline politika (E0, E1, E2, B0, B1, B2,
    B6) × 4 hedef (temiz, ışık, blur, çözünürlük), seed 0. Ortak önbellek kullanılır; deneyler ayrı
    süreçte, zaman aşımıyla koşar.
-3. **Token pilotu (DEC-003 §6).** 4 hedefte ajan teşhis döngüsü gerçek LLM ile koşar. Yanıtlar
-   yeniden üretim için Drive'a kaydedilir.
+3. **Token pilotu (DEC-003 §6, ADR-012).** 4 hedefte ajan teşhis döngüsü, Colab GPU'sunda yerel
+   açık model (Qwen2.5-7B-Instruct, 4-bit) ile koşar. API anahtarı gerekmez. Yanıtlar yeniden
+   üretim için Drive'a kaydedilir.
 
 - Yalnız `dev_search` kullanılır; `dev_confirm` ve görülmemiş şiddet (3) kullanılmaz.
 - **Süre tahmini (S3 pilot maliyetiyle):** 25–45 benzersiz deney × ~200–450 s ≈ **2–4 saat** (T4).
-  Token pilotu birkaç dakikadır.
+  Token pilotu: model indirme + 4 vaka ≈ 15–20 dk.
 - Oturum koparsa **Run all** yeterlidir; tamamlanan deneyler ve politika kararları önbellekten
   yeniden oynatılır.
 
 **Önkoşul:** `research_split_mvtec3_v1.zip` Drive'da `adapt-vision/bundles/` altında olmalı;
-Anthropic API anahtarı hazır olmalı (son hücrede sorulur).
+API anahtarı gerekmez.
 **Çalışma zamanı:** T4 GPU.
 """),
     ("code", SETUP),
@@ -108,8 +109,8 @@ Claude'a şunları iletin:
 2. "benzersiz deney" satırı;
 3. LLM çağrı tablosu (`llm_calls.csv`, son hücre).
 
-Tablolarda yalnız `dev_search` geliştirme sonuçları ve token sayıları vardır. API anahtarı hiçbir
-çıktıda yer almaz.
+Ayrıca "model revizyonu" satırını iletin. Tablolarda yalnız `dev_search` geliştirme sonuçları ve
+token sayıları vardır.
 """),
 ]
 

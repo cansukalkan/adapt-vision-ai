@@ -24,3 +24,12 @@ def test_agent_case_cli_runs_rule_mode_on_cached_incumbent(contents, tmp_path):
     assert (tmp_path / "case" / "decisions.jsonl").is_file()
     assert set(summary["plan"]) <= {"d_illum_gain", "d_illum_flatfield", "d_aug_photometric",
                                     "d_resize_320"}
+
+
+def test_llm_modes_require_a_replay_dir(contents, tmp_path):
+    """ADR-012 / R12: LLM yanıtları her zaman yeniden üretim için saklanır."""
+    result = CliRunner().invoke(app, [
+        "agent-case", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
+        "--target", "lighting", "--cache-dir", str(tmp_path), "--out", str(tmp_path / "c"),
+        "--llm", "local"])
+    assert result.exit_code != 0 and "replay-dir" in result.output

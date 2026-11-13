@@ -1,0 +1,10 @@
+{
+  "version": "models_local_v1",
+  "tiers": {
+    "reasoning": ["Qwen/Qwen2.5-7B-Instruct"],
+    "light": ["Qwen/Qwen2.5-7B-Instruct"]
+  },
+  "effort": {"reasoning": "medium", "light": "low"},
+  "max_output_tokens": {"reasoning": 1024, "light": 512},
+  "server_side_fallback": false
+}

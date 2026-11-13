@@ -275,13 +275,16 @@ def agent_case_cmd(
     family: Annotated[str, typer.Option(help="Model ailesi")] = "patchcore",
     seed: Annotated[int, typer.Option(help="Tohum")] = 0,
     config_key: Annotated[str | None, typer.Option(help="Incumbent (varsayılan E0)")] = None,
-    llm: Annotated[str, typer.Option(help="rule | replay | anthropic")] = "rule",
+    llm: Annotated[str, typer.Option(help="rule | local | replay | anthropic")] = "rule",
+    models_file: Annotated[Path | None, typer.Option(
+        help="Model zinciri (varsayılan: local → models_local.json, diğer → models.json)")] = None,
     replay_dir: Annotated[Path | None, typer.Option(help="LLM yanıt kaydı dizini")] = None,
     static: Annotated[bool, typer.Option(help="Ablation: dinamik routing yok")] = False,
 ) -> None:
     """Bir ajan teşhis döngüsü: sinyaller, koşullu roller, karar izi (needs §10.1)."""
     from adapt_vision.agents.gateway import LLMGateway
     from adapt_vision.agents.llm import AnthropicClient, ReplayClient
+    from adapt_vision.agents.local_llm import LocalHFClient
     from adapt_vision.agents.models import ModelRouter
     from adapt_vision.agents.prompts import PromptRegistry
     from adapt_vision.agents.research_tools import (
@@ -298,7 +301,7 @@ def agent_case_cmd(
     from adapt_vision.execution.catalog import initial_config
     from adapt_vision.storage.events import EventLog
 
-    if llm not in ("rule", "replay", "anthropic"):
+    if llm not in ("rule", "local", "replay", "anthropic"):
         raise typer.BadParameter(f"bilinmeyen LLM kipi: {llm}")
     if llm != "rule" and replay_dir is None:
         raise typer.BadParameter("--replay-dir gerekli (yanıtlar yeniden üretim için saklanır)")
@@ -308,11 +311,15 @@ def agent_case_cmd(
     frozen = ActionCatalog.model_validate_json(catalog.read_text(encoding="utf-8"))
     tools = ToolGateway(build_research_tools(ResearchContext(open_bundle(bundle_dir), cache_dir,
                                                              frozen)), PERMISSIONS, log=log)
-    gateway = None
+    gateway, local = None, None
     if llm != "rule":
-        router = ModelRouter.load(config_dir / "agents" / "models.json")
-        inner = (AnthropicClient(server_side_fallback=router.config.server_side_fallback)
-                 if llm == "anthropic" else None)
+        default = "models_local.json" if llm == "local" else "models.json"
+        router = ModelRouter.load(models_file or config_dir / "agents" / default)
+        inner = None
+        if llm == "anthropic":
+            inner = AnthropicClient(server_side_fallback=router.config.server_side_fallback)
+        elif llm == "local":
+            inner = local = LocalHFClient(model_name=router.route("reasoning").models[0])
         gateway = LLMGateway(ReplayClient(replay_dir, inner), router,
                              PromptRegistry(config_dir / "prompts"), log=log)
     spec = CaseSpec(category=category, target=target, seed=seed, family=family,
@@ -323,7 +330,9 @@ def agent_case_cmd(
     typer.echo(json.dumps({"case_id": result.case_id, "signals": list(result.signals),
                            "active": list(result.activation.active),
                            "skipped": result.activation.skipped,
-                           "plan": result.state.get("plan", [])}, indent=2, ensure_ascii=False))
+                           "plan": result.state.get("plan", []),
+                           "llm_revision": local.revision if local else None},
+                          indent=2, ensure_ascii=False))
 
 
 @app.command("mcp-serve")

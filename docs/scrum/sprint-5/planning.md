@@ -45,13 +45,13 @@ Asgari deney matrisi (needs §12.2) korunur.
 ## Girdiler (Sprint 4'ten)
 - Deney platformu ve baseline politikaları (DEC-004); ajan çekirdeği (ADR-011; S4B1/B2 notları).
 - **Retro aksiyonları:**
-  1. Token pilotu Colab'da, API anahtarı `getpass` ile girilir; yanıtlar replay olarak kaydedilir.
+  1. Token pilotu Colab'da, yerel açık modelle ([ADR-012](../../decisions/ADR-012-local-open-weight-llm.md); ücretli API yok); yanıtlar replay olarak kaydedilir.
   2. Dondurma öncesi 5A tamamlanır.
   3. D-BADE `run_policy` döngüsüne `b5` olarak eklenir; aday kaynağı `run_case` planıdır.
   4. Her Colab işinden önce süre tahmini yapılır.
   5. Plan şablonuna türev/yayın ayrımı ve enum testleri eklenir.
 
 ## Riskler
-- **Gerçek API çağrısı ilk kez yapılacak.** Structured outputs şeması (`$defs`) reddedilirse geçit kural fallback'ine düşer ve hata kaydedilir; notebook durumları yazdırır.
+- **Yerel 7B model ilk kez koşacak.** Şemaya uymayan yanıt bir düzeltme denemesinden sonra kural fallback'ine düşer; oranı `llm_calls.csv`'deki `status` ile ölçülür ve raporlanır (ADR-012).
 - **Doğrulama koşusu süresi.** Benzersiz yapılandırma sayısına bağlı: tahmini 25–45 deney, her biri ~200–450 s, toplam ~2–4 GPU-saat. Kopmada Run all yeterli; önbellek ortaktır.
 - **Judge kalibrasyonu PO emeği gerektirir:** ≥50 öğe etiketlenecek. 5C'de planlanır.
