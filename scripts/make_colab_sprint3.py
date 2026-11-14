@@ -85,11 +85,11 @@ PILOT = r'''# Aşama A: PatchCore pilotu + EfficientAD adım ızgarası (capsule
 # EfficientAD eylemleri, adım sayısı DEC-003'te sabitlendikten sonra o adımda ölçülür (aşama B).
 import json
 
-from adapt_vision.execution.catalog import build_catalog_v1
+from adapt_vision.execution.catalog import build_catalog
 from adapt_vision.execution.pilot import run_pilot
 
 PILOT_OUT = Path(DRIVE) / "runs" / "sprint3_pilot_capsule_seed0"
-pilot_pc = run_pilot(contents, category="capsule", catalog=build_catalog_v1(),
+pilot_pc = run_pilot(contents, category="capsule", catalog=build_catalog(),
                      families=("patchcore",), seed=0, out_dir=PILOT_OUT,
                      conditions=dev_conditions(), assets=assets, embedder=embedder)
 base = initial_config("efficientad")

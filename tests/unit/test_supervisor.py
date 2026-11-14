@@ -31,7 +31,7 @@ def test_three_scenarios_route_differently(tmp_path):
     assert quality.activation.active == ("supervisor.v1", "data_reliability.v1", "planner.v1")
     assert quality.state["plan"][0] == "d_illum_gain"
     assert failure.activation.active == ("supervisor.v1", "failure_analysis.v1", "planner.v1")
-    assert failure.state["plan"][0] == "m_pc_coreset_025"
+    assert failure.state["plan"][0] == "m_pc_coreset_010"
     assert len({clean.activation.active, quality.activation.active,
                 failure.activation.active}) == 3
 

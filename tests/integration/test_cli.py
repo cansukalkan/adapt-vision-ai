@@ -68,20 +68,20 @@ def test_experiment_command_runs_classic_reference(contents, tmp_path):
 def test_feasibility_and_freeze_catalog_commands(tmp_path):
     import pandas as pd
 
-    from adapt_vision.execution.catalog import build_catalog_v1
+    from adapt_vision.execution.catalog import build_catalog
 
     rows = [{"family": family, "action_id": "baseline", "status": "ok", "gpu_seconds": 100.0,
              "cpu_seconds": 1.0, "wall_seconds": 110.0, "storage_bytes": 10}
             for family in ("patchcore", "efficientad")]
     rows += [{"family": "any", "action_id": action.id, "status": "ok", "gpu_seconds": 10.0,
               "cpu_seconds": 1.0, "wall_seconds": 11.0, "storage_bytes": 1}
-             for action in build_catalog_v1().actions]
+             for action in build_catalog().actions]
     pilot = tmp_path / "pilot_costs.csv"
     pd.DataFrame(rows).to_csv(pilot, index=False)
     feas = runner.invoke(app, ["feasibility", "--pilot-csv", str(pilot)])
     assert feas.exit_code == 0, feas.output
     assert "patchcore" in feas.output and "efficientad" in feas.output
-    out = tmp_path / "action_catalog_v1.json"
+    out = tmp_path / "action_catalog_v2.json"
     frozen = runner.invoke(app, ["freeze-catalog", "--pilot-csv", str(pilot), "--out", str(out),
                                  "--pilot-ref", "pilot_capsule_seed0"])
     assert frozen.exit_code == 0, frozen.output

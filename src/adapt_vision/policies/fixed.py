@@ -13,8 +13,8 @@ from adapt_vision.domain.policy import StepRecord
 from adapt_vision.policies.base import PolicyState, Proposal
 
 E1_ORDER = ("d_illum_gain", "d_illum_flatfield", "d_aug_photometric", "d_resize_320")
-B0_ORDER = ("d_illum_gain", "m_pc_coreset_025", "d_illum_flatfield", "m_pc_neighbors_3",
-            "d_aug_photometric", "m_pc_coreset_001", "d_resize_320")
+B0_ORDER = ("d_illum_gain", "m_pc_coreset_010", "d_illum_flatfield", "m_pc_neighbors_3",
+            "d_aug_photometric", "m_pc_coreset_005", "d_resize_320")
 
 
 def next_in_order(order: Sequence[str], state: PolicyState, tried: set[str]) -> Proposal | None:

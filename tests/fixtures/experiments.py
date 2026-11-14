@@ -12,7 +12,7 @@ from adapt_vision.storage.atomic import json_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ActionCatalog.model_validate_json(
-    (ROOT / "configs" / "action_catalog_v1.json").read_text(encoding="utf-8"))
+    (ROOT / "configs" / "action_catalog_v2.json").read_text(encoding="utf-8"))
 
 
 def fake_metrics(config, *, status="ok", wall=1.0, results=None):

@@ -17,8 +17,10 @@ olarak yüklenir. Veri hiçbir üçüncü tarafa gitmez.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable, Mapping
+from pathlib import Path
 from typing import Any
 
 from adapt_vision.agents.llm import LLMError, LLMErrorKind, LLMResponse
@@ -92,3 +94,67 @@ class LocalHFClient:
             raise LLMError(LLMErrorKind.FATAL, type(exc).__name__) from exc
         return LLMResponse(extract_json(text), LLMUsage(input_tokens=n_in, output_tokens=n_out),
                            self.model_name, "end_turn")
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+class LlamaCppClient:
+    """CPU'da llama.cpp ile GGUF model (DEC-006; ADR-005 `LLMClient` arayüzü).
+
+    - **Şema:** yanıt, JSON şemasından türetilen dilbilgisiyle kısıtlanır
+      (`response_format` + `schema`). Model şema dışı token üretemez. Doğrulama ve düzeltme
+      denemesi yine `LLMGateway`'dedir.
+    - **Çözümleme:** `temperature=0`, sabit seed; deterministiktir.
+    - **Sürüm:** `revision`, GGUF dosyasının SHA-256'sıdır. Yüklemede doğrulanır; eşleşmezse
+      model kullanılmaz.
+    - **Token:** sayım modelin kendi tokenizer'ıyla yapılır (`usage`).
+    """
+
+    def __init__(self, *, model_name: str, model_path: Path, revision: str | None = None,
+                 n_ctx: int = 4096, n_threads: int | None = None, llama: Any = None) -> None:
+        self.model_name = model_name
+        self.model_path = model_path
+        self.revision = revision
+        self.n_ctx, self.n_threads = n_ctx, n_threads
+        self.precision = "gguf-q4_k_m-cpu"
+        self._llama = llama
+
+    def _load(self) -> Any:
+        from llama_cpp import Llama
+
+        actual = sha256_of(self.model_path)
+        if self.revision is not None and actual != self.revision:
+            raise LLMError(LLMErrorKind.FATAL, "GGUF dosyası sabitlenen sürümle eşleşmiyor")
+        self.revision = actual
+        return Llama(model_path=str(self.model_path), n_ctx=self.n_ctx,
+                     n_threads=self.n_threads, seed=0, verbose=False)
+
+    def complete(self, *, model: str, system: str, user: str, schema: Mapping[str, Any],
+                 max_tokens: int, effort: str) -> LLMResponse:
+        if model != self.model_name:
+            raise LLMError(LLMErrorKind.FATAL, f"yerel istemci yalnız {self.model_name} sunar")
+        if self._llama is None:
+            self._llama = self._load()
+        prompt = user + SCHEMA_INSTRUCTION.format(
+            schema=json.dumps(dict(schema), ensure_ascii=False, sort_keys=True))
+        try:
+            out = self._llama.create_chat_completion(
+                messages=[{"role": "system", "content": system},
+                          {"role": "user", "content": prompt}],
+                response_format={"type": "json_object", "schema": dict(schema)},
+                temperature=0.0, max_tokens=max_tokens, seed=0)
+        except (RuntimeError, ValueError) as exc:
+            raise LLMError(LLMErrorKind.FATAL, type(exc).__name__) from exc
+        choice = out["choices"][0]
+        usage = out.get("usage", {})
+        stop = "max_tokens" if choice.get("finish_reason") == "length" else "end_turn"
+        return LLMResponse(extract_json(choice["message"]["content"] or ""),
+                           LLMUsage(input_tokens=int(usage.get("prompt_tokens", 0)),
+                                    output_tokens=int(usage.get("completion_tokens", 0))),
+                           self.model_name, stop)

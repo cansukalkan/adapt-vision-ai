@@ -60,14 +60,14 @@ def test_single_agent_charges_tokens_to_policy_ledger(tmp_path):
     gateway = LLMGateway(client, ModelRouter.load(ROOT / "configs" / "agents" /
                                                   "models_local.json"),
                          PromptRegistry(ROOT / "configs" / "prompts"))
-    ledger = BudgetLedger({"gpu_seconds": 7200.0, "llm_input_tokens": 60000.0,
+    ledger = BudgetLedger({"wall_seconds": 7200.0, "llm_input_tokens": 60000.0,
                            "llm_output_tokens": 60000.0})
     advice = advisor("single", tmp_path, gateway=gateway)(AdviceRequest(SHA, (), ledger))
     assert advice.plan == ("d_resize_320",)
     assert ledger.spent["llm_input_tokens"] == 900 and ledger.spent["llm_output_tokens"] == 40
     assert "Kategori: capsule" in client.calls[0][1]
 
-    tight = BudgetLedger({"gpu_seconds": 7200.0, "llm_input_tokens": 10.0,
+    tight = BudgetLedger({"wall_seconds": 7200.0, "llm_input_tokens": 10.0,
                           "llm_output_tokens": 10.0})
     fallback = advisor("single", tmp_path / "t", gateway=gateway)(AdviceRequest(SHA, (), tight))
     assert fallback.plan[0] == "d_illum_gain" and tight.spent["llm_input_tokens"] == 0

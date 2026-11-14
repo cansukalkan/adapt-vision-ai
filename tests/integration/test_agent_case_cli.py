@@ -16,7 +16,7 @@ def test_agent_case_cli_runs_rule_mode_on_cached_incumbent(contents, tmp_path):
     result = CliRunner().invoke(app, [
         "agent-case", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
         "--target", "lighting", "--family", "classic", "--cache-dir", str(tmp_path / "cache"),
-        "--catalog", str(ROOT / "configs" / "action_catalog_v1.json"),
+        "--catalog", str(ROOT / "configs" / "action_catalog_v2.json"),
         "--config-dir", str(ROOT / "configs"), "--out", str(tmp_path / "case")])
     assert result.exit_code == 0, result.output
     summary = json.loads(result.output)

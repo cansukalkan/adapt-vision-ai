@@ -57,3 +57,55 @@ def test_local_models_config_routes_both_tiers_to_the_open_model():
     assert router.route("reasoning").models == (MODEL,)
     assert router.route("light").models == (MODEL,)
     assert router.config.server_side_fallback is False
+
+
+class FakeLlama:
+    def __init__(self, content='{"a": 4}', finish="stop", error=None):
+        self.content, self.finish, self.error, self.calls = content, finish, error, []
+
+    def create_chat_completion(self, **kw):
+        self.calls.append(kw)
+        if self.error:
+            raise self.error
+        return {"choices": [{"message": {"content": self.content}, "finish_reason": self.finish}],
+                "usage": {"prompt_tokens": 210, "completion_tokens": 7}}
+
+
+def test_llama_cpp_client_constrains_to_schema_and_counts_tokens(tmp_path):
+    """DEC-006: GGUF + llama.cpp; şema dilbilgisiyle kısıtlanır, açgözlü ve seed'li çözümleme."""
+    from adapt_vision.agents.local_llm import LlamaCppClient
+
+    fake = FakeLlama()
+    client = LlamaCppClient(model_name="qwen-3b", model_path=tmp_path / "m.gguf", llama=fake)
+    out = client.complete(model="qwen-3b", system="S", user="U", schema=SCHEMA, max_tokens=64,
+                          effort="low")
+    assert out.text == '{"a": 4}' and out.usage.input_tokens == 210
+    call = fake.calls[0]
+    assert call["response_format"] == {"type": "json_object", "schema": SCHEMA}
+    assert call["temperature"] == 0.0 and call["seed"] == 0 and call["max_tokens"] == 64
+    assert call["messages"][0] == {"role": "system", "content": "S"}
+    truncated = LlamaCppClient(model_name="qwen-3b", model_path=tmp_path / "m.gguf",
+                               llama=FakeLlama(finish="length"))
+    assert truncated.complete(model="qwen-3b", system="S", user="U", schema=SCHEMA,
+                              max_tokens=8, effort="low").stop_reason == "max_tokens"
+    with pytest.raises(LLMError):
+        client.complete(model="other", system="S", user="U", schema=SCHEMA, max_tokens=8,
+                        effort="low")
+    broken = LlamaCppClient(model_name="qwen-3b", model_path=tmp_path / "m.gguf",
+                            llama=FakeLlama(error=RuntimeError("ctx")))
+    with pytest.raises(LLMError) as err:
+        broken.complete(model="qwen-3b", system="S", user="U", schema=SCHEMA, max_tokens=8,
+                        effort="low")
+    assert err.value.kind is LLMErrorKind.FATAL
+
+
+def test_llama_cpp_client_refuses_unpinned_weights(tmp_path):
+    from adapt_vision.agents.local_llm import LlamaCppClient, sha256_of
+
+    weights = tmp_path / "m.gguf"
+    weights.write_bytes(b"gguf")
+    assert len(sha256_of(weights)) == 64
+    client = LlamaCppClient(model_name="qwen-3b", model_path=weights, revision="0" * 64)
+    with pytest.raises(LLMError):
+        client.complete(model="qwen-3b", system="S", user="U", schema=SCHEMA, max_tokens=8,
+                        effort="low")

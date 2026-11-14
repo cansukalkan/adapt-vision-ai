@@ -1,0 +1,19 @@
+{
+  "version": "models_cpu_v1",
+  "tiers": {
+    "reasoning": ["qwen2.5-3b-instruct-q4_k_m"],
+    "light": ["qwen2.5-3b-instruct-q4_k_m"]
+  },
+  "effort": {"reasoning": "medium", "light": "low"},
+  "max_output_tokens": {"reasoning": 1024, "light": 512},
+  "server_side_fallback": false,
+  "revisions": {
+    "qwen2.5-3b-instruct-q4_k_m": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+  },
+  "local": {
+    "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF@7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "dir": "qwen2.5-3b-instruct-gguf",
+    "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "license": "Qwen Research License (ticari olmayan araştırma)"
+  }
+}

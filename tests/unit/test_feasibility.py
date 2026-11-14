@@ -8,7 +8,7 @@ def _pilot():
     return pd.DataFrame([
         {"family": "patchcore", "action_id": "baseline", "status": "ok", "gpu_seconds": 100.0,
          "wall_seconds": 110.0},
-        {"family": "patchcore", "action_id": "m_pc_coreset_025", "status": "ok",
+        {"family": "patchcore", "action_id": "m_pc_coreset_010", "status": "ok",
          "gpu_seconds": 200.0, "wall_seconds": 210.0},
         {"family": "efficientad", "action_id": "baseline", "status": "ok", "gpu_seconds": 1000.0,
          "wall_seconds": 1010.0},

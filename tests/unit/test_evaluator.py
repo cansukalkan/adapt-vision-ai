@@ -40,8 +40,8 @@ def test_failed_run_is_cached_and_charged(tmp_path):
 def test_upper_cost_sums_actions_and_timeout_uses_gpu_or_wall():
     """DEC-004 §3: başlangıçtan farkı oluşturan eylemlerin üst maliyetleri toplanır."""
     one = upper_cost(("d_illum_gain",), CATALOG)
-    two = upper_cost(("d_illum_gain", "m_pc_coreset_001"), CATALOG)
-    extra = CATALOG.get("m_pc_coreset_001").upper_cost["gpu_seconds"]
+    two = upper_cost(("d_illum_gain", "m_pc_coreset_005"), CATALOG)
+    extra = CATALOG.get("m_pc_coreset_005").upper_cost["gpu_seconds"]
     assert two["gpu_seconds"] == pytest.approx(one["gpu_seconds"] + extra)
     with pytest.raises(ValueError):
         upper_cost((), CATALOG)

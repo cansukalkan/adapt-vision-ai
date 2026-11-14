@@ -18,7 +18,7 @@ D, M = ActionFamily.DATA, ActionFamily.MODEL
 def state(policy_id, seed=0):
     spec = PolicyRunSpec(policy_id=policy_id, family="patchcore", category="capsule",
                          target="lighting", seed=seed, catalog_sha256=catalog_sha256(CATALOG),
-                         budget={"gpu_seconds": 7200.0})
+                         budget={"wall_seconds": 7200.0})
     init = initial_config("patchcore")
     return PolicyState(spec=spec, catalog=CATALOG, initial=init, incumbent_q=0.8,
                        evaluated={init.key(): 0.8})
@@ -48,7 +48,7 @@ def test_search_space_is_derived_from_catalog():
     """DEC-004 §4 / needs §12.1: B2 karma uzay, E2 yalnız model; seçenekler katalog eylemleri."""
     mixed = search_space(CATALOG, "patchcore", (D, M))
     assert mixed["preprocess.illumination"] == ("none", "d_illum_gain", "d_illum_flatfield")
-    assert mixed["model.coreset_ratio"] == ("none", "m_pc_coreset_001", "m_pc_coreset_025")
+    assert mixed["model.coreset_ratio"] == ("none", "m_pc_coreset_005", "m_pc_coreset_010")
     model_only = search_space(CATALOG, "patchcore", (M,))
     assert set(model_only) == {"model.coreset_ratio", "model.num_neighbors"}
 

@@ -19,13 +19,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "configs" / "freeze" / "protocol_freeze_v1.json"
+OUT = ROOT / "configs" / "freeze" / "protocol_freeze_v2.json"
+CATALOG = "configs/action_catalog_v2.json"
+T4_CATALOG = "configs/action_catalog_v1.json"  # DEC-003 bütçesinin referansı
 FILES = [
-    "configs/action_catalog_v1.json", "configs/policies/dbade_v1.json",
-    "configs/agents/tag_graph_v1.json", "configs/agents/models_local.json",
+    CATALOG, T4_CATALOG, "configs/policies/dbade_v2.json",
+    "configs/agents/tag_graph_v1.json", "configs/agents/models_cpu.json",
     "docs/protocol.md", "docs/decisions/DEC-003-catalog-budget-tolerances.md",
     "docs/decisions/DEC-004-policy-run-protocol.md",
     "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md",
+    "docs/decisions/DEC-006-local-cpu-platform.md",
 ]
 CODE_PACKAGES = ("agents", "data", "domain", "evidence", "execution", "policies", "storage",
                  "vision")
@@ -35,14 +38,34 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def fit_upper_sum(path: str, key: str) -> float:
+    actions = json.loads((ROOT / path).read_text(encoding="utf-8"))["actions"]
+    return sum(a["upper_cost"].get(key, 0.0) for a in actions
+               if a["family"] in ("D", "M") and a.get("model_family") in (None, "patchcore"))
+
+
+def wall_budget() -> float:
+    """DEC-006 §3: DEC-003'ün 2 GPU-saatlik bütçesi, yerel eylem maliyetleriyle aynı sıkılıkta.
+
+    B_wall = 7200 × Σ(v2 fit eylemi duvar-saati üst tahmini) / Σ(v1 fit eylemi GPU üst tahmini)
+    """
+    ratio = fit_upper_sum(CATALOG, "wall_seconds") / fit_upper_sum(T4_CATALOG, "gpu_seconds")
+    return round(7200.0 * ratio, 1)
+
+
 def manifest() -> dict:
+    models = json.loads((ROOT / "configs" / "agents" / "models_cpu.json")
+                        .read_text(encoding="utf-8"))
+    model = models["tiers"]["reasoning"][0]
     prompts = sorted((ROOT / "configs" / "prompts").rglob("*.json"))
     code = sorted(p for pkg in CODE_PACKAGES
                   for p in (ROOT / "src" / "adapt_vision" / pkg).rglob("*.py"))
     code_lines = "".join(f"{p.relative_to(ROOT).as_posix()} {digest(p)}\n" for p in code)
     return {
-        "version": "protocol_freeze_v1",
-        "decision": "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md",
+        "version": "protocol_freeze_v2",
+        "decision": "docs/decisions/DEC-006-local-cpu-platform.md",
+        "supersedes": "configs/freeze/protocol_freeze_v1.json (Colab T4; koşulmadı)",
+        "catalog": CATALOG,
         "files": {f: digest(ROOT / f) for f in FILES},
         "prompts": {p.relative_to(ROOT).as_posix(): digest(p) for p in prompts},
         "code": {"packages": list(CODE_PACKAGES), "n_files": len(code),
@@ -59,14 +82,15 @@ def manifest() -> dict:
             "efficientad_reference": "E0 yalnız, S3 seed 0 (DEC-003 §1); ek koşu yok",
             "split": "dev_search", "severities": [1, 2],
         },
-        "budget": {"gpu_seconds": 7200.0, "llm_input_tokens": 60000.0,
+        "budget": {"wall_seconds": wall_budget(), "llm_input_tokens": 60000.0,
                    "llm_output_tokens": 60000.0},
+        "platform": "Intel Core Ultra 7 155H, 32 GB, CPU (torch CPU); GPU yok",
         "max_fits": 8,
         "tolerances": {"min_gain": 0.005, "clean_regression": 0.01, "aupro_drop": 0.02,
                        "patience": 3},
-        "llm": {"model": "Qwen/Qwen2.5-7B-Instruct",
-                "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
-                "precision": "nf4 (Colab T4)", "decoding": "greedy"},
+        "llm": {"model": model, "dir": models["local"]["dir"], "file": models["local"]["file"],
+                "gguf_sha256": models["revisions"][model], "runtime": "llama.cpp (CPU)",
+                "decoding": "greedy, JSON şeması dilbilgisiyle kısıtlı"},
     }
 
 

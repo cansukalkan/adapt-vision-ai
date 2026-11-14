@@ -202,11 +202,11 @@ def freeze_catalog_cmd(
     """Eylem kataloğu v1'i pilot maliyetiyle dondurur ve SHA-256'sını yazdırır (DEC-003)."""
     import pandas as pd
 
-    from adapt_vision.execution.catalog import build_catalog_v1, catalog_sha256
+    from adapt_vision.execution.catalog import build_catalog, catalog_sha256
     from adapt_vision.execution.pilot import freeze_from_pilot
     from adapt_vision.storage.atomic import json_bytes, write_bytes_atomic
 
-    frozen = freeze_from_pilot(build_catalog_v1(), pd.read_csv(pilot_csv),
+    frozen = freeze_from_pilot(build_catalog(), pd.read_csv(pilot_csv),
                                now=datetime.now(UTC), pilot_ref=pilot_ref,
                                families=tuple(family) if family else None)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -223,7 +223,7 @@ def policy_run_cmd(
     cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği (DEC-003 §4)")],
     out: Annotated[Path, typer.Option(help="Politika koşusu çıktı dizini")],
     catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
-        "configs/action_catalog_v1.json"),
+        "configs/action_catalog_v2.json"),
     family: Annotated[str, typer.Option(help="Model ailesi")] = "patchcore",
     seed: Annotated[int, typer.Option(help="Politika/model tohumu")] = 0,
     budget: Annotated[list[str] | None, typer.Option(help="anahtar=değer, tekrarlanır")] = None,
@@ -322,7 +322,7 @@ def agent_case_cmd(
     cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği")],
     out: Annotated[Path, typer.Option(help="Vaka çıktı dizini")],
     catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
-        "configs/action_catalog_v1.json"),
+        "configs/action_catalog_v2.json"),
     config_dir: Annotated[Path, typer.Option(help="configs/ kökü")] = Path("configs"),
     family: Annotated[str, typer.Option(help="Model ailesi")] = "patchcore",
     seed: Annotated[int, typer.Option(help="Tohum")] = 0,
@@ -406,7 +406,7 @@ def mcp_serve_cmd(
     bundle_dir: Annotated[Path, typer.Option(help="Açılmış araştırma paketi dizini")],
     cache_dir: Annotated[Path, typer.Option(help="Ortak deney önbelleği")],
     catalog: Annotated[Path, typer.Option(help="Dondurulmuş katalog")] = Path(
-        "configs/action_catalog_v1.json"),
+        "configs/action_catalog_v2.json"),
 ) -> None:
     """MCP sunucusu (stdio): salt okur araştırma araçları (ADR-011 §1)."""
     from adapt_vision.agents.research_tools import (
@@ -425,8 +425,8 @@ def mcp_serve_cmd(
     build_mcp_server(gateway).run("stdio")
 
 
-# DEC-005: bütün politikalara aynı bütçe vektörü (GPU + LLM token).
-DEFAULT_BUDGET = ("gpu_seconds=7200", "llm_input_tokens=60000", "llm_output_tokens=60000")
+# DEC-006: bütün politikalara aynı bütçe vektörü (duvar saati + LLM token; yerel CPU).
+DEFAULT_BUDGET = ("wall_seconds=6173.1", "llm_input_tokens=60000", "llm_output_tokens=60000")
 DEFAULT_EVIDENCE_DOCS = ("docs/protocol.md", "docs/data_card.md")
 
 

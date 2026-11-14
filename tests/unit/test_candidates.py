@@ -31,12 +31,12 @@ def test_neighbors_add_one_action_and_skip_evaluated():
 
 
 def test_with_action_keeps_catalog_order_and_compose_rejects_conflicts():
-    assert with_action(("m_pc_coreset_025",), "d_illum_gain", CATALOG) == (
-        "d_illum_gain", "m_pc_coreset_025")
+    assert with_action(("m_pc_coreset_010",), "d_illum_gain", CATALOG) == (
+        "d_illum_gain", "m_pc_coreset_010")
     assert ordered(("m_pc_neighbors_3", "d_illum_gain"), CATALOG) == (
         "d_illum_gain", "m_pc_neighbors_3")
     with pytest.raises(ValueError):
-        compose(PC, ("m_pc_coreset_001", "m_pc_coreset_025"), CATALOG)
+        compose(PC, ("m_pc_coreset_005", "m_pc_coreset_010"), CATALOG)
     assert compose(PC, (), CATALOG) == PC
 
 

@@ -16,7 +16,7 @@ PHOTOMETRIC = frozenset({"brightness_mean", "contrast_std", "clipped_fraction"})
 SHARPNESS = frozenset({"blur_laplacian_var"})
 ILLUMINATION_ACTIONS = ("d_illum_gain", "d_illum_flatfield")
 SHARPNESS_ACTIONS = ("d_resize_320", "d_aug_photometric")
-MODEL_ACTIONS = ("m_pc_coreset_025", "m_pc_neighbors_3", "m_pc_coreset_001")
+MODEL_ACTIONS = ("m_pc_coreset_010", "m_pc_neighbors_3", "m_pc_coreset_005")
 
 
 def rule_order(signal: QualitySignal) -> tuple[str, ...]:

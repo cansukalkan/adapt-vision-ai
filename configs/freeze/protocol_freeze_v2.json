@@ -1,0 +1,119 @@
+{
+  "version": "protocol_freeze_v2",
+  "decision": "docs/decisions/DEC-006-local-cpu-platform.md",
+  "supersedes": "configs/freeze/protocol_freeze_v1.json (Colab T4; koşulmadı)",
+  "catalog": "configs/action_catalog_v2.json",
+  "files": {
+    "configs/action_catalog_v2.json": "ef088fbe00a5f5fa251e7e4124d10506e6114fe87391709a6113a0579cb45c65",
+    "configs/action_catalog_v1.json": "88cf0684560fbd743698afa3bd544914a0eec1a01e6e773b997cd994213edbf8",
+    "configs/policies/dbade_v2.json": "2ea9a27a2abce72cf313ce3ba35447e6b47c0b4a5cdede886e95e39c34d83380",
+    "configs/agents/tag_graph_v1.json": "37d4bf566cc62fb0ea774e1bb54cf08ec2fcb70cc9f7fb17577f753fa86a4bf5",
+    "configs/agents/models_cpu.json": "ab76e0a0dc621d8cdca0e80dddfc0b89848b258d0577e77ebc9f2b3d48e48b77",
+    "docs/protocol.md": "924765cc79c5a4657a7aa81cff68e9d8038a6191639b6a6186dcff4e6f3fa25b",
+    "docs/decisions/DEC-003-catalog-budget-tolerances.md": "7a15af40111a4a486ec7a45ff37ccfe0aceac44e46316452595f4fff71baa72b",
+    "docs/decisions/DEC-004-policy-run-protocol.md": "ccb7cb0633e81b159af51ca27d420938b5bd1bf3c306ecfd7046d5b9e8e09dbb",
+    "docs/decisions/DEC-005-freeze-dbade-agent-baselines.md": "e858e27f3efe1ddfe0b45dc7e82061cbb895e582c7f45eb77e1a1c18b42507a4",
+    "docs/decisions/DEC-006-local-cpu-platform.md": "5c57296b8122709e89f41f0115366b13a4015c297026fc43f96619c17f11be57"
+  },
+  "prompts": {
+    "configs/prompts/failure_analysis.hypotheses/v1.json": "fd6866c2f10eaf4b299c0a6c148f259678d5b44c7b758cc4f6c09904545895f7",
+    "configs/prompts/judge.verdict/v1.json": "e470696d6b09806c8db2212f0b25defceeec49773f58f67ecb6ce4cd334fc84b",
+    "configs/prompts/planner.candidates/v1.json": "880bbce53b839e1f2ef09e5a63ef99ca603f9a1f7250c95a71721012d5dcc7b8",
+    "configs/prompts/single_agent.plan/v1.json": "4340adf06c36fdf893c33c96b61136f30ea7a5abac34d936b3fa7af7446dae01"
+  },
+  "code": {
+    "packages": [
+      "agents",
+      "data",
+      "domain",
+      "evidence",
+      "execution",
+      "policies",
+      "storage",
+      "vision"
+    ],
+    "n_files": 81,
+    "sha256": "c64f75556f36eb914496d275c8b793537002ddd2349f8aa3e85301bd472d9d05"
+  },
+  "matrix": {
+    "categories": [
+      "tile",
+      "capsule",
+      "metal_nut"
+    ],
+    "targets": [
+      "clean",
+      "lighting",
+      "blur",
+      "resolution"
+    ],
+    "family": "patchcore",
+    "runs": [
+      {
+        "categories": [
+          "capsule"
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "policies": [
+          "e0",
+          "e1",
+          "e2",
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6"
+        ]
+      },
+      {
+        "categories": [
+          "tile",
+          "metal_nut"
+        ],
+        "seeds": [
+          0
+        ],
+        "policies": [
+          "e0",
+          "e1",
+          "e2",
+          "b0",
+          "b5"
+        ]
+      }
+    ],
+    "efficientad_reference": "E0 yalnız, S3 seed 0 (DEC-003 §1); ek koşu yok",
+    "split": "dev_search",
+    "severities": [
+      1,
+      2
+    ]
+  },
+  "budget": {
+    "wall_seconds": 6173.1,
+    "llm_input_tokens": 60000.0,
+    "llm_output_tokens": 60000.0
+  },
+  "platform": "Intel Core Ultra 7 155H, 32 GB, CPU (torch CPU); GPU yok",
+  "max_fits": 8,
+  "tolerances": {
+    "min_gain": 0.005,
+    "clean_regression": 0.01,
+    "aupro_drop": 0.02,
+    "patience": 3
+  },
+  "llm": {
+    "model": "qwen2.5-3b-instruct-q4_k_m",
+    "dir": "qwen2.5-3b-instruct-gguf",
+    "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "gguf_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "runtime": "llama.cpp (CPU)",
+    "decoding": "greedy, JSON şeması dilbilgisiyle kısıtlı"
+  }
+}

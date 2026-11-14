@@ -18,7 +18,7 @@ from tests.fixtures.experiments import CATALOG, ROOT  # noqa: E402
 from tests.unit.test_runner import FakeEvaluator, ids_key, spec  # noqa: E402
 
 D, M = ActionFamily.DATA, ActionFamily.MODEL
-PARAMS = load_dbade_params(ROOT / "configs" / "policies" / "dbade_v1.json")
+PARAMS = load_dbade_params(ROOT / "configs" / "policies" / "dbade_v2.json")
 
 
 def signal():
@@ -49,18 +49,19 @@ def test_frozen_params_come_from_pilot():
     import subprocess
     import sys
     assert PARAMS.beta == 1.0 and PARAMS.epsilon == 0.05 and PARAMS.explore == (D, M)
-    assert PARAMS.priors[D].mu > 0 > PARAMS.priors[M].mu
+    assert PARAMS.priors[D].n == 4 and PARAMS.priors[M].n == 3
+    assert PARAMS.priors[D].sigma > 0 and PARAMS.priors[M].sigma > 0
     check = subprocess.run([sys.executable, str(ROOT / "scripts" / "derive_dbade_priors.py"),
                             "--check"])
     assert check.returncode == 0
 
 
 def test_cost_fraction_and_estimator():
-    budget = {"gpu_seconds": 7200.0}
-    cheap = cost_fraction(("m_pc_coreset_001",), CATALOG, budget, 0.05)
-    dear = cost_fraction(("d_illum_flatfield",), CATALOG, budget, 0.05)
+    budget = {"wall_seconds": 7200.0}
+    cheap = cost_fraction(("m_pc_neighbors_3",), CATALOG, budget, 0.05)
+    dear = cost_fraction(("m_pc_coreset_010",), CATALOG, budget, 0.05)
     assert 0 < cheap < dear < 1
-    assert cost_fraction(("d_illum_gain", "m_pc_coreset_001"), CATALOG, budget, 0.05) == \
+    assert cost_fraction(("d_illum_gain", "m_pc_neighbors_3"), CATALOG, budget, 0.05) == \
         pytest.approx(cost_fraction(("d_illum_gain",), CATALOG, budget, 0.05) + cheap)
     est = Estimator(PARAMS)
     mu0, s0 = est.estimate(D)
@@ -83,11 +84,11 @@ def test_b4_follows_plan_and_reconsults_on_new_incumbent(tmp_path):
     danışılır; plan tükenince politika durur. Bütçe defteri danışmana iletilir."""
     ev = FakeEvaluator({ids_key("d_illum_gain"): (0.97, 0.85, 0.89)})
     adv = FakeAdvisor({(): ("d_illum_gain", "d_resize_320"),
-                       ("d_illum_gain",): ("m_pc_coreset_001",)})
+                       ("d_illum_gain",): ("m_pc_coreset_005",)})
     res = run(AdvisedPolicy("b4", adv), ev, tmp_path)
     assert [s.kind for s in res.steps] == ["analysis", "fit", "fit"]
     assert [s.action_ids for s in res.steps[1:]] == [("d_illum_gain",),
-                                                     ("d_illum_gain", "m_pc_coreset_001")]
+                                                     ("d_illum_gain", "m_pc_coreset_005")]
     assert res.stop_reason == "policy_stop" and res.incumbent_action_ids == ("d_illum_gain",)
     assert [r.incumbent_ids for r in adv.requests] == [(), ("d_illum_gain",)]
     assert all(r.ledger is not None for r in adv.requests)
@@ -106,7 +107,7 @@ def test_plan_outside_candidates_is_never_executed(tmp_path):
 def test_dbade_explores_one_data_and_one_model_then_scores(tmp_path):
     """needs §11.3: keşif kotası bir D ve bir M; sonra skor; iyimser kazanım < min_gain → dur."""
     ev = FakeEvaluator()  # hiçbir eylem kazanım getirmez
-    plan = ("m_pc_coreset_001", "d_illum_flatfield", "d_illum_gain", "m_pc_neighbors_3")
+    plan = ("m_pc_coreset_005", "d_illum_flatfield", "d_illum_gain", "m_pc_neighbors_3")
     policy = Dbade(FakeAdvisor({(): plan}), PARAMS)
     res = run(policy, ev, tmp_path)
     fits = [s for s in res.steps if s.kind == "fit"]
@@ -115,7 +116,7 @@ def test_dbade_explores_one_data_and_one_model_then_scores(tmp_path):
     assert fits[0].action_ids == ("d_illum_gain",)  # D içinde en yüksek skor: ucuz ışık eylemi
     assert "keşif kotası" in fits[0].rationale and "keşif kotası" in fits[1].rationale
     assert res.stop_reason in ("policy_stop", "patience")
-    assert fits[1].action_ids == ("m_pc_coreset_001",)  # negatif payda ucuz olan daha az kötü
+    assert fits[1].action_ids == ("m_pc_neighbors_3",)  # olumlu payda ucuz M adayı
     assert policy.estimator.gains[D][0] == pytest.approx(0.0)
 
 

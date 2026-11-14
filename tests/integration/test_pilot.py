@@ -5,7 +5,7 @@ import pytest
 
 from adapt_vision.domain.actions import ActionCatalog, ActionSpec
 from adapt_vision.domain.enums import ActionFamily
-from adapt_vision.execution.catalog import build_catalog_v1, initial_config
+from adapt_vision.execution.catalog import build_catalog, initial_config
 from adapt_vision.execution.pilot import (
     PILOT_COLUMNS,
     freeze_from_pilot,
@@ -32,16 +32,16 @@ def _small_catalog():
 
 def test_pilot_plan_has_baseline_applicable_actions_and_step_grid():
     pytest.importorskip("anomalib")
-    plan = pilot_plan(build_catalog_v1(), ("patchcore", "efficientad"), ead_step_grid=(2500,))
+    plan = pilot_plan(build_catalog(), ("patchcore", "efficientad"), ead_step_grid=(2500,))
     ids = {(f, a) for f, a, _ in plan}
-    assert ("patchcore", "baseline") in ids and ("patchcore", "m_pc_coreset_001") in ids
+    assert ("patchcore", "baseline") in ids and ("patchcore", "m_pc_coreset_005") in ids
     assert ("patchcore", "m_ead_medium") not in ids
     assert ("efficientad", "ead_steps_2500") in ids and ("efficientad", "d_resize_320") in ids
     assert not any(a.startswith(("a_", "stop")) for _, a, _ in plan)
     grid = next(c for f, a, c in plan if a == "ead_steps_2500")
     assert grid.model["train_steps"] == 2500
     base_steps = initial_config("efficientad").model["train_steps"]
-    again = pilot_plan(build_catalog_v1(), ("efficientad",), ead_step_grid=(2500, base_steps))
+    again = pilot_plan(build_catalog(), ("efficientad",), ead_step_grid=(2500, base_steps))
     assert f"ead_steps_{base_steps}" not in {a for _, a, _ in again}  # baseline ile aynı koşu
 
 
@@ -86,7 +86,7 @@ def test_upper_costs_take_worst_family_and_freeze_catalog():
 def test_freeze_for_search_family_drops_other_family_model_actions():
     """DEC-003: yalnız arama ailesine uygulanabilen D/M eylemleri dondurulur; A ve stop kalır."""
     pytest.importorskip("anomalib")
-    catalog = build_catalog_v1()
+    catalog = build_catalog()
     ids = {a.id for a in catalog.actions}
     pilot = pd.DataFrame([{"family": "patchcore", "action_id": a, "status": "ok",
                            "gpu_seconds": 1.0, "cpu_seconds": 1.0, "wall_seconds": 1.0,

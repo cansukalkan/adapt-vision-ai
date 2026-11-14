@@ -14,7 +14,7 @@ from tests.fixtures.experiments import CATALOG  # noqa: E402
 def state(policy_id, seed=0, incumbent=()):
     spec = PolicyRunSpec(policy_id=policy_id, family="patchcore", category="capsule",
                          target="lighting", seed=seed, catalog_sha256=catalog_sha256(CATALOG),
-                         budget={"gpu_seconds": 7200.0})
+                         budget={"wall_seconds": 7200.0})
     init = initial_config("patchcore")
     s = PolicyState(spec=spec, catalog=CATALOG, initial=init, incumbent_ids=incumbent,
                     incumbent_q=0.8, evaluated={init.key(): 0.8})
@@ -30,11 +30,11 @@ def test_e0_stops_without_adaptation():
 
 def test_fixed_orders_follow_dec004_and_skip_unavailable():
     """DEC-004 §4: B0 karma dönüşümlü sıra; E1 yalnız veri eylemleri."""
-    assert B0_ORDER[:2] == ("d_illum_gain", "m_pc_coreset_025")
+    assert B0_ORDER[:2] == ("d_illum_gain", "m_pc_coreset_010")
     assert all(a.startswith("d_") for a in E1_ORDER)
     p, s = FixedOrder("b0", B0_ORDER), state("b0")
     assert p.propose(s).action_ids == ("d_illum_gain",)
-    s.candidates = [c for c in s.candidates if c.action != "m_pc_coreset_025"]  # bütçeye sığmıyor
+    s.candidates = [c for c in s.candidates if c.action != "m_pc_coreset_010"]  # bütçeye sığmıyor
     assert p.propose(s).action_ids == ("d_illum_flatfield",)
     e1, s1, picked = FixedOrder("e1", E1_ORDER), state("e1"), []
     while not (prop := e1.propose(s1)).is_stop:

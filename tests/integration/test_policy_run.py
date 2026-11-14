@@ -41,7 +41,7 @@ def test_policy_run_cli_e0(contents, tmp_path):
     result = CliRunner().invoke(app, [
         "policy-run", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
         "--target", "clean", "--policy", "e0", "--family", "classic",
-        "--catalog", str(ROOT / "configs" / "action_catalog_v1.json"),
+        "--catalog", str(ROOT / "configs" / "action_catalog_v2.json"),
         "--cache-dir", str(tmp_path / "cache"), "--out", str(tmp_path / "run"),
         "--budget", "wall_seconds=1000"])
     assert result.exit_code == 0, result.output
@@ -56,7 +56,7 @@ def test_agent_policy_cli_runs_with_rule_fallback_and_writes_cases(contents, tmp
     result = CliRunner().invoke(app, [
         "policy-run", "--bundle-dir", str(contents.root.parent), "--category", "bottle",
         "--target", "lighting", "--policy", policy_id, "--family", "classic",
-        "--catalog", str(ROOT / "configs" / "action_catalog_v1.json"),
+        "--catalog", str(ROOT / "configs" / "action_catalog_v2.json"),
         "--config-dir", str(ROOT / "configs"), "--cache-dir", str(tmp_path / "cache"),
         "--out", str(out), "--budget", "wall_seconds=1000000",
         "--budget", "llm_input_tokens=60000", "--budget", "llm_output_tokens=60000",

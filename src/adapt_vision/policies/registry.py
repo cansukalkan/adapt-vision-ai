@@ -29,7 +29,7 @@ _FACTORIES: dict[str, Callable[[], SelectionPolicy]] = {
 }
 AGENT_POLICIES = ("b3", "b4", "b5")
 POLICY_IDS = (*_FACTORIES, *AGENT_POLICIES)
-DBADE_PARAMS = Path("configs/policies/dbade_v1.json")
+DBADE_PARAMS = Path("configs/policies/dbade_v2.json")
 ADVISOR_MODE = {"b3": "single", "b4": "static", "b5": "dynamic"}
 
 

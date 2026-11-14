@@ -12,7 +12,7 @@ from tests.fixtures.experiments import CATALOG, ROOT  # noqa: E402
 from tests.unit.test_dbade import FakeAdvisor  # noqa: E402
 from tests.unit.test_runner import FakeEvaluator  # noqa: E402
 
-BUDGET = {"gpu_seconds": 7200.0, "llm_input_tokens": 60000.0, "llm_output_tokens": 60000.0}
+BUDGET = {"wall_seconds": 7200.0, "llm_input_tokens": 60000.0, "llm_output_tokens": 60000.0}
 
 
 def campaign(tmp_path, blocks, evaluators, advisors, lines):
@@ -20,7 +20,7 @@ def campaign(tmp_path, blocks, evaluators, advisors, lines):
         return evaluators.setdefault((category, seed), FakeEvaluator())
 
     def make_advisor(policy_id, category, target, seed, out):
-        adv = FakeAdvisor({(): ("d_illum_gain", "m_pc_coreset_001")})
+        adv = FakeAdvisor({(): ("d_illum_gain", "m_pc_coreset_005")})
         advisors.append((policy_id, out))
         return adv
 
@@ -55,7 +55,7 @@ def test_campaign_runs_matrix_writes_summary_and_resumes(tmp_path):
 
 
 def test_blocks_follow_frozen_manifest_order():
-    manifest = json.loads((ROOT / "configs" / "freeze" / "protocol_freeze_v1.json")
+    manifest = json.loads((ROOT / "configs" / "freeze" / "protocol_freeze_v2.json")
                           .read_text(encoding="utf-8"))
     order = [("capsule", 1), ("tile", 0), ("metal_nut", 0), ("capsule", 2), ("capsule", 0)]
     blocks = blocks_from_manifest(manifest["matrix"]["runs"], order)
