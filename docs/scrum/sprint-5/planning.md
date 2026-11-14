@@ -19,7 +19,7 @@
 | **5.0 (Colab, PO)** | Capsule politika doğrulaması (E0, E1, E2, B0, B1, B2, B6 × 4 hedef, seed 0) ve ajan token pilotu (`notebooks/colab_sprint5_validation.ipynb`) | Hazır kod (S4) |
 | **5A (yerel)** | PB-49 imza + yetki tokenı · PB-50 Judge · PB-28 RAG + claim–evidence · PB-51 CAG | — |
 | **5B (yerel)** | PB-30 D-BADE · PB-31 B3/B4/B5 · PB-32 ön kayıt + dondurma (DEC: β, ε, keşif kotası, token bütçesi) | 5.0 sonuçları, 5A |
-| **5C (Colab, PO)** | PB-33 ana deneyler: 3 kategori × 4 hedef × 3 seed · PB-53 Judge kalibrasyonu (PO ≥50 öğe etiketler) | 5B dondurması |
+| **5C (yerel CPU, DEC-006)** | PB-33 ana deneyler: `scripts/run_campaign_local.py`, arka planda; capsule × 3 seed, tile ve metal_nut × seed 0 (DEC-005 §4) · PB-53 Judge kalibrasyonu (PO ≥50 öğe etiketler) | 5B dondurması (protokol v2) |
 
 ## Sprint backlog
 
@@ -55,3 +55,11 @@ Asgari deney matrisi (needs §12.2) korunur.
 - **Yerel 7B model ilk kez koşacak.** Şemaya uymayan yanıt bir düzeltme denemesinden sonra kural fallback'ine düşer; oranı `llm_calls.csv`'deki `status` ile ölçülür ve raporlanır (ADR-012).
 - **Doğrulama koşusu süresi.** Benzersiz yapılandırma sayısına bağlı: tahmini 25–45 deney, her biri ~200–450 s, toplam ~2–4 GPU-saat. Kopmada Run all yeterli; önbellek ortaktır.
 - **Judge kalibrasyonu PO emeği gerektirir:** ≥50 öğe etiketlenecek. 5C'de planlanır.
+
+## Platform değişikliği (2026-11-14, DEC-006)
+
+- **Ne değişti:** Colab'dan vazgeçildi; ana deneyler bu bilgisayarda (CPU) koşar. PO'nun yapacağı bir iş yoktur.
+- **Hız:** PatchCore-%1 ile deney başına ~4 dk; tahmini toplam 9–11 saat.
+- **LLM:** llama.cpp + Qwen2.5-3B-Instruct (GGUF Q4_K_M); şema dilbilgisiyle kısıtlıdır.
+- **Protokol:** dondurma v2 ([DEC-006](../../decisions/DEC-006-local-cpu-platform.md)).
+- **S5.0 doğrulama tablosu** (T4, %10 coreset) platform karşılaştırması için tarihsel kayıttır; ana sonuçlara karışmaz.
