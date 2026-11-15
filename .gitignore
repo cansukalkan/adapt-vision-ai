@@ -1,0 +1,31 @@
+# --- Büyük veri ve üretilen dosyalar (git dışında) ---
+data/raw/
+data/quarantine/
+data/curated/
+artifacts/
+cache/
+checkpoints/
+backups/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Frontend ---
+frontend/node_modules/
+frontend/dist/
+src/adapt_vision/interfaces/static/
+
+# --- Ortam ve sırlar ---
+.env
+*.local
+
+# --- Editör / işletim sistemi ---
+.DS_Store
+Thumbs.db
+desktop.ini
