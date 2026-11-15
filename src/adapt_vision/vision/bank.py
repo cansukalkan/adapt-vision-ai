@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 from sklearn.neighbors import NearestNeighbors
 
 from adapt_vision.files import sha256_file
@@ -39,6 +39,16 @@ class BankConfig:
     n_reference: int = 10
     max_patches: int = 5000
     seed: int = 20261116
+    k: int = 1  # skor: en yakın k normal patch'in ortalama mesafesi (bankayı değiştirmez)
+    augment: str | None = None  # "brightness": bankaya parlaklık kopyaları da eklenir
+
+    def key_fields(self) -> dict:
+        """Banka içeriğini etkileyen alanlar. Varsayılanlar eski anahtarla birebir aynıdır."""
+        fields = {"n_bank": self.n_bank, "n_reference": self.n_reference,
+                  "max_patches": self.max_patches, "seed": self.seed}
+        if self.augment:
+            fields["augment"] = self.augment
+        return fields
 
 
 DEFAULT_BANK_CONFIG = BankConfig()
@@ -57,26 +67,35 @@ def _save_npy_atomic(array: np.ndarray, out: Path) -> None:
         raise
 
 
-def cached_features(encoder: Encoder, path: Path, cache_dir: Path) -> np.ndarray:
+Variant = tuple[str, Callable[[Image.Image], Image.Image]]
+
+
+def cached_features(encoder: Encoder, path: Path, cache_dir: Path,
+                    variant: Variant | None = None) -> np.ndarray:
+    """Görüntü özellikleri; anahtar = dosyanın SHA-256'sı (+ varsa çeşit/koşul etiketi)."""
     digest = sha256_file(path)
-    target = cache_dir / "features" / encoder.version / f"{digest}.npy"
+    name = f"{digest}_{variant[0]}.npy" if variant else f"{digest}.npy"
+    target = cache_dir / "features" / encoder.version / name
     if target.is_file():
         try:
             return np.load(target)
         except (OSError, ValueError):
             target.unlink(missing_ok=True)  # bozuk önbellek kabul edilmez (NFR-16)
     with Image.open(path) as image:
-        features, _ = encoder.extract(image)
+        source = variant[1](image) if variant else image
+        features, _ = encoder.extract(source)
     _save_npy_atomic(features, target)
     return features
 
 
 class Bank:
-    def __init__(self, patches: np.ndarray, reference_scores: list[float], meta: dict):
+    def __init__(self, patches: np.ndarray, reference_scores: list[float], meta: dict,
+                 k: int = 1):
         self.patches = patches
         self.reference_scores = reference_scores
         self.meta = meta
-        self._nn = NearestNeighbors(n_neighbors=1).fit(patches)
+        self.k = k
+        self._nn = NearestNeighbors(n_neighbors=k).fit(patches)
 
     @property
     def normal_reference_max(self) -> float:
@@ -84,7 +103,7 @@ class Bank:
 
     def score(self, features: np.ndarray) -> tuple[float, np.ndarray]:
         distances, _ = self._nn.kneighbors(features)
-        flat = distances[:, 0]
+        flat = distances.mean(axis=1)  # k = 1 iken en yakın komşu mesafesi
         side = int(round(len(flat) ** 0.5))
         return float(flat.max()), flat.reshape(side, side).astype(np.float32)
 
@@ -99,7 +118,7 @@ def select_images(paths: list[Path], config: BankConfig) -> tuple[list[Path], li
 def _bank_key(encoder_version: str, bank_paths: list[Path], ref_paths: list[Path],
               config: BankConfig) -> str:
     payload = json.dumps({
-        "bank_version": BANK_VERSION, "encoder": encoder_version, "config": config.__dict__,
+        "bank_version": BANK_VERSION, "encoder": encoder_version, "config": config.key_fields(),
         "bank": [p.as_posix() for p in bank_paths], "reference": [p.as_posix() for p in ref_paths],
     }, sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()[:16]
@@ -126,13 +145,20 @@ def build_bank(
             if progress:
                 progress(meta["n_bank_images"] + meta["n_reference_images"],
                          meta["n_bank_images"] + meta["n_reference_images"])
-            return Bank(data["patches"], [float(v) for v in data["reference_scores"]], meta)
+            return Bank(data["patches"], [float(v) for v in data["reference_scores"]], meta,
+                        config.k)
 
     total = len(bank_paths) + len(ref_paths)
     done = 0
     patches = []
     for path in bank_paths:
         patches.append(cached_features(encoder, path, cache_dir))
+        if config.augment == "brightness":
+            for tag, factor in (("b070", 0.7), ("b130", 1.3)):
+                def brighten(im: Image.Image, f: float = factor) -> Image.Image:
+                    return ImageEnhance.Brightness(im.convert("RGB")).enhance(f)
+
+                patches.append(cached_features(encoder, path, cache_dir, (tag, brighten)))
         done += 1
         if progress and (done % SHARD_SIZE == 0 or done == len(bank_paths)):
             progress(done, total)
@@ -141,7 +167,7 @@ def build_bank(
         keep = np.random.default_rng(config.seed).choice(len(stacked), config.max_patches,
                                                          replace=False)
         stacked = stacked[np.sort(keep)]
-    provisional = Bank(stacked, [0.0], {})
+    provisional = Bank(stacked, [0.0], {}, config.k)
     reference_scores = []
     for path in ref_paths:
         reference_scores.append(provisional.score(cached_features(encoder, path, cache_dir))[0])
@@ -151,7 +177,8 @@ def build_bank(
     meta = {
         "bank_version": BANK_VERSION, "encoder": encoder.version, "key": key, "name": name,
         "n_bank_images": len(bank_paths), "n_reference_images": len(ref_paths),
-        "patches": int(len(stacked)), "seed": config.seed,
+        "patches": int(len(stacked)), "seed": config.seed, "k": config.k,
+        "augment": config.augment,
     }
     bank_file.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=bank_file.parent, suffix=".npz")
@@ -163,4 +190,4 @@ def build_bank(
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
-    return Bank(stacked, reference_scores, meta)
+    return Bank(stacked, reference_scores, meta, config.k)

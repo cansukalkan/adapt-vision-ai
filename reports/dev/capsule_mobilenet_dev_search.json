@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "measured_at": "2026-11-15T12:12:26+00:00",
+ "measured_at": "2026-11-15T13:00:12+00:00",
  "category": "capsule",
  "model": "mobilenet",
  "model_version": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
@@ -88,9 +88,9 @@
   }
  },
  "timing": {
-  "bank_build_seconds": 3.03,
-  "per_image_ms_mean": 70.9,
-  "per_image_ms_p95": 80.5
+  "bank_build_seconds": 2.9,
+  "per_image_ms_mean": 69.9,
+  "per_image_ms_p95": 80.8
  },
  "scores": [
   {
