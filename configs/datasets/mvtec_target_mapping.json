@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "mapping_id": "mvtec_target_mapping_v1",
+ "decided_at": "2026-11-15",
+ "seen_results": false,
+ "note": "Aday eşlemedir; yalnız MVTec kusur klasör adlarına dayanır, uzman doğrulaması yoktur. Eşlenmeyen her kusur 'other' sayılır.",
+ "targets": {
+  "crack": {
+   "label_tr": "Çatlak",
+   "defect_types": ["crack"]
+  },
+  "corrosion": {
+   "label_tr": "Korozyon",
+   "defect_types": [],
+   "why_empty": "MVTec AD'de korozyon etiketi yoktur. 'color', 'oil' gibi renk/leke kusurları korozyon kanıtı değildir."
+  },
+  "deformation": {
+   "label_tr": "Deformasyon (görsel şekil bozulması)",
+   "defect_types": ["bent", "bent_wire", "bent_lead", "squeeze", "squeezed_teeth", "fold"],
+   "limit": "İki boyutlu görüntüden fiziksel deformasyon miktarı çıkarılmaz."
+  }
+ }
+}
