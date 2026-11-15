@@ -117,3 +117,4 @@
 .evidence-list li.failed { background: #fff5f5; }
 .evidence-list .when { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .evidence-list .code { color: var(--bad); font-weight: 600; }
+.task-board[hidden] { display: none; } /* display:grid, hidden özniteliğini ezmesin */

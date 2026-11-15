@@ -123,6 +123,7 @@ async function enterLive(): Promise<void> {
   } catch {
     setConnectionBadge(false);
   }
+  probe.lastSeq = Math.max(probe.lastSeq, liveLastSeq);
   refreshPanels();
   updateStatusScreen();
 }
@@ -152,8 +153,22 @@ function enterSynthetic(): void {
   updateStatusScreen();
 }
 
+// Otomatik tarayıcı testleri için salt-okunur durum (scripts/browser_reconnect_test.ps1).
+const probe = { lastSeq: 0, received: 0, duplicates: 0, seen: new Set<number>() };
+(window as unknown as { __adaptOffice: () => object }).__adaptOffice = () => ({
+  lastSeq: probe.lastSeq, received: probe.received, duplicates: probe.duplicates, mode,
+  badge: document.getElementById("connection-badge")?.textContent ?? "",
+  working: [...world.avatars.values()].filter((a) => a.isActive).length,
+});
+
 function onLiveEvents(events: OfficeEvent[]): void {
-  for (const event of events) liveLastSeq = Math.max(liveLastSeq, event.seq);
+  for (const event of events) {
+    liveLastSeq = Math.max(liveLastSeq, event.seq);
+    probe.received += 1;
+    if (probe.seen.has(event.seq)) probe.duplicates += 1;
+    probe.seen.add(event.seq);
+    probe.lastSeq = liveLastSeq;
+  }
   if (mode !== "live") return; // başka moddayken canlı olaylar sahneyi değiştirmez
   director.push(events.filter((e) => e.mode === "live"));
   renderFeed(layout, feed, director.backlog);

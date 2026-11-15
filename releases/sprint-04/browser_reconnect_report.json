@@ -1,0 +1,95 @@
+﻿{
+    "started_at":  "2026-11-15T20:44:58",
+    "checks":  {
+                   "offline_badge_shown":  true,
+                   "reconnected":  true,
+                   "missed_events_filled":  true,
+                   "no_duplicate_events":  true,
+                   "reload_same_cursor":  true,
+                   "fps_cap_30":  true,
+                   "low_power_cap_12":  true,
+                   "two_d_draws_nothing":  true
+               },
+    "steps":  [
+                  "[20:45:05] Açılış: son olay #17289, rozet \u0027Sunucuya bağlı · anlık akış\u0027",
+                  "[20:45:08] API süreci kapatıldı (pid 24112)",
+                  "[20:45:15] API kapalıyken rozet: \u0027BAĞLANTI YOK · son bilinen durum\u0027",
+                  "[20:45:15] Ekran görüntüsü: 05-yeniden-baglanma-1-baglanti-yok.png",
+                  "[20:45:16] API kapalıyken vaka açıldı: case_ffd2e25a2b62 (worker işliyor)",
+                  "[20:45:18] Veri tabanındaki son canlı olay: #17371 (sayfa #17289\u0027de kaldı)",
+                  "[20:45:20] API yeniden açıldı",
+                  "[20:45:30] Yeniden bağlandıktan sonra: son olay #17371, tekrar eden olay 0, rozet \u0027Sunucuya bağlı · anlık akış\u0027",
+                  "[20:45:30] Ekran görüntüsü: 05-yeniden-baglanma-2-tamamlandi.png",
+                  "[20:45:37] Yenilemeden sonra: son olay #17371 (veri tabanı #17371)",
+                  "[20:45:38] Ölçülen worker süreçleri: 13864, 25376, 22260, 3164",
+                  "[20:45:53] 3d: FPS 13,22,13,21,11,22,14,18,17,15,15,18 · Edge CPU 0,38 sn/sn · worker CPU 0,00 sn/sn",
+                  "[20:46:09] low: FPS 11,11,7,10,7,10,7,8,8,7,10,7 · Edge CPU 0,34 sn/sn · worker CPU 0,01 sn/sn",
+                  "[20:46:09] Ekran görüntüsü: 06-dusuk-guc.png",
+                  "[20:46:24] 2d: FPS 0,0,0,0,0,0,0,0,0,0,0,0 · Edge CPU 0,29 sn/sn · worker CPU 0,00 sn/sn",
+                  "[20:46:24] SONUÇ: GEÇTİ"
+              ],
+    "fps_cpu":  {
+                    "3d":  {
+                               "fps_samples":  [
+                                                   13,
+                                                   22,
+                                                   13,
+                                                   21,
+                                                   11,
+                                                   22,
+                                                   14,
+                                                   18,
+                                                   17,
+                                                   15,
+                                                   15,
+                                                   18
+                                               ],
+                               "fps_max":  22,
+                               "edge_cpu_seconds_per_second":  0.384,
+                               "worker_cpu_seconds_per_second":  0.001,
+                               "case":  "case_7951f63d6b79"
+                           },
+                    "low":  {
+                                "fps_samples":  [
+                                                    11,
+                                                    11,
+                                                    7,
+                                                    10,
+                                                    7,
+                                                    10,
+                                                    7,
+                                                    8,
+                                                    8,
+                                                    7,
+                                                    10,
+                                                    7
+                                                ],
+                                "fps_max":  11,
+                                "edge_cpu_seconds_per_second":  0.339,
+                                "worker_cpu_seconds_per_second":  0.007,
+                                "case":  "case_f6772bff8ffd"
+                            },
+                    "2d":  {
+                               "fps_samples":  [
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0,
+                                                   0
+                                               ],
+                               "fps_max":  0,
+                               "edge_cpu_seconds_per_second":  0.289,
+                               "worker_cpu_seconds_per_second":  0.001,
+                               "case":  "case_dab1f1a96a31"
+                           }
+                },
+    "ok":  true,
+    "finished_at":  "2026-11-15T20:46:24"
+}
