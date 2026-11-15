@@ -1,0 +1,77 @@
+{
+ "schema_version": "1.0",
+ "measured_at": "2026-11-15T07:09:15+00:00",
+ "purpose": "Kaynak pilotu: hız ve bellek. Doğruluk ölçümü değildir.",
+ "hardware": {
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "cpu_logical": 22,
+  "cpu_physical": 16,
+  "ram_gb": 31.4,
+  "os": "Windows-11-10.0.26300-SP0"
+ },
+ "software": {
+  "python": "3.12.7",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "threads": 4
+ },
+ "model": {
+  "name": "mobilenet_v3_small",
+  "weights": "IMAGENET1K_V1",
+  "weights_file": "mobilenet_v3_small-047dcff4.pth",
+  "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "feature_layer": "features[:9]",
+  "feature_map_shape": [
+   1,
+   48,
+   14,
+   14
+  ],
+  "fine_tuning": false,
+  "load_seconds": 7.81
+ },
+ "data": {
+  "category": "capsule",
+  "split": "official train/good (normal görüntüler)",
+  "seed": 20261116,
+  "warmup_images": 5,
+  "measured_images": 20,
+  "input_size": 224,
+  "batch_size": 1
+ },
+ "timings": {
+  "read_preprocess": {
+   "mean_ms": 32.09,
+   "p50_ms": 31.42,
+   "p95_ms": 35.05,
+   "max_ms": 40.9
+  },
+  "encoder": {
+   "mean_ms": 5.35,
+   "p50_ms": 4.98,
+   "p95_ms": 6.91,
+   "max_ms": 11.24
+  },
+  "patch_nn_fit_seconds": 0.0133,
+  "patch_nn_query": {
+   "mean_ms": 13.48,
+   "p50_ms": 8.64,
+   "p95_ms": 36.41,
+   "max_ms": 57.7
+  },
+  "per_image_total": {
+   "mean_ms": 51.8,
+   "p50_ms": 44.87,
+   "p95_ms": 80.3,
+   "max_ms": 95.86
+  }
+ },
+ "patch_bank": {
+  "patches": 1960,
+  "dim": 48,
+  "max_patches": 5000,
+  "source_images": 10
+ },
+ "peak_rss_mb": 434.8,
+ "nfr_06_target": "tek görüntü p95 <= 10 s"
+}
