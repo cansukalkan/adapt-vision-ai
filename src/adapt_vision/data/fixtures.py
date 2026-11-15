@@ -1,0 +1,88 @@
+"""Küçük, lisanslı demo fixture'ı.
+
+Git'e girebilecek kadar küçük bir örnek kümedir (her kategoride 1 normal ve
+1 kusurlu görüntü). Dosyalar ham veriden **bayt bayt** kopyalanır. Böylece
+parmak izleri ham manifestle aynı kalır ve köken izlenebilir.
+"""
+
+from __future__ import annotations
+
+import random
+import shutil
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+
+from adapt_vision.data.mvtec import MvtecRecord
+from adapt_vision.files import sha256_file
+
+FIXTURE_CATEGORIES = ("capsule", "metal_nut", "tile")
+PREFERRED_DEFECTS = {"capsule": "crack", "metal_nut": "bent", "tile": "crack"}
+FIXTURE_SEED = 20261116
+
+
+def select_fixtures(
+    records: list[MvtecRecord],
+    categories: list[str] | tuple[str, ...],
+    seed: int,
+    preferred_defects: dict[str, str] | None = None,
+) -> list[MvtecRecord]:
+    rng = random.Random(seed)
+    preferred_defects = preferred_defects or {}
+    chosen: list[MvtecRecord] = []
+    for category in categories:
+        normals = [r for r in records if r.category == category and r.official_split == "train"
+                   and not r.is_anomaly]
+        anomalies = [r for r in records if r.category == category and r.is_anomaly
+                     and r.mask_path is not None]
+        wanted = preferred_defects.get(category)
+        if wanted and any(r.defect_type == wanted for r in anomalies):
+            anomalies = [r for r in anomalies if r.defect_type == wanted]
+        if not normals or not anomalies:
+            raise ValueError(f"'{category}' için normal veya maskeli kusurlu görüntü bulunamadı")
+        chosen.append(rng.choice(normals))
+        chosen.append(rng.choice(anomalies))
+    return chosen
+
+
+def _fixture_id(record: MvtecRecord) -> str:
+    stem = Path(record.image_path).stem
+    return f"{record.category}_{record.official_split}_{record.defect_type}_{stem}"
+
+
+def copy_fixtures(records: list[MvtecRecord], raw_root: Path, out_root: Path) -> list[dict[str, Any]]:
+    entries = []
+    for record in records:
+        fixture_id = _fixture_id(record)
+        rel = f"{record.category}/{fixture_id}.png"
+        target = out_root / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source = raw_root / record.image_path
+        shutil.copyfile(source, target)
+        mask_rel = None
+        if record.mask_path:
+            mask_rel = f"{record.category}/{fixture_id}_mask.png"
+            shutil.copyfile(raw_root / record.mask_path, out_root / mask_rel)
+        digest = sha256_file(target)
+        if digest != sha256_file(source):
+            raise RuntimeError(f"Kopya ham dosyayla aynı değil: {rel}")
+        with Image.open(target) as image:
+            width, height = image.size
+        entries.append(
+            {
+                "fixture_id": fixture_id,
+                "category": record.category,
+                "official_split": record.official_split,
+                "defect_type": record.defect_type,
+                "is_anomaly": record.is_anomaly,
+                "path": rel,
+                "mask_path": mask_rel,
+                "sha256": digest,
+                "width": width,
+                "height": height,
+                "source_path": record.image_path,
+                "source_mask_path": record.mask_path,
+            }
+        )
+    return entries
