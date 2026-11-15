@@ -59,3 +59,6 @@ dl.kv dd { margin: 0; word-break: break-all; }
 .trail .ms { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .trail .icon-completed::before { content: "✓"; color: #2b8a3e; font-weight: 700; }
 .trail .icon-failed::before { content: "✕"; color: #c92a2a; font-weight: 700; }
+.model-quality { background: #edf2ff; border: 1px solid #bac8ff; border-radius: 8px; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
+.model-quality h3 { font-size: 14px; margin-bottom: 4px; }
+.model-quality p { margin: 4px 0; }

@@ -232,3 +232,10 @@ def test_final_test_images_cannot_become_cases_or_be_served(client, engine):
 def test_development_images_from_raw_data_are_served(client, engine):
     _raw_asset(engine, _first_in("dev_search"), "ast_dev")
     assert client.get("/api/assets/ast_dev/image").status_code == 200
+
+
+def test_model_quality_reports_dev_measurements_and_404_for_unknown(client):
+    quality = client.get("/api/models/quality/capsule").json()
+    assert quality["models"]["mobilenet"]["partition"] == "dev_search"
+    assert 0 <= quality["models"]["mobilenet"]["image"]["auroc"] <= 1
+    assert client.get("/api/models/quality/yok").status_code == 404

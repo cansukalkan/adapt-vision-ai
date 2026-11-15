@@ -163,3 +163,20 @@ export const STATUS_LABELS: Record<string, string> = {
 };
 
 export const ACTIVE_STATUSES = new Set(["assigned", "running", "waiting_tool", "waiting_human"]);
+
+export interface ModelMeasurement {
+  image: {
+    n: number; n_anomalous: number; n_normal: number; auroc: number | null; auprc: number | null;
+    auroc_ci95: { low: number | null; high: number | null };
+  };
+  pixel: { pixel_auroc: number | null; resolution: number };
+  partition: string;
+  split_id: string;
+  model_version: string;
+  measured_at: string;
+}
+
+export interface ModelQuality {
+  category: string;
+  models: { mobilenet?: ModelMeasurement; classic?: ModelMeasurement };
+}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import select
@@ -131,6 +133,23 @@ def build_case_router() -> APIRouter:
         if case.status in REANALYZABLE:
             repo.queue_analysis(session, case)
         return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+
+    @router.get("/models/quality/{category}")
+    def model_quality(category: str, request: Request) -> dict:
+        """Kategorinin geliştirme ölçümleri (reports/dev). Final test sonucu değildir."""
+        folder = request.app.state.settings.project_root / "reports" / "dev"
+        found = {}
+        for model in ("mobilenet", "classic"):
+            path = folder / f"{category}_{model}_dev_search.json"
+            if path.is_file():
+                report = json.loads(path.read_text(encoding="utf-8"))
+                found[model] = {"image": report["image"], "pixel": report["pixel"],
+                                "partition": report["partition"], "split_id": report["split_id"],
+                                "model_version": report["model_version"],
+                                "measured_at": report["measured_at"]}
+        if not found:
+            raise AppError(ErrorCode.NOT_FOUND, f"{category} için ölçüm yok.", 404)
+        return {"category": category, "models": found}
 
     @router.get("/cases", response_model=list[CaseOut])
     def list_cases(limit: int = Query(50, ge=1, le=200),

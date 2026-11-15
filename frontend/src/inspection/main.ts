@@ -177,8 +177,33 @@ function trailSection(item: Case): HTMLElement {
   return box;
 }
 
+const num = (v: number | null | undefined) => (v === null || v === undefined ? "—" : v.toFixed(3).replace(".", ","));
+
+async function qualitySummary(category: string | null): Promise<HTMLElement> {
+  const box = el("div", { className: "model-quality" }, el("h3", { text: "Bu modelin ölçülmüş başarısı" }));
+  if (!category) return box;
+  try {
+    const quality = await api.modelQuality(category);
+    const mob = quality.models.mobilenet;
+    const cla = quality.models.classic;
+    if (!mob) throw new Error("yok");
+    box.append(
+      el("p", {}, `${category} kategorisinde, modelin hiç görmediği ${mob.image.n} geliştirme görüntüsünde (${mob.image.n_anomalous} kusurlu, ${mob.image.n_normal} normal): `,
+        el("strong", { text: `AUROC ${num(mob.image.auroc)}` }),
+        ` (%95 güven aralığı ${num(mob.image.auroc_ci95.low)}–${num(mob.image.auroc_ci95.high)}), piksel düzeyinde ${num(mob.pixel.pixel_auroc)}.`),
+      el("p", { className: "muted", text: cla
+        ? `Karşılaştırma: derin öğrenme kullanmayan klasik model aynı görüntülerde AUROC ${num(cla.image.auroc)}.`
+        : "" }),
+      el("p", { className: "muted", text: "AUROC: rastgele bir kusurlu görüntünün skorunun rastgele bir normal görüntününkinden yüksek olma olasılığı (1 = kusursuz, 0,5 = yazı tura). Bu bir geliştirme ölçümüdür; tezin final sonucu değildir." }));
+  } catch {
+    box.append(el("p", { className: "muted", text: "Bu kategori için henüz ölçüm yok." }));
+  }
+  return box;
+}
+
 async function showCase(caseId: string): Promise<void> {
   const item = await api.caseDetail(caseId);
+  const quality = await qualitySummary(item.asset.category);
   const box = byId("case-detail");
   const original = el("figure", {}, el("img", { attrs: { src: item.asset.image_url, alt: `Orijinal görüntü: ${describeAsset(item.asset)}` } }),
     el("figcaption", { text: `Orijinal · ${item.asset.width}×${item.asset.height} · ${describeAsset(item.asset)} (veri seti etiketi, demo bilgisi)` }));
@@ -204,6 +229,7 @@ async function showCase(caseId: string): Promise<void> {
       actions),
     el("div", { className: "images" }, original, heat),
     scoreSection(item),
+    quality,
     el("div", { className: "sections" }, qualitySection(item), trailSection(item)),
     el("p", { className: "muted", text: item.analysis ? `Model: ${item.analysis.model_version}` : "" }));
 }

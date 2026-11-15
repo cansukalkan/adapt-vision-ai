@@ -1,6 +1,6 @@
 // Backend API istemcisi. Bütün istekler aynı adresteki /api altına gider.
 
-import type { Asset, Case, EventPage, Layout, OfficeState } from "./types";
+import type { Asset, Case, EventPage, Layout, ModelQuality, OfficeState } from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -45,6 +45,8 @@ export const api = {
   cases: () => request<Case[]>("/api/cases"),
   caseDetail: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}`),
   analyze: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}/analyze`, { method: "POST" }),
+  modelQuality: (category: string) =>
+    request<ModelQuality>(`/api/models/quality/${encodeURIComponent(category)}`),
   createCase: (body: { asset_id: string; title?: string; idempotency_key: string }) =>
     request<Case>("/api/cases", { method: "POST", body: JSON.stringify(body) }),
 };
