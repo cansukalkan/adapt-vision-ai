@@ -9,21 +9,16 @@ dependencies = [
     "fastapi>=0.115",
     "numpy>=1.26",
     "pillow>=10.4",
+    "psutil>=6.0",
     "psycopg[binary]>=3.2",
     "pydantic>=2.8",
     "pydantic-settings>=2.4",
-    "sqlalchemy>=2.0.30",
-    "typer>=0.12",
-    "uvicorn>=0.30",
-]
-
-[project.optional-dependencies]
-# Görsel model ve CPU pilotu (S1 pilotu, S2'den itibaren çekirdek)
-vision = [
-    "psutil>=6.0",
     "scikit-learn>=1.5",
+    "sqlalchemy>=2.0.30",
     "torch>=2.5",
     "torchvision>=0.20",
+    "typer>=0.12",
+    "uvicorn>=0.30",
 ]
 
 [project.scripts]

@@ -1,0 +1,93 @@
+"""Görsel Analist'in aracı: bir görüntüyü kategorisinin normal bankasıyla karşılaştırır.
+
+Banka yalnız split'in ``train`` bölmesindeki görüntülerden kurulur. Demo görüntüleri
+bankaya **girmez**; aksi hâlde demo görüntüsü kendisiyle karşılaştırılmış olurdu.
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+
+from adapt_vision.vision.bank import DEFAULT_BANK_CONFIG, Bank, BankConfig, build_bank
+from adapt_vision.vision.encoder import Encoder
+from adapt_vision.vision.heatmap import render
+
+REFERENCE_SCALE = 2.0  # renk ölçeği üst sınırı = normal referans aralığı × 2
+
+
+@dataclass(frozen=True)
+class AnalyzerPaths:
+    project_root: Path
+    raw_root: Path  # data/raw/mvtec_ad
+    split_file: Path
+    fixtures_file: Path
+    cache_dir: Path
+    artifacts_dir: Path
+
+
+class Analyzer:
+    def __init__(self, paths: AnalyzerPaths, config: BankConfig = DEFAULT_BANK_CONFIG,
+                 encoder: Encoder | None = None):
+        self.paths = paths
+        self.config = config
+        self._encoder = encoder
+        self._banks: dict[str, Bank] = {}
+
+    @property
+    def encoder(self) -> Encoder:
+        if self._encoder is None:
+            self._encoder = Encoder()
+        return self._encoder
+
+    def train_paths(self, category: str) -> list[Path]:
+        split = json.loads(self.paths.split_file.read_text(encoding="utf-8"))
+        fixtures = json.loads(self.paths.fixtures_file.read_text(encoding="utf-8"))
+        excluded = {f["source_path"] for f in fixtures["fixtures"]}
+        return [self.paths.raw_root / a["image_path"] for a in split["assignments"]
+                if a["split"] == "train" and a["category"] == category
+                and not a["is_anomaly"] and a["image_path"] not in excluded]
+
+    def bank_for(self, category: str,
+                 progress: Callable[[int, int], None] | None = None) -> Bank:
+        if category not in self._banks:
+            self._banks[category] = build_bank(category, self.train_paths(category), self.encoder,
+                                               self.paths.cache_dir, self.config, progress)
+        elif progress:
+            meta = self._banks[category].meta
+            total = meta["n_bank_images"] + meta["n_reference_images"]
+            progress(total, total)
+        return self._banks[category]
+
+    def analyze(self, image_path: Path, category: str,
+                progress: Callable[[int, int], None] | None = None) -> dict[str, Any]:
+        bank = self.bank_for(category, progress)
+        with Image.open(image_path) as image:
+            original = image.convert("RGB")
+        features, box = self.encoder.extract(original)
+        score, grid = bank.score(features)
+        reference = bank.normal_reference_max
+        heat, overlay = render(original, grid, box, reference * REFERENCE_SCALE)
+        stem = f"{uuid.uuid4().hex[:12]}"
+        out_dir = self.paths.artifacts_dir / "heatmaps"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        heat_path, overlay_path = out_dir / f"{stem}_heat.png", out_dir / f"{stem}_overlay.png"
+        heat.save(heat_path)
+        overlay.save(overlay_path)
+        root = self.paths.project_root
+        return {
+            "score": round(score, 4),
+            "normal_reference_max": round(reference, 4),
+            "reference_scores": [round(s, 4) for s in bank.reference_scores],
+            "heatmap_uri": heat_path.relative_to(root).as_posix(),
+            "overlay_uri": overlay_path.relative_to(root).as_posix(),
+            "model_version": f"{bank.meta['encoder']}+{bank.meta['bank_version']}",
+            "bank": bank.meta,
+            "grid_max_position": [int(i) for i in divmod(int(grid.argmax()), grid.shape[1])],
+        }
