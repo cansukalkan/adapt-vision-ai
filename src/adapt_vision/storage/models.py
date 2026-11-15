@@ -216,3 +216,17 @@ class Event(Base):
     cost_delta: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     error_code: Mapped[str | None] = mapped_column(String(64))
     mode: Mapped[str] = mapped_column(String(16), nullable=False, server_default="live")
+
+
+class Worker(Base):
+    """Ajan sürecinin (worker) son kalp atışı. 15 saniyeden eskiyse süreç kapalı sayılır."""
+
+    __tablename__ = "workers"
+    __table_args__ = (CheckConstraint(_in("status", ("idle", "busy", "stopped")),
+                                      name="ck_workers_status"),)
+
+    id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    pid: Mapped[int | None] = mapped_column(Integer)
+    current_job_id: Mapped[str | None] = mapped_column(String(64))
+    last_seen_at: Mapped[datetime] = _created()

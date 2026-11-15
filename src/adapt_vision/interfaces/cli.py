@@ -52,6 +52,14 @@ def db_seed() -> None:
     typer.echo(f"Eklenen: {report.inserted}, zaten vardı: {report.skipped}")
 
 
+@app.command("worker")
+def worker(once: bool = typer.Option(False, help="Tek iş yapıp çık (test için)")) -> None:
+    """Ajan sürecini başlatır: vakaları kuyruktan alır ve ajan zincirini çalıştırır."""
+    from adapt_vision.execution.worker import Worker
+
+    Worker(get_settings(), log=typer.echo).run(once=once)
+
+
 @app.command("serve")
 def serve() -> None:
     """API'yi ve 3D ofisi başlatır (yalnız bu bilgisayardan erişilir)."""

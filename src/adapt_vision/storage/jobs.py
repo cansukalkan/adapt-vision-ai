@@ -136,3 +136,17 @@ def count_attempt_keys(session: Session, case_id: str) -> int:
         select(func.count()).select_from(Job).where(Job.case_id == case_id,
                                                     Job.kind == CASE_PIPELINE)
     ) or 0
+
+
+def release(session: Session, job_id: str, worker_id: str) -> None:
+    """Worker düzgünce kapanırken işi kuyruğa geri bırakır; sonraki açılışta kaldığı yerden
+    sürer."""
+    job = _owned(session, job_id, worker_id)
+    job.status = "queued"
+    job.attempts = max(job.attempts - 1, 0)  # düzgün kapanış bir deneme hakkı yemez
+    job.lease_owner = None
+    job.lease_expires_at = None
+    job.updated_at = func.clock_timestamp()
+    append_event(session, event_type="job_paused", trace_id=job.case_id or job.id,
+                 status="paused", run_id=job.id,
+                 summary="Ajan süreci kapatıldı; iş bir sonraki açılışta kaldığı yerden sürecek")
