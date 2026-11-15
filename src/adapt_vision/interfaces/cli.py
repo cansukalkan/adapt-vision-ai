@@ -152,6 +152,62 @@ def experiment_start(
     engine.dispose()
 
 
+backup_app = typer.Typer(help="Yedek alma ve geri yükleme doğrulaması", no_args_is_help=True)
+app.add_typer(backup_app, name="backup")
+
+
+def _db_identity() -> tuple[str, str, str]:
+    from sqlalchemy.engine import make_url
+
+    url = get_settings().database_url
+    parsed = make_url(url)
+    return url, parsed.database or "adapt", parsed.username or "adapt"
+
+
+@backup_app.command("create")
+def backup_create() -> None:
+    """Veri tabanı dökümü + dosya özetleri + özet: backups/<zaman>/ (git dışı)."""
+    from adapt_vision.storage.backup import create_backup
+
+    settings = get_settings()
+    url, name, user = _db_identity()
+    target = create_backup(settings.project_root, url, name, user,
+                           settings.project_root / "backups")
+    typer.echo(f"Yedek alındı: {target}")
+
+
+@backup_app.command("verify")
+def backup_verify(
+    backup: str = typer.Argument("", help="Yedek klasörü adı; boşsa en yenisi"),
+    case_id: str = typer.Option("", help="Açılacak örnek vaka; boşsa ilk vaka"),
+) -> None:
+    """Yedeği geçici boş bir veri tabanına geri yükler, karşılaştırır, geçiciyi siler."""
+    from sqlalchemy import text
+
+    from adapt_vision.storage.backup import verify_backup
+
+    settings = get_settings()
+    root = settings.project_root / "backups"
+    folders = sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
+    target = root / backup if backup else (folders[-1] if folders else None)
+    if target is None or not target.is_dir():
+        typer.echo("Yedek bulunamadı. Önce: adapt backup create")
+        raise typer.Exit(code=1)
+    url, _, user = _db_identity()
+    if not case_id:
+        engine, _ = _db()
+        with engine.connect() as connection:
+            case_id = connection.execute(text(
+                "SELECT id FROM cases ORDER BY created_at LIMIT 1")).scalar() or ""
+        engine.dispose()
+    report = verify_backup(settings.project_root, target, url, user, case_id or None)
+    for name, ok in report["checks"].items():
+        typer.echo(f"  {'✓' if ok else '✗'} {name}")
+    typer.echo("GERİ YÜKLEME DOĞRULANDI" if report["ok"] else "GERİ YÜKLEME BAŞARISIZ")
+    if not report["ok"]:
+        raise typer.Exit(code=1)
+
+
 eval_app = typer.Typer(help="Geliştirme ölçümleri (yalnız dev_search)", no_args_is_help=True)
 app.add_typer(eval_app, name="eval")
 
