@@ -45,6 +45,31 @@ class CaseCreate(StrictModel):
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
 
 
+class AnalysisOut(BaseModel):
+    """Görsel modelin sonucu. Skor bir olasılık değildir; eşik kalibre edilmedi."""
+
+    prediction_id: str
+    score: float
+    normal_reference_max: float | None
+    ratio_to_reference: float | None
+    reference_position: str | None  # "above" | "within" | None
+    heatmap_url: str | None
+    overlay_url: str | None
+    model_version: str
+    notes: list[str]
+    created_at: datetime
+
+
+class TrailStep(BaseModel):
+    step: str
+    role_id: str
+    status: str
+    summary: str
+    flags: list[str] = []
+    duration_ms: int | None
+    created_at: datetime
+
+
 class CaseOut(BaseModel):
     id: str
     asset_id: str
@@ -52,7 +77,9 @@ class CaseOut(BaseModel):
     note: str | None
     status: str
     status_label: str
-    analysis: dict[str, Any] | None = None  # S2'de gerçek model sonucu gelecek
+    analysis: AnalysisOut | None = None
+    quality: dict[str, Any] | None = None  # Veri Uzmanı'nın ölçümleri ve uyarıları
+    trail: list[TrailStep] = []  # ajan izi: hangi rol hangi adımı ne sürede yaptı
     created_at: datetime
     asset: AssetOut
 
@@ -83,11 +110,25 @@ class EventPage(BaseModel):
     last_seq: int
 
 
+class WorkerStatus(BaseModel):
+    online: bool
+    status: str | None
+    last_seen_at: datetime | None
+    current_job_id: str | None
+
+
+class QueueStatus(BaseModel):
+    queued: int
+    running: int
+
+
 class OfficeState(BaseModel):
     mode: str
     server_time: datetime
     last_seq: int
     agents: list[AgentState]
+    worker: WorkerStatus
+    queue: QueueStatus
 
 
 class Health(BaseModel):

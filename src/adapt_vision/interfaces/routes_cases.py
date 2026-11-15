@@ -1,0 +1,148 @@
+"""Muayene uçları: görüntüler, vakalar, analiz sonucu ve ısı haritaları."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, Query, Request
+from fastapi.responses import FileResponse, JSONResponse
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from adapt_vision.agents.validator import STANDARD_NOTES
+from adapt_vision.domain.errors import AppError, ErrorCode
+from adapt_vision.domain.schemas import (
+    CASE_STATUS_LABELS,
+    AnalysisOut,
+    AssetOut,
+    CaseCreate,
+    CaseOut,
+    TrailStep,
+)
+from adapt_vision.interfaces.deps import get_session, safe_file
+from adapt_vision.storage import repositories as repo
+from adapt_vision.storage.models import AgentResult, Asset, Case, Prediction
+
+REANALYZABLE = ("created", "failed", "awaiting_review", "analyzed")
+
+
+def asset_out(asset: Asset) -> AssetOut:
+    return AssetOut(
+        id=asset.id, category=asset.category, defect_type=asset.defect_type,
+        is_anomaly=asset.is_anomaly, official_split=asset.official_split, width=asset.width,
+        height=asset.height, sha256=asset.sha256, source_id=asset.source_id,
+        image_url=f"/api/assets/{asset.id}/image",
+        mask_url=f"/api/assets/{asset.id}/mask" if asset.mask_uri else None,
+    )
+
+
+def _analysis(prediction: Prediction | None, validate: AgentResult | None) -> AnalysisOut | None:
+    if prediction is None:
+        return None
+    reference = prediction.normal_reference_max
+    ratio = round(prediction.score / reference, 3) if reference else None
+    notes = list((validate.output or {}).get("notes", STANDARD_NOTES)) if validate else []
+    position = None
+    if reference:
+        position = "above" if prediction.score > reference else "within"
+    return AnalysisOut(
+        prediction_id=prediction.id, score=prediction.score, normal_reference_max=reference,
+        ratio_to_reference=ratio, reference_position=position,
+        heatmap_url=f"/api/predictions/{prediction.id}/heatmap" if prediction.heatmap_uri else None,
+        overlay_url=f"/api/predictions/{prediction.id}/overlay" if prediction.overlay_uri else None,
+        model_version=prediction.model_version, notes=notes, created_at=prediction.created_at,
+    )
+
+
+def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False) -> CaseOut:
+    prediction = session.scalars(
+        select(Prediction).where(Prediction.case_id == case.id)
+        .order_by(Prediction.created_at.desc()).limit(1)
+    ).first()
+    results: list[AgentResult] = []
+    if detailed or prediction is not None:
+        results = list(session.scalars(
+            select(AgentResult).where(AgentResult.case_id == case.id)
+            .order_by(AgentResult.created_at)
+        ))
+    latest = {r.step: r for r in results}  # aynı adım birden çok işte varsa en sonuncusu
+    data_step = latest.get("data")
+    quality = None
+    if data_step is not None:
+        quality = {"status": data_step.status, "summary": data_step.output.get("summary"),
+                   "flags": data_step.output.get("flags", []),
+                   "measurements": data_step.output.get("measurements"),
+                   "rules_version": data_step.output.get("rules_version")}
+    trail = [TrailStep(step=r.step, role_id=r.role_id, status=r.status,
+                       summary=r.output.get("summary", ""), flags=r.output.get("flags", []),
+                       duration_ms=r.duration_ms, created_at=r.created_at)
+             for r in results] if detailed else []
+    return CaseOut(
+        id=case.id, asset_id=case.asset_id, title=case.title, note=case.note, status=case.status,
+        status_label=CASE_STATUS_LABELS.get(case.status, case.status),
+        analysis=_analysis(prediction, latest.get("validate")), quality=quality, trail=trail,
+        created_at=case.created_at, asset=asset_out(asset),
+    )
+
+
+def build_case_router() -> APIRouter:
+    router = APIRouter(prefix="/api")
+
+    @router.get("/assets", response_model=list[AssetOut])
+    def list_assets(session: Session = Depends(get_session)) -> list[AssetOut]:
+        return [asset_out(a) for a in repo.list_assets(session)]
+
+    @router.get("/assets/{asset_id}/image")
+    def asset_image(asset_id: str, request: Request,
+                    session: Session = Depends(get_session)) -> FileResponse:
+        asset = repo.get_asset(session, asset_id)
+        path = safe_file(request.app.state.settings, asset.raw_uri, ("demo", "raw"))
+        return FileResponse(path, media_type=asset.mime)
+
+    @router.get("/assets/{asset_id}/mask")
+    def asset_mask(asset_id: str, request: Request,
+                   session: Session = Depends(get_session)) -> FileResponse:
+        asset = repo.get_asset(session, asset_id)
+        if not asset.mask_uri:
+            raise AppError(ErrorCode.NOT_FOUND, "Bu görüntünün maskesi yok.", 404)
+        path = safe_file(request.app.state.settings, asset.mask_uri, ("demo", "raw"))
+        return FileResponse(path, media_type="image/png")
+
+    @router.get("/predictions/{prediction_id}/{kind}")
+    def prediction_image(prediction_id: str, kind: str, request: Request,
+                         session: Session = Depends(get_session)) -> FileResponse:
+        prediction = session.get(Prediction, prediction_id)
+        if prediction is None or kind not in ("heatmap", "overlay"):
+            raise AppError(ErrorCode.NOT_FOUND, "Isı haritası bulunamadı.", 404)
+        uri = prediction.heatmap_uri if kind == "heatmap" else prediction.overlay_uri
+        path = safe_file(request.app.state.settings, uri or "", ("artifacts",))
+        return FileResponse(path, media_type="image/png")
+
+    @router.post("/cases", response_model=CaseOut, status_code=201)
+    def create_case(body: CaseCreate, session: Session = Depends(get_session)) -> JSONResponse:
+        asset = repo.get_asset(session, body.asset_id)
+        title = (body.title or "").strip() or f"{asset.category} incelemesi"
+        case, created = repo.create_case(session, asset.id, title, body.note,
+                                         body.idempotency_key)
+        payload = case_out(session, case, asset).model_dump(mode="json")
+        return JSONResponse(payload, status_code=201 if created else 200)
+
+    @router.post("/cases/{case_id}/analyze", response_model=CaseOut)
+    def analyze_case(case_id: str, session: Session = Depends(get_session)) -> CaseOut:
+        case = repo.get_case(session, case_id)
+        if case.status in REANALYZABLE:
+            repo.queue_analysis(session, case)
+        return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+
+    @router.get("/cases", response_model=list[CaseOut])
+    def list_cases(limit: int = Query(50, ge=1, le=200),
+                   session: Session = Depends(get_session)) -> list[CaseOut]:
+        cases = repo.list_cases(session, limit)
+        assets = {a.id: a for a in session.scalars(
+            select(Asset).where(Asset.id.in_({c.asset_id for c in cases})))}
+        return [case_out(session, c, assets[c.asset_id]) for c in cases]
+
+    @router.get("/cases/{case_id}", response_model=CaseOut)
+    def get_case(case_id: str, session: Session = Depends(get_session)) -> CaseOut:
+        case = repo.get_case(session, case_id)
+        return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+
+    return router

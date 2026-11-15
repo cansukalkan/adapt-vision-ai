@@ -128,3 +128,79 @@ def test_unreachable_database_gives_503(database_url):
         cases = test_client.get("/api/cases")
     assert health.status_code == 503 and health.json()["database"] == "unavailable"
     assert cases.status_code == 503 and cases.json()["error"]["code"] == "DB_UNAVAILABLE"
+
+
+def test_office_state_reports_worker_offline_and_queue_size(client):
+    asset = _first_asset(client)
+    client.post("/api/cases", json={"asset_id": asset["id"]})
+    state = client.get("/api/office/state").json()
+    assert state["worker"]["online"] is False
+    assert state["queue"] == {"queued": 1, "running": 0}
+
+
+def test_events_can_be_filtered_by_trace(client):
+    asset = _first_asset(client)
+    first = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    client.post("/api/cases", json={"asset_id": asset["id"]})
+    page = client.get("/api/office/events", params={"trace_id": first["id"]}).json()
+    assert {e["trace_id"] for e in page["events"]} == {first["id"]}
+    assert [e["event_type"] for e in page["events"]] == ["case_created", "job_queued"]
+
+
+def test_analyze_does_not_queue_twice_while_a_job_is_pending(client, session_factory):
+    from sqlalchemy import func, select
+
+    from adapt_vision.storage.models import Job
+
+    asset = _first_asset(client)
+    case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    again = client.post(f"/api/cases/{case['id']}/analyze")
+    assert again.status_code == 200 and again.json()["status"] == "queued"
+    with session_scope(session_factory) as session:
+        assert session.scalar(select(func.count()).select_from(Job)) == 1
+
+
+def test_case_detail_shows_analysis_quality_and_agent_trail(client, session_factory):
+    from adapt_vision.agents.pipeline import CasePipeline
+    from adapt_vision.storage import jobs
+    from tests.integration.test_pipeline import FakeVision
+
+    asset = next(a for a in client.get("/api/assets").json() if a["is_anomaly"])
+    case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, "api:test", 60)
+    CasePipeline(session_factory, PROJECT_ROOT, FakeVision(None), "api:test").run(job)
+
+    detail = client.get(f"/api/cases/{case['id']}").json()
+    assert detail["status"] == "awaiting_review"
+    assert detail["status_label"] == "İnsan incelemesi bekliyor"
+    analysis = detail["analysis"]
+    assert analysis["score"] == 9.5 and analysis["reference_position"] == "above"
+    assert any("olasılığı değildir" in note for note in analysis["notes"])
+    assert detail["quality"]["flags"] == []
+    assert [s["step"] for s in detail["trail"]] == ["intake", "data", "vision", "validate",
+                                                     "finalize"]
+    overlay = client.get(analysis["overlay_url"])
+    assert overlay.status_code == 200 and overlay.headers["content-type"] == "image/png"
+
+
+def test_stream_sends_existing_and_newly_written_events(client, engine):
+    asset = _first_asset(client)
+    client.post("/api/cases", json={"asset_id": asset["id"]})  # seq 1-2
+    seen = []
+    with client.stream("GET", "/api/office/stream", params={"after_seq": 1}) as response:
+        assert response.headers["content-type"].startswith("text/event-stream")
+        lines = response.iter_lines()
+        for line in lines:
+            if line.startswith("id: "):
+                seen.append(int(line[4:]))
+                break
+        with engine.begin() as connection:
+            connection.execute(text(
+                "INSERT INTO events (event_id, schema_version, trace_id, event_type, summary) "
+                "VALUES ('evt_stream', '1.0', 't', 'tool_started', 'yeni')"))
+        for line in lines:
+            if line.startswith("id: "):
+                seen.append(int(line[4:]))
+                break
+    assert seen == [2, 3]
