@@ -35,16 +35,26 @@
 | PB-17 | `demo` Compose profili: db + api + worker container'ları | MUST | 3 | ✅ |
 | PB-18 | AUROC, AUPRC, pixel-AUROC; elle doğrulanmış küçük test | MUST | 3 | ✅ |
 
-## Sprint 3 — Veri sağlığı ve deney masası
+## Sprint 3 — Veri sağlığı ve deney masası ✅
 
-| ID | Madde | Öncelik | SP |
-|---|---|---|---|
-| PB-19 | Görüntü kalite kontrolleri (decode, bulanıklık, pozlama), karantina | MUST | 5 |
-| PB-20 | Yakın tekrar tespiti (algısal hash), split çakışma engeli | MUST | 3 |
-| PB-21 | Kontrollü bozulmalar (aydınlatma, bulanıklık) ve veri sürümü/lineage | MUST | 5 |
-| PB-22 | Eylem kataloğu ve fixed/random/rule seçicileri, 1–5 dk iş parçaları | MUST | 5 |
-| PB-23 | 60 dakikalık oturum kapısı (55. dakikada yeni iş yok) | MUST | 3 |
-| PB-24 | `pg_dump` yedeği + dosya manifesti, boş DB'ye geri yükleme testi | MUST | 3 |
+| ID | Madde | Öncelik | SP | Durum |
+|---|---|---|---|---|
+| PB-19 | Görüntü kalite kontrolleri (decode, bulanıklık, pozlama), karantina | MUST | 5 | ✅ |
+| PB-20 | Yakın tekrar tespiti (kalibre ölçü + güvenilirlik kontrolü), split çakışma engeli | MUST | 3 | ✅ |
+| PB-21 | Kontrollü bozulmalar (aydınlatma, bulanıklık) ve veri sürümü/lineage | MUST | 5 | ✅ |
+| PB-22 | Eylem kataloğu ve fixed/random/rule seçicileri, aday başına iş parçaları | MUST | 5 | ✅ |
+| PB-23 | 60 dakikalık oturum kapısı (55. dakikada yeni iş yok) | MUST | 3 | ✅ |
+| PB-24 | `pg_dump` yedeği + dosya manifesti, boş DB'ye geri yükleme testi | MUST | 3 | ✅ |
+| PB-45 | Deneyler sekmesi: veri sağlığı, oturum, kampanya, aday tablosu, kalite–maliyet eğrisi | MUST | 5 | ✅ |
+
+**Sprint 3 pilotundan çıkan yeni maddeler** ([s3_findings.md](../results/s3_findings.md)):
+
+| ID | Madde | Öncelik | SP | Hedef |
+|---|---|---|---|---|
+| PB-46 | Deney maliyetini önbellekten bağımsız ölçme (soğuk önbellek veya nominal maliyet); ön kayda yazılacak | MUST | 3 | S5 |
+| PB-47 | Kabul edilen yapılandırmaların `dev_confirm` üzerinde doğrulanması (seçim yanlılığı kontrolü) | MUST | 2 | S5 |
+| PB-48 | Bulanıklık kuralının karanlık görüntüleri de yakalaması: parlaklığa göre normalize keskinlik ölçüsü | COULD | 2 | S6 |
+| PB-49 | Docker imaj boyutu: torch'suz API imajı ile worker imajını ayırma (S2 retro aksiyonu, yapılmadı) | SHOULD | 2 | S4 |
 
 ## Sprint 4 — Ajanlarda koşullu yönlendirme ve insan kararı (gerçek zincir S2'de kuruldu)
 

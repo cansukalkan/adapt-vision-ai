@@ -5,7 +5,9 @@
 
 Bu depo bir bitirme tezi prototipidir.
 
-![Ajanlar: departmanlara ayrılmış 3D ofiste gerçek ajanlar çalışırken](releases/sprint-02/screenshots/canli-16s.png)
+![Ajanlar: Araştırma & Deney departmanı gerçek bir deney kampanyasını yürütürken](releases/sprint-03/screenshots/02-ajanlar-kampanya-40s.png)
+
+![Deneyler: kampanya sonuçları, kalite–maliyet eğrisi, veri sağlığı ve 60 dakikalık oturum](releases/sprint-03/screenshots/01-deneyler.png)
 
 ## Bu proje ne yapıyor? (kısaca)
 
@@ -16,14 +18,15 @@ Bu depo bir bitirme tezi prototipidir.
 
 > **Önemli sınırlar:** Anomali skoru bir arıza olasılığı değildir. Görüntüdeki çatlak benzeri bir iz, parçanın arızalanacağını kanıtlamaz. Sistem bakım emri vermez, yalnız inceleme önerir (needs §2.1).
 
-## Şu an ne çalışıyor? (Sprint 2)
+## Şu an ne çalışıyor? (Sprint 3)
 
-Uygulamanın iki bölümü (sekmesi) var:
+Uygulamanın üç bölümü (sekmesi) var:
 
 | Bölüm | Adres | Ne yapılır? |
 |---|---|---|
 | **Muayene** | http://127.0.0.1:8000 | Görüntü seç, vaka aç. Sonuç gelince ısı haritasını, skoru, kalite kontrollerini ve ajan izini gör |
 | **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departmanlı 3D ofiste hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle |
+| **Deneyler** | http://127.0.0.1:8000/deneyler/ | Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
 
 | Özellik | Durum |
 |---|---|
@@ -36,6 +39,10 @@ Uygulamanın iki bölümü (sekmesi) var:
 | Split kilitli; final test görüntülerine araştırma kodu erişemez | ✅ |
 | Ölçülmüş başarı (capsule AUROC 0,852; klasik referans 0,706), Muayene ekranında gösterilir | ✅ |
 | Tek komutla Docker demosu | ✅ |
+| Veri sağlığı taraması: bozuk/yanlış boyutlu/karanlık/bulanık görüntü, yakın tekrar, bölümler arası çakışma, karantina | ✅ (Sprint 3) |
+| Deney kampanyası: 3 seçici (sabit / rastgele / kural), 6 eylemlik katalog, önceden yazılmış kabul kapısı ve bütçe | ✅ (Sprint 3) |
+| 60 dakikalık çalışma oturumu: 55. dakikadan sonra yeni deney yok, yarım kalan kampanya sonraki oturumda sürer | ✅ (Sprint 3) |
+| Yedek alma ve boş veri tabanına geri yükleme doğrulaması | ✅ (Sprint 3) |
 | D-BADE deney seçimi | ⏳ Sprint 5 |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
@@ -113,7 +120,18 @@ Kapatmak için:
 
 > ⚠️ `docker compose down -v` komutu veri tabanını **siler**. Normal kapatmada kullanma.
 
-Demo akışı adım adım: [demo/sprint-01.md](demo/sprint-01.md).
+Demo akışı adım adım: [demo/sprint-03.md](demo/sprint-03.md).
+
+### Deney ve bakım komutları (Sprint 3)
+
+```powershell
+uv run adapt data health --category capsule   # veri sağlığı taraması
+uv run adapt session start                    # 60 dakikalık çalışma oturumu aç
+uv run adapt experiment start --policy rule --condition blur_s1 --seed 0
+uv run adapt experiment report                # pilot raporu → docs/results/
+uv run adapt backup create                    # yedek → backups/<zaman>/ (git dışı)
+uv run adapt backup verify                    # yedeği geçici boş veri tabanına yükleyip karşılaştırır
+```
 
 ## Testler
 
@@ -128,15 +146,16 @@ cd frontend; npm test          # arayüz testleri
 ```text
 src/adapt_vision/
 ├── config.py        # ayarlar (.env / ortam değişkenleri)
-├── data/            # veri seti: manifest, tarama, kapsam matrisi, split, demo örnekleri
-├── storage/         # PostgreSQL tabloları, oturum, kayıt işlemleri
+├── data/            # veri seti: manifest, tarama, kapsam matrisi, split, veri sağlığı, demo örnekleri
+├── storage/         # PostgreSQL tabloları, iş kuyruğu, çalışma oturumu, kampanyalar, yedek
 ├── domain/          # hata kodları ve API veri şemaları
 ├── office/          # ofis yerleşimi (departmanlar, ajanlar) ve ajan durumu
 ├── agents/          # kural tabanlı ajanlar ve vaka zinciri
 ├── vision/          # MobileNetV3 özellikleri, normal banka, ısı haritası
+├── experiments/     # bozulma koşulları, aday değerlendirici, seçiciler, kampanya, rapor
 ├── execution/       # ajan süreci (worker)
 └── interfaces/      # komut satırı (adapt) ve HTTP API (FastAPI)
-frontend/            # arayüz: Muayene + Ajanlar (TypeScript + Three.js)
+frontend/            # arayüz: Muayene + Ajanlar + Deneyler (TypeScript + Three.js)
 migrations/          # veri tabanı şema sürümleri (Alembic)
 configs/             # roller, veri eşlemeleri
 manifests/           # veri parmak izleri ve split taslağı
@@ -163,6 +182,11 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | Isı haritası | Görüntünün hangi bölgesinin normal örneklerden ne kadar farklı olduğunu renkle gösteren harita |
 | AUROC | Rastgele bir kusurlu görüntünün skorunun rastgele bir normal görüntününkinden yüksek olma olasılığı (1 = kusursuz, 0,5 = yazı tura) |
 | Normal referans aralığı | Modelin hiç görmediği 10 normal görüntünün aldığı en yüksek skor; yeni skor bununla karşılaştırılır |
+| Seçici (B0 / B1 / B6) | Bir sonraki denenecek deneyi seçen yöntem: B0 sabit sıra, B1 rastgele sıra, B6 veri kalitesine bakan kural |
+| Kampanya | Bir seçicinin bir koşulda en fazla 4 aday deneyi sırayla denemesi |
+| Kabul kapısı | Adayın kabul edilmesi için önceden yazılmış kural: en az +0,005 AUROC kazanım ve temiz görüntülerde en fazla 0,01 düşüş |
+| Incumbent | Şu ana kadar kabul edilmiş en iyi yapılandırma; yeni aday buna göre ölçülür |
+| Karantina | Sorunlu görüntünün deneylerden dışlanması için tutulan kayıt (dosyanın kendisi taşınmaz) |
 | Görev devri (handoff) | Bir ajanın işini bitirip sonucu bir sonraki ajana vermesi; ofiste dosya taşıyarak yürüme olarak görünür |
 
 ## Sprint takvimi
@@ -173,7 +197,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 |---|---|---|---|
 | S1 | 16–29 Kasım 2026 | 3D ofis iskeleti + vaka kaydı | ✅ [sürüm notu](releases/sprint-01/release_notes.md) |
 | S2 | 30 Kasım–13 Aralık | Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene ([DEC-002](docs/decisions/DEC-002-agents-section-departments.md)) | ✅ [sürüm notu](releases/sprint-02/release_notes.md) |
-| S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ⏳ |
+| S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ✅ [sürüm notu](releases/sprint-03/release_notes.md) |
 | S4 | 28 Aralık–10 Ocak | İnsan kararı kaydı, LLM'li yönlendirme seçeneği, yeniden bağlanma ve replay testleri | ⏳ |
 | S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu | ⏳ |
 | S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün | ⏳ |

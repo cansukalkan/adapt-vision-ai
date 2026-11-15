@@ -112,3 +112,29 @@ def test_campaign_registers_its_condition_as_a_dataset_version(session_factory):
         assert child.parent_id == versions["split"].id
         assert child.params["transform"] == {"kind": "blur", "sigma": 2.0}
         assert session.get(Campaign, campaign_id).status == "completed"
+
+
+def test_gate_deferred_campaign_is_not_reclaimed_in_the_same_session_and_resumes_in_the_next(
+        session_factory, engine):
+    campaign_id = _campaign(session_factory)
+    with session_scope(session_factory) as session:
+        first = sessions.open_session(session).id
+    with engine.begin() as connection:  # oturum 54. dakikada: hiçbir aday 55'e sığmaz
+        connection.execute(text("UPDATE sessions SET started_at = clock_timestamp() - "
+                                "interval '3290 seconds' WHERE id = :i"), {"i": first})
+    pipeline = _pipeline(session_factory, ScriptedEvaluator(SCORES))
+    assert pipeline.run(_claim(session_factory)) == "paused"
+    with session_scope(session_factory) as session:
+        again = jobs.claim_next(session, WORKER, 300, (campaigns_repo.CAMPAIGN_JOB,), first)
+        assert again is None  # aynı oturumda duraklat-al döngüsü yok
+        sessions.close_session(session, first)
+        second = sessions.start_session(session).session_id
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, WORKER, 300, (campaigns_repo.CAMPAIGN_JOB,), second)
+    assert job is not None and "deferred_session_id" in job.payload
+    assert pipeline.run(job) == "completed"
+    with session_scope(session_factory) as session:
+        campaign = session.get(Campaign, campaign_id)
+        assert campaign.session_id == second
+        paused = session.scalars(select(Event).where(Event.event_type == "campaign_paused")).all()
+        assert len(paused) == 1

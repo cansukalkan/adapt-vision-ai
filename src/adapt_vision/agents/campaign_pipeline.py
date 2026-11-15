@@ -38,7 +38,7 @@ from adapt_vision.storage.db import session_scope
 from adapt_vision.storage.events import append_event
 from adapt_vision.storage.health_repo import latest_health
 from adapt_vision.storage.models import AgentResult, Campaign, Job
-from adapt_vision.storage.sessions_repo import make_gate
+from adapt_vision.storage.sessions_repo import get_status, make_gate
 
 LEASE_SECONDS = 300
 EvaluatorFactory = Callable[[str], Any]  # kategori → değerlendirici
@@ -84,13 +84,14 @@ class CampaignPipeline:
         done[step] = {**output, "summary": summary}
         return done[step]
 
-    def _pause(self, job: Job, campaign_id: str, reason: str) -> str:
+    def _pause(self, job: Job, campaign_id: str, reason: str,
+               defer_session_id: str | None = None) -> str:
         with session_scope(self.factory) as session:
             repo.update_campaign(session, campaign_id, status="paused", stop_reason=reason)
             self._event(session, job, campaign_id, event_type="campaign_paused",
                         role_id="supervisor", status="paused",
                         summary=f"Kampanya duraklatıldı: {reason}")
-            jobs.release(session, job.id, self.worker_id)
+            jobs.release(session, job.id, self.worker_id, defer_session_id)
         return "paused"
 
     # ---- ana akış -----------------------------------------------------------------------
@@ -158,7 +159,15 @@ class CampaignPipeline:
                 state.incumbent = ModelConfig.from_dict(outcome.config)
                 state.incumbent_auroc, state.incumbent_clean = outcome.auroc, outcome.clean_auroc
 
-        gate = make_gate(self.factory, campaign.session_id) if campaign.session_id else None
+        # Kapı, kampanyanın açıldığı oturuma değil ŞU AN açık oturuma bakar: önceki oturumda
+        # duraklayan kampanya yeni oturumda kaldığı yerden sürer.
+        with session_scope(self.factory) as session:
+            current = get_status(session)
+            if current is not None and current.session_id != campaign.session_id:
+                repo.update_campaign(session, campaign_id, session_id=current.session_id)
+        if current is None:
+            return self._pause(job, campaign_id, "Açık çalışma oturumu yok.")
+        gate = make_gate(self.factory, current.session_id)
         reason = None
         while True:
             remaining = remaining_actions(order, state)
@@ -172,7 +181,7 @@ class CampaignPipeline:
             if gate is not None:
                 allowed, why = gate(estimate)
                 if not allowed:
-                    return self._pause(job, campaign_id, why)
+                    return self._pause(job, campaign_id, why, current.session_id)
             step = len(state.history) + 1
             with session_scope(self.factory) as session:
                 jobs.heartbeat(session, job.id, self.worker_id, LEASE_SECONDS)

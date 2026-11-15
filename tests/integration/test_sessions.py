@@ -4,6 +4,7 @@ from sqlalchemy import text
 from adapt_vision.domain.errors import AppError
 from adapt_vision.storage import sessions_repo as sessions
 from adapt_vision.storage.db import session_scope
+from adapt_vision.storage.models import WorkSession
 
 
 def _age(engine, session_id: str, minutes: float) -> None:
@@ -59,3 +60,16 @@ def test_paused_time_does_not_count(session_factory, engine):
     with session_scope(session_factory) as session:
         resumed = sessions.resume_session(session, started.session_id)
     assert resumed.elapsed_seconds < 60 and gate(10)[0] is True
+
+
+def test_late_status_read_closes_the_session_at_the_limit_not_at_read_time(session_factory, engine):
+    with session_scope(session_factory) as session:
+        started = sessions.start_session(session)
+    with engine.begin() as connection:  # oturum 2 saat önce açılmış gibi
+        connection.execute(text("UPDATE sessions SET started_at = clock_timestamp() - "
+                               "interval '2 hours' WHERE id = :i"), {"i": started.session_id})
+    with session_scope(session_factory) as session:
+        status = sessions.get_status(session, started.session_id)
+        row = session.get(WorkSession, started.session_id)
+        assert status.status == "closed" and status.elapsed_seconds == 3600
+        assert abs((row.ended_at - row.started_at).total_seconds() - 3600) < 1

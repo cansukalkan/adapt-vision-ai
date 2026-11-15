@@ -117,12 +117,13 @@ class Worker:
                                                self.worker_id)
         return self._campaigns
 
-    def _claimable_kinds(self, session) -> tuple[str, ...]:
-        """Açık ve iş başlatabilen oturum yoksa deney kampanyası sahiplenilmez."""
+    def _claimable(self, session) -> tuple[tuple[str, ...], str | None]:
+        """Açık ve iş başlatabilen oturum yoksa deney kampanyası sahiplenilmez.
+        Dönüş: (alınabilecek iş türleri, açık oturum kimliği)."""
         status = get_status(session)
         if status is not None and status.can_start_new_work:
-            return (jobs.CASE_PIPELINE, CAMPAIGN_JOB)
-        return (jobs.CASE_PIPELINE,)
+            return (jobs.CASE_PIPELINE, CAMPAIGN_JOB), status.session_id
+        return (jobs.CASE_PIPELINE,), status.session_id if status else None
 
     def _request_stop(self, *_args) -> None:
         if not self.stopping:
@@ -144,8 +145,8 @@ class Worker:
                 self._beat("idle")
                 with session_scope(self.factory) as session:
                     jobs.reconcile_expired(session)
-                    job = jobs.claim_next(session, self.worker_id, 120,
-                                          self._claimable_kinds(session))
+                    kinds, current_session = self._claimable(session)
+                    job = jobs.claim_next(session, self.worker_id, 120, kinds, current_session)
                 if job is not None:
                     self._beat("busy", job.id)
                     self.log(f"İş alındı: {job.id} (vaka {job.case_id})")

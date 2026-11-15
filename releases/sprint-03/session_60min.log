@@ -1,0 +1,30 @@
+[16:27:49] Oturum: session_b603717087, başlangıç 2026-11-15T13:08:32.491668+00:00
+[16:27:49] 54,5. dakika (3270 sn) bekleniyor…
+[17:03:04] Geçen: 3271.5 sn. Kampanya sıraya alınıyor (B1 rastgele · blur_s1 · seed 1).
+[17:03:04] Kampanya: camp_1e8d810c47
+[17:03:10] Kampanya durumu: paused | Tahmini 90 sn'lik iş 55. dakikayı aşar; bir sonraki oturuma bırakıldı. (geçen 3278.1 sn)
+[17:03:13] Ekran görüntüsü: 03-oturum-55dk-kampanya-duraklar.png
+[17:03:13] 55. dakika (3300 sn) bekleniyor…
+[17:03:39] 55. dakikadan sonra yeni kampanya isteği: HTTP 409 {"error":{"code":"SESSION_REQUIRED","message":"Deney için açık bir çalışma oturumu gerekir (55. dakikadan önce)."}}
+[17:03:40] Oturum: {"session":{"session_id":"session_b603717087","status":"active","elapsed_seconds":3307.5,"remaining_seconds":292.5,"new_work_cutoff_seconds":3300,"limit_seconds":3600,"can_start_new_work":false,"started_at":"2026-11-15T13:08:32.491668+00:00","note":"S3 kampanya pilotu"}}
+[17:03:41] Ekran görüntüsü: 04-oturum-55dk-yeni-is-yok.png
+[17:03:41] 60. dakika (3600 sn) bekleniyor…
+[18:51:17] NOT: Test senaryosu 60. dakikayı beklerken önceki çalışma oturumu (terminal) kapandı; kalan adımlar 18:5x'te aynı veri tabanı üzerinde tamamlandı.
+[18:51:18] Kampanya durumu (yeniden açılış öncesi): paused | Tahmini 90 sn'lik iş 55. dakikayı aşar; bir sonraki oturuma bırakıldı.
+[18:51:18] Oturum durumu okunuyor (60 dk dolmuştu): {"session":null}
+[18:51:18] Kapanış kaydı: closed|2026-11-15 13:08:32.491668+00|2026-11-15 14:08:32.491668+00|3600.000000
+[18:51:19] Olay: 1818 session_closed · Oturum 60 dakikayı doldurdu ve kapandı
+[18:51:19] Kampanya işi oturum yokken sahiplenilmedi: queued
+[18:51:35] Ekran görüntüsü: 05-oturum-60dk-kapandi.png
+[18:51:35] Yeni oturum: {"session":{"session_id":"session_7d273a42a7","status":"active","elapsed_seconds":0.0,"remaining_seconds":3600.0,"new_work_cutoff_seconds":3300,"limit_seconds":3600,"can_start_new_work":true,"started_at":"2026-11-15T15:51:35.082138+00:00","note":"60 dk testi: devam oturumu"}}
+[18:56:50] Kampanya: paused | Oturum açık değil. | []
+[18:56:51] Ajan adımları (tekrar yok): c_failure×1, c_intake×1, c_plan×1, c_quality×1
+[18:56:54] Ekran görüntüsü: 06-yeni-oturumda-kaldigi-yerden.png
+[18:56:54] TEST BİTTİ
+[19:00:14] HATA BULUNDU: yeni oturumda kampanya eski (kapalı) oturumun kapısına bakıyordu ve iş duraklat-al döngüsüne girdi (5 dakikada 7.786 campaign_paused olayı). Worker durduruldu; düzeltme: kapı şu an açık oturuma bakar, kapının reddettiği iş aynı oturumda tekrar alınmaz (regresyon testi eklendi). Worker yeniden başlatıldı.
+[19:01:21] Kampanya: completed | Aday sınırına ulaşıldı (4). | oturum session_7d273a42a7 | [(0, 'd_bank_brightness_aug', 'accepted'), (1, 'm_bank_10k', 'accepted'), (2, 'm_layer_7', 'accepted'), (3, 'd_illum_norm', 'rejected')]
+[19:01:21] Ajan adımları (tekrar yok): c_failure×1, c_finalize×1, c_intake×1, c_plan×1, c_quality×1
+[19:01:22] Düzeltmeden sonraki duraklama olayı: 0
+[19:01:24] Ekran görüntüsü: 06-yeni-oturumda-kaldigi-yerden.png
+[19:01:24] TEST BİTTİ
+[19:01:53] Olay sayımı: düzeltmeden önce 'Tahmini 90 sn'lik iş 55. dakikayı aşar' nedenli 575 ve 'Oturum açık değil' nedenli 7.211 campaign_paused olayı (ikisi de duraklat-al döngüsü). Düzeltmeden sonra 0. Olaylar ekleme-yalnız tablo kuralı gereği silinmedi.

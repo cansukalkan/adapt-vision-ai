@@ -13,7 +13,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from sqlalchemy import func, select, text
+from sqlalchemy import func, or_, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -49,12 +49,17 @@ def enqueue(
 
 
 def claim_next(session: Session, worker_id: str, lease_seconds: int,
-               kinds: tuple[str, ...] | None = None) -> Job | None:
+               kinds: tuple[str, ...] | None = None,
+               current_session_id: str | None = None) -> Job | None:
     """Sıradaki işi sahiplenir. ``kinds`` verilirse yalnız o türlerden (ör. oturum yokken
-    deney kampanyası alınmaz, muayene vakaları alınır)."""
+    deney kampanyası alınmaz, muayene vakaları alınır). Bu oturumda ertelenmiş iş
+    (``deferred_session_id``) aynı oturumda tekrar alınmaz; yoksa duraklat-al döngüsü olur."""
     query = select(Job).where(Job.status == "queued")
     if kinds is not None:
         query = query.where(Job.kind.in_(kinds))
+    if current_session_id is not None:
+        deferred = Job.payload["deferred_session_id"].astext
+        query = query.where(or_(deferred.is_(None), deferred != current_session_id))
     job = session.scalars(
         query.order_by(Job.created_at).with_for_update(skip_locked=True).limit(1)
     ).first()
@@ -143,11 +148,18 @@ def count_attempt_keys(session: Session, case_id: str) -> int:
     ) or 0
 
 
-def release(session: Session, job_id: str, worker_id: str) -> None:
+def release(session: Session, job_id: str, worker_id: str,
+            defer_session_id: str | None = None) -> None:
     """Worker düzgünce kapanırken işi kuyruğa geri bırakır; sonraki açılışta kaldığı yerden
-    sürer."""
+    sürer. ``defer_session_id``: iş bu oturumda tekrar alınmasın (oturum kapısı reddetti)."""
     job = _owned(session, job_id, worker_id)
     job.status = "queued"
+    payload = dict(job.payload)
+    if defer_session_id:
+        payload["deferred_session_id"] = defer_session_id
+    else:
+        payload.pop("deferred_session_id", None)
+    job.payload = payload
     job.attempts = max(job.attempts - 1, 0)  # düzgün kapanış bir deneme hakkı yemez
     job.lease_owner = None
     job.lease_expires_at = None

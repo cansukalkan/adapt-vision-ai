@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
@@ -62,9 +62,11 @@ def _status(session: Session, row: WorkSession) -> SessionStatus:
     now = _now(session)
     elapsed = _elapsed(row, now)
     if row.status in OPEN_STATUSES and elapsed >= row.time_limit_seconds:
+        # Durum geç okunsa bile oturum tam süre dolduğu anda kapanmış sayılır.
         row.status = "closed"
-        row.ended_at = now
+        row.ended_at = now - timedelta(seconds=elapsed - row.time_limit_seconds)
         row.paused_at = None
+        elapsed = float(row.time_limit_seconds)
         append_event(session, event_type="session_closed", trace_id=row.id, status="completed",
                      summary="Oturum 60 dakikayı doldurdu ve kapandı", session_id=row.id)
     cutoff = min(NEW_WORK_CUTOFF_SECONDS, row.time_limit_seconds - 300)
