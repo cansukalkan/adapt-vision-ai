@@ -193,9 +193,19 @@ async function tick(): Promise<void> {
   } catch {
     markContact(false);
   } finally {
-    window.setTimeout(tick, POLL_INTERVAL_MS);
+    window.setTimeout(() => void tick(), POLL_INTERVAL_MS);
   }
 }
 
+// Paylaşılabilir bağlantılar: #rol=<rol_id> rolü seçer, #vaka=<vaka_id> vaka ayrıntısını açar.
+function applyLocationHash(): void {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const roleId = params.get("rol");
+  if (roleId && state.roles.some((r) => r.role_id === roleId)) selectRole(roleId);
+  const caseId = params.get("vaka");
+  if (caseId) openCase(caseId);
+}
+window.addEventListener("hashchange", applyLocationHash);
+
 renderAll();
-void tick();
+void tick().then(applyLocationHash);

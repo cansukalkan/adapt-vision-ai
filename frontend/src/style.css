@@ -88,6 +88,7 @@ button { font: inherit; cursor: pointer; }
 .role-detail p { margin: 4px 0; }
 
 .asset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.asset-grid .empty { grid-column: 1 / -1; margin: 0; }
 .asset-option {
   border: 2px solid transparent; border-radius: 8px; padding: 0; background: #f8f9fa; overflow: hidden;
   text-align: left;

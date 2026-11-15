@@ -29,3 +29,6 @@ src/adapt_vision/interfaces/static/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- graphify önbelleği ---
+graphify-out/cache/

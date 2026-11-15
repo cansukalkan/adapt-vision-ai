@@ -9,6 +9,16 @@ export function renderAssetGrid(
   onSelect: (assetId: string) => void,
 ): void {
   const grid = byId("asset-grid");
+  if (assets.length === 0) {
+    grid.replaceChildren(
+      el("p", {
+        className: "empty",
+        text: "Görüntü listesi yok. Sunucu kapalı olabilir ya da demo görüntüleri henüz kaydedilmemiş ('uv run adapt db seed').",
+      }),
+    );
+    (byId("create-case") as HTMLButtonElement).disabled = true;
+    return;
+  }
   grid.replaceChildren(
     ...assets.map((asset) => {
       const label = describeAsset(asset);

@@ -10,6 +10,13 @@ export function renderRoleList(
   onSelect: (roleId: string) => void,
 ): void {
   const list = byId("role-list");
+  if (roles.length === 0) {
+    const text = connected
+      ? "Roller yükleniyor…"
+      : "Sunucuya ulaşılamadığı için roller yüklenemedi. 'uv run adapt serve' açık mı?";
+    list.replaceChildren(el("li", { className: "empty", text }));
+    return;
+  }
   list.replaceChildren(
     ...roles.map((role) => {
       const status = connected ? (ROLE_STATUS_LABELS[role.status] ?? role.status) : "Bağlantı yok";
