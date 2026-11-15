@@ -17,6 +17,9 @@ CASE_STATUS_LABELS = {
     "analyzed": "Analiz edildi",
     "failed": "Analiz başarısız",
     "cancelled": "İptal edildi",
+    "approved": "İnsan onayladı",
+    "rejected": "İnsan reddetti",
+    "needs_evidence": "Ek kanıt istendi",
 }
 
 

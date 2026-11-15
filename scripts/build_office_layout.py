@@ -160,7 +160,7 @@ def build() -> dict:
                      "duty": "Ajanların hazırladığı sonuç burada insan kararını bekler."})
     return {
         "schema_version": "2.0",
-        "current_sprint": 3,
+        "current_sprint": 4,
         "note": "Ajanlar ofisinin yerleşimi (DEC-002, DEC-006). scripts/build_office_layout.py "
                 "ile üretilir; elle düzenleme. Birim metre; x sağa, z kameraya doğru.",
         "floor": {"width": 35, "depth": 25},

@@ -1,0 +1,175 @@
+"""Vaka zincirindeki alt rollerin gerçek araçları (DEC-006).
+
+Görsel analiz tek parça değil, aşamalara bölünmüş ve her aşama ayrı bir ajanın işidir:
+
+    bank      Banka Sorumlusu      normal bankayı kurar / önbellekten yükler
+    features  Özellik Çıkarıcı     MobileNetV3 özellikleri (dosya özetiyle önbelleklenir)
+    match     Patch Eşleştirici    patch-NN skoru ve mesafe haritası
+    heatmap   Isı Haritası Uzmanı  ısı haritası ve bindirme dosyaları
+
+Aşamalar önbellek üzerinden bağlanır: özellikler diske yazılır, sonraki aşama aynı dosyayı
+okur. Böylece iş yarıda kalırsa her aşama bağımsız olarak yeniden çalıştırılabilir ve sonuç
+aynı olur.
+
+``variant``: Veri Uzmanı'nın izinli düzeltmesi (``illum_norm``). Düzeltme yalnız sorgu
+görüntüsüne uygulanır; normal banka değişmez.
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, Protocol
+
+from PIL import Image
+
+from adapt_vision.data.phash import distance, thumbnail_vector
+from adapt_vision.experiments.conditions import illum_norm
+from adapt_vision.files import sha256_file
+from adapt_vision.vision.analyzer import REFERENCE_SCALE, Analyzer, AnalyzerPaths
+from adapt_vision.vision.bank import cached_features
+from adapt_vision.vision.classic import ClassicEncoder
+from adapt_vision.vision.encoder import letterbox
+from adapt_vision.vision.heatmap import render
+
+Progress = Callable[[int, int], None]
+VARIANTS = {"illum_norm": illum_norm}
+
+
+def _vector(path: Path):
+    with Image.open(path) as image:
+        return thumbnail_vector(image)
+
+
+class CaseTools(Protocol):
+    def split_check(self, path: Path, source_path: str | None = None) -> dict[str, Any]: ...
+    def duplicates(self, path: Path, category: str,
+                   calibration: dict[str, Any] | None) -> dict[str, Any]: ...
+    def bank(self, category: str, progress: Progress) -> dict[str, Any]: ...
+    def features(self, path: Path, category: str, variant: str | None) -> dict[str, Any]: ...
+    def match(self, path: Path, category: str, variant: str | None) -> dict[str, Any]: ...
+    def heatmap(self, path: Path, category: str) -> dict[str, Any]: ...
+    def classic(self, path: Path, category: str) -> dict[str, Any]: ...
+    def error_profile(self, category: str) -> dict[str, Any]: ...
+
+
+class RealCaseTools:
+    def __init__(self, paths: AnalyzerPaths):
+        self.paths = paths
+        self.analyzer = Analyzer(paths)
+        self._classic: Analyzer | None = None
+        self._train_vectors: dict[str, list[tuple[str, Any]]] = {}
+
+    def _variant(self, name: str | None):
+        return (name, VARIANTS[name]) if name else None
+
+    def split_check(self, path: Path, source_path: str | None = None) -> dict[str, Any]:
+        """Görüntünün (demo veya türetilmiş kopyaysa kaynağının) araştırmaya açık bölümde
+        olduğunu doğrular."""
+        source = source_path or self._fixture_sources().get(self._project_relative(path))
+        checked = self.paths.raw_root / source if source else path
+        partition = self.analyzer.guard.assert_research_access(checked)  # final test → hata
+        return {"partition": partition, "checked_path": source or self._project_relative(path),
+                "demo_copy": source is not None}
+
+    def _project_relative(self, path: Path) -> str:
+        try:
+            return path.resolve().relative_to(self.paths.project_root.resolve()).as_posix()
+        except ValueError:
+            return path.as_posix()
+
+    def _fixture_sources(self) -> dict[str, str]:
+        data = json.loads(self.paths.fixtures_file.read_text(encoding="utf-8"))
+        root = data["root"].rstrip("/")
+        return {f"{root}/{f['path']}": f["source_path"] for f in data["fixtures"]}
+
+    def duplicates(self, path: Path, category: str,
+                   calibration: dict[str, Any] | None) -> dict[str, Any]:
+        if not calibration or not calibration.get("reliable", False):
+            return {"checked": False, "reason": "Yakın tekrar ölçüsü bu kategoride güvenilir "
+                    "değil (veri sağlığı taraması); kontrol yapılmadı."}
+        threshold = float(calibration["threshold"])
+        if category not in self._train_vectors:
+            self._train_vectors[category] = [
+                (p.relative_to(self.paths.raw_root).as_posix(), _vector(p))
+                for p in self.analyzer.train_paths(category)]
+        query = _vector(path)
+        nearest = min(((distance(query, v), name) for name, v in self._train_vectors[category]),
+                      default=(float("inf"), None))
+        return {"checked": True, "threshold": threshold, "nearest_distance": round(nearest[0], 5),
+                "nearest_train_image": nearest[1], "duplicate": nearest[0] <= threshold,
+                "compared": len(self._train_vectors[category])}
+
+    def bank(self, category: str, progress: Progress) -> dict[str, Any]:
+        bank = self.analyzer.bank_for(category, progress)
+        return {"bank": bank.meta, "normal_reference_max": round(bank.normal_reference_max, 4),
+                "reference_scores": [round(s, 4) for s in bank.reference_scores],
+                "model_version": f"{bank.meta['encoder']}+{bank.meta['bank_version']}"}
+
+    def features(self, path: Path, category: str, variant: str | None) -> dict[str, Any]:
+        self.analyzer.guard.assert_research_access(path)
+        features = cached_features(self.analyzer.encoder, path, self.paths.cache_dir,
+                                   self._variant(variant))
+        return {"shape": list(features.shape), "variant": variant,
+                "encoder": self.analyzer.encoder.version}
+
+    def match(self, path: Path, category: str, variant: str | None) -> dict[str, Any]:
+        features = cached_features(self.analyzer.encoder, path, self.paths.cache_dir,
+                                   self._variant(variant))
+        bank = self.analyzer.bank_for(category)
+        score, grid = bank.score(features)
+        reference = bank.normal_reference_max
+        return {"score": round(score, 4), "normal_reference_max": round(reference, 4),
+                "ratio_to_reference": round(score / max(reference, 1e-9), 4),
+                "variant": variant,
+                "grid_max_position": [int(i) for i in divmod(int(grid.argmax()), grid.shape[1])]}
+
+    def heatmap(self, path: Path, category: str) -> dict[str, Any]:
+        features = cached_features(self.analyzer.encoder, path, self.paths.cache_dir)
+        bank = self.analyzer.bank_for(category)
+        _, grid = bank.score(features)
+        with Image.open(path) as image:
+            original = image.convert("RGB")
+        _, box = letterbox(original)
+        heat, overlay = render(original, grid, box, bank.normal_reference_max * REFERENCE_SCALE)
+        out_dir = self.paths.artifacts_dir / "heatmaps"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        stem = uuid.uuid4().hex[:12]
+        heat_path, overlay_path = out_dir / f"{stem}_heat.png", out_dir / f"{stem}_overlay.png"
+        heat.save(heat_path)
+        overlay.save(overlay_path)
+        root = self.paths.project_root
+        return {"heatmap_uri": heat_path.relative_to(root).as_posix(),
+                "overlay_uri": overlay_path.relative_to(root).as_posix()}
+
+    def classic(self, path: Path, category: str) -> dict[str, Any]:
+        if self._classic is None:
+            self._classic = Analyzer(self.paths, encoder=ClassicEncoder())
+        score, _ = self._classic.score_map(path, category, 8)
+        reference = self._classic.bank_for(category).normal_reference_max
+        return {"model": "classic", "score": round(score, 4),
+                "normal_reference_max": round(reference, 4),
+                "above_reference": score > reference,
+                "ratio_to_reference": round(score / max(reference, 1e-9), 4)}
+
+    def error_profile(self, category: str) -> dict[str, Any]:
+        name = f"{category}_mobilenet_dev_search.json"
+        report = self.paths.project_root / "reports" / "dev" / name
+        if not report.is_file():
+            return {"available": False}
+        data = json.loads(report.read_text(encoding="utf-8"))
+        by_type = {k: v["auroc"] for k, v in data.get("by_defect_type", {}).items()
+                   if v.get("auroc") is not None}
+        weakest = sorted(by_type, key=by_type.get)[:2]
+        return {"available": True, "partition": data.get("partition"),
+                "image_auroc": data.get("image", {}).get("auroc"),
+                "weakest_defect_types": {k: round(by_type[k], 3) for k in weakest}}
+
+
+def artifact_lineage(project_root: Path, source: Path, uris: list[str],
+                     model_version: str) -> dict[str, Any]:
+    """Lineage Kayıtçısı: üretilen dosyaların özeti ve kaynağı."""
+    return {"source_sha256": sha256_file(source), "model_version": model_version,
+            "artifacts": [{"uri": u, "sha256": sha256_file(project_root / u)} for u in uris]}

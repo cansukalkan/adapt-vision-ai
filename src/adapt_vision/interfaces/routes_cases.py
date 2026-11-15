@@ -66,7 +66,8 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
             .order_by(AgentResult.created_at)
         ))
     latest = {r.step: r for r in results}  # aynı adım birden çok işte varsa en sonuncusu
-    data_step = latest.get("data")
+    # Sprint 4'ten itibaren ölçümler Kalite Ölçümcüsü'nün adımında; eski vakalarda "data".
+    data_step = latest.get("quality") or latest.get("data")
     quality = None
     if data_step is not None:
         quality = {"status": data_step.status, "summary": data_step.output.get("summary"),

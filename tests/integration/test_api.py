@@ -182,13 +182,13 @@ def test_analyze_does_not_queue_twice_while_a_job_is_pending(client, session_fac
 def test_case_detail_shows_analysis_quality_and_agent_trail(client, session_factory):
     from adapt_vision.agents.pipeline import CasePipeline
     from adapt_vision.storage import jobs
-    from tests.integration.test_pipeline import FakeVision
+    from tests.integration.test_pipeline import FakeTools
 
     asset = next(a for a in client.get("/api/assets").json() if a["is_anomaly"])
     case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
     with session_scope(session_factory) as session:
         job = jobs.claim_next(session, "api:test", 60)
-    CasePipeline(session_factory, PROJECT_ROOT, FakeVision(None), "api:test").run(job)
+    CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
 
     detail = client.get(f"/api/cases/{case['id']}").json()
     assert detail["status"] == "awaiting_review"
@@ -197,8 +197,9 @@ def test_case_detail_shows_analysis_quality_and_agent_trail(client, session_fact
     assert analysis["score"] == 9.5 and analysis["reference_position"] == "above"
     assert any("olasılığı değildir" in note for note in analysis["notes"])
     assert detail["quality"]["flags"] == []
-    assert [s["step"] for s in detail["trail"]] == ["intake", "data", "vision", "validate",
-                                                     "finalize"]
+    from adapt_vision.agents.pipeline import STEPS
+
+    assert [s["step"] for s in detail["trail"]] == list(STEPS)
     overlay = client.get(analysis["overlay_url"])
     assert overlay.status_code == 200 and overlay.headers["content-type"] == "image/png"
 

@@ -11,6 +11,7 @@ import hashlib
 import json
 import uuid
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
@@ -100,6 +101,42 @@ def _existing_for_key(session: Session, key: str, request_hash: str) -> Case | N
             409,
         )
     return existing
+
+
+DERIVED_ROOT = "demo/derived"
+
+
+def register_dark_copy(session: Session, project_root, asset_id: str,
+                       factor: float = 0.12) -> Asset:
+    """Kontrollü karanlık kopya (Sprint 4 kalite rotası gösterimi).
+
+    Kopya ebeveynin split grubunu ve kaynak yolunu taşır: Split Bekçisi kaynağı denetler,
+    kopya bölümler arası sızıntı yaratmaz. Dosya ``demo/derived/`` altına yazılır (git dışı,
+    komutla yeniden üretilir). Aynı kopya ikinci kez kaydedilmez.
+    """
+    from PIL import Image, ImageEnhance
+
+    from adapt_vision.files import sha256_file
+
+    parent = session.get(Asset, asset_id)
+    if parent is None:
+        raise not_found("Görüntü", asset_id)
+    target_dir = project_root / DERIVED_ROOT
+    target_dir.mkdir(parents=True, exist_ok=True)
+    stem = Path(parent.raw_uri).stem
+    target = target_dir / f"{stem}_dark{int(factor * 100):02d}.png"
+    with Image.open(project_root / parent.raw_uri) as image:
+        ImageEnhance.Brightness(image.convert("RGB")).enhance(factor).save(target)
+    digest = sha256_file(target)
+    values = {"id": asset_id_for(digest), "source_id": parent.source_id,
+              "raw_uri": f"{DERIVED_ROOT}/{target.name}", "sha256": digest,
+              "mime": "image/png", "width": parent.width, "height": parent.height,
+              "group_id": parent.group_id, "asset_type": "image", "category": parent.category,
+              "official_split": parent.official_split, "defect_type": parent.defect_type,
+              "is_anomaly": parent.is_anomaly, "source_path": parent.source_path}
+    session.execute(insert(Asset).values(**values).on_conflict_do_nothing(index_elements=["id"]))
+    session.flush()
+    return session.get(Asset, values["id"])
 
 
 def create_case(

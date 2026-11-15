@@ -30,7 +30,10 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 CASE_STATUSES = (
     "created", "queued", "analyzing", "awaiting_review", "analyzed", "failed", "cancelled",
+    "approved", "rejected", "needs_evidence",
 )
+REVIEW_DECISIONS = ("approve", "reject", "needs_evidence")
+MESSAGE_GATES = ("accepted", "corrected", "rejected", "fallback")
 AGENT_RESULT_STATUSES = ("completed", "failed", "skipped")
 SESSION_STATUSES = ("active", "paused", "closed")
 JOB_STATUSES = ("queued", "running", "paused", "completed", "failed", "cancelled", "interrupted")
@@ -343,4 +346,49 @@ class CampaignCandidate(Base):
     cost: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
                                                  server_default=text("'{}'::jsonb"))
     reason: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = _created()
+
+
+class AgentMessageRow(Base):
+    """needs §10.2 mesaj sözleşmesi. ``gate``: şema/izin kapısının kararı (DEC-005)."""
+
+    __tablename__ = "agent_messages"
+    __table_args__ = (
+        UniqueConstraint("job_id", "step", name="uq_agent_messages_job_step"),
+        CheckConstraint(_in("gate", MESSAGE_GATES), name="ck_agent_messages_gate"),
+        Index("ix_agent_messages_trace", "trace_id"),
+    )
+
+    message_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    trace_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    job_id: Mapped[str | None] = mapped_column(ForeignKey("jobs.id"))
+    case_id: Mapped[str | None] = mapped_column(ForeignKey("cases.id"))
+    experiment_id: Mapped[str | None] = mapped_column(String(64))
+    step: Mapped[str] = mapped_column(String(64), nullable=False)
+    role: Mapped[str] = mapped_column(String(64), nullable=False)
+    schema_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    body: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                 server_default=text("'{}'::jsonb"))
+    gate: Mapped[str] = mapped_column(String(16), nullable=False)
+    gate_notes: Mapped[list[Any]] = mapped_column(JSONB, nullable=False,
+                                                  server_default=text("'[]'::jsonb"))
+    created_at: Mapped[datetime] = _created()
+
+
+class HumanReview(Base):
+    """İnsan Onay Masası kararı (DEC-005 Karar 4)."""
+
+    __tablename__ = "human_reviews"
+    __table_args__ = (
+        CheckConstraint(_in("decision", REVIEW_DECISIONS), name="ck_human_reviews_decision"),
+        Index("ix_human_reviews_case", "case_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.id"), nullable=False)
+    prediction_id: Mapped[str | None] = mapped_column(ForeignKey("predictions.id"))
+    decision: Mapped[str] = mapped_column(String(24), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text)
+    reviewer: Mapped[str] = mapped_column(String(64), nullable=False,
+                                          server_default="ürün sahibi")
     created_at: Mapped[datetime] = _created()

@@ -117,3 +117,21 @@ def test_events_after_cursor_respects_order_and_limit(seeded):
         rest = repo.list_events_after(session, page[-1].seq, 100)
     assert [e.seq for e in page] == [3, 4]
     assert [e.summary for e in rest] == ["olay 4"]
+
+
+def test_dark_copy_keeps_the_split_group_and_source_of_its_parent(session_factory):
+    import json
+
+    from adapt_vision.config import PROJECT_ROOT
+    from adapt_vision.data.commands import MVTEC_SOURCE
+
+    fixtures = json.loads((PROJECT_ROOT / "demo/fixtures/fixtures.json").read_text(
+        encoding="utf-8"))
+    with session_scope(session_factory) as session:
+        repo.seed_fixtures(session, fixtures, MVTEC_SOURCE)
+        parent = repo.list_assets(session)[0]
+        copy = repo.register_dark_copy(session, PROJECT_ROOT, parent.id)
+        again = repo.register_dark_copy(session, PROJECT_ROOT, parent.id)
+        assert copy.id == again.id != parent.id
+        assert (copy.group_id, copy.source_path) == (parent.group_id, parent.source_path)
+        assert copy.raw_uri.startswith("demo/derived/")

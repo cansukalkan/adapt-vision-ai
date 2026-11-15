@@ -68,8 +68,12 @@ def test_rule_campaign_runs_agents_records_candidates_and_completes(session_fact
     assert rows[0].action_id == "d_resolution_320"  # bulanıklık sinyali → önce çözünürlük
     assert rows[0].decision == "accepted"
     assert campaign.status == "completed" and campaign.incumbent["config"]["input_size"] == 320
-    assert {"supervisor", "data_reliability", "failure_analyst", "experiment_planner",
-            "experiment_runner", "validator"} <= roles
+    assert {"campaign_manager", "condition_designer", "lineage_keeper", "failure_analyst",
+            "policy_selector", "experiment_planner", "cost_estimator", "session_manager",
+            "experiment_runner", "acceptance_judge", "budget_keeper", "reporter"} <= roles
+    from adapt_vision.office.layout import load_layout
+
+    assert roles - {None} <= set(load_layout().role_ids())  # hepsi ofiste var
     assert "Aday sınırına" in campaign.stop_reason  # 1 kabul + 3 ret = 4 aday
 
 

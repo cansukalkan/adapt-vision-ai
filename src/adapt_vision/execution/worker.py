@@ -20,6 +20,7 @@ from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert
 
 from adapt_vision.agents.campaign_pipeline import CampaignPipeline
+from adapt_vision.agents.case_tools import RealCaseTools
 from adapt_vision.agents.pipeline import CasePipeline
 from adapt_vision.config import Settings
 from adapt_vision.data.split_guard import SplitGuard
@@ -32,7 +33,7 @@ from adapt_vision.storage.db import make_engine, make_session_factory, session_s
 from adapt_vision.storage.health_repo import latest_health
 from adapt_vision.storage.models import Worker as WorkerRow
 from adapt_vision.storage.sessions_repo import get_status
-from adapt_vision.vision.analyzer import Analyzer, AnalyzerPaths
+from adapt_vision.vision.analyzer import AnalyzerPaths
 
 POLL_SECONDS = 3.0
 
@@ -53,13 +54,9 @@ def analyzer_paths(settings: Settings) -> AnalyzerPaths:
     )
 
 
-def make_vision_tool(settings: Settings):
-    analyzer = Analyzer(analyzer_paths(settings))
-
-    def tool(image_path, category, progress):
-        return analyzer.analyze(image_path, category, progress)
-
-    return tool
+def make_case_tools(settings: Settings) -> RealCaseTools:
+    """Vaka zincirinin alt rolleri için gerçek araçlar (banka, özellik, eşleştirme…)."""
+    return RealCaseTools(analyzer_paths(settings))
 
 
 def make_campaign_tools(settings: Settings, factory):
@@ -98,7 +95,7 @@ class Worker:
         self.factory = make_session_factory(self.engine)
         self._campaigns: CampaignPipeline | None = None
         self.pipeline = CasePipeline(self.factory, settings.project_root,
-                                     make_vision_tool(settings), self.worker_id)
+                                     make_case_tools(settings), self.worker_id)
         self.stopping = False
 
     def _beat(self, status: str, job_id: str | None = None) -> None:

@@ -99,3 +99,24 @@ def check_asset(project_root: Path, asset: _AssetLike) -> ToolResult:
          "measurements": measurements, "rules_version": QUALITY_RULES_VERSION},
         flags=flags,
     )
+
+
+def check_integrity(project_root: Path, asset: _AssetLike) -> ToolResult:
+    """Bütünlük Denetçisi: dosya var mı, parmak izi, açılabilirlik ve boyut (engelleyici)."""
+    result = check_asset(project_root, asset)
+    if not result.ok:
+        return result
+    return ToolResult(True, "Dosya sağlam: parmak izi doğru, açılıyor, boyut kayıtla aynı.",
+                      {"sha256_verified": True, "size": result.output["size"],
+                       "mode": result.output["mode"]})
+
+
+def check_quality(project_root: Path, asset: _AssetLike) -> ToolResult:
+    """Kalite Ölçümcüsü: bulanıklık, pozlama, kontrast. Uyarılar zinciri durdurmaz."""
+    with Image.open(project_root / asset.raw_uri) as image:
+        measurements = measure_quality(image)
+    flags = quality_flags(measurements)
+    summary = ("Kalite uyarısı: " + ", ".join(FLAG_LABELS[f] for f in flags) if flags
+               else "Kalite ölçümleri normal aralıkta.")
+    return ToolResult(True, summary, {"measurements": measurements,
+                                      "rules_version": QUALITY_RULES_VERSION}, flags=flags)

@@ -1,16 +1,33 @@
-"""Koordinatörün vaka zinciri (kural tabanlı durum makinesi; LLM yok).
+"""Vaka zinciri (DEC-005, DEC-006): 30 ajanlık ofiste her alt rol gerçek bir adımı yürütür.
 
-Adımlar (spec §4)::
+Standart akış::
 
-    intake    Koordinatör      vakayı kabul eder, rota kararı verir
-    data      Veri Uzmanı      bütünlük ve kalite kontrolleri
-    vision    Görsel Analist   skor ve ısı haritası
-    validate  Denetçi          şema ve iddia sınırı denetimi
-    finalize  Koordinatör      sonucu toplar, İnsan Onay Masası'na gönderir
+    claim        Kuyruk Sorumlusu     işi sahiplendi, deneme sayısı
+    intake       Koordinatör          vakayı kabul eder
+    route        Yönlendirici         ilk rota (rule_router_v2)
+    integrity    Bütünlük Denetçisi   varlık, parmak izi, açılabilirlik, boyut (engelleyici)
+    split        Split Bekçisi        görüntü (veya demo kopyasının kaynağı) araştırmaya açık mı
+    quality      Kalite Ölçümcüsü     bulanıklık, pozlama, kontrast
+    duplicates   Tekrar Avcısı        eğitim görüntülerinin yakın tekrarı mı (sızıntı kontrolü)
+    data         Veri Uzmanı          kalite bulgusunu yorumlar, izinli düzeltme önerir
+    bank         Banka Sorumlusu      normal referans bankası
+    features     Özellik Çıkarıcı     MobileNetV3 özellikleri
+    match        Patch Eşleştirici    patch-NN skoru
+    heatmap      Isı Haritası Uzmanı  ısı haritası ve bindirme
+    lineage      Lineage Kayıtçısı    üretilen dosyaların özeti ve kaynağı
+    vision       Görsel Analist       skoru referansla karşılaştırır (tahmin kaydı)
+    route_review Yönlendirici         ek uzman gerekiyor mu
+    schema       Şema Kapısı          mesajların şeması (1 düzeltme hakkı)
+    permission   İzin Kapısı          önerilen eylemler izinli mi
+    [budget      Bütçe Sorumlusu      ek aktivasyonlar sınır içinde mi]
+    [reanalysis_* ve second_opinion   kalite / belirsiz rotası]
+    validate     Denetçi              iddia sınırları ve son karar (açık / yetersiz kanıt)
+    report       Raporlayıcı          vaka özeti
+    finalize     Koordinatör          İnsan Onay Masası'na gönderir
 
-Her adımın sonucu ``agent_results`` tablosuna, olaylarıyla ve vaka durumuyla **aynı
-transaction'da** yazılır. İş yarıda kalıp yeniden başlarsa tamamlanmış adımlar atlanır.
-Ofisteki her hareket bu olaylardan gelir.
+Her adımın sonucu ``agent_results`` tablosuna olaylarıyla ve vaka durumuyla aynı
+transaction'da yazılır. Rota, kayıtlı adım çıktılarından türetildiği için iş yarıda kalıp
+yeniden başlarsa aynı rota kurulur ve tamamlanmış adımlar atlanır.
 """
 
 from __future__ import annotations
@@ -24,47 +41,83 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from adapt_vision.agents.data_checks import check_asset
+from adapt_vision.agents import router
+from adapt_vision.agents.case_tools import CaseTools, artifact_lineage
+from adapt_vision.agents.data_checks import FLAG_LABELS, check_integrity, check_quality
 from adapt_vision.agents.tools import ToolResult
 from adapt_vision.agents.validator import validate_result
+from adapt_vision.domain.errors import AppError
+from adapt_vision.domain.messages import (
+    MESSAGE_SCHEMA_VERSION,
+    new_message_id,
+    permission_gate,
+    schema_gate,
+)
 from adapt_vision.storage import jobs
 from adapt_vision.storage.db import session_scope
 from adapt_vision.storage.events import append_event
-from adapt_vision.storage.models import AgentResult, Asset, Case, Job, Prediction
+from adapt_vision.storage.health_repo import latest_health
+from adapt_vision.storage.models import (
+    AgentMessageRow,
+    AgentResult,
+    Asset,
+    Case,
+    Job,
+    Prediction,
+)
 
-STEPS = ("intake", "data", "vision", "validate", "finalize")
-STEP_ROLES = {
-    "intake": "supervisor",
-    "data": "data_reliability",
-    "vision": "vision_analyst",
-    "validate": "validator",
-    "finalize": "supervisor",
-}
-STEP_TITLES = {
-    "intake": "Vaka kabul ediliyor ve rota belirleniyor",
-    "data": "Dosya bütünlüğü ve görüntü kalitesi kontrol ediliyor",
-    "vision": "Özellik çıkarımı ve patch-NN karşılaştırması",
-    "validate": "Sonucun şeması ve iddia sınırları denetleniyor",
-    "finalize": "Sonuç toplanıyor",
-}
-NOT_CALLED = [
-    {"role_id": "failure_analyst",
-     "reason": "Tek vaka muayenesinde geliştirme hata profili yok; Hata Analisti çağrılmadı."},
-    {"role_id": "experiment_planner",
-     "reason": "Bu bir muayene vakası, deney kampanyası değil; deney planlanmadı."},
-    {"role_id": "dbade_decision",
-     "reason": "Deney seçimi gerekmiyor; D-BADE çağrılmadı (deney konsolu Sprint 5)."},
-    {"role_id": "experiment_runner",
-     "reason": "Çalıştırılacak onaylı deney yok."},
-    {"role_id": "evidence_researcher",
-     "reason": "Onaylı teknik belge koleksiyonu henüz yok; kaynak uydurulmaz. Rapor "
-               "'yetersiz kanıt' notu taşır."},
-    {"role_id": "maintenance_advisor",
-     "reason": "Doğrulanmış kanıt olmadan bakım önerisi üretilmez."},
+BEFORE_GATES = [
+    ("claim", "queue_manager"), ("intake", "supervisor"), ("route", "router"),
+    ("integrity", "integrity_checker"), ("split", "split_guardian"),
+    ("quality", "quality_inspector"), ("duplicates", "duplicate_detector"),
+    ("data", "data_reliability"), ("bank", "bank_keeper"), ("features", "feature_extractor"),
+    ("match", "patch_matcher"), ("heatmap", "heatmap_artist"), ("lineage", "lineage_keeper"),
+    ("vision", "vision_analyst"), ("route_review", "router"),
+    ("schema", "schema_gatekeeper"), ("permission", "permission_gatekeeper"),
 ]
+AFTER = [("validate", "validator"), ("report", "reporter"), ("finalize", "supervisor")]
+STEPS = tuple(s for s, _ in BEFORE_GATES + AFTER)  # standart rota
+STEP_TITLES = {
+    "claim": "İş kuyruktan sahipleniliyor",
+    "intake": "Vaka kabul ediliyor",
+    "route": "İlk rota kuralla belirleniyor",
+    "integrity": "Parmak izi, açılabilirlik ve boyut kontrol ediliyor",
+    "split": "Görüntünün araştırmaya açık bölümde olduğu doğrulanıyor",
+    "quality": "Bulanıklık, pozlama ve kontrast ölçülüyor",
+    "duplicates": "Eğitim görüntülerinin yakın tekrarı mı bakılıyor",
+    "data": "Kalite bulgusu yorumlanıyor",
+    "bank": "Normal referans bankası hazırlanıyor",
+    "features": "MobileNetV3 özellikleri çıkarılıyor",
+    "match": "Bölgeler en yakın normal bölgeyle eşleştiriliyor",
+    "heatmap": "Isı haritası çiziliyor",
+    "lineage": "Üretilen dosyaların özeti ve kaynağı yazılıyor",
+    "vision": "Skor normal referansla karşılaştırılıyor",
+    "route_review": "Ek uzman gerekiyor mu karar veriliyor",
+    "schema": "Ajan mesajlarının şeması denetleniyor",
+    "permission": "Önerilen eylemlerin izni denetleniyor",
+    "budget": "Ek uzman aktivasyonları bütçeyle karşılaştırılıyor",
+    "reanalysis_features": "Işık normalizasyonlu görüntünün özellikleri çıkarılıyor",
+    "reanalysis_match": "Işık normalizasyonlu görüntü eşleştiriliyor",
+    "reanalysis": "İki analiz karşılaştırılıyor",
+    "second_opinion": "Klasik modelle ikinci görüş alınıyor",
+    "validate": "Sonucun iddia sınırları ve son karar denetleniyor",
+    "report": "Vaka özeti yazılıyor",
+    "finalize": "Sonuç İnsan Onay Masası'na gönderiliyor",
+}
+STEP_ACTIONS = {  # adımın mesajındaki eylem (izin kapısı bunlara bakar)
+    "claim": "claim_job", "intake": "route_case", "route": "call_role",
+    "integrity": "none", "split": "none", "quality": "flag_quality",
+    "duplicates": "flag_duplicate", "bank": "build_bank", "features": "extract_features",
+    "match": "score_patches", "heatmap": "render_heatmap", "lineage": "register_version",
+    "vision": "report_finding", "route_review": "call_role", "schema": "accept_message",
+    "permission": "accept_action", "budget": "allow_activation",
+    "reanalysis_features": "extract_features", "reanalysis_match": "score_patches",
+    "reanalysis": "report_finding", "second_opinion": "second_opinion_classic",
+    "validate": "accept_result", "report": "write_report", "finalize": "close_case",
+}
+ACTION_OWNERS = {"request_reanalysis_illum_norm": "data_reliability",
+                 "second_opinion_classic": "failure_analyst"}
 LEASE_SECONDS = 120
-
-VisionTool = Callable[[Path, str, Callable[[int, int], None]], dict[str, Any]]
 
 
 class _Stop(Exception):
@@ -74,26 +127,13 @@ class _Stop(Exception):
 
 class CasePipeline:
     def __init__(self, session_factory: sessionmaker[Session], project_root: Path,
-                 vision_tool: VisionTool, worker_id: str):
+                 tools: CaseTools, worker_id: str):
         self.factory = session_factory
         self.root = project_root
-        self.vision_tool = vision_tool
+        self.tools = tools
         self.worker_id = worker_id
 
-    # ---- yardımcılar --------------------------------------------------------------------
-
-    def _done_steps(self, session: Session, job_id: str) -> dict[str, AgentResult]:
-        rows = session.scalars(select(AgentResult).where(AgentResult.job_id == job_id))
-        return {r.step: r for r in rows}
-
-    def _record(self, session: Session, job: Job, step: str, status: str,
-                output: dict[str, Any], started: float) -> None:
-        session.add(AgentResult(
-            id=f"res_{uuid.uuid4().hex[:12]}", job_id=job.id, case_id=job.case_id, step=step,
-            role_id=STEP_ROLES[step], status=status, output=output,
-            duration_ms=int((time.perf_counter() - started) * 1000),
-        ))
-        session.flush()
+    # ---- kayıt ve olaylar ---------------------------------------------------------------
 
     def _event(self, session: Session, job: Job, **kwargs: Any) -> None:
         append_event(session, trace_id=job.case_id, run_id=job.id, **kwargs)
@@ -103,12 +143,21 @@ class CasePipeline:
         case.status = status
         case.updated_at = func.clock_timestamp()
 
-    def _begin_step(self, job: Job, step: str, previous_role: str | None) -> float:
-        role = STEP_ROLES[step]
+    def _message(self, job: Job, step: str, role: str, result: ToolResult) -> dict[str, Any]:
+        return {"message_id": new_message_id(), "trace_id": job.case_id, "case_id": job.case_id,
+                "role": role, "schema_version": MESSAGE_SCHEMA_VERSION,
+                "proposed_action": result.output.get("proposed_action",
+                                                     STEP_ACTIONS.get(step, "none")),
+                "hypotheses": result.output.get("hypotheses", []),
+                "uncertainties": result.output.get("uncertainties", []),
+                "evidence_ids": result.output.get("evidence_ids", []),
+                "note": result.summary[:2000]}
+
+    def _begin(self, job: Job, step: str, role: str, previous: str | None) -> float:
         with session_scope(self.factory) as session:
             jobs.heartbeat(session, job.id, self.worker_id, LEASE_SECONDS)
-            if previous_role:
-                self._event(session, job, event_type="handoff", role_id=previous_role,
+            if previous and previous != role:
+                self._event(session, job, event_type="handoff", role_id=previous,
                             target_role_id=role, summary=f"Görev devredildi: {STEP_TITLES[step]}")
                 self._event(session, job, event_type="task_assigned", role_id=role,
                             status="assigned", summary=f"Görev alındı: {STEP_TITLES[step]}")
@@ -118,23 +167,32 @@ class CasePipeline:
                 self._set_case(session, job.case_id, "analyzing")
         return time.perf_counter()
 
-    def _complete(self, job: Job, step: str, result: ToolResult, started: float,
-                  extra: Callable[[Session], None] | None = None) -> None:
-        role = STEP_ROLES[step]
+    def _complete(self, job: Job, step: str, role: str, result: ToolResult, started: float,
+                  extra: Callable[[Session], None] | None = None,
+                  gate_message: bool = False) -> None:
+        elapsed = int((time.perf_counter() - started) * 1000)
         with session_scope(self.factory) as session:
             jobs.heartbeat(session, job.id, self.worker_id, LEASE_SECONDS)
             output = {**result.output, "summary": result.summary, "flags": result.flags}
+            status = "completed" if result.ok else "failed"
+            if not result.ok:
+                output["error_code"] = result.error_code
+            row = AgentResult(id=f"res_{uuid.uuid4().hex[:12]}", job_id=job.id,
+                              case_id=job.case_id, step=step, role_id=role, status=status,
+                              output=output, duration_ms=elapsed)
+            session.add(row)
+            session.flush()
+            if gate_message:  # kapılardan sonraki adımların mesajı yerinde denetlenir
+                raw = self._message(job, step, role, result)
+                raw["tool_result_ids"] = [row.id]
+                self._store_message(session, job, step, raw)
             if result.ok:
-                self._record(session, job, step, "completed", output, started)
                 self._event(session, job, event_type="tool_completed", role_id=role,
                             status="completed", summary=result.summary,
-                            task_id=f"{job.id}:{step}",
-                            cost_delta={"wall_ms": int((time.perf_counter() - started) * 1000)})
+                            task_id=f"{job.id}:{step}", cost_delta={"wall_ms": elapsed})
                 if extra:
                     extra(session)
                 return
-            self._record(session, job, step, "failed", {**output, "error_code": result.error_code},
-                         started)
             self._event(session, job, event_type="tool_failed", role_id=role, status="failed",
                         summary=result.summary, error_code=result.error_code,
                         task_id=f"{job.id}:{step}")
@@ -145,31 +203,323 @@ class CasePipeline:
             jobs.finish(session, job.id, self.worker_id, "failed", result.error_code)
         raise _Stop("failed")
 
+    def _store_message(self, session: Session, job: Job, step: str,
+                       raw: dict[str, Any]) -> tuple[str, list[str]]:
+        gate = schema_gate(raw)
+        notes = list(gate.notes)
+        verdict = gate.gate
+        if gate.message is not None:
+            allowed = permission_gate(gate.message)
+            if allowed.gate == "rejected":
+                verdict, notes = "rejected", notes + allowed.notes
+                self._event(session, job, event_type="tool_failed",
+                            role_id="permission_gatekeeper", status="failed",
+                            error_code="PERMISSION_DENIED", summary=allowed.notes[0])
+        session.add(AgentMessageRow(
+            message_id=(gate.message.message_id if gate.message else new_message_id()),
+            trace_id=job.case_id, job_id=job.id, case_id=job.case_id, step=step,
+            role=raw.get("role") or "?", schema_version=MESSAGE_SCHEMA_VERSION,
+            body=(gate.message.model_dump() if gate.message else raw), gate=verdict,
+            gate_notes=notes))
+        return verdict, notes
+
+    # ---- araç çağrısı (1 otomatik tekrar, needs §10.1) ---------------------------------
+
+    @staticmethod
+    def _call(fn: Callable[[], dict[str, Any]], summary: Callable[[dict[str, Any]], str],
+              flags: list[str] | None = None) -> ToolResult:
+        last: Exception | None = None
+        for attempt in range(2):
+            try:
+                output = fn()
+                if attempt:
+                    output = {**output, "retried": True}
+                return ToolResult(True, summary(output), output, flags=flags or [])
+            except AppError as exc:  # izin/split ihlali tekrar edilmez
+                return ToolResult(False, exc.message, {}, exc.code.value)
+            except Exception as exc:  # noqa: BLE001 — araç hatası bir kez tekrar edilir
+                last = exc
+        return ToolResult(False, f"Araç iki denemede de başarısız: {last}", {}, "TOOL_ERROR")
+
     # ---- adımlar ------------------------------------------------------------------------
 
-    def _intake(self, job: Job, case: Case) -> ToolResult:
-        route = [STEP_ROLES[s] for s in ("data", "vision", "validate")]
-        return ToolResult(True, "Vaka kabul edildi. Rota: Veri Uzmanı → Görsel Analist → Denetçi.",
-                          {"route": route, "not_called": NOT_CALLED, "policy": "rule_router_v1",
-                           "llm_used": False})
+    def _run_step(self, step: str, job: Job, case: Case, asset: Asset,
+                  done: dict[str, dict[str, Any]]) -> tuple[ToolResult, Callable | None]:
+        path = self.root / asset.raw_uri
+        category = asset.category
+        if step == "claim":
+            return ToolResult(True, f"İş sahiplenildi (deneme {job.attempts}).",
+                              {"job_id": job.id, "attempt": job.attempts,
+                               "worker": self.worker_id}), None
+        if step == "intake":
+            return ToolResult(True, f"Vaka kabul edildi: {case.title or case.id}.",
+                              {"category": category, "llm_used": False}), None
+        if step == "route":
+            first = [r for s, r in BEFORE_GATES if s not in ("claim", "intake", "route")]
+            return ToolResult(True, "İlk rota: veri kontrolleri → görsel analiz → kapılar. Ek "
+                              "uzmanlar görsel bulgudan sonra seçilecek.",
+                              {"router": router.ROUTER_VERSION, "route": first}), None
+        if step == "integrity":
+            return check_integrity(self.root, asset), None
+        if step == "split":
+            return self._call(lambda: self.tools.split_check(path, asset.source_path),
+                              lambda o: f"Araştırmaya açık bölüm: {o['partition'] or 'demo'}"
+                              + (" (demo kopyası, kaynağı denetlendi)" if o.get("demo_copy")
+                                 else "")), None
+        if step == "quality":
+            return check_quality(self.root, asset), None
+        if step == "duplicates":
+            calibration = self._calibration(category)
+            return self._call(lambda: self.tools.duplicates(path, category, calibration),
+                              _duplicate_summary), None
+        if step == "data":
+            flags = done["quality"].get("flags", [])
+            fixable = [f for f in flags if f in router.FIXABLE_FLAGS]
+            if fixable:
+                labels = ", ".join(FLAG_LABELS[f] for f in fixable)
+                return ToolResult(True, f"{labels.capitalize()}: ışık normalizasyonuyla yeniden "
+                                  "analiz öneriliyor.",
+                                  {"proposed_action": "request_reanalysis_illum_norm",
+                                   "hypotheses": [f"Görüntüde {labels} var; skor bundan "
+                                                  "etkilenebilir."]}, flags=flags), None
+            if "blur_warning" in flags:
+                return ToolResult(True, "Görüntü bulanık; izinli düzeltme yok, sonuç belirsiz "
+                                  "sayılacak.", {"proposed_action": "mark_uncertain",
+                                                 "uncertainties": ["bulanıklık"]},
+                                  flags=flags), None
+            return ToolResult(True, "Görüntü kalitesi analize uygun; düzeltme gerekmiyor.",
+                              {"proposed_action": "none"}), None
+        if step == "bank":
+            return self._call(lambda: self.tools.bank(category, self._progress(job)),
+                              lambda o: f"Banka hazır: {o['bank'].get('n_bank_images', '?')} "
+                              f"normal görüntü, referans ≤ {o['normal_reference_max']:.2f}"), None
+        if step in ("features", "reanalysis_features"):
+            variant = "illum_norm" if step == "reanalysis_features" else None
+            return self._call(lambda: self.tools.features(path, category, variant),
+                              lambda o: f"Özellikler çıkarıldı ({'×'.join(map(str, o['shape']))})"
+                              + (" · ışık normalizasyonlu" if variant else "")), None
+        if step in ("match", "reanalysis_match"):
+            variant = "illum_norm" if step == "reanalysis_match" else None
+            return self._call(lambda: self.tools.match(path, category, variant),
+                              lambda o: f"Skor {o['score']:.2f} · referans ≤ "
+                              f"{o['normal_reference_max']:.2f} "
+                              f"(oran {o['ratio_to_reference']:.2f})"
+                              + (" · ışık normalizasyonlu" if variant else "")), None
+        if step == "heatmap":
+            return self._call(lambda: self.tools.heatmap(path, category),
+                              lambda o: "Isı haritası ve bindirme dosyaları üretildi."), None
+        if step == "lineage":
+            uris = [done["heatmap"]["heatmap_uri"], done["heatmap"]["overlay_uri"]]
+            return self._call(lambda: artifact_lineage(self.root, path, uris,
+                                                       done["bank"]["model_version"]),
+                              lambda o: f"{len(o['artifacts'])} dosyanın özeti ve kaynağı "
+                              "kaydedildi."), None
+        if step == "vision":
+            analysis = self._analysis(done)
+            above = analysis["score"] > analysis["normal_reference_max"]
+            summary = (f"Skor {analysis['score']:.2f}, normal referans aralığının "
+                       f"{'ÜSTÜNDE' if above else 'içinde'} (≤ "
+                       f"{analysis['normal_reference_max']:.2f}).")
 
-    def _vision(self, job: Job, asset: Asset) -> dict[str, Any]:
-        last_sent = {"done": -1}
+            def save_prediction(session: Session, data=analysis) -> None:
+                session.add(Prediction(
+                    id=f"pred_{uuid.uuid4().hex[:12]}", case_id=job.case_id, asset_id=asset.id,
+                    model_version=data["model_version"], score=data["score"],
+                    normal_reference_max=data["normal_reference_max"],
+                    heatmap_uri=data["heatmap_uri"], overlay_uri=data["overlay_uri"],
+                    details={"bank": data.get("bank"),
+                             "reference_scores": data.get("reference_scores"),
+                             "grid_max_position": data.get("grid_max_position")}))
+
+            return ToolResult(True, summary, {**analysis, "proposed_action": "report_finding",
+                                              "hypotheses": [summary]}), save_prediction
+        if step == "route_review":
+            plan = router.plan_after_vision(done["quality"].get("flags", []),
+                                            done["match"]["ratio_to_reference"])
+            names = ", ".join(sorted({r for _, r in plan.optional_steps})) or "yok"
+            return ToolResult(True, f"Rota: {plan.route}. Ek uzman: {names}. "
+                              + " ".join(plan.reasons), plan.to_dict()), None
+        if step == "schema":
+            return self._gate_messages(job, done), None
+        if step == "permission":
+            return self._gate_actions(done), None
+        if step == "budget":
+            plan = self._approved_plan(done)
+            ok, why = router.within_budget(plan)
+            return ToolResult(True, ("Bütçe uygun: " if ok else "Bütçe aşılıyor, ek uzmanlar "
+                                     "çağrılmayacak: ") + why,
+                              {"approved": ok, "detail": why,
+                               "proposed_action": "allow_activation" if ok
+                               else "deny_activation"}), None
+        if step == "reanalysis":
+            first, second = done["match"], done["reanalysis_match"]
+            change = second["score"] - first["score"]
+            return ToolResult(True, f"Işık normalizasyonuyla skor {first['score']:.2f} → "
+                              f"{second['score']:.2f} ({change:+.2f}); iki skor da kayıtlı.",
+                              {"first": first, "second": second,
+                               "proposed_action": "report_finding"}), None
+        if step == "second_opinion":
+            def opinion() -> dict[str, Any]:
+                return {"classic": self.tools.classic(path, category),
+                        "error_profile": self.tools.error_profile(category)}
+
+            return self._call(opinion, _opinion_summary), None
+        if step == "validate":
+            return self._validate(done), None
+        if step == "report":
+            return self._report(done), None
+        if step == "finalize":
+            verdict = done["validate"].get("verdict", {})
+            insufficient = verdict.get("status") == "insufficient_evidence"
+
+            def to_review(session: Session) -> None:
+                self._set_case(session, job.case_id, "awaiting_review")
+                self._event(session, job, event_type="review_requested", role_id="human_review",
+                            status="waiting_human",
+                            summary=("Yetersiz kanıt: ek fotoğraf veya uzman incelemesi gerekli; "
+                                     "kararı sen ver" if insufficient
+                                     else "Vaka insan incelemesine hazır: kararı sen ver"))
+                jobs.finish(session, job.id, self.worker_id, "completed")
+
+            return ToolResult(True, "Sonuç toplandı; vaka İnsan Onay Masası'na gönderildi."
+                              + (" (yetersiz kanıt notuyla)" if insufficient else "")), to_review
+        raise ValueError(f"Bilinmeyen adım: {step}")
+
+    def _calibration(self, category: str) -> dict[str, Any] | None:
+        with session_scope(self.factory) as session:
+            run, _ = latest_health(session, category)
+            if run is None:
+                return None
+            summary = run.summary
+        calibration = summary.get("near_duplicate_calibration") or {}
+        near = summary.get("near_duplicate") or {}
+        if "threshold" not in calibration:
+            return None
+        return {"threshold": calibration["threshold"], "reliable": near.get("reliable", False)}
+
+    def _progress(self, job: Job) -> Callable[[int, int], None]:
+        last = {"done": -1}
 
         def progress(done: int, total: int) -> None:
-            if done == last_sent["done"]:
+            if done == last["done"]:
                 return
-            last_sent["done"] = done
+            last["done"] = done
             with session_scope(self.factory) as session:
                 jobs.heartbeat(session, job.id, self.worker_id, LEASE_SECONDS)
-                self._event(session, job, event_type="tool_progress", role_id="vision_analyst",
-                            status="running", task_id=f"{job.id}:vision",
+                self._event(session, job, event_type="tool_progress", role_id="bank_keeper",
+                            status="running", task_id=f"{job.id}:bank",
                             summary=f"Normal referans bankası: {done}/{total} görüntü",
                             progress={"completed": done, "total": total, "unit": "görüntü"})
 
-        return self.vision_tool(self.root / asset.raw_uri, asset.category, progress)
+        return progress
+
+    @staticmethod
+    def _analysis(done: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        bank, match, heat = done["bank"], done["match"], done["heatmap"]
+        return {"score": match["score"], "normal_reference_max": match["normal_reference_max"],
+                "ratio_to_reference": match["ratio_to_reference"],
+                "reference_scores": bank["reference_scores"],
+                "heatmap_uri": heat["heatmap_uri"], "overlay_uri": heat["overlay_uri"],
+                "model_version": bank["model_version"], "bank": bank["bank"],
+                "grid_max_position": match.get("grid_max_position")}
+
+    def _gate_messages(self, job: Job, done: dict[str, dict[str, Any]]) -> ToolResult:
+        """Şema Kapısı: kapıya kadarki bütün adımların mesajını kurar, denetler ve yazar."""
+        counts = {"accepted": 0, "corrected": 0, "rejected": 0, "fallback": 0}
+        with session_scope(self.factory) as session:
+            results = {r.step: r for r in session.scalars(
+                select(AgentResult).where(AgentResult.job_id == job.id))}
+            stored = set(session.scalars(select(AgentMessageRow.step).where(
+                AgentMessageRow.job_id == job.id)))
+            for step, role in BEFORE_GATES:
+                if step in ("schema", "permission") or step in stored or step not in results:
+                    continue
+                output = results[step].output
+                result = ToolResult(True, output.get("summary", ""), output)
+                raw = self._message(job, step, role, result)
+                raw["tool_result_ids"] = [results[step].id]
+                verdict, _ = self._store_message(session, job, step, raw)
+                counts[verdict] += 1
+        total = sum(counts.values())
+        return ToolResult(True, f"{total} mesaj denetlendi: {counts['accepted']} geçerli, "
+                          f"{counts['corrected']} düzeltildi, {counts['fallback']} fallback, "
+                          f"{counts['rejected']} izin reddi.", {"counts": counts})
+
+    def _gate_actions(self, done: dict[str, dict[str, Any]]) -> ToolResult:
+        """İzin Kapısı: yönlendiricinin istediği ek eylemler, sahibi rolün listesinde mi?"""
+        plan = done["route_review"]
+        decisions = []
+        for action in plan.get("proposed_actions", []):
+            role = ACTION_OWNERS.get(action, "?")
+            gate = schema_gate({"message_id": new_message_id(), "trace_id": "gate",
+                                "role": role, "proposed_action": action})
+            verdict = permission_gate(gate.message) if gate.message else gate
+            decisions.append({"action": action, "role": role, "allowed": verdict.gate ==
+                              "accepted", "notes": verdict.notes})
+        allowed = [d["action"] for d in decisions if d["allowed"]]
+        denied = [d["action"] for d in decisions if not d["allowed"]]
+        summary = ("Önerilen ek eylem yok." if not decisions else
+                   f"İzinli: {', '.join(allowed) or 'yok'}"
+                   + (f"; reddedildi: {', '.join(denied)}" if denied else ""))
+        return ToolResult(True, summary, {"decisions": decisions, "allowed": allowed,
+                                          "denied": denied})
+
+    @staticmethod
+    def _approved_plan(done: dict[str, dict[str, Any]]) -> router.Plan:
+        review = done["route_review"]
+        allowed = set(done.get("permission", {}).get("allowed", []))
+        steps: list[tuple[str, str]] = []
+        lookup = dict(router.REANALYSIS_STEPS + router.SECOND_OPINION_STEPS)
+        for step in review.get("optional_steps", []):
+            needs = ("request_reanalysis_illum_norm" if step.startswith("reanalysis")
+                     else "second_opinion_classic")
+            if needs in allowed:
+                steps.append((step, lookup[step]))
+        return router.Plan(route=review.get("route", "standart"), optional_steps=steps)
+
+    def _validate(self, done: dict[str, dict[str, Any]]) -> ToolResult:
+        analysis = done["vision"]
+        checked = validate_result(self.root, analysis)
+        if not checked.ok:
+            return checked
+        verdict = router.verdict(analysis, done.get("reanalysis_match"),
+                                 done.get("second_opinion", {}).get("classic"),
+                                 done["quality"].get("flags", []))
+        if verdict["status"] == "insufficient_evidence":
+            summary = ("Yetersiz kanıt: analizler birbirini tutmuyor. Kesin karar üretilmedi; "
+                       "ek fotoğraf veya uzman incelemesi istenecek.")
+            action = "abstain"
+        else:
+            summary = checked.summary
+            action = "accept_result"
+        return ToolResult(True, summary, {**checked.output, "verdict": verdict,
+                                          "proposed_action": action,
+                                          "uncertainties": verdict["uncertainties"]})
+
+    def _report(self, done: dict[str, dict[str, Any]]) -> ToolResult:
+        review = done["route_review"]
+        verdict = done["validate"]["verdict"]
+        extra = [s for s in ("reanalysis", "second_opinion") if s in done]
+        text = (f"Rota {review['route']}; skor {done['vision']['score']:.2f} / referans "
+                f"{done['vision']['normal_reference_max']:.2f}; karar "
+                f"{'yetersiz kanıt' if verdict['status'] == 'insufficient_evidence' else 'açık'}"
+                + (f"; ek adımlar: {', '.join(extra)}" if extra else "") + ".")
+        return ToolResult(True, f"Rapor: {text}",
+                          {"route": review["route"], "verdict": verdict["status"],
+                           "called": review.get("called", []),
+                           "not_called": review.get("not_called", []), "extra_steps": extra})
 
     # ---- ana akış -----------------------------------------------------------------------
+
+    def _plan(self, done: dict[str, dict[str, Any]]) -> list[tuple[str, str]]:
+        steps = list(BEFORE_GATES)
+        if "permission" in done:
+            plan = self._approved_plan(done)
+            if plan.optional_steps:
+                steps.append(("budget", "budget_keeper"))
+                if done.get("budget", {}).get("approved", True):
+                    steps += plan.optional_steps
+        return steps + AFTER
 
     def run(self, job: Job, stop_after: str | None = None,
             should_stop: Callable[[], bool] | None = None) -> str:
@@ -181,63 +531,59 @@ class CasePipeline:
         with session_scope(self.factory) as session:
             case = session.get(Case, job.case_id)
             asset = session.get(Asset, case.asset_id)
-            done = {k: dict(v.output) for k, v in self._done_steps(session, job.id).items()}
-        analysis: dict[str, Any] | None = done.get("vision")
+            done = {r.step: dict(r.output) for r in session.scalars(
+                select(AgentResult).where(AgentResult.job_id == job.id))}
+            roles = {r.step: r.role_id for r in session.scalars(
+                select(AgentResult).where(AgentResult.job_id == job.id))}
+            session.expunge(case)
+            session.expunge(asset)
         previous: str | None = None
         try:
-            for step in STEPS:
+            index = 0
+            while True:
+                plan = self._plan(done)
+                if index >= len(plan):
+                    break
+                step, role = plan[index]
+                index += 1
                 if step in done:
-                    previous = STEP_ROLES[step]
+                    previous = roles.get(step, role)
                     continue
-                started = self._begin_step(job, step, previous)
-                if step == "intake":
-                    self._complete(job, step, self._intake(job, case), started)
-                elif step == "data":
-                    self._complete(job, step, check_asset(self.root, asset), started)
-                elif step == "vision":
-                    try:
-                        analysis = self._vision(job, asset)
-                    except Exception as exc:  # model hatası zinciri düzgünce durdurur
-                        self._complete(job, step, ToolResult(
-                            False, f"Görsel analiz başarısız: {exc}", error_code="TOOL_ERROR"),
-                            started)
-                    ratio = analysis["score"] / max(analysis["normal_reference_max"], 1e-9)
-                    summary = (f"Skor {analysis['score']:.2f} · normal referans aralığı ≤ "
-                               f"{analysis['normal_reference_max']:.2f} (oran {ratio:.2f})")
-
-                    def save_prediction(session: Session, data=analysis) -> None:
-                        session.add(Prediction(
-                            id=f"pred_{uuid.uuid4().hex[:12]}", case_id=job.case_id,
-                            asset_id=asset.id, model_version=data["model_version"],
-                            score=data["score"], normal_reference_max=data["normal_reference_max"],
-                            heatmap_uri=data["heatmap_uri"], overlay_uri=data["overlay_uri"],
-                            details={"bank": data.get("bank"),
-                                     "reference_scores": data.get("reference_scores"),
-                                     "grid_max_position": data.get("grid_max_position")},
-                        ))
-
-                    self._complete(job, step, ToolResult(True, summary, analysis), started,
-                                   save_prediction)
-                elif step == "validate":
-                    self._complete(job, step, validate_result(self.root, analysis or {}), started)
-                elif step == "finalize":
-                    def to_review(session: Session) -> None:
-                        self._set_case(session, job.case_id, "awaiting_review")
-                        self._event(session, job, event_type="review_requested",
-                                    role_id="human_review", status="waiting_human",
-                                    summary="Vaka insan incelemesine hazır: kararı sen ver")
-                        jobs.finish(session, job.id, self.worker_id, "completed")
-
-                    self._complete(job, step, ToolResult(
-                        True, "Sonuç toplandı; vaka İnsan Onay Masası'na gönderildi."),
-                        started, to_review)
-                previous = STEP_ROLES[step]
+                started = self._begin(job, step, role, previous)
+                result, extra = self._run_step(step, job, case, asset, done)
+                after_gates = step not in dict(BEFORE_GATES)
+                self._complete(job, step, role, result, started, extra, gate_message=after_gates)
+                done[step] = {**result.output, "summary": result.summary, "flags": result.flags}
+                roles[step] = role
+                previous = role
                 if stop_after == step:
                     return "interrupted"
-                if should_stop and should_stop() and step != STEPS[-1]:
+                if should_stop and should_stop() and step != "finalize":
                     with session_scope(self.factory) as session:
                         jobs.release(session, job.id, self.worker_id)
                     return "paused"
         except _Stop as stop:
             return stop.outcome
         return "completed"
+
+
+def _duplicate_summary(output: dict[str, Any]) -> str:
+    if not output.get("checked"):
+        return output.get("reason", "Kontrol yapılmadı.")
+    if output["duplicate"]:
+        return (f"UYARI: eğitim görüntüsü {output['nearest_train_image']} ile neredeyse aynı "
+                f"(mesafe {output['nearest_distance']} ≤ eşik {output['threshold']}).")
+    return (f"Yakın tekrar yok: {output['compared']} eğitim görüntüsünün en yakını "
+            f"{output['nearest_distance']} (eşik {output['threshold']}).")
+
+
+def _opinion_summary(output: dict[str, Any]) -> str:
+    classic = output["classic"]
+    profile = output["error_profile"]
+    text = (f"Klasik model skoru {classic['score']:.3f}, referansının "
+            f"{'üstünde' if classic['above_reference'] else 'içinde'} "
+            f"(≤ {classic['normal_reference_max']:.3f}).")
+    if profile.get("available") and profile.get("weakest_defect_types"):
+        weak = ", ".join(f"{k} ({v:.2f})" for k, v in profile["weakest_defect_types"].items())
+        text += f" Geliştirme ölçümünde en zayıf kusur türleri: {weak}."
+    return text

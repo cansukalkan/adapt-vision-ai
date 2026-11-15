@@ -1,11 +1,13 @@
 """Deney kampanyasının ajan zinciri (kural tabanlı, LLM yok).
 
-    c_intake    Koordinatör         kampanyayı kabul eder
-    c_quality   Veri Uzmanı         koşulun kalite sinyali (parlaklık, keskinlik oranı)
-    c_failure   Hata Analisti       başlangıç (E0) ölçümü ve en zayıf kusur türü
-    c_plan      Deney Planlayıcı    seçicinin aday sırası ve gerekçesi
-    aday × N    Deney Planlayıcı → Deney Sunucusu → Denetçi (kabul kapısı)
-    c_finalize  Koordinatör         sonucu toplar
+    c_intake    Kampanya Yöneticisi  kampanyayı kabul eder
+    c_quality   Koşul Tasarımcısı    koşulun kalite sinyali (parlaklık, keskinlik oranı)
+    c_lineage   Lineage Kayıtçısı    koşulun veri sürümü kaydı
+    c_failure   Hata Analisti        başlangıç (E0) ölçümü ve en zayıf kusur türü
+    c_plan      Seçici Uzmanı        seçicinin (B0/B1/B6) aday sırası ve gerekçesi
+    aday × N    Deney Planlayıcı → Maliyet Tahmincisi → Oturum Yöneticisi → Deney Sunucusu
+                → Kabul Hakemi (kabul kapısı) → Bütçe Sorumlusu
+    c_finalize  Raporlayıcı          sonucu toplar (DEC-006)
 
 Sabit adımlar ``agent_results``'a, adaylar ``campaign_candidates``'a yazılır; ikisi de
 tekildir. Yarıda kalan kampanya aynı adımları tekrar yapmaz. Her adaydan önce oturum kapısı
@@ -109,12 +111,16 @@ class CampaignPipeline:
         evaluator = self.evaluator_for(campaign.category)
         label = f"{POLICIES[campaign.policy]} · {campaign.condition} · seed {campaign.seed}"
 
-        self._fixed_step(job, campaign, "c_intake", "supervisor", "Deney kampanyası kabul ediliyor",
-                         None, lambda: (f"Kampanya kabul edildi: {label}",
-                                        {"policy": campaign.policy, "llm_used": False}), done)
+        self._fixed_step(job, campaign, "c_intake", "campaign_manager",
+                         "Deney kampanyası kabul ediliyor", None,
+                         lambda: (f"Kampanya kabul edildi: {label}",
+                                  {"policy": campaign.policy, "llm_used": False}), done)
         quality = self._fixed_step(
-            job, campaign, "c_quality", "data_reliability", "Koşulun kalite sinyali ölçülüyor",
-            "supervisor", lambda: self._quality(campaign.category, spec, campaign.condition), done)
+            job, campaign, "c_quality", "condition_designer", "Koşulun kalite sinyali ölçülüyor",
+            "campaign_manager", lambda: self._quality(campaign.category, spec), done)
+        self._fixed_step(job, campaign, "c_lineage", "lineage_keeper",
+                         "Koşulun veri sürümü kaydediliyor", "condition_designer",
+                         lambda: self._lineage(campaign.category, campaign.condition, spec), done)
 
         def failure() -> tuple[str, dict[str, Any]]:
             base = ModelConfig.from_dict(catalog.baseline)
@@ -132,7 +138,7 @@ class CampaignPipeline:
 
         baseline = self._fixed_step(job, campaign, "c_failure", "failure_analyst",
                                     "Başlangıç modeli ölçülüyor, hata profili çıkarılıyor",
-                                    "data_reliability", failure, done)
+                                    "lineage_keeper", failure, done)
 
         def plan() -> tuple[str, dict[str, Any]]:
             order, reasons = order_actions(campaign.policy, catalog, campaign.seed, quality)
@@ -143,7 +149,7 @@ class CampaignPipeline:
                      "not_called": [{"action_id": a, "reason": "Aday sınırı (4) dışında kaldı."}
                                     for a in order[limit:]]})
 
-        planned = self._fixed_step(job, campaign, "c_plan", "experiment_planner",
+        planned = self._fixed_step(job, campaign, "c_plan", "policy_selector",
                                    "Seçicinin aday sırası hazırlanıyor", "failure_analyst",
                                    plan, done)
         order = planned["order"]
@@ -175,22 +181,35 @@ class CampaignPipeline:
             if reason:
                 break
             action = catalog.action(remaining[0])
-            estimate = estimate_cost(action, state, catalog)
             if should_stop and should_stop():
                 return self._pause(job, campaign_id, "Ajan süreci kapatıldı.")
-            if gate is not None:
-                allowed, why = gate(estimate)
-                if not allowed:
-                    return self._pause(job, campaign_id, why, current.session_id)
             step = len(state.history) + 1
             with session_scope(self.factory) as session:
                 jobs.heartbeat(session, job.id, self.worker_id, LEASE_SECONDS)
                 self._event(session, job, campaign_id, event_type="tool_started",
                             role_id="experiment_planner", status="running",
                             summary=f"Aday {step}: {action.label_tr}")
-                self._event(session, job, campaign_id, event_type="handoff",
-                            role_id="experiment_planner", target_role_id="experiment_runner",
-                            summary=f"Deney sunucuya gönderildi: {action.label_tr}")
+                self._handoff(session, job, campaign_id, "experiment_planner",
+                              "cost_estimator", "Süre tahmini istendi")
+            estimate = estimate_cost(action, state, catalog)
+            with session_scope(self.factory) as session:
+                self._event(session, job, campaign_id, event_type="tool_completed",
+                            role_id="cost_estimator", status="completed",
+                            summary=f"{action.label_tr}: tahmini ≤ {estimate:.0f} sn",
+                            cost_delta={"estimate_seconds": round(estimate, 1)})
+                self._handoff(session, job, campaign_id, "cost_estimator", "session_manager",
+                              "Oturum kapısına soruldu")
+            allowed, why = gate(estimate)
+            with session_scope(self.factory) as session:
+                self._event(session, job, campaign_id, event_type="tool_completed",
+                            role_id="session_manager",
+                            status="completed" if allowed else "paused",
+                            summary=("Oturumda yer var: " if allowed else "Ertelendi: ") + why)
+            if not allowed:
+                return self._pause(job, campaign_id, why, current.session_id)
+            with session_scope(self.factory) as session:
+                self._handoff(session, job, campaign_id, "session_manager", "experiment_runner",
+                              f"Deney sunucuya gönderildi: {action.label_tr}")
                 self._event(session, job, campaign_id, event_type="tool_started",
                             role_id="experiment_runner", status="running",
                             summary=f"Deney çalışıyor: {action.label_tr} "
@@ -209,12 +228,19 @@ class CampaignPipeline:
                             status="failed" if outcome.decision == "failed" else "completed",
                             summary=f"{action.label_tr}: {result}",
                             cost_delta={k: v for k, v in outcome.cost.items()})
-                self._event(session, job, campaign_id, event_type="handoff",
-                            role_id="experiment_runner", target_role_id="validator",
-                            summary="Sonuç kabul kapısına gönderildi")
+                self._handoff(session, job, campaign_id, "experiment_runner",
+                              "acceptance_judge", "Sonuç kabul kapısına gönderildi")
                 self._event(session, job, campaign_id, event_type="tool_completed",
-                            role_id="validator", status="completed",
+                            role_id="acceptance_judge", status="completed",
                             summary=f"{verdict}: {outcome.reason}")
+                self._handoff(session, job, campaign_id, "acceptance_judge", "budget_keeper",
+                              "Bütçe güncellendi")
+                limit = int(catalog.budget["max_candidates"])
+                self._event(session, job, campaign_id, event_type="tool_completed",
+                            role_id="budget_keeper", status="completed",
+                            summary=f"Harcanan {state.spent_wall:.0f}/"
+                                    f"{catalog.budget['wall_seconds']:.0f} sn · aday "
+                                    f"{len(state.history)}/{limit}")
                 self._event(session, job, campaign_id, event_type="tool_completed",
                             role_id="experiment_planner", status="completed",
                             summary=f"Aday {step} değerlendirildi: {verdict}")
@@ -236,8 +262,8 @@ class CampaignPipeline:
                     f"({gain:+.3f}). Durma: {reason}",
                     {"stop_reason": reason, "gain": gain})
 
-        self._fixed_step(job, campaign, "c_finalize", "supervisor", "Kampanya sonucu toplanıyor",
-                         "validator", finalize, done)
+        self._fixed_step(job, campaign, "c_finalize", "reporter", "Kampanya sonucu toplanıyor",
+                         "budget_keeper", finalize, done)
         with session_scope(self.factory) as session:
             repo.update_campaign(session, campaign_id, status="completed", stop_reason=reason,
                                  incumbent={"config": state.incumbent.to_dict(),
@@ -247,14 +273,26 @@ class CampaignPipeline:
             jobs.finish(session, job.id, self.worker_id, "completed")
         return "completed"
 
-    def _quality(self, category: str, spec: dict[str, Any] | None,
-                 condition: str = "") -> tuple[str, dict[str, Any]]:
-        signal = self.quality_for(category, spec)
+    def _lineage(self, category: str, condition: str,
+                 spec: dict[str, Any] | None) -> tuple[str, dict[str, Any]]:
         with session_scope(self.factory) as session:
             run, _ = latest_health(session, category)
-            if run is not None and condition:
-                version = register_condition(session, category=category, condition=condition,
-                                             transform=spec, split_sha256=run.split_sha256)
-                signal = {**signal, "dataset_version_id": version.id}
+            if run is None:
+                return "Veri sağlığı taraması yok; sürüm kaydı yazılmadı.", {}
+            version = register_condition(session, category=category, condition=condition,
+                                         transform=spec, split_sha256=run.split_sha256)
+            return (f"Veri sürümü {version.kind} ({version.id}) · kaynak split "
+                    f"{run.split_sha256[:12]}…", {"dataset_version_id": version.id,
+                                                  "parent_id": version.parent_id})
+
+    def _handoff(self, session: Session, job: Job, campaign_id: str, source: str, target: str,
+                 summary: str) -> None:
+        self._event(session, job, campaign_id, event_type="handoff", role_id=source,
+                    target_role_id=target, summary=summary)
+        self._event(session, job, campaign_id, event_type="tool_started", role_id=target,
+                    status="running", summary=summary)
+
+    def _quality(self, category: str, spec: dict[str, Any] | None) -> tuple[str, dict[str, Any]]:
+        signal = self.quality_for(category, spec)
         return (f"Parlaklık oranı {signal['brightness_ratio']:.2f}, keskinlik oranı "
                 f"{signal['sharpness_ratio']:.2f} (temiz eğitim referansına göre)", signal)

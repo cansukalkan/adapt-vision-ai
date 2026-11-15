@@ -172,6 +172,20 @@ def experiment_report(
     typer.echo(f"Yazıldı: {target}")
 
 
+@db_app.command("dark-copy")
+def db_dark_copy(asset_id: str = typer.Argument(..., help="Ebeveyn görüntü kimliği"),
+                 factor: float = typer.Option(0.12, help="Parlaklık çarpanı")) -> None:
+    """Kontrollü karanlık kopya kaydeder (kalite rotasını göstermek için)."""
+    from adapt_vision.storage.db import session_scope
+    from adapt_vision.storage.repositories import register_dark_copy
+
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        asset = register_dark_copy(session, get_settings().project_root, asset_id, factor)
+        typer.echo(f"Kaydedildi: {asset.id} ({asset.raw_uri})")
+    engine.dispose()
+
+
 backup_app = typer.Typer(help="Yedek alma ve geri yükleme doğrulaması", no_args_is_help=True)
 app.add_typer(backup_app, name="backup")
 
