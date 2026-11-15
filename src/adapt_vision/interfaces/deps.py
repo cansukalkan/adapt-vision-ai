@@ -18,6 +18,22 @@ def get_session(request: Request) -> Iterator[Session]:
         yield session
 
 
+def research_file(request: Request, relative_uri: str) -> Path:
+    """Görüntü/maske sunarken iki kontrol: izinli kök + final test kapısı.
+
+    Kilitli split yoksa ham veriden (data/raw) hiçbir dosya sunulmaz; yalnız demo/ sunulur.
+    """
+    settings: Settings = request.app.state.settings
+    path = safe_file(settings, relative_uri, ("demo", "raw"))
+    guard = request.app.state.guard
+    if guard is not None:
+        guard.assert_research_access(path)
+    elif path.is_relative_to(settings.raw_root.resolve()):
+        raise AppError(ErrorCode.SPLIT_VIOLATION,
+                       "Kilitli split olmadan ham veri sunulmaz ('adapt data lock-split').", 403)
+    return path
+
+
 def safe_file(settings: Settings, relative_uri: str, roots: tuple[str, ...]) -> Path:
     """Dosyayı yalnız izinli köklerden verir; ``../`` ile kök dışına çıkılamaz."""
     root = settings.project_root.resolve()

@@ -17,7 +17,7 @@ from adapt_vision.domain.schemas import (
     CaseOut,
     TrailStep,
 )
-from adapt_vision.interfaces.deps import get_session, safe_file
+from adapt_vision.interfaces.deps import get_session, research_file, safe_file
 from adapt_vision.storage import repositories as repo
 from adapt_vision.storage.models import AgentResult, Asset, Case, Prediction
 
@@ -94,8 +94,7 @@ def build_case_router() -> APIRouter:
     def asset_image(asset_id: str, request: Request,
                     session: Session = Depends(get_session)) -> FileResponse:
         asset = repo.get_asset(session, asset_id)
-        path = safe_file(request.app.state.settings, asset.raw_uri, ("demo", "raw"))
-        return FileResponse(path, media_type=asset.mime)
+        return FileResponse(research_file(request, asset.raw_uri), media_type=asset.mime)
 
     @router.get("/assets/{asset_id}/mask")
     def asset_mask(asset_id: str, request: Request,
@@ -103,8 +102,7 @@ def build_case_router() -> APIRouter:
         asset = repo.get_asset(session, asset_id)
         if not asset.mask_uri:
             raise AppError(ErrorCode.NOT_FOUND, "Bu görüntünün maskesi yok.", 404)
-        path = safe_file(request.app.state.settings, asset.mask_uri, ("demo", "raw"))
-        return FileResponse(path, media_type="image/png")
+        return FileResponse(research_file(request, asset.mask_uri), media_type="image/png")
 
     @router.get("/predictions/{prediction_id}/{kind}")
     def prediction_image(prediction_id: str, kind: str, request: Request,
@@ -117,8 +115,10 @@ def build_case_router() -> APIRouter:
         return FileResponse(path, media_type="image/png")
 
     @router.post("/cases", response_model=CaseOut, status_code=201)
-    def create_case(body: CaseCreate, session: Session = Depends(get_session)) -> JSONResponse:
+    def create_case(body: CaseCreate, request: Request,
+                    session: Session = Depends(get_session)) -> JSONResponse:
         asset = repo.get_asset(session, body.asset_id)
+        research_file(request, asset.raw_uri)  # final test görüntüsünden vaka açılamaz
         title = (body.title or "").strip() or f"{asset.category} incelemesi"
         case, created = repo.create_case(session, asset.id, title, body.note,
                                          body.idempotency_key)

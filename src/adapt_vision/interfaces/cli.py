@@ -109,6 +109,42 @@ def data_fixtures() -> None:
     typer.echo(f"{len(entries)} demo görüntüsü hazırlandı.")
 
 
+@data_app.command("lock-split")
+def data_lock_split(
+    primary: str = typer.Option(..., help="Ana kategori (karar kaydındaki)"),
+    secondary: list[str] = typer.Option([], help="İkincil kategoriler"),
+    decision: str = typer.Option(..., help="Karar kaydı kimliği, ör. DEC-003"),
+) -> None:
+    """Split taslağını kilitler (split_v1). Kilitli split bir daha üzerine yazılmaz."""
+    from adapt_vision.data.split_lock import lock_split
+
+    settings = get_settings()
+    locked = lock_split(data_commands.Paths(settings).split_draft, settings.locked_split_file,
+                        decision, primary, tuple(secondary))
+    typer.echo(f"Kilitlendi: {settings.locked_split_file.name} · özet "
+               f"{locked['assignments_sha256'][:16]}… · ana kategori {primary}")
+
+
+@data_app.command("export-final")
+def data_export_final(
+    to: str = typer.Option("", help="Hedef klasör (verilmezse ADAPT_FINAL_ROOT)"),
+) -> None:
+    """Final test görüntülerini proje DIŞINDAKİ değerlendirme alanına kopyalar."""
+    from pathlib import Path
+
+    from adapt_vision.data.final_export import export_final_test
+    from adapt_vision.data.split_lock import load_locked_split
+
+    settings = get_settings()
+    target = Path(to) if to else settings.final_root
+    if target is None:
+        typer.echo("Hedef yok: --to verin ya da .env içinde ADAPT_FINAL_ROOT tanımlayın.")
+        raise typer.Exit(code=1)
+    manifest = export_final_test(load_locked_split(settings.locked_split_file),
+                                 settings.raw_root / "mvtec_ad", target, settings.project_root)
+    typer.echo(f"{manifest['file_count']} dosya kopyalandı → {target}")
+
+
 @data_app.command("split-draft")
 def data_split_draft() -> None:
     """Grup bazlı split taslağını manifests/split_draft_v0.json'a yazar."""

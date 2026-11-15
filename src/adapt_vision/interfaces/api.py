@@ -15,6 +15,8 @@ from sqlalchemy.exc import DBAPIError
 
 from adapt_vision import __version__
 from adapt_vision.config import Settings, get_settings
+from adapt_vision.data.split_guard import SplitGuard
+from adapt_vision.data.split_lock import load_locked_split
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.schemas import Health
 from adapt_vision.interfaces.routes_cases import build_case_router
@@ -42,6 +44,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = make_engine(settings.database_url)
     app.state.session_factory = make_session_factory(app.state.engine)
     app.state.layout = load_layout()
+    # Final test kapısı: kilitli split varsa ham veriden sunulan her dosya kontrol edilir.
+    app.state.guard = (SplitGuard(load_locked_split(settings.locked_split_file),
+                                  settings.raw_root / "mvtec_ad")
+                       if settings.locked_split_file.is_file() else None)
 
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:

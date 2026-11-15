@@ -15,6 +15,8 @@ from typing import Any
 
 from PIL import Image
 
+from adapt_vision.data.split_guard import SplitGuard
+from adapt_vision.data.split_lock import load_locked_split
 from adapt_vision.vision.bank import DEFAULT_BANK_CONFIG, Bank, BankConfig, build_bank
 from adapt_vision.vision.encoder import Encoder
 from adapt_vision.vision.heatmap import render
@@ -39,6 +41,8 @@ class Analyzer:
         self.config = config
         self._encoder = encoder
         self._banks: dict[str, Bank] = {}
+        # Kilitli split zorunludur: taslakla veya değiştirilmiş split'le model çalışmaz.
+        self.guard = SplitGuard(load_locked_split(paths.split_file), paths.raw_root)
 
     @property
     def encoder(self) -> Encoder:
@@ -47,12 +51,10 @@ class Analyzer:
         return self._encoder
 
     def train_paths(self, category: str) -> list[Path]:
-        split = json.loads(self.paths.split_file.read_text(encoding="utf-8"))
+        """Bankaya girebilecek görüntüler: yalnız kilitli split'in ``train`` bölmesi, demo hariç."""
         fixtures = json.loads(self.paths.fixtures_file.read_text(encoding="utf-8"))
-        excluded = {f["source_path"] for f in fixtures["fixtures"]}
-        return [self.paths.raw_root / a["image_path"] for a in split["assignments"]
-                if a["split"] == "train" and a["category"] == category
-                and not a["is_anomaly"] and a["image_path"] not in excluded]
+        excluded = {self.paths.raw_root / f["source_path"] for f in fixtures["fixtures"]}
+        return [p for p in self.guard.research_paths(category, ("train",)) if p not in excluded]
 
     def bank_for(self, category: str,
                  progress: Callable[[int, int], None] | None = None) -> Bank:
@@ -67,6 +69,7 @@ class Analyzer:
 
     def analyze(self, image_path: Path, category: str,
                 progress: Callable[[int, int], None] | None = None) -> dict[str, Any]:
+        self.guard.assert_research_access(image_path)  # final test görüntüsü analiz edilmez
         bank = self.bank_for(category, progress)
         with Image.open(image_path) as image:
             original = image.convert("RGB")

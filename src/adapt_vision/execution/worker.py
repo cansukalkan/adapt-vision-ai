@@ -38,7 +38,7 @@ def make_vision_tool(settings: Settings):
     analyzer = Analyzer(AnalyzerPaths(
         project_root=root,
         raw_root=settings.raw_root / "mvtec_ad",
-        split_file=root / "manifests" / "split_draft_v0.json",
+        split_file=settings.locked_split_file,  # kilitli split zorunlu (DEC-003)
         fixtures_file=root / "demo" / "fixtures" / "fixtures.json",
         cache_dir=root / "cache",
         artifacts_dir=root / "artifacts",

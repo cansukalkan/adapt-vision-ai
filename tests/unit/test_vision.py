@@ -6,6 +6,8 @@ import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
+from adapt_vision.data.split_lock import lock_split
+from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.vision.analyzer import Analyzer, AnalyzerPaths
 from adapt_vision.vision.bank import BankConfig, build_bank, select_images
 from adapt_vision.vision.encoder import Encoder, letterbox
@@ -85,7 +87,7 @@ def test_an_image_with_a_foreign_blob_scores_higher_than_a_normal_one(tmp_path, 
     assert 3 <= row <= 10 and 3 <= col <= 10  # en yüksek değer lekenin olduğu orta bölgede
 
 
-def test_analyzer_uses_only_train_images_and_excludes_demo_sources(tmp_path, encoder):
+def _analyzer_fixture(tmp_path, encoder):
     raw = tmp_path / "raw"
     for i in range(8):
         folder = raw / "doku" / "train" / "good"
@@ -93,16 +95,29 @@ def test_analyzer_uses_only_train_images_and_excludes_demo_sources(tmp_path, enc
         _texture(i).save(folder / f"{i:03}.png")
     (raw / "doku" / "test" / "good").mkdir(parents=True)
     _texture(50).save(raw / "doku" / "test" / "good" / "000.png")
-    assignments = [{"image_path": f"doku/train/good/{i:03}.png", "category": "doku",
-                    "is_anomaly": False, "split": "train"} for i in range(8)]
-    assignments.append({"image_path": "doku/test/good/000.png", "category": "doku",
-                        "is_anomaly": False, "split": "final_test"})
-    split = tmp_path / "split.json"
-    split.write_text(json.dumps({"assignments": assignments}))
+    _texture(51).save(raw / "doku" / "test" / "good" / "001.png")
+    assignments = [{"image_path": f"doku/train/good/{i:03}.png", "group_id": f"g{i}",
+                    "category": "doku", "defect_type": "good", "is_anomaly": False,
+                    "split": "train"} for i in range(8)]
+    assignments += [
+        {"image_path": "doku/test/good/000.png", "group_id": "g50", "category": "doku",
+         "defect_type": "good", "is_anomaly": False, "split": "dev_search"},
+        {"image_path": "doku/test/good/001.png", "group_id": "g51", "category": "doku",
+         "defect_type": "good", "is_anomaly": False, "split": "final_test"},
+    ]
+    draft = tmp_path / "split_draft.json"
+    draft.write_text(json.dumps({"split_id": "d", "status": "draft", "assignments": assignments}))
+    split = tmp_path / "split_v1.json"
+    lock_split(draft, split, decision_id="test", primary_category="doku")
     fixtures = tmp_path / "fixtures.json"
     fixtures.write_text(json.dumps({"fixtures": [{"source_path": "doku/train/good/007.png"}]}))
     analyzer = Analyzer(AnalyzerPaths(tmp_path, raw, split, fixtures, tmp_path / "cache",
                                       tmp_path / "artifacts"), SMALL, encoder)
+    return analyzer, raw
+
+
+def test_analyzer_uses_only_train_images_and_excludes_demo_sources(tmp_path, encoder):
+    analyzer, raw = _analyzer_fixture(tmp_path, encoder)
     train = analyzer.train_paths("doku")
     assert len(train) == 7
     assert all("train" in p.as_posix() for p in train)
@@ -114,3 +129,18 @@ def test_analyzer_uses_only_train_images_and_excludes_demo_sources(tmp_path, enc
         with Image.open(tmp_path / result[key]) as produced:
             assert produced.size == (160, 160)
     assert result["bank"]["n_reference_images"] == 2
+
+
+def test_analyzer_refuses_a_final_test_image(tmp_path, encoder):
+    analyzer, raw = _analyzer_fixture(tmp_path, encoder)
+    with pytest.raises(AppError) as info:
+        analyzer.analyze(raw / "doku" / "test" / "good" / "001.png", "doku")
+    assert info.value.code is ErrorCode.SPLIT_VIOLATION
+
+
+def test_analyzer_refuses_an_unlocked_split(tmp_path, encoder):
+    draft = tmp_path / "draft.json"
+    draft.write_text(json.dumps({"status": "draft", "assignments": []}))
+    with pytest.raises(AppError):
+        Analyzer(AnalyzerPaths(tmp_path, tmp_path, draft, draft, tmp_path, tmp_path), SMALL,
+                 encoder)

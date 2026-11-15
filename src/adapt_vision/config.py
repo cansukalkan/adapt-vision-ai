@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     project_root: Path = PROJECT_ROOT
     database_url: str = DEFAULT_DATABASE_URL
     data_root: Path = Field(default=Path("data"))
+    # Final test görüntülerinin ayrı değerlendirme alanı. Proje klasörünün DIŞINDA olmalıdır.
+    final_root: Path | None = None
     api_host: str = "127.0.0.1"
     api_port: int = 8000
 
@@ -40,6 +42,10 @@ class Settings(BaseSettings):
     def raw_root(self) -> Path:
         """Değişmez ham veri alanı (salt-okunur kabul edilir)."""
         return self.data_root / "raw"
+
+    @property
+    def locked_split_file(self) -> Path:
+        return self.project_root / "manifests" / "split_v1.json"
 
     @property
     def frontend_dist(self) -> Path:
