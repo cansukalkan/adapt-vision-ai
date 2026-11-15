@@ -19,11 +19,19 @@ import psycopg
 from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert
 
+from adapt_vision.agents.campaign_pipeline import CampaignPipeline
 from adapt_vision.agents.pipeline import CasePipeline
 from adapt_vision.config import Settings
+from adapt_vision.data.split_guard import SplitGuard
+from adapt_vision.data.split_lock import load_locked_split
+from adapt_vision.experiments.evaluate import CandidateEvaluator
+from adapt_vision.experiments.policies import load_catalog, quality_signal
 from adapt_vision.storage import jobs
+from adapt_vision.storage.campaigns_repo import CAMPAIGN_JOB
 from adapt_vision.storage.db import make_engine, make_session_factory, session_scope
+from adapt_vision.storage.health_repo import latest_health
 from adapt_vision.storage.models import Worker as WorkerRow
+from adapt_vision.storage.sessions_repo import get_status
 from adapt_vision.vision.analyzer import Analyzer, AnalyzerPaths
 
 POLL_SECONDS = 3.0
@@ -54,6 +62,32 @@ def make_vision_tool(settings: Settings):
     return tool
 
 
+def make_campaign_tools(settings: Settings, factory):
+    """Kampanya için gerçek değerlendirici ve kalite sinyali (kategori başına bir kez kurulur)."""
+    import json
+
+    catalog = load_catalog()
+    paths = analyzer_paths(settings)
+    guard = SplitGuard(load_locked_split(paths.split_file), paths.raw_root)
+    fixtures = json.loads(paths.fixtures_file.read_text(encoding="utf-8"))
+    excluded = {paths.raw_root / f["source_path"] for f in fixtures["fixtures"]}
+    evaluators: dict[str, CandidateEvaluator] = {}
+
+    def evaluator_for(category: str) -> CandidateEvaluator:
+        if category not in evaluators:
+            evaluators[category] = CandidateEvaluator(guard, category, catalog.conditions,
+                                                      paths.cache_dir, excluded)
+        return evaluators[category]
+
+    def quality_for(category: str, spec):
+        with session_scope(factory) as session:
+            run, _ = latest_health(session, category)
+            reference = run.summary["reference"]
+        return quality_signal(guard, category, spec, reference)
+
+    return catalog, evaluator_for, quality_for
+
+
 class Worker:
     def __init__(self, settings: Settings, worker_id: str | None = None,
                  log: Callable[[str], None] = print):
@@ -62,6 +96,7 @@ class Worker:
         self.log = log
         self.engine = make_engine(settings.database_url)
         self.factory = make_session_factory(self.engine)
+        self._campaigns: CampaignPipeline | None = None
         self.pipeline = CasePipeline(self.factory, settings.project_root,
                                      make_vision_tool(settings), self.worker_id)
         self.stopping = False
@@ -73,6 +108,21 @@ class Worker:
             index_elements=["id"], set_={k: v for k, v in values.items() if k != "id"})
         with session_scope(self.factory) as session:
             session.execute(statement)
+
+    @property
+    def campaigns(self) -> CampaignPipeline:
+        if self._campaigns is None:
+            catalog, evaluator_for, quality_for = make_campaign_tools(self.settings, self.factory)
+            self._campaigns = CampaignPipeline(self.factory, catalog, evaluator_for, quality_for,
+                                               self.worker_id)
+        return self._campaigns
+
+    def _claimable_kinds(self, session) -> tuple[str, ...]:
+        """Açık ve iş başlatabilen oturum yoksa deney kampanyası sahiplenilmez."""
+        status = get_status(session)
+        if status is not None and status.can_start_new_work:
+            return (jobs.CASE_PIPELINE, CAMPAIGN_JOB)
+        return (jobs.CASE_PIPELINE,)
 
     def _request_stop(self, *_args) -> None:
         if not self.stopping:
@@ -94,11 +144,13 @@ class Worker:
                 self._beat("idle")
                 with session_scope(self.factory) as session:
                     jobs.reconcile_expired(session)
-                    job = jobs.claim_next(session, self.worker_id, 120)
+                    job = jobs.claim_next(session, self.worker_id, 120,
+                                          self._claimable_kinds(session))
                 if job is not None:
                     self._beat("busy", job.id)
                     self.log(f"İş alındı: {job.id} (vaka {job.case_id})")
-                    outcome = self.pipeline.run(job, should_stop=lambda: self.stopping)
+                    runner = self.campaigns if job.kind == CAMPAIGN_JOB else self.pipeline
+                    outcome = runner.run(job, should_stop=lambda: self.stopping)
                     self.log(f"İş bitti: {job.id} → {outcome}")
                     if once:
                         break

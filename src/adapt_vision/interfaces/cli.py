@@ -52,6 +52,106 @@ def db_seed() -> None:
     typer.echo(f"Eklenen: {report.inserted}, zaten vardı: {report.skipped}")
 
 
+session_app = typer.Typer(help="60 dakikalık çalışma oturumu", no_args_is_help=True)
+experiment_app = typer.Typer(help="Deney kampanyaları", no_args_is_help=True)
+app.add_typer(session_app, name="session")
+app.add_typer(experiment_app, name="experiment")
+
+
+def _db():
+    from adapt_vision.storage.db import make_engine, make_session_factory
+
+    engine = make_engine(get_settings().database_url)
+    return engine, make_session_factory(engine)
+
+
+def _print_status(status) -> None:
+    if status is None:
+        typer.echo("Açık oturum yok. Başlatmak için: adapt session start")
+        return
+    data = status.to_dict()
+    typer.echo(f"{data['session_id']} · {data['status']} · "
+               f"geçen {data['elapsed_seconds'] / 60:.1f} dk"
+               f" · kalan {data['remaining_seconds'] / 60:.1f} dk · yeni iş "
+               f"{'serbest' if data['can_start_new_work'] else 'YOK (55. dakika kuralı)'}")
+
+
+@session_app.command("start")
+def session_start(note: str = typer.Option("", help="Not")) -> None:
+    """Yeni bir çalışma oturumu açar (en fazla 60 dakika)."""
+    from adapt_vision.storage.db import session_scope
+    from adapt_vision.storage.sessions_repo import start_session
+
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        _print_status(start_session(session, note or None))
+    engine.dispose()
+
+
+@session_app.command("status")
+def session_status() -> None:
+    """Açık oturumun durumunu gösterir."""
+    from adapt_vision.storage.db import session_scope
+    from adapt_vision.storage.sessions_repo import get_status
+
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        _print_status(get_status(session))
+    engine.dispose()
+
+
+@session_app.command("pause")
+def session_pause() -> None:
+    """Açık oturumu duraklatır (yeni iş başlamaz; çalışan aday biter)."""
+    _session_action("pause_session")
+
+
+@session_app.command("resume")
+def session_resume() -> None:
+    """Duraklatılmış oturumu sürdürür."""
+    _session_action("resume_session")
+
+
+@session_app.command("close")
+def session_close() -> None:
+    """Açık oturumu kapatır."""
+    _session_action("close_session")
+
+
+def _session_action(name: str) -> None:
+    from adapt_vision.storage import sessions_repo
+    from adapt_vision.storage.db import session_scope
+
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        current = sessions_repo.open_session(session)
+        if current is None:
+            typer.echo("Açık oturum yok.")
+            raise typer.Exit(code=1)
+        _print_status(getattr(sessions_repo, name)(session, current.id))
+    engine.dispose()
+
+
+@experiment_app.command("start")
+def experiment_start(
+    policy: str = typer.Option("rule", help="fixed (B0) | random (B1) | rule (B6)"),
+    condition: str = typer.Option("clean", help="clean | illumination_s1 | blur_s1"),
+    seed: int = typer.Option(0, help="Seed"),
+    category: str = typer.Option("capsule", help="Kategori"),
+) -> None:
+    """Deney kampanyasını sıraya alır; ajan süreci (worker) çalıştırır."""
+    from adapt_vision.experiments.policies import load_catalog
+    from adapt_vision.storage.campaigns_repo import create_campaign
+    from adapt_vision.storage.db import session_scope
+
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        campaign = create_campaign(session, policy=policy, category=category,
+                                   condition=condition, seed=seed, catalog=load_catalog())
+        typer.echo(f"Sıraya alındı: {campaign.id} ({policy} · {condition} · seed {seed})")
+    engine.dispose()
+
+
 eval_app = typer.Typer(help="Geliştirme ölçümleri (yalnız dev_search)", no_args_is_help=True)
 app.add_typer(eval_app, name="eval")
 

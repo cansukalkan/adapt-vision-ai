@@ -48,10 +48,15 @@ def enqueue(
     return session.get(Job, job_id), True
 
 
-def claim_next(session: Session, worker_id: str, lease_seconds: int) -> Job | None:
+def claim_next(session: Session, worker_id: str, lease_seconds: int,
+               kinds: tuple[str, ...] | None = None) -> Job | None:
+    """Sıradaki işi sahiplenir. ``kinds`` verilirse yalnız o türlerden (ör. oturum yokken
+    deney kampanyası alınmaz, muayene vakaları alınır)."""
+    query = select(Job).where(Job.status == "queued")
+    if kinds is not None:
+        query = query.where(Job.kind.in_(kinds))
     job = session.scalars(
-        select(Job).where(Job.status == "queued").order_by(Job.created_at)
-        .with_for_update(skip_locked=True).limit(1)
+        query.order_by(Job.created_at).with_for_update(skip_locked=True).limit(1)
     ).first()
     if job is None:
         return None

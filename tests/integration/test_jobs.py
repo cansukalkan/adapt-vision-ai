@@ -124,3 +124,14 @@ def test_lease_time_is_relative_to_database_clock(seeded):
         remaining = session.scalar(text("SELECT lease_expires_at - clock_timestamp() FROM jobs"))
     assert timedelta(seconds=25) < remaining <= timedelta(seconds=30)
     assert job.lease_expires_at is not None
+
+
+def test_claim_can_be_restricted_to_job_kinds(seeded):
+    _new_case(seeded)
+    with session_scope(seeded) as session:
+        jobs.enqueue(session, "experiment_campaign", None, {}, dedupe_key="c1")
+    with session_scope(seeded) as session:
+        only_campaigns = jobs.claim_next(session, "w", 30, ("experiment_campaign",))
+    assert only_campaigns.kind == "experiment_campaign"
+    with session_scope(seeded) as session:
+        assert jobs.claim_next(session, "w", 30, ("nothing",)) is None

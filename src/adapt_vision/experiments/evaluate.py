@@ -49,6 +49,17 @@ class ModelConfig:
         return json.dumps(self.to_dict(), sort_keys=True)
 
 
+def _by_defect(labels: list[int], scores: list[float], defects: list[str]) -> dict[str, Any]:
+    """Her kusur türü, bölmedeki bütün normallere karşı (Hata Analisti'nin hata profili)."""
+    normal = [i for i, d in enumerate(defects) if d == "good"]
+    out = {}
+    for defect in sorted({d for d in defects if d != "good"}):
+        idx = normal + [i for i, d in enumerate(defects) if d == defect]
+        metric = image_metrics([labels[i] for i in idx], [scores[i] for i in idx])
+        out[defect] = {"auroc": metric["auroc"], "n": metric["n_anomalous"]}
+    return out
+
+
 class CandidateEvaluator:
     def __init__(self, guard: SplitGuard, category: str, conditions: dict[str, Any],
                  cache_dir: Path, excluded_train: set[Path] | None = None,
@@ -86,7 +97,7 @@ class CandidateEvaluator:
                  if p not in self.excluded]
         bank = build_bank(self.category, train, encoder, self.cache_dir, bank_config)
 
-        labels, scores = [], []
+        labels, scores, defects = [], [], []
         for path in self.guard.research_paths(self.category, ("dev_search",)):
             relative = path.relative_to(self.guard.raw_root).as_posix()
             entry = self.guard.split.by_path[relative]
@@ -96,6 +107,7 @@ class CandidateEvaluator:
             score, _ = bank.score(cached_features(encoder, path, self.cache_dir, variant))
             labels.append(int(entry["is_anomaly"]))
             scores.append(score)
+            defects.append(entry["defect_type"])
         metrics = image_metrics(labels, scores)
         result = {
             "condition": condition,
@@ -109,6 +121,7 @@ class CandidateEvaluator:
             "n_anomalous": metrics["n_anomalous"],
             "cost": {"wall_seconds": round(time.perf_counter() - wall0, 3),
                      "cpu_seconds": round(time.process_time() - cpu0, 3)},
+            "by_defect_type": _by_defect(labels, scores, defects),
             "reused": False,
         }
         self._results[cache_key] = result

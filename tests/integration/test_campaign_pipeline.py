@@ -1,0 +1,96 @@
+import pytest
+from sqlalchemy import select, text
+
+from adapt_vision.agents.campaign_pipeline import CampaignPipeline
+from adapt_vision.domain.errors import AppError, ErrorCode
+from adapt_vision.experiments.policies import load_catalog
+from adapt_vision.storage import campaigns_repo, jobs
+from adapt_vision.storage import sessions_repo as sessions
+from adapt_vision.storage.db import session_scope
+from adapt_vision.storage.health_repo import save_health_run
+from adapt_vision.storage.models import Campaign, CampaignCandidate, Event
+from tests.unit.test_policies_campaign import ScriptedEvaluator
+
+CATALOG = load_catalog()
+WORKER = "test:camp"
+SCORES = {((), "blur_s1"): 0.70, ((), "clean"): 0.85,
+          (("input_size",), "blur_s1"): 0.75, (("input_size",), "clean"): 0.86}
+
+
+def _healthy(session, allowed=True):
+    save_health_run(session, {"category": "capsule", "version": "t", "issues": [],
+                              "summary": {"experiments_allowed": allowed, "blocking": 0}},
+                    "a" * 64)
+
+
+def _pipeline(factory, evaluator):
+    return CampaignPipeline(factory, CATALOG, lambda category: evaluator,
+                            lambda category, spec: {"brightness_ratio": 1.0,
+                                                    "sharpness_ratio": 0.3}, WORKER)
+
+
+def _campaign(factory, policy="rule"):
+    with session_scope(factory) as session:
+        _healthy(session)
+        sessions.start_session(session)
+        campaign = campaigns_repo.create_campaign(session, policy=policy, category="capsule",
+                                                  condition="blur_s1", seed=0, catalog=CATALOG)
+        return campaign.id
+
+
+def _claim(factory):
+    with session_scope(factory) as session:
+        return jobs.claim_next(session, WORKER, 300)
+
+
+def test_campaign_needs_a_healthy_dataset_and_an_open_session(session_factory):
+    with pytest.raises(AppError) as no_health, session_scope(session_factory) as session:
+        campaigns_repo.create_campaign(session, policy="fixed", category="capsule",
+                                       condition="clean", seed=0, catalog=CATALOG)
+    assert no_health.value.code is ErrorCode.QUALITY_BLOCKED
+    with session_scope(session_factory) as session:
+        _healthy(session)
+    with pytest.raises(AppError) as no_session, session_scope(session_factory) as session:
+        campaigns_repo.create_campaign(session, policy="fixed", category="capsule",
+                                       condition="clean", seed=0, catalog=CATALOG)
+    assert no_session.value.code is ErrorCode.SESSION_REQUIRED
+
+
+def test_rule_campaign_runs_agents_records_candidates_and_completes(session_factory):
+    campaign_id = _campaign(session_factory)
+    evaluator = ScriptedEvaluator(SCORES)
+    assert _pipeline(session_factory, evaluator).run(_claim(session_factory)) == "completed"
+    with session_scope(session_factory) as session:
+        campaign = session.get(Campaign, campaign_id)
+        rows = campaigns_repo.candidates(session, campaign_id)
+        roles = {e.role_id for e in session.scalars(select(Event).where(
+            Event.trace_id == campaign_id))}
+    assert rows[0].action_id == "d_resolution_320"  # bulanıklık sinyali → önce çözünürlük
+    assert rows[0].decision == "accepted"
+    assert campaign.status == "completed" and campaign.incumbent["config"]["input_size"] == 320
+    assert {"supervisor", "data_reliability", "failure_analyst", "experiment_planner",
+            "experiment_runner", "validator"} <= roles
+    assert "Aday sınırına" in campaign.stop_reason  # 1 kabul + 3 ret = 4 aday
+
+
+def test_campaign_pauses_at_minute_55_and_resumes_without_repeating(session_factory, engine):
+    campaign_id = _campaign(session_factory, policy="fixed")
+    evaluator = ScriptedEvaluator(SCORES)
+    pipeline = _pipeline(session_factory, evaluator)
+    with engine.begin() as connection:  # oturum 54,5 dakikadır açık: ilk aday bile sığmaz
+        connection.execute(text("UPDATE sessions SET started_at = clock_timestamp() - "
+                                "interval '54 minutes 30 seconds'"))
+    assert pipeline.run(_claim(session_factory)) == "paused"
+    with session_scope(session_factory) as session:
+        assert session.get(Campaign, campaign_id).status == "paused"
+        assert session.scalars(select(CampaignCandidate)).all() == []
+        open_session = sessions.open_session(session)
+        sessions.close_session(session, open_session.id)
+        new = sessions.start_session(session)
+        session.get(Campaign, campaign_id).session_id = new.session_id
+    calls_before = len(evaluator.calls)
+    assert pipeline.run(_claim(session_factory)) == "completed"
+    assert evaluator.calls[calls_before:calls_before + 1] != evaluator.calls[:1]  # E0 tekrar yok
+    with session_scope(session_factory) as session:
+        steps = [r.step_index for r in campaigns_repo.candidates(session, campaign_id)]
+    assert steps == list(range(len(steps))) and len(steps) >= 1
