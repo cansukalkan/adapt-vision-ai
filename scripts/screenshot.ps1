@@ -24,9 +24,11 @@ New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
 $profileDir = Join-Path $env:TEMP "adapt-screenshot-profile"
 
 # Gerçek GPU (Direct3D 11) kullanılır; yazılımsal swiftshader ile WebGL çıktısı yakalanamadı.
-& $edge --headless=new --enable-gpu --use-angle=d3d11 `
-  --hide-scrollbars --no-first-run --user-data-dir="$profileDir" `
-  --window-size="$Width,$Height" --virtual-time-budget=$WaitMs `
-  --screenshot="$target" $Url 2>$null | Out-Null
+# Not: Sayfada açık kalan bir akış (SSE) varsa Edge beklemeyi hiç bitiremez. Bu yüzden
+# arayüz adreslerine "?yoklama=1" eklenir: sayfa SSE yerine 2 saniyelik yoklama kullanır.
+Remove-Item $target -ErrorAction SilentlyContinue
+& $edge --headless=new --enable-gpu --use-angle=d3d11 --hide-scrollbars --no-first-run `
+  "--user-data-dir=$profileDir" "--window-size=$Width,$Height" "--virtual-time-budget=$WaitMs" `
+  "--screenshot=$target" $Url 2>$null | Out-Null
 
 if (Test-Path $target) { Write-Output "Kaydedildi: $target" } else { throw "Ekran görüntüsü alınamadı." }

@@ -1,6 +1,6 @@
 // Backend API istemcisi. Bütün istekler aynı adresteki /api altına gider.
 
-import type { Asset, Case, EventPage, OfficeState } from "./types";
+import type { Asset, Case, EventPage, Layout, OfficeState } from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -35,11 +35,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  layout: () => request<Layout>("/api/office/layout"),
   officeState: () => request<OfficeState>("/api/office/state"),
   events: (afterSeq: number, limit = 100) =>
     request<EventPage>(`/api/office/events?after_seq=${afterSeq}&limit=${limit}`),
+  traceEvents: (traceId: string) =>
+    request<EventPage>(`/api/office/events?trace_id=${encodeURIComponent(traceId)}&limit=500`),
   assets: () => request<Asset[]>("/api/assets"),
   cases: () => request<Case[]>("/api/cases"),
+  caseDetail: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}`),
+  analyze: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}/analyze`, { method: "POST" }),
   createCase: (body: { asset_id: string; title?: string; idempotency_key: string }) =>
     request<Case>("/api/cases", { method: "POST", body: JSON.stringify(body) }),
 };

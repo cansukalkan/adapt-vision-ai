@@ -1,0 +1,246 @@
+// Muayene sayfası: görüntü seç → vaka aç → ajanlar çalışır → sonuç (skor, ısı haritası) gelir.
+//
+// Sayfa canlı olay akışını dinler: seçili vakayla ilgili bir olay geldiğinde ayrıntı kendiliğinden
+// yenilenir. Böylece kullanıcı ajanların işi bitirdiğini sayfayı yenilemeden görür.
+
+import "../shared/shell.css";
+import "./style.css";
+
+import { ApiError, api } from "../shared/api";
+import { byId, describeAsset, el, formatTime } from "../shared/dom";
+import { setConnectionBadge, watchOfficeState } from "../shared/shell";
+import { LiveFeed } from "../shared/stream";
+import type { Asset, Case, Layout, OfficeEvent } from "../shared/types";
+
+const FLAG_TEXT: Record<string, string> = {
+  blur_warning: "bulanıklık uyarısı",
+  underexposed: "çok karanlık",
+  overexposed: "çok parlak",
+  low_contrast: "düşük kontrast",
+};
+const STEP_TEXT: Record<string, string> = {
+  intake: "Vaka kabulü ve rota",
+  data: "Dosya ve kalite kontrolü",
+  vision: "Görsel analiz",
+  validate: "Denetim",
+  finalize: "Sonucun toplanması",
+};
+const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed"]);
+
+let layout: Layout | null = null;
+let assets: Asset[] = [];
+let cases: Case[] = [];
+let selectedAsset: string | null = null;
+let selectedCase: string | null = null;
+let pendingKey: string | null = null;
+let refreshTimer = 0;
+
+function roleName(roleId: string): string {
+  return layout?.agents.find((a) => a.role_id === roleId)?.display_name ?? roleId;
+}
+
+// ---- görüntü seçimi ve vaka oluşturma ------------------------------------------------------
+
+function renderAssets(): void {
+  const grid = byId("asset-grid");
+  const button = byId<HTMLButtonElement>("create-case");
+  if (assets.length === 0) {
+    grid.replaceChildren(el("p", { className: "empty", text: "Görüntü listesi yok. Sunucu kapalı olabilir ya da demo görüntüleri kaydedilmemiş ('uv run adapt db seed')." }));
+    button.disabled = true;
+    return;
+  }
+  grid.replaceChildren(...assets.map((asset) => {
+    const label = describeAsset(asset);
+    const option = el("button", { className: "asset-option", attrs: { type: "button", role: "radio", "aria-checked": String(asset.id === selectedAsset), "aria-label": label } },
+      el("img", { attrs: { src: asset.image_url, alt: "", loading: "lazy" } }),
+      el("span", { text: label }));
+    option.addEventListener("click", () => {
+      selectedAsset = asset.id;
+      pendingKey = null;
+      renderAssets();
+    });
+    return option;
+  }));
+  button.disabled = selectedAsset === null;
+}
+
+function setMessage(text: string, kind: "ok" | "error" | "" = ""): void {
+  const message = byId("form-message");
+  message.textContent = text;
+  message.className = `form-message ${kind}`;
+}
+
+byId<HTMLFormElement>("new-case-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!selectedAsset) return;
+  const title = byId<HTMLInputElement>("case-title");
+  pendingKey ??= crypto.randomUUID();
+  setMessage("Kaydediliyor…");
+  try {
+    const created = await api.createCase({ asset_id: selectedAsset, title: title.value.trim() || undefined, idempotency_key: pendingKey });
+    pendingKey = null;
+    title.value = "";
+    setMessage(`Vaka açıldı ve ajanlara gönderildi: ${created.title}`, "ok");
+    selectedCase = created.id;
+    await refreshCases();
+    await showCase(created.id);
+  } catch (error) {
+    // Anahtar korunur: kullanıcı tekrar denerse aynı vaka iki kez açılmaz.
+    setMessage(error instanceof ApiError ? error.message : "Beklenmeyen hata", "error");
+  }
+});
+
+// ---- vaka listesi ---------------------------------------------------------------------------
+
+async function refreshCases(): Promise<void> {
+  cases = await api.cases();
+  const list = byId("case-list");
+  if (cases.length === 0) {
+    list.replaceChildren(el("li", { className: "empty", text: "Henüz vaka yok." }));
+    return;
+  }
+  list.replaceChildren(...cases.map((item) => {
+    const button = el("button", { attrs: { type: "button", "aria-current": String(item.id === selectedCase) } },
+      el("img", { attrs: { src: item.asset.image_url, alt: "", loading: "lazy" } }),
+      el("div", {},
+        el("div", { className: "title", text: item.title }),
+        el("div", { className: "meta", text: `${describeAsset(item.asset)} · ${formatTime(item.created_at)}` }),
+        el("span", { className: `pill pill-${item.status}`, text: item.status_label })));
+    button.addEventListener("click", () => {
+      selectedCase = item.id;
+      void refreshCases();
+      void showCase(item.id);
+    });
+    return el("li", {}, button);
+  }));
+}
+
+// ---- vaka ayrıntısı -------------------------------------------------------------------------
+
+function scoreSection(item: Case): HTMLElement {
+  const analysis = item.analysis;
+  if (!analysis) {
+    const waiting = item.status === "failed"
+      ? "Analiz tamamlanamadı. Ajan izinde nedeni görülebilir."
+      : "Ajanlar henüz sonuç üretmedi. Ajanlar sekmesinden çalışmalarını canlı izleyebilirsin.";
+    return el("p", { className: "notice", text: waiting });
+  }
+  const reference = analysis.normal_reference_max ?? 0;
+  const scaleMax = Math.max(reference * 2.5, analysis.score * 1.1, 1);
+  const pct = (v: number) => `${Math.min(100, (v / scaleMax) * 100).toFixed(1)}%`;
+  const bar = el("div", { className: "score-bar", attrs: { role: "img", "aria-label": `Skor ${analysis.score}, normal referans ${reference}` } },
+    el("div", { className: "score-ref", attrs: { style: `left:${pct(reference)}`, title: "Normal referans aralığının üst sınırı" } }),
+    el("div", { className: "score-marker", attrs: { style: `left:${pct(analysis.score)}` } }));
+  const ratio = analysis.ratio_to_reference ?? 0;
+  const verdict = analysis.reference_position === "above"
+    ? `Skor, normal referans aralığının ${ratio.toFixed(2)} katı: görüntüde normal örneklerden belirgin biçimde farklı bir bölge var. İnceleme önerilir.`
+    : `Skor normal referans aralığının içinde (oran ${ratio.toFixed(2)}): normal örneklerden belirgin bir fark görülmedi. Küçük kusurlar bu çözünürlükte kaçabilir.`;
+  return el("div", { className: "score" },
+    el("h3", { text: "Anomali skoru" }), bar,
+    el("p", { className: "score-text" }, el("strong", { text: `${analysis.score.toFixed(2)}` }),
+      ` · normal referans aralığı ≤ ${reference.toFixed(2)} (kesikli çizgi). ${verdict}`),
+    el("ul", { className: "notes" }, ...analysis.notes.map((note) => el("li", { text: note }))));
+}
+
+function qualitySection(item: Case): HTMLElement {
+  const box = el("div", {}, el("h3", { text: "Veri Uzmanı: dosya ve kalite" }));
+  if (!item.quality) {
+    box.append(el("p", { className: "muted", text: "Henüz kontrol edilmedi." }));
+    return box;
+  }
+  const flags = item.quality.flags.length
+    ? item.quality.flags.map((f) => el("span", { className: "flag", text: FLAG_TEXT[f] ?? f }))
+    : [el("span", { className: "flag ok", text: "uyarı yok" })];
+  box.append(el("p", { className: "muted", text: item.quality.summary ?? "" }), el("div", { className: "flags" }, ...flags));
+  const m = item.quality.measurements;
+  if (m) {
+    box.append(el("dl", { className: "kv" },
+      el("dt", { text: "Keskinlik (Laplace varyansı)" }), el("dd", { text: String(m.laplacian_variance) }),
+      el("dt", { text: "Ortalama parlaklık (0–255)" }), el("dd", { text: String(m.mean_brightness) }),
+      el("dt", { text: "Kontrast (std)" }), el("dd", { text: String(m.contrast_std) }),
+      el("dt", { text: "Kural sürümü" }), el("dd", { text: item.quality.rules_version ?? "-" })));
+  }
+  return box;
+}
+
+function trailSection(item: Case): HTMLElement {
+  const box = el("div", {}, el("h3", { text: "Ajan izi (kim, ne yaptı, ne kadar sürdü)" }));
+  if (item.trail.length === 0) {
+    box.append(el("p", { className: "muted", text: "Henüz adım yok." }));
+    return box;
+  }
+  box.append(el("ol", { className: "trail" }, ...item.trail.map((step) => el("li", {},
+    el("span", { className: `icon-${step.status}`, attrs: { "aria-label": step.status } }),
+    el("div", {}, el("div", { className: "who", text: `${roleName(step.role_id)} · ${STEP_TEXT[step.step] ?? step.step}` }),
+      el("div", { className: "muted", text: step.summary })),
+    el("span", { className: "ms", text: step.duration_ms === null ? "" : `${step.duration_ms} ms` })))));
+  return box;
+}
+
+async function showCase(caseId: string): Promise<void> {
+  const item = await api.caseDetail(caseId);
+  const box = byId("case-detail");
+  const original = el("figure", {}, el("img", { attrs: { src: item.asset.image_url, alt: `Orijinal görüntü: ${describeAsset(item.asset)}` } }),
+    el("figcaption", { text: `Orijinal · ${item.asset.width}×${item.asset.height} · ${describeAsset(item.asset)} (veri seti etiketi, demo bilgisi)` }));
+  const heat = item.analysis?.overlay_url
+    ? el("figure", {}, el("img", { attrs: { src: item.analysis.overlay_url, alt: "Isı haritası: kırmızı bölgeler normalden en farklı yerler" } }),
+      el("figcaption", { text: "Isı haritası: mavi = normale benzer, kırmızı = normalden en farklı bölge" }))
+    : el("div", { className: "placeholder", text: "Isı haritası ajanlar işi bitirince burada görünecek." });
+  const actions = el("div", { className: "detail-actions" },
+    el("a", { className: "secondary", text: "Ajanlar'da bu vakanın kaydını izle", attrs: { href: `/ajanlar/#kayit=${encodeURIComponent(item.id)}` } }));
+  if (RERUNNABLE.has(item.status)) {
+    const rerun = el("button", { className: "primary", text: "Analizi yeniden çalıştır", attrs: { type: "button" } });
+    rerun.addEventListener("click", async () => {
+      await api.analyze(item.id);
+      await refreshCases();
+      await showCase(item.id);
+    });
+    actions.append(rerun);
+  }
+  box.replaceChildren(
+    el("div", { className: "detail-head" },
+      el("div", {}, el("h2", { text: item.title, attrs: { id: "detail-title" } }),
+        el("p", { className: "muted", text: `Vaka ${item.id} · ${formatTime(item.created_at)} · ` }, el("span", { className: `pill pill-${item.status}`, text: item.status_label }))),
+      actions),
+    el("div", { className: "images" }, original, heat),
+    scoreSection(item),
+    el("div", { className: "sections" }, qualitySection(item), trailSection(item)),
+    el("p", { className: "muted", text: item.analysis ? `Model: ${item.analysis.model_version}` : "" }));
+}
+
+// ---- canlı güncelleme -----------------------------------------------------------------------
+
+function onEvents(events: OfficeEvent[]): void {
+  const touchesSelected = events.some((e) => e.trace_id === selectedCase);
+  window.clearTimeout(refreshTimer);
+  refreshTimer = window.setTimeout(() => {
+    void refreshCases();
+    if (touchesSelected && selectedCase) void showCase(selectedCase);
+  }, 300);
+}
+
+async function start(): Promise<void> {
+  setConnectionBadge(null);
+  try {
+    [layout, assets] = await Promise.all([api.layout(), api.assets()]);
+    await refreshCases();
+    setConnectionBadge(true);
+  } catch {
+    setConnectionBadge(false);
+  }
+  renderAssets();
+  const wanted = new URLSearchParams(window.location.hash.slice(1)).get("vaka") ?? cases[0]?.id ?? null;
+  if (wanted) {
+    selectedCase = wanted;
+    await refreshCases().catch(() => undefined);
+    await showCase(wanted).catch(() => undefined);
+  }
+  const state = await api.officeState().catch(() => null);
+  new LiveFeed(state?.last_seq ?? 0, {
+    onEvents,
+    onConnection: (connected) => setConnectionBadge(connected, connected ? "anlık akış" : ""),
+  }).start();
+  watchOfficeState(() => undefined);
+}
+
+void start();

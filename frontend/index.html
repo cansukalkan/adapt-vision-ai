@@ -3,74 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ADAPT-Vision AI · Ajan Ofisi</title>
+    <title>Muayene · ADAPT-Vision AI</title>
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
         <span class="logo" aria-hidden="true">◆</span>
-        <div>
-          <h1>ADAPT-Vision AI</h1>
-          <p>Görsel muayene · Ajan ofisi</p>
-        </div>
+        <div><h1>ADAPT-Vision AI</h1><p>Endüstriyel görsel muayene</p></div>
       </div>
-      <div id="mode-badge" class="mode-badge mode-connecting" role="status" aria-live="polite">
-        Bağlanıyor…
-      </div>
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="/" aria-current="page">Muayene</a>
+        <a href="/ajanlar/">Ajanlar</a>
+      </nav>
+      <div id="connection-badge" class="badge badge-neutral" role="status" aria-live="polite">Bağlanıyor…</div>
     </header>
+    <div id="worker-banner" class="worker-banner" role="alert" hidden></div>
 
-    <main class="layout">
-      <section class="office" aria-label="3D ajan ofisi">
-        <div id="office-canvas" class="office-canvas"></div>
-        <div class="office-toolbar">
-          <button id="reset-camera" type="button">Kamerayı sıfırla</button>
-          <button id="toggle-3d" type="button" aria-pressed="true">3D görünümü kapat</button>
-        </div>
-        <p id="office-off-note" class="office-off-note" hidden>
-          3D görünüm kapalı. Sistem çalışmaya devam eder; bütün bilgiler sağdaki panellerde.
-        </p>
-        <p class="office-hint">Bir avatara tıklayarak ya da sağdaki listeden seçerek rolün ne yaptığını görebilirsin.</p>
-      </section>
-
-      <aside class="sidebar">
-        <section class="card" aria-labelledby="roles-title">
-          <h2 id="roles-title">Ofisteki roller</h2>
-          <ul id="role-list" class="role-list"></ul>
-          <div id="role-detail" class="role-detail"></div>
-        </section>
-
+    <main class="inspection-layout">
+      <div class="column">
         <section class="card" aria-labelledby="new-case-title">
           <h2 id="new-case-title">Yeni vaka</h2>
-          <p class="muted">İncelenecek görüntüyü seç. Görüntüler MVTec AD veri setinden lisanslı demo örnekleridir.</p>
+          <p class="muted">İncelenecek görüntüyü seç. Vaka açılınca ajanlar otomatik çalışmaya başlar; bunu <a href="/ajanlar/">Ajanlar</a> sekmesinde canlı izleyebilirsin.</p>
           <form id="new-case-form">
             <div id="asset-grid" class="asset-grid" role="radiogroup" aria-label="Görüntü seçimi"></div>
             <label class="field">
               <span>Başlık (isteğe bağlı)</span>
-              <input id="case-title" name="title" maxlength="200" placeholder="ör. Kapsülde çatlak şüphesi" />
+              <input id="case-title" maxlength="200" placeholder="ör. Kapsülde çatlak şüphesi" />
             </label>
-            <button id="create-case" type="submit" class="primary" disabled>Vaka oluştur</button>
+            <button id="create-case" type="submit" class="primary" disabled>Vaka oluştur ve analiz et</button>
             <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
           </form>
         </section>
-
         <section class="card" aria-labelledby="cases-title">
           <h2 id="cases-title">Vakalar</h2>
           <ul id="case-list" class="case-list"></ul>
         </section>
-
-        <section class="card" aria-labelledby="events-title">
-          <h2 id="events-title">Olay akışı</h2>
-          <p class="muted">Backend'in kaydettiği gerçek olaylar (en yeni üstte).</p>
-          <ol id="event-list" class="event-list"></ol>
-        </section>
-      </aside>
+      </div>
+      <section class="card detail" aria-labelledby="detail-title">
+        <div id="case-detail"><p class="muted">Ayrıntıları görmek için soldan bir vaka seç.</p></div>
+      </section>
     </main>
-
-    <dialog id="case-dialog" aria-labelledby="case-dialog-title">
-      <div id="case-dialog-body"></div>
-      <form method="dialog"><button class="primary">Kapat</button></form>
-    </dialog>
-
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/inspection/main.ts"></script>
   </body>
 </html>

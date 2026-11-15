@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajanlar · ADAPT-Vision AI</title>
+  </head>
+  <body class="page-agents">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div><h1>ADAPT-Vision AI</h1><p>Endüstriyel görsel muayene</p></div>
+      </div>
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="/">Muayene</a>
+        <a href="/ajanlar/" aria-current="page">Ajanlar</a>
+      </nav>
+      <div id="connection-badge" class="badge badge-neutral" role="status" aria-live="polite">Bağlanıyor…</div>
+    </header>
+    <div id="worker-banner" class="worker-banner" role="alert" hidden></div>
+
+    <main class="agents-layout">
+      <section class="office" aria-label="Departmanlara ayrılmış 3D ajan ofisi">
+        <div id="office-canvas" class="office-canvas"></div>
+
+        <div class="mode-bar">
+          <div id="mode-badge" class="mode-badge mode-live">CANLI</div>
+          <div class="mode-buttons" role="group" aria-label="Görünüm modu">
+            <button id="mode-live" data-mode="live" type="button" aria-pressed="true">Canlı</button>
+            <label class="replay">
+              <span data-mode="replay">Gerçek kayıt:</span>
+              <select id="replay-select" aria-label="Kaydı oynatılacak vaka"><option>Yükleniyor…</option></select>
+            </label>
+            <button id="mode-synthetic" data-mode="synthetic" type="button" aria-pressed="false">Sentetik demo</button>
+          </div>
+          <p id="mode-hint" class="mode-hint"></p>
+        </div>
+
+        <div class="office-toolbar">
+          <button id="reset-camera" type="button">Tüm ofis</button>
+          <button id="working-only" type="button" aria-pressed="false">Yalnız çalışanlar</button>
+          <button id="toggle-3d" type="button">3D'yi duraklat</button>
+        </div>
+        <p id="office-off-note" class="office-off-note" hidden>3D görünüm duraklatıldı. Ajanlar çalışmaya devam eder; bilgiler sağdaki panelde.</p>
+
+        <div class="legend" aria-label="Renklerin anlamı">
+          <span><i style="background:#40c057"></i>Çalışıyor</span>
+          <span><i style="background:#4dabf7"></i>Görev aldı</span>
+          <span><i style="background:#fab005"></i>Bekliyor</span>
+          <span><i style="background:#2f9e44"></i>Tamamladı</span>
+          <span><i style="background:#fa5252"></i>Hata</span>
+          <span><i style="background:#adb5bd"></i>Boşta</span>
+          <span><i style="background:#f4d35e"></i>Taşınan dosya = görev devri</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Şu an çalışanlar <span id="active-count" class="count-pill">0</span></h2>
+          <ul id="active-list" class="row-list"></ul>
+        </section>
+        <section class="card">
+          <h2>Seçili ajan</h2>
+          <div id="agent-detail" class="agent-detail"></div>
+        </section>
+        <section class="card">
+          <h2>Departmanlar</h2>
+          <p class="muted">Tıklayınca kamera o departmana gider.</p>
+          <ul id="department-list" class="row-list"></ul>
+        </section>
+        <section class="card">
+          <h2>Olay akışı</h2>
+          <p id="backlog" class="muted"></p>
+          <ol id="feed-list" class="feed"></ol>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="/src/agents/main.ts"></script>
+  </body>
+</html>

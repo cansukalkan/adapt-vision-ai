@@ -50,7 +50,7 @@
    "active_from_sprint": 5, "duty": "Doğrulanmış bulgu ve kanıttan inceleme önceliği önerir; komut göndermez."}
  ],
  "stations": [
-  {"role_id": "experiment_runner", "display_name": "Deney Yürütücü (sunucu)", "department_id": "research",
+  {"role_id": "experiment_runner", "display_name": "Deney Sunucusu", "department_id": "research",
    "kind": "server_rack", "position": {"x": -9.2, "z": 8.9}, "active_from_sprint": 3,
    "duty": "Onaylı deneyleri izole biçimde çalıştıran araç servisi. Bir ajan değildir."},
   {"role_id": "human_review", "display_name": "İnsan Onay Masası", "department_id": null,

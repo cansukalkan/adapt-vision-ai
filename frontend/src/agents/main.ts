@@ -1,0 +1,235 @@
+// Ajanlar sayfası: departmanlı 3D ofis ve canlı / gerçek kayıt / sentetik demo modları.
+//
+// Akış:
+// - CANLI: açılışta backend'den anlık durum alınır (kim ne yapıyor). Sonra SSE ile gelen her
+//   yeni olay yönetmene (Director) verilir; yönetmen olayları sırayla oynatır.
+// - GERÇEK KAYIT: seçilen geçmiş vakanın olayları baştan oynatılır. Backend'de yeni iş başlamaz.
+// - SENTETİK DEMO: tarayıcıdaki örnek senaryo; backend'e hiçbir şey yazılmaz.
+
+import "../shared/shell.css";
+import "./style.css";
+
+import { api } from "../shared/api";
+import { byId, el } from "../shared/dom";
+import { setConnectionBadge, watchOfficeState } from "../shared/shell";
+import { LiveFeed } from "../shared/stream";
+import type { Case, Layout, OfficeEvent, OfficeState } from "../shared/types";
+import { DEFAULT_DIRECTOR_OPTIONS, Director } from "./director";
+import { type FeedEntry, type Mode, nameOf, renderActive, renderAgentDetail, renderDepartments, renderFeed, renderMode } from "./panels";
+import { planPath } from "./pathing";
+import { buildSyntheticScenario } from "./synthetic";
+import { OfficeWorld } from "./world";
+
+const REPLAY_GAP_MS = 700;
+
+let layout: Layout;
+let world: OfficeWorld;
+let mode: Mode = "live";
+let director = new Director();
+let selectedRole: string | null = null;
+let workingOnly = false;
+let liveLastSeq = 0;
+let feed: FeedEntry[] = [];
+let lastState: OfficeState | null = null;
+let replayTitle = "";
+let liveFeed: LiveFeed | null = null;
+
+function selectRole(roleId: string | null): void {
+  selectedRole = roleId;
+  world.setSelected(roleId);
+  renderAgentDetail(world, roleId);
+}
+
+function refreshPanels(): void {
+  renderActive(world, (id) => selectRole(id));
+  renderDepartments(world, (id) => world.focusDepartment(id));
+  renderAgentDetail(world, selectedRole);
+  renderFeed(layout, feed, director.backlog);
+  if (workingOnly) world.setWorkingOnly(true);
+}
+
+function updateStatusScreen(): void {
+  const working = [...world.avatars.values()].filter((a) => a.isActive).length;
+  const last = feed.at(-1)?.event;
+  const modeLine = mode === "live" ? "CANLI" : mode === "replay" ? `GERÇEK KAYIT: ${replayTitle}` : "SENTETİK DEMO";
+  const queue = lastState ? `Kuyruk: ${lastState.queue.queued} · Çalışan iş: ${lastState.queue.running}` : "Kuyruk: ?";
+  world.setStatusScreen([
+    `Ajan Ofisi · ${modeLine}`,
+    `${queue} · Çalışan ajan: ${working}`,
+    last ? `${nameOf(layout, last.role_id)}: ${last.summary}` : "Henüz olay yok",
+    lastState && !lastState.worker.online && mode === "live" ? "Ajan süreci kapalı" : "",
+  ]);
+}
+
+// ---- yönetmen komutlarını sahneye uygula ------------------------------------------------
+
+let lastPanelRefresh = 0;
+const PANEL_REFRESH_MS = 500;
+
+function play(now: number): void {
+  // Yürüyüş sürerken (ör. ajan masasına dönerken) paneller yarım saniyede bir yenilenir.
+  const anyWalking = [...world.avatars.values()].some((a) => a.isWalking);
+  if (anyWalking && now - lastPanelRefresh > PANEL_REFRESH_MS) {
+    lastPanelRefresh = now;
+    renderActive(world, (id) => selectRole(id));
+  } else if (!anyWalking && lastPanelRefresh > 0) {
+    lastPanelRefresh = 0;
+    refreshPanels();
+  }
+  const command = director.next(now);
+  if (!command) return;
+  const { event } = command;
+  feed.push({ event, playedAt: new Date() });
+  if (feed.length > 200) feed = feed.slice(-200);
+  if (command.kind === "status") {
+    world.setStatus(command.roleId, command.status, event.summary, event.progress);
+  } else if (command.kind === "handoff") {
+    const path = planPath(layout, command.from, command.to);
+    world.handoff(command.from, command.to, path, command.instant, () => {
+      director.delivered(event.seq);
+      refreshPanels();
+    });
+  }
+  refreshPanels();
+  updateStatusScreen();
+}
+
+// ---- modlar ------------------------------------------------------------------------------
+
+function applySnapshot(state: OfficeState): void {
+  world.resetAll();
+  for (const agent of state.agents) {
+    if (agent.status !== "idle") world.setStatus(agent.role_id, agent.status, agent.current_task, null);
+  }
+  liveLastSeq = Math.max(liveLastSeq, state.last_seq);
+  director.reset(liveLastSeq);
+}
+
+async function enterLive(): Promise<void> {
+  mode = "live";
+  director = new Director(DEFAULT_DIRECTOR_OPTIONS);
+  feed = [];
+  renderMode("live");
+  try {
+    const state = await api.officeState();
+    lastState = state;
+    applySnapshot(state);
+    const recent = await api.events(Math.max(0, state.last_seq - 15));
+    feed = recent.events.map((event) => ({ event, playedAt: new Date() }));
+  } catch {
+    setConnectionBadge(false);
+  }
+  refreshPanels();
+  updateStatusScreen();
+}
+
+async function enterReplay(caseItem: Case): Promise<void> {
+  mode = "replay";
+  replayTitle = caseItem.title;
+  director = new Director({ minGapMs: REPLAY_GAP_MS, maxBacklog: 1000 });
+  feed = [];
+  world.resetAll();
+  renderMode("replay", caseItem.title);
+  const page = await api.traceEvents(caseItem.id);
+  // Kayıttaki olaylar özgün seq'leriyle oynatılır; yalnız görünüm modu "gerçek kayıt"tır.
+  director.push(page.events.map((e) => ({ ...e, mode: "replay" as const })));
+  refreshPanels();
+  updateStatusScreen();
+}
+
+function enterSynthetic(): void {
+  mode = "synthetic";
+  director = new Director({ minGapMs: 650, maxBacklog: 1000 });
+  feed = [];
+  world.resetAll();
+  renderMode("synthetic");
+  director.push(buildSyntheticScenario(1));
+  refreshPanels();
+  updateStatusScreen();
+}
+
+function onLiveEvents(events: OfficeEvent[]): void {
+  for (const event of events) liveLastSeq = Math.max(liveLastSeq, event.seq);
+  if (mode !== "live") return; // başka moddayken canlı olaylar sahneyi değiştirmez
+  director.push(events.filter((e) => e.mode === "live"));
+  renderFeed(layout, feed, director.backlog);
+}
+
+async function loadReplayOptions(preselect: string | null): Promise<void> {
+  const select = byId<HTMLSelectElement>("replay-select");
+  try {
+    const cases = await api.cases();
+    const playable = cases.filter((c) => c.status !== "created");
+    select.replaceChildren(
+      el("option", { text: playable.length ? "Kaydı oynatılacak vakayı seç…" : "Oynatılacak vaka yok", attrs: { value: "" } }),
+      ...playable.map((c) => el("option", { text: `${c.title} · ${c.status_label}`, attrs: { value: c.id } })),
+    );
+    select.onchange = () => {
+      const chosen = playable.find((c) => c.id === select.value);
+      if (chosen) void enterReplay(chosen);
+    };
+    const wanted = playable.find((c) => c.id === preselect);
+    if (wanted) {
+      select.value = wanted.id;
+      await enterReplay(wanted);
+    }
+  } catch {
+    select.replaceChildren(el("option", { text: "Vaka listesi alınamadı", attrs: { value: "" } }));
+  }
+}
+
+// ---- başlangıç ---------------------------------------------------------------------------
+
+async function start(): Promise<void> {
+  setConnectionBadge(null);
+  try {
+    layout = await api.layout();
+  } catch {
+    setConnectionBadge(false);
+    byId("office-canvas").replaceChildren(el("p", { className: "office-error", text: "Ofis yerleşimi yüklenemedi: sunucuya ulaşılamıyor. 'uv run adapt serve' açık mı?" }));
+    return;
+  }
+  world = new OfficeWorld(byId("office-canvas"), layout, {
+    onSelect: (id) => selectRole(id),
+    onSelectDepartment: (id) => world.focusDepartment(id),
+  });
+  world.onFrame = (now) => play(now);
+
+  byId("mode-live").addEventListener("click", () => void enterLive());
+  byId("mode-synthetic").addEventListener("click", () => enterSynthetic());
+  byId("reset-camera").addEventListener("click", () => world.focusDepartment(null));
+  const workingButton = byId<HTMLButtonElement>("working-only");
+  workingButton.addEventListener("click", () => {
+    workingOnly = !workingOnly;
+    workingButton.setAttribute("aria-pressed", String(workingOnly));
+    world.setWorkingOnly(workingOnly);
+  });
+  const pause3d = byId<HTMLButtonElement>("toggle-3d");
+  let enabled = true;
+  pause3d.addEventListener("click", () => {
+    enabled = !enabled;
+    world.setEnabled(enabled);
+    pause3d.textContent = enabled ? "3D'yi duraklat" : "3D'yi aç";
+    byId("office-off-note").hidden = enabled;
+  });
+
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  await enterLive();
+  liveFeed = new LiveFeed(liveLastSeq, {
+    onEvents: onLiveEvents,
+    onConnection: (connected, transport) => setConnectionBadge(connected, transport === "sse" ? "anlık akış" : "yoklama"),
+  });
+  liveFeed.start();
+  watchOfficeState((state) => {
+    if (state) lastState = state;
+    updateStatusScreen();
+  });
+  if (params.get("demo") === "sentetik") enterSynthetic();
+  await loadReplayOptions(params.get("kayit"));
+  const focus = params.get("departman");
+  if (focus) world.focusDepartment(focus);
+  const role = params.get("rol");
+  if (role) selectRole(role);
+}
+
+void start();

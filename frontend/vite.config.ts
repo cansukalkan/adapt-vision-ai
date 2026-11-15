@@ -12,6 +12,10 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      // İki ayrı sayfa: Muayene (/) ve Ajanlar (/ajanlar/). 3D kodu yalnız Ajanlar'da yüklenir.
+      input: { muayene: "index.html", ajanlar: "ajanlar/index.html" },
+    },
   },
   test: {
     environment: "node",

@@ -1,0 +1,497 @@
+// Ajanlar ofisi: departmanlara ayrılmış 3D sahne (DEC-002).
+//
+// Performans kuralları (needs §28.6): piksel oranı 1, gölge ve son işleme yok, saniyede en fazla
+// 30 kare. Hiçbir şey hareket etmiyorsa sahne yeniden çizilmez; sekme görünmezken döngü durur.
+
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { CSS2DObject, CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRenderer.js";
+
+import type { AgentDef, Department, Layout, StationDef } from "../shared/types";
+import { STATUS_LABELS } from "../shared/types";
+import { Avatar } from "./avatar";
+import { SEAT_OFFSET, spotOf } from "./pathing";
+
+const FRAME_MS = 1000 / 30;
+const WALL_HEIGHT = 1.15;
+const HOME_CAMERA = { position: new THREE.Vector3(0, 23, 21.5), target: new THREE.Vector3(0, 0, 0.9) };
+const HAIR_COLORS = ["#2b2118", "#5a3825", "#1c1c1c", "#8d5524", "#3b2f2f", "#a0522d", "#222", "#6b4226", "#2e2e2e"];
+const LIGHT_COLORS: Record<string, string> = {
+  idle: "#adb5bd", assigned: "#4dabf7", running: "#40c057", waiting_tool: "#fab005",
+  waiting_human: "#fab005", completed: "#2f9e44", failed: "#fa5252", paused: "#868e96",
+};
+
+interface Desk {
+  light: THREE.MeshBasicMaterial;
+  screen: THREE.MeshBasicMaterial;
+}
+
+interface Station {
+  def: StationDef;
+  group: THREE.Group;
+  label: HTMLDivElement;
+  leds: THREE.MeshBasicMaterial[];
+  lamp: THREE.MeshBasicMaterial | null;
+  status: string;
+  summary: string | null;
+  progress: { completed?: number; total?: number } | null;
+}
+
+export interface WorldCallbacks {
+  onSelect: (roleId: string) => void;
+  onSelectDepartment: (departmentId: string) => void;
+}
+
+export class OfficeWorld {
+  readonly avatars = new Map<string, Avatar>();
+  readonly stations = new Map<string, Station>();
+  private readonly desks = new Map<string, Desk>();
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly labels: CSS2DRenderer;
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+  private readonly controls: OrbitControls;
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly floors: THREE.Mesh[] = [];
+  private screenCanvas = document.createElement("canvas");
+  private screenTexture!: THREE.CanvasTexture;
+  private dirty = true;
+  private lastFrame = 0;
+  private lastTick = performance.now();
+  private enabled = true;
+  private cameraTween: { from: THREE.Vector3; to: THREE.Vector3; fromT: THREE.Vector3; toT: THREE.Vector3; t: number } | null = null;
+  private blink = 0;
+  onFrame: (now: number) => void = () => {};
+
+  constructor(private readonly container: HTMLElement, readonly layout: Layout,
+              private readonly callbacks: WorldCallbacks) {
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+    this.renderer.setPixelRatio(1);
+    this.renderer.domElement.setAttribute("aria-hidden", "true");
+    container.appendChild(this.renderer.domElement);
+    this.labels = new CSS2DRenderer();
+    this.labels.domElement.className = "label-layer";
+    container.appendChild(this.labels.domElement);
+
+    this.camera.position.copy(HOME_CAMERA.position);
+    this.controls = new OrbitControls(this.camera, this.labels.domElement);
+    this.controls.target.copy(HOME_CAMERA.target);
+    this.controls.enableDamping = true;
+    this.controls.minDistance = 6;
+    this.controls.maxDistance = 38;
+    this.controls.maxPolarAngle = 1.25;
+    this.controls.addEventListener("change", () => this.requestRender());
+
+    this.scene.background = new THREE.Color("#e9edf2");
+    this.buildRoom();
+    for (const department of layout.departments) this.buildDepartment(department);
+    layout.agents.forEach((agent, index) => this.buildAgent(agent, index));
+    for (const station of layout.stations) this.buildStation(station);
+    this.buildStatusScreen();
+
+    this.labels.domElement.addEventListener("click", (event) => this.handleClick(event));
+    new ResizeObserver(() => this.resize()).observe(container);
+    document.addEventListener("visibilitychange", () => this.requestRender());
+    this.resize();
+    requestAnimationFrame(this.loop);
+  }
+
+  // ---- sahne -------------------------------------------------------------------------
+
+  private buildRoom(): void {
+    this.scene.add(new THREE.HemisphereLight("#ffffff", "#b0b7c3", 2.2));
+    const sun = new THREE.DirectionalLight("#ffffff", 1.3);
+    sun.position.set(6, 14, 10);
+    this.scene.add(sun);
+
+    const { width, depth } = this.layout.floor;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(width, depth),
+      new THREE.MeshLambertMaterial({ color: "#d5dae1" }));
+    floor.rotation.x = -Math.PI / 2;
+    this.scene.add(floor);
+    const grid = new THREE.GridHelper(Math.max(width, depth), Math.max(width, depth), "#c3c9d2", "#c9ced6");
+    grid.position.y = 0.002;
+    this.scene.add(grid);
+
+    const corridor = new THREE.Mesh(new THREE.PlaneGeometry(width - 1, 3.2),
+      new THREE.MeshLambertMaterial({ color: "#b9c0ca" }));
+    corridor.rotation.x = -Math.PI / 2;
+    corridor.position.set(0, 0.006, this.layout.corridor_z);
+    this.scene.add(corridor);
+    this.addSign({ x: -12.4, z: this.layout.corridor_z }, "Koridor", "#495057", 0.3, "corridor-sign");
+
+    const wall = new THREE.MeshLambertMaterial({ color: "#f8f9fb" });
+    const back = new THREE.Mesh(new THREE.BoxGeometry(width, 3.2, 0.2), wall);
+    back.position.set(0, 1.6, -depth / 2);
+    const left = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.2, depth), wall);
+    left.position.set(-width / 2, 1.6, 0);
+    const right = left.clone();
+    right.position.x = width / 2;
+    this.scene.add(back, left, right);
+  }
+
+  private addSign(at: { x: number; z: number }, text: string, color: string, y: number, className = "dept-sign"): HTMLDivElement {
+    const element = document.createElement("div");
+    element.className = className;
+    element.textContent = text;
+    element.style.setProperty("--accent", color);
+    const object = new CSS2DObject(element);
+    object.position.set(at.x, y, at.z);
+    this.scene.add(object);
+    return element;
+  }
+
+  private buildDepartment(department: Department): void {
+    const { center, size } = department;
+    const zone = new THREE.Mesh(new THREE.PlaneGeometry(size.w, size.d),
+      new THREE.MeshLambertMaterial({ color: department.color }));
+    zone.rotation.x = -Math.PI / 2;
+    zone.position.set(center.x, 0.012, center.z);
+    zone.userData.departmentId = department.department_id;
+    this.floors.push(zone);
+    this.scene.add(zone);
+
+    const isBackRow = center.z < this.layout.corridor_z;
+    const farZ = center.z + (isBackRow ? -size.d / 2 : size.d / 2);
+    const glass = new THREE.MeshLambertMaterial({ color: "#dee6f0", transparent: true, opacity: isBackRow ? 0.9 : 0.35 });
+    const trim = new THREE.MeshLambertMaterial({ color: department.accent });
+    const walls: [number, number, number, number][] = [
+      [center.x, farZ, size.w, 0.12], // dış duvar
+      [center.x - size.w / 2, center.z, 0.12, size.d], // sol
+      [center.x + size.w / 2, center.z, 0.12, size.d], // sağ
+    ];
+    for (const [x, z, w, d] of walls) {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(w, WALL_HEIGHT, d), glass);
+      wall.position.set(x, WALL_HEIGHT / 2, z);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.08, d + 0.02), trim);
+      top.position.set(x, WALL_HEIGHT + 0.04, z);
+      this.scene.add(wall, top);
+    }
+    // Köşelerde bitki
+    for (const sx of [-1, 1]) {
+      this.addPlant(center.x + sx * (size.w / 2 - 0.5), farZ + (isBackRow ? 0.5 : -0.5));
+    }
+    // Tabela departmanın koridora açılan kenarında, yere yakın durur (ajan etiketleriyle çakışmaz).
+    // Arka sırada koridor kenarında, ön sırada kameraya yakın kenarda (ajan etiketlerinden uzak).
+    const signZ = isBackRow ? center.z + size.d / 2 - 0.2 : center.z + size.d / 2 - 0.25;
+    const sign = this.addSign({ x: center.x, z: signZ }, department.name, department.accent, 0.15);
+    sign.dataset.departmentId = department.department_id;
+    sign.addEventListener("click", () => this.callbacks.onSelectDepartment(department.department_id));
+  }
+
+  private addPlant(x: number, z: number): void {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.4, 12),
+      new THREE.MeshLambertMaterial({ color: "#a0522d" }));
+    pot.position.set(x, 0.2, z);
+    const leaves = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0),
+      new THREE.MeshLambertMaterial({ color: "#2f9e44" }));
+    leaves.position.set(x, 0.75, z);
+    this.scene.add(pot, leaves);
+  }
+
+  private buildAgent(agent: AgentDef, index: number): void {
+    const f = agent.facing === "+z" ? 1 : -1;
+    const department = this.layout.departments.find((d) => d.department_id === agent.department_id);
+    const desk = new THREE.Group();
+    const wood = new THREE.MeshLambertMaterial({ color: "#c29b6d" });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.07, 0.85), wood);
+    top.position.y = 0.76;
+    desk.add(top);
+    for (const [x, z] of [[-0.78, -0.36], [0.78, -0.36], [-0.78, 0.36], [0.78, 0.36]]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.06), wood);
+      leg.position.set(x, 0.38, z);
+      desk.add(leg);
+    }
+    const monitorBody = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.48, 0.05),
+      new THREE.MeshLambertMaterial({ color: "#2b2f36" }));
+    monitorBody.position.set(0, 1.12, 0.18);
+    const screen = new THREE.MeshBasicMaterial({ color: "#3d4450" });
+    // Ekran yüzü ajana bakar (masanın koltuk tarafı); arka yüze de soluk bir yansıma koyulur.
+    const screenFace = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.4), screen);
+    screenFace.position.set(0, 1.12, 0.15);
+    screenFace.rotation.y = Math.PI;
+    const screenBack = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.06), screen);
+    screenBack.position.set(0, 1.39, 0.21);
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.2, 0.08), monitorBody.material);
+    stand.position.set(0, 0.88, 0.18);
+    const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.16),
+      new THREE.MeshLambertMaterial({ color: "#dee2e6" }));
+    keyboard.position.set(0, 0.81, -0.12);
+    const light = new THREE.MeshBasicMaterial({ color: LIGHT_COLORS.idle });
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), light);
+    lamp.position.set(0.72, 0.86, 0.3);
+    desk.add(monitorBody, screenFace, screenBack, stand, keyboard, lamp);
+
+    // Sandalye (ajanın arkasında)
+    const chairMat = new THREE.MeshLambertMaterial({ color: department?.accent ?? "#495057" });
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), chairMat);
+    seat.position.set(0, 0.48, -SEAT_OFFSET - 0.15);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.07), chairMat);
+    back.position.set(0, 0.8, -SEAT_OFFSET - 0.42);
+    desk.add(seat, back);
+
+    desk.position.set(agent.desk.x, 0, agent.desk.z);
+    desk.rotation.y = f === 1 ? 0 : Math.PI;
+    this.scene.add(desk);
+    this.desks.set(agent.role_id, { light, screen });
+
+    const spot = spotOf(this.layout, agent.role_id);
+    const inactive = agent.active_from_sprint > 2 ? `Sprint ${agent.active_from_sprint}'te` : null;
+    const avatar = new Avatar({
+      roleId: agent.role_id, name: agent.display_name, shirt: agent.shirt,
+      hair: HAIR_COLORS[index % HAIR_COLORS.length], seat: spot.seat,
+      homeAngle: f === 1 ? 0 : Math.PI, inactiveNote: inactive,
+    });
+    this.avatars.set(agent.role_id, avatar);
+    this.scene.add(avatar.group);
+  }
+
+  private buildStation(def: StationDef): void {
+    const group = new THREE.Group();
+    group.position.set(def.position.x, 0, def.position.z);
+    const leds: THREE.MeshBasicMaterial[] = [];
+    let lamp: THREE.MeshBasicMaterial | null = null;
+    const label = document.createElement("div");
+    label.className = "agent-label station";
+    if (def.kind === "server_rack") {
+      const rack = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.0, 0.8),
+        new THREE.MeshLambertMaterial({ color: "#343a40" }));
+      rack.position.y = 1.0;
+      rack.userData.roleId = def.role_id;
+      group.add(rack);
+      // LED'ler hem koridor tarafında hem kameraya bakan tarafta.
+      for (const side of [-1, 1]) {
+        for (let row = 0; row < 6; row += 1) {
+          for (let col = 0; col < 3; col += 1) {
+            const material = new THREE.MeshBasicMaterial({ color: "#495057" });
+            const led = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.05), material);
+            led.position.set(-0.25 + col * 0.25, 0.4 + row * 0.27, side * 0.41);
+            led.rotation.y = side === -1 ? Math.PI : 0;
+            group.add(led);
+            leds.push(material);
+          }
+        }
+      }
+    } else {
+      const wood = new THREE.MeshLambertMaterial({ color: "#8d6e63" });
+      const counter = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.0, 0.9), wood);
+      counter.position.y = 0.5;
+      counter.userData.roleId = def.role_id;
+      lamp = new THREE.MeshBasicMaterial({ color: "#868e96" });
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), lamp);
+      bulb.position.set(0.9, 1.35, 0);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), wood);
+      pole.position.set(0.9, 1.15, 0);
+      const stamp = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.05, 0.3),
+        new THREE.MeshLambertMaterial({ color: "#f8f9fa" }));
+      stamp.position.set(-0.5, 1.03, 0);
+      group.add(counter, bulb, pole, stamp);
+    }
+    const anchor = document.createElement("div");
+    anchor.className = "label-anchor";
+    anchor.append(label);
+    const labelObject = new CSS2DObject(anchor);
+    labelObject.position.set(0, def.kind === "server_rack" ? 2.2 : 1.6, 0);
+    group.add(labelObject);
+    this.scene.add(group);
+    const station: Station = { def, group, label, leds, lamp, status: "idle", summary: null, progress: null };
+    this.stations.set(def.role_id, station);
+    this.renderStationLabel(station);
+  }
+
+  private renderStationLabel(station: Station): void {
+    station.label.replaceChildren();
+    const name = document.createElement("strong");
+    name.textContent = station.def.display_name;
+    const chip = document.createElement("span");
+    const inactive = station.status === "idle" && station.def.active_from_sprint > 2;
+    chip.className = inactive ? "status status-inactive" : `status status-${station.status}`;
+    chip.textContent = inactive ? `Sprint ${station.def.active_from_sprint}'te`
+      : STATUS_LABELS[station.status] ?? station.status;
+    station.label.append(name, chip);
+    if (station.summary && ["assigned", "running", "waiting_tool", "waiting_human"].includes(station.status)) {
+      const task = document.createElement("small");
+      task.className = "task";
+      task.textContent = station.summary;
+      station.label.append(task);
+    }
+    if (station.lamp) {
+      station.lamp.color.set(station.status === "waiting_human" ? "#ffd43b" : "#868e96");
+    }
+  }
+
+  private buildStatusScreen(): void {
+    const coordination = this.layout.departments.find((d) => d.department_id === "coordination");
+    if (!coordination) return;
+    this.screenCanvas.width = 1024;
+    this.screenCanvas.height = 384;
+    this.screenTexture = new THREE.CanvasTexture(this.screenCanvas);
+    this.screenTexture.colorSpace = THREE.SRGBColorSpace;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(5.4, 2.1, 0.12),
+      new THREE.MeshLambertMaterial({ color: "#1f2933" }));
+    const z = -this.layout.floor.depth / 2 + 0.2; // odanın arka duvarı
+    frame.position.set(coordination.center.x, 2.15, z);
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(5.1, 1.9), new THREE.MeshBasicMaterial({ map: this.screenTexture }));
+    panel.position.set(coordination.center.x, 2.15, z + 0.07);
+    this.scene.add(frame, panel);
+    this.setStatusScreen(["Ajan Ofisi", "Bağlanıyor…"]);
+  }
+
+  setStatusScreen(lines: string[]): void {
+    if (!this.screenTexture) return;
+    const ctx = this.screenCanvas.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#0b3d2e";
+    ctx.fillRect(0, 0, 1024, 384);
+    ctx.fillStyle = "#e6fcf5";
+    ctx.textAlign = "left";
+    lines.slice(0, 4).forEach((line, i) => {
+      ctx.font = i === 0 ? "bold 64px system-ui, sans-serif" : "40px system-ui, sans-serif";
+      ctx.fillText(line.length > 46 ? `${line.slice(0, 45)}…` : line, 40, 90 + i * 88);
+    });
+    this.screenTexture.needsUpdate = true;
+    this.requestRender();
+  }
+
+  // ---- durum ve hareket --------------------------------------------------------------
+
+  setStatus(roleId: string, status: string, summary: string | null,
+            progress: { completed?: number; total?: number } | null): void {
+    const avatar = this.avatars.get(roleId);
+    if (avatar) {
+      avatar.setStatus(status, summary, progress);
+      const desk = this.desks.get(roleId);
+      if (desk) {
+        desk.light.color.set(LIGHT_COLORS[status] ?? LIGHT_COLORS.idle);
+        desk.screen.color.set(status === "running" ? "#74c0fc" : status === "failed" ? "#ff8787" : "#3d4450");
+      }
+    }
+    const station = this.stations.get(roleId);
+    if (station) {
+      station.status = status;
+      station.summary = summary;
+      station.progress = progress;
+      this.renderStationLabel(station);
+    }
+    this.requestRender();
+  }
+
+  /** `from` ajanı dosyayı `to` rolüne yürüyerek götürür. Teslim anında onDelivered çağrılır. */
+  handoff(from: string, to: string, path: { x: number; z: number }[], instant: boolean, onDelivered: () => void): void {
+    const avatar = this.avatars.get(from);
+    const receiver = () => {
+      this.avatars.get(to)?.receive();
+      onDelivered();
+    };
+    if (!avatar || instant) {
+      receiver();
+      return;
+    }
+    const targetName = this.layout.agents.find((a) => a.role_id === to)?.display_name
+      ?? this.layout.stations.find((st) => st.role_id === to)?.display_name ?? to;
+    avatar.deliver(path, targetName, receiver);
+    this.requestRender();
+  }
+
+  resetAll(): void {
+    for (const [roleId, avatar] of this.avatars) {
+      avatar.resetPosition();
+      this.setStatus(roleId, "idle", null, null);
+    }
+    for (const roleId of this.stations.keys()) this.setStatus(roleId, "idle", null, null);
+  }
+
+  setSelected(roleId: string | null): void {
+    for (const [id, avatar] of this.avatars) avatar.setSelected(id === roleId);
+    for (const [id, station] of this.stations) station.label.classList.toggle("selected", id === roleId);
+    this.requestRender();
+  }
+
+  setWorkingOnly(on: boolean): void {
+    for (const avatar of this.avatars.values()) avatar.setDimmed(on && !avatar.isActive);
+    for (const station of this.stations.values()) {
+      station.label.classList.toggle("dimmed", on && !["running", "waiting_human"].includes(station.status));
+    }
+    this.requestRender();
+  }
+
+  focusDepartment(departmentId: string | null): void {
+    const department = this.layout.departments.find((d) => d.department_id === departmentId);
+    const target = department ? new THREE.Vector3(department.center.x, 0, department.center.z) : HOME_CAMERA.target.clone();
+    const position = department
+      ? target.clone().add(new THREE.Vector3(0, 8.5, department.center.z < 0 ? 8.5 : 9.5))
+      : HOME_CAMERA.position.clone();
+    this.cameraTween = { from: this.camera.position.clone(), to: position, fromT: this.controls.target.clone(), toT: target, t: 0 };
+    this.requestRender();
+  }
+
+  setEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    this.renderer.domElement.style.visibility = enabled ? "visible" : "hidden";
+    this.labels.domElement.style.visibility = enabled ? "visible" : "hidden";
+    this.requestRender();
+  }
+
+  requestRender(): void {
+    this.dirty = true;
+  }
+
+  // ---- iç işler ----------------------------------------------------------------------
+
+  private handleClick(event: MouseEvent): void {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const pointer = new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(pointer, this.camera);
+    const targets: THREE.Object3D[] = [...[...this.avatars.values()].flatMap((a) => a.meshes),
+      ...[...this.stations.values()].map((s) => s.group), ...this.floors];
+    const hit = this.raycaster.intersectObjects(targets, true)[0];
+    if (!hit) return;
+    if (hit.object.userData.roleId) this.callbacks.onSelect(hit.object.userData.roleId as string);
+    else if (hit.object.userData.departmentId) this.callbacks.onSelectDepartment(hit.object.userData.departmentId as string);
+  }
+
+  private resize(): void {
+    const { clientWidth: width, clientHeight: height } = this.container;
+    if (!width || !height) return;
+    this.renderer.setSize(width, height, false);
+    this.renderer.domElement.style.width = `${width}px`;
+    this.renderer.domElement.style.height = `${height}px`;
+    this.labels.setSize(width, height);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.requestRender();
+  }
+
+  private loop = (now: number): void => {
+    requestAnimationFrame(this.loop);
+    const dt = Math.min((now - this.lastTick) / 1000, 0.1);
+    this.lastTick = now;
+    this.onFrame(now);
+    if (document.hidden || !this.enabled) return;
+    let changed = false;
+    for (const avatar of this.avatars.values()) changed = avatar.update(dt) || changed;
+    const rack = [...this.stations.values()].find((s) => s.def.kind === "server_rack");
+    if (rack && rack.status === "running") {
+      this.blink += dt;
+      rack.leds.forEach((led, i) => led.color.set(Math.sin(this.blink * 8 + i * 1.7) > 0 ? "#69db7c" : "#2b8a3e"));
+      changed = true;
+    }
+    if (this.cameraTween) {
+      const tween = this.cameraTween;
+      tween.t = Math.min(1, tween.t + dt / 0.9);
+      const k = tween.t * tween.t * (3 - 2 * tween.t);
+      this.camera.position.lerpVectors(tween.from, tween.to, k);
+      this.controls.target.lerpVectors(tween.fromT, tween.toT, k);
+      if (tween.t >= 1) this.cameraTween = null;
+      changed = true;
+    }
+    const moving = this.controls.update();
+    if (!(changed || moving || this.dirty)) return;
+    if (now - this.lastFrame < FRAME_MS) return;
+    this.lastFrame = now;
+    this.dirty = false;
+    this.renderer.render(this.scene, this.camera);
+    this.labels.render(this.scene, this.camera);
+  };
+}

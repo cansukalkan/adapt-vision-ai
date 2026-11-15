@@ -9,7 +9,7 @@
 // Not: seq numaralarında boşluk olabilir (geri alınan transaction'lar numara tüketir);
 // bu yüzden "boşluk = kayıp olay" sayılmaz. Eksik veri, sunucunun bildirdiği last_seq ile anlaşılır.
 
-import type { OfficeEvent } from "../types";
+import type { OfficeEvent } from "./types";
 
 export const MAX_KEPT_EVENTS = 50;
 
