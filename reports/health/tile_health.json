@@ -1,0 +1,36 @@
+{
+ "category": "tile",
+ "version": "health-v2+quality_rules_v1+near_dup_v2-gray64-mad-selfcal2x",
+ "issues": [],
+ "summary": {
+  "images_checked": 302,
+  "per_partition": {
+   "dev_search": 48,
+   "dev_confirm": 24,
+   "train": 230
+  },
+  "issue_counts": {},
+  "blocking": 0,
+  "experiments_allowed": true,
+  "typical_size": [
+   840,
+   840
+  ],
+  "reference": {
+   "images": 230,
+   "mean_brightness": 118.395,
+   "laplacian_variance": 115.977
+  },
+  "near_duplicate_calibration": {
+   "threshold": 0.03324,
+   "max_copy_distance": 0.01662,
+   "calibration_images": 20
+  },
+  "near_duplicate": {
+   "reliable": true,
+   "images_with_partner_ratio": 0.0,
+   "closest_pairs": []
+  }
+ },
+ "run_id": "health_e89978ccf6af"
+}

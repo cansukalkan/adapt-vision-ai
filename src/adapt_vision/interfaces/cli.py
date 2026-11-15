@@ -178,6 +178,68 @@ def data_export_final(
     typer.echo(f"{manifest['file_count']} dosya kopyalandı → {target}")
 
 
+@data_app.command("health")
+def data_health(category: str = typer.Option("capsule", help="Kategori")) -> None:
+    """Veri sağlığı taraması: bozuk dosya, boyut, kalite, yakın tekrar, split çakışması."""
+    from adapt_vision.data.health import run_health
+    from adapt_vision.data.split_guard import SplitGuard
+    from adapt_vision.data.split_lock import load_locked_split
+    from adapt_vision.files import write_json_atomic
+    from adapt_vision.storage.db import make_engine, make_session_factory, session_scope
+    from adapt_vision.storage.health_repo import save_health_run
+
+    settings = get_settings()
+    split = load_locked_split(settings.locked_split_file)
+    report = run_health(SplitGuard(split, settings.raw_root / "mvtec_ad"), category)
+    engine = make_engine(settings.database_url)
+    with session_scope(make_session_factory(engine)) as session:
+        run = save_health_run(session, report, split.assignments_hash)
+        run_id = run.id
+    engine.dispose()
+    out = settings.project_root / "reports" / "health" / f"{category}_health.json"
+    write_json_atomic({**report, "run_id": run_id}, out)
+    summary = report["summary"]
+    typer.echo(f"{category}: {summary['images_checked']} görüntü · sorunlar "
+               f"{summary['issue_counts'] or 'yok'} · engelleyici {summary['blocking']} · "
+               f"deney {'serbest' if summary['experiments_allowed'] else 'ENGELLİ'} → {out}")
+
+
+@data_app.command("fault-injection")
+def data_fault_injection(
+    category: str = typer.Option("capsule", help="Kategori"),
+    n: int = typer.Option(10, help="Kaynak görüntü sayısı"),
+    seed: int = typer.Option(20261116, help="Seed"),
+) -> None:
+    """Kontrollü bozuk kopyalar üretip veri kontrollerinin yakalama oranını ölçer."""
+    import random
+
+    from adapt_vision.data.fault_injection import build_fixture, score_fixture
+    from adapt_vision.data.split_guard import SplitGuard
+    from adapt_vision.data.split_lock import load_locked_split
+    from adapt_vision.files import write_json_atomic
+
+    settings = get_settings()
+    guard = SplitGuard(load_locked_split(settings.locked_split_file),
+                       settings.raw_root / "mvtec_ad")
+    pool = guard.research_paths(category, ("train",))
+    sources = random.Random(seed).sample(pool, min(n, len(pool)))
+    from PIL import Image
+
+    with Image.open(sources[0]) as image:
+        size = image.size
+    from adapt_vision.data.phash import calibrate_threshold
+
+    calibration = calibrate_threshold(pool)
+    out_dir = settings.data_root / "derived" / "health_fixture" / category
+    scores = score_fixture(build_fixture(sources, out_dir, seed), reference_size=size,
+                           threshold=calibration["threshold"])
+    out = settings.project_root / "reports" / "health" / f"{category}_fault_injection.json"
+    write_json_atomic({"category": category, "sources": len(sources), "seed": seed,
+                       "near_duplicate_calibration": calibration, "scores": scores}, out)
+    for kind, value in scores.items():
+        typer.echo(f"  {kind:15} {value}")
+
+
 @data_app.command("split-draft")
 def data_split_draft() -> None:
     """Grup bazlı split taslağını manifests/split_draft_v0.json'a yazar."""

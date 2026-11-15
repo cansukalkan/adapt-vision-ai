@@ -1,0 +1,157 @@
+{
+ "category": "capsule",
+ "version": "health-v2+quality_rules_v1+near_dup_v2-gray64-mad-selfcal2x",
+ "issues": [],
+ "summary": {
+  "images_checked": 299,
+  "per_partition": {
+   "dev_search": 54,
+   "dev_confirm": 26,
+   "train": 219
+  },
+  "issue_counts": {},
+  "blocking": 0,
+  "experiments_allowed": true,
+  "typical_size": [
+   1000,
+   1000
+  ],
+  "reference": {
+   "images": 219,
+   "mean_brightness": 171.947,
+   "laplacian_variance": 24.849
+  },
+  "near_duplicate_calibration": {
+   "threshold": 0.02839,
+   "max_copy_distance": 0.0142,
+   "calibration_images": 20
+  },
+  "near_duplicate": {
+   "reliable": false,
+   "images_with_partner_ratio": 0.9231,
+   "closest_pairs": [
+    {
+     "a": "capsule/train/good/092.png",
+     "b": "capsule/train/good/093.png",
+     "distance": 0.01173,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/048.png",
+     "b": "capsule/train/good/049.png",
+     "distance": 0.0132,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/test/poke/004.png",
+     "b": "capsule/train/good/021.png",
+     "distance": 0.0148,
+     "crosses_partitions": true
+    },
+    {
+     "a": "capsule/train/good/023.png",
+     "b": "capsule/train/good/024.png",
+     "distance": 0.0156,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/096.png",
+     "b": "capsule/train/good/097.png",
+     "distance": 0.01571,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/024.png",
+     "b": "capsule/train/good/065.png",
+     "distance": 0.01599,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/039.png",
+     "b": "capsule/train/good/194.png",
+     "distance": 0.01643,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/test/good/004.png",
+     "b": "capsule/test/good/009.png",
+     "distance": 0.01651,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/093.png",
+     "b": "capsule/train/good/094.png",
+     "distance": 0.01675,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/023.png",
+     "b": "capsule/train/good/039.png",
+     "distance": 0.01689,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/011.png",
+     "b": "capsule/train/good/036.png",
+     "distance": 0.01709,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/039.png",
+     "b": "capsule/train/good/065.png",
+     "distance": 0.01713,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/025.png",
+     "b": "capsule/train/good/048.png",
+     "distance": 0.01716,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/052.png",
+     "b": "capsule/train/good/173.png",
+     "distance": 0.01716,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/023.png",
+     "b": "capsule/train/good/179.png",
+     "distance": 0.01727,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/052.png",
+     "b": "capsule/train/good/179.png",
+     "distance": 0.01728,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/040.png",
+     "b": "capsule/train/good/042.png",
+     "distance": 0.0173,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/027.png",
+     "b": "capsule/train/good/037.png",
+     "distance": 0.01733,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/179.png",
+     "b": "capsule/train/good/208.png",
+     "distance": 0.01738,
+     "crosses_partitions": false
+    },
+    {
+     "a": "capsule/train/good/023.png",
+     "b": "capsule/train/good/065.png",
+     "distance": 0.01745,
+     "crosses_partitions": false
+    }
+   ]
+  }
+ },
+ "run_id": "health_ff79bc29d4f1"
+}

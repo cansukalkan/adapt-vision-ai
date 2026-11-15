@@ -124,6 +124,9 @@ class WorkSession(Base):
                                                     server_default=text("3600"))
     started_at: Mapped[datetime] = _created()
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    paused_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    paused_seconds: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    note: Mapped[str | None] = mapped_column(Text)
 
 
 class Job(Base):
@@ -230,3 +233,114 @@ class Worker(Base):
     pid: Mapped[int | None] = mapped_column(Integer)
     current_job_id: Mapped[str | None] = mapped_column(String(64))
     last_seen_at: Mapped[datetime] = _created()
+
+
+class HealthRun(Base):
+    """Bir kategorinin veri sağlığı taraması (Veri Uzmanı)."""
+
+    __tablename__ = "health_runs"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    rules_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    split_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                    server_default=text("'{}'::jsonb"))
+    created_at: Mapped[datetime] = _created()
+
+
+class QualityIssue(Base):
+    """needs §16.1 QualityIssue. Karantina bir kayıttır; ham dosya taşınmaz veya silinmez."""
+
+    __tablename__ = "quality_issues"
+    __table_args__ = (
+        CheckConstraint(_in("severity", ("info", "warning", "blocking")),
+                        name="ck_quality_issues_severity"),
+        CheckConstraint(_in("disposition", ("flagged", "quarantined", "accepted")),
+                        name="ck_quality_issues_disposition"),
+        Index("ix_quality_issues_run", "run_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("health_runs.id"), nullable=False)
+    image_path: Mapped[str] = mapped_column(Text, nullable=False)
+    partition: Mapped[str] = mapped_column(String(16), nullable=False)
+    issue_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), nullable=False)
+    disposition: Mapped[str] = mapped_column(String(16), nullable=False)
+    measurement: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                        server_default=text("'{}'::jsonb"))
+    created_at: Mapped[datetime] = _created()
+
+
+class DatasetVersion(Base):
+    """Türetilmiş veri sürümü (ör. bozulma uygulanmış geliştirme görüntüleri) ve lineage'ı."""
+
+    __tablename__ = "dataset_versions"
+    __table_args__ = (UniqueConstraint("kind", "source_sha256", "code_version",
+                                       name="uq_dataset_versions"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    parent_id: Mapped[str | None] = mapped_column(ForeignKey("dataset_versions.id"))
+    kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                   server_default=text("'{}'::jsonb"))
+    code_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    source_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = _created()
+
+
+CAMPAIGN_STATUSES = ("queued", "running", "paused", "completed", "failed", "stopped")
+CANDIDATE_DECISIONS = ("accepted", "rejected", "failed", "skipped")
+
+
+class Campaign(Base):
+    """Bir seçicinin (B0/B1/B6) bir koşul ve seed için yürüttüğü deney kampanyası."""
+
+    __tablename__ = "campaigns"
+    __table_args__ = (CheckConstraint(_in("status", CAMPAIGN_STATUSES),
+                                      name="ck_campaigns_status"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    policy: Mapped[str] = mapped_column(String(32), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    condition: Mapped[str] = mapped_column(String(32), nullable=False)
+    seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    catalog_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="queued")
+    job_id: Mapped[str | None] = mapped_column(ForeignKey("jobs.id"))
+    session_id: Mapped[str | None] = mapped_column(ForeignKey("sessions.id"))
+    baseline: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                     server_default=text("'{}'::jsonb"))
+    incumbent: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                      server_default=text("'{}'::jsonb"))
+    plan: Mapped[list[Any]] = mapped_column(JSONB, nullable=False,
+                                            server_default=text("'[]'::jsonb"))
+    spent: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                  server_default=text("'{}'::jsonb"))
+    stop_reason: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
+class CampaignCandidate(Base):
+    __tablename__ = "campaign_candidates"
+    __table_args__ = (
+        UniqueConstraint("campaign_id", "step_index", name="uq_campaign_candidates_step"),
+        CheckConstraint(_in("decision", CANDIDATE_DECISIONS),
+                        name="ck_campaign_candidates_decision"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    campaign_id: Mapped[str] = mapped_column(ForeignKey("campaigns.id"), nullable=False)
+    step_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    action_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    family: Mapped[str] = mapped_column(String(16), nullable=False)
+    decision: Mapped[str] = mapped_column(String(16), nullable=False)
+    auroc: Mapped[float | None] = mapped_column(Float)
+    clean_auroc: Mapped[float | None] = mapped_column(Float)
+    delta: Mapped[float | None] = mapped_column(Float)
+    cost: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                 server_default=text("'{}'::jsonb"))
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = _created()

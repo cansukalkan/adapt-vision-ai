@@ -1,0 +1,36 @@
+{
+ "category": "zipper",
+ "version": "health-v2+quality_rules_v1+near_dup_v2-gray64-mad-selfcal2x",
+ "issues": [],
+ "summary": {
+  "images_checked": 331,
+  "per_partition": {
+   "dev_confirm": 29,
+   "dev_search": 62,
+   "train": 240
+  },
+  "issue_counts": {},
+  "blocking": 0,
+  "experiments_allowed": true,
+  "typical_size": [
+   1024,
+   1024
+  ],
+  "reference": {
+   "images": 240,
+   "mean_brightness": 102.277,
+   "laplacian_variance": 301.783
+  },
+  "near_duplicate_calibration": {
+   "threshold": 0.00902,
+   "max_copy_distance": 0.00451,
+   "calibration_images": 20
+  },
+  "near_duplicate": {
+   "reliable": true,
+   "images_with_partner_ratio": 0.0,
+   "closest_pairs": []
+  }
+ },
+ "run_id": "health_c7abeff46c18"
+}

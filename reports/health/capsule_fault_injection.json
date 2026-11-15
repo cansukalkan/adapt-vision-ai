@@ -1,0 +1,46 @@
+{
+ "category": "capsule",
+ "sources": 10,
+ "seed": 20261116,
+ "near_duplicate_calibration": {
+  "threshold": 0.02839,
+  "max_copy_distance": 0.0142,
+  "calibration_images": 20
+ },
+ "scores": {
+  "truncated": {
+   "n": 10,
+   "caught": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "wrong_size": {
+   "n": 10,
+   "caught": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "blurred": {
+   "n": 10,
+   "caught": 10,
+   "recall": 1.0,
+   "precision": 0.5
+  },
+  "dark": {
+   "n": 10,
+   "caught": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "near_duplicate": {
+   "n": 10,
+   "caught": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "clean": {
+   "n": 10,
+   "false_alarms": 0
+  }
+ }
+}
