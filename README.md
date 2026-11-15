@@ -5,7 +5,7 @@
 
 Bu depo bir bitirme tezi prototipidir.
 
-![Ajanlar: Araştırma & Deney departmanı gerçek bir deney kampanyasını yürütürken](releases/sprint-03/screenshots/02-ajanlar-kampanya-40s.png)
+![Ajanlar: 5 departman × 6 ajan; gerçek bir vakada ajanlar sırayla çalışıyor](releases/sprint-04/screenshots/05-yeniden-baglanma-2-tamamlandi.png)
 
 ![Deneyler: kampanya sonuçları, kalite–maliyet eğrisi, veri sağlığı ve 60 dakikalık oturum](releases/sprint-03/screenshots/01-deneyler.png)
 
@@ -18,21 +18,25 @@ Bu depo bir bitirme tezi prototipidir.
 
 > **Önemli sınırlar:** Anomali skoru bir arıza olasılığı değildir. Görüntüdeki çatlak benzeri bir iz, parçanın arızalanacağını kanıtlamaz. Sistem bakım emri vermez, yalnız inceleme önerir (needs §2.1).
 
-## Şu an ne çalışıyor? (Sprint 3)
+## Şu an ne çalışıyor? (Sprint 4)
 
 Uygulamanın üç bölümü (sekmesi) var:
 
 | Bölüm | Adres | Ne yapılır? |
 |---|---|---|
 | **Muayene** | http://127.0.0.1:8000 | Görüntü seç, vaka aç. Sonuç gelince ısı haritasını, skoru, kalite kontrollerini ve ajan izini gör |
-| **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departmanlı 3D ofiste hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle |
+| **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departman × 6 ajanlık 3D ofiste hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle (3D / düşük güç / 2D liste) |
 | **Deneyler** | http://127.0.0.1:8000/deneyler/ | Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
 
 | Özellik | Durum |
 |---|---|
-| Vaka açılınca ajanlar otomatik çalışır: Koordinatör → Veri Uzmanı → Görsel Analist → Denetçi → İnsan Onay Masası | ✅ |
+| Vaka açılınca 20'den fazla gerçek ajan adımı çalışır; Yönlendirici duruma göre ek uzman çağırır (standart / kalite / belirsiz / yetersiz kanıt) | ✅ (Sprint 4) |
+| 30 ajanlık ofis: her departmanda 6 ajan, 27'si gerçek işte, 3'ü Sprint 5'te ([DEC-006](docs/decisions/DEC-006-thirty-agent-roster.md)) | ✅ (Sprint 4) |
+| Her ajan mesajı şema ve izin kapısından geçer; katalog dışı eylem reddedilir | ✅ (Sprint 4) |
+| İnsan Onay Masası: onayla / reddet / ek kanıt iste; karar notuyla kaydedilir | ✅ (Sprint 4) |
+| Tarayıcı bağlantısı koparsa kaçırılan olaylar tamamlanır (otomatik testli) | ✅ (Sprint 4) |
 | CPU görsel model: MobileNetV3-Small + patch-NN, ısı haritası ve skor | ✅ |
-| Ajanlar sekmesi: 5 departman, 9 ajan, yürüyerek görev devri, anlık olay akışı | ✅ |
+| Ajanlar sekmesi: yürüyerek görev devri, kanıt paneli, anlık olay akışı | ✅ |
 | Canlı / gerçek kayıt / sentetik demo modları (rozetlerle ayrılır) | ✅ |
 | Ajan süreci çökse bile iş kaldığı yerden sürer; bitmiş adımlar tekrar yapılmaz | ✅ |
 | Vakaların PostgreSQL'de kalıcı saklanması, veri setinin parmak izi manifestiyle doğrulanması | ✅ (Sprint 1) |
@@ -184,6 +188,8 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | Normal referans aralığı | Modelin hiç görmediği 10 normal görüntünün aldığı en yüksek skor; yeni skor bununla karşılaştırılır |
 | Seçici (B0 / B1 / B6) | Bir sonraki denenecek deneyi seçen yöntem: B0 sabit sıra, B1 rastgele sıra, B6 veri kalitesine bakan kural |
 | Kampanya | Bir seçicinin bir koşulda en fazla 4 aday deneyi sırayla denemesi |
+| Yönlendirici | Her adımdan sonra hangi uzmanın çağrılacağına kuralla karar veren ajan; çağırmadıklarını gerekçesiyle yazar |
+| Yetersiz kanıt | Analizler birbirini tutmadığında sistemin kesin karar üretmeyip ek fotoğraf veya uzman incelemesi istemesi |
 | Kabul kapısı | Adayın kabul edilmesi için önceden yazılmış kural: en az +0,005 AUROC kazanım ve temiz görüntülerde en fazla 0,01 düşüş |
 | Incumbent | Şu ana kadar kabul edilmiş en iyi yapılandırma; yeni aday buna göre ölçülür |
 | Karantina | Sorunlu görüntünün deneylerden dışlanması için tutulan kayıt (dosyanın kendisi taşınmaz) |
@@ -198,7 +204,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | S1 | 16–29 Kasım 2026 | 3D ofis iskeleti + vaka kaydı | ✅ [sürüm notu](releases/sprint-01/release_notes.md) |
 | S2 | 30 Kasım–13 Aralık | Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene ([DEC-002](docs/decisions/DEC-002-agents-section-departments.md)) | ✅ [sürüm notu](releases/sprint-02/release_notes.md) |
 | S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ✅ [sürüm notu](releases/sprint-03/release_notes.md) |
-| S4 | 28 Aralık–10 Ocak | İnsan kararı kaydı, LLM'li yönlendirme seçeneği, yeniden bağlanma ve replay testleri | ⏳ |
+| S4 | 28 Aralık–10 Ocak | Gerçek ajanlarla çalışan 30 ajanlık ofis, koşullu yönlendirme (yalnız kural), insan kararı, yeniden bağlanma testleri | ✅ [sürüm notu](releases/sprint-04/release_notes.md) |
 | S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu | ⏳ |
 | S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün | ⏳ |
 

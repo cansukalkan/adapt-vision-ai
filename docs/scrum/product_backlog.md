@@ -54,18 +54,19 @@
 | PB-46 | Deney maliyetini önbellekten bağımsız ölçme (soğuk önbellek veya nominal maliyet); ön kayda yazılacak | MUST | 3 | S5 |
 | PB-47 | Kabul edilen yapılandırmaların `dev_confirm` üzerinde doğrulanması (seçim yanlılığı kontrolü) | MUST | 2 | S5 |
 | PB-48 | Bulanıklık kuralının karanlık görüntüleri de yakalaması: parlaklığa göre normalize keskinlik ölçüsü | COULD | 2 | S6 |
-| PB-49 | Docker imaj boyutu: torch'suz API imajı ile worker imajını ayırma (S2 retro aksiyonu, yapılmadı) | SHOULD | 2 | S4 |
+| PB-49 | Docker imaj boyutu: torch'suz API imajı ile worker imajını ayırma (S2 retro aksiyonu) | SHOULD | 2 | S6 |
 
-## Sprint 4 — Ajanlarda koşullu yönlendirme ve insan kararı (gerçek zincir S2'de kuruldu)
+## Sprint 4 — Gerçek ajanlarla çalışan 3D ofis ✅
 
-| ID | Madde | Öncelik | SP |
-|---|---|---|---|
-| PB-50 | 30 ajanlık kadro: departman başına 6 ajan, hepsi gerçek alt adıma bağlı (DEC-006, ürün sahibi isteği) | MUST | 8 |
-| PB-25 | Koşullu uzman çağırma: kalite sorunu, çelişki, kanıt boşluğuna göre farklı rotalar (en az 3 iz) | MUST | 8 |
-| PB-26 | Şemalı ajan mesajları, izin/şema kapısı, katalog dışı eylem reddi | MUST | 5 |
-| PB-28 | Yeniden bağlanma ve replay için otomatik tarayıcı testleri; canlıdan kopma görsel testi | MUST | 3 |
-| PB-29 | Düşük güç / 2D modu ve FPS ölçümü | MUST | 2 |
-| PB-30 | Bekleyen insan kararı ve inceleme kaydı | MUST | 3 |
+| ID | Madde | Öncelik | SP | Durum |
+|---|---|---|---|---|
+| PB-50 | 30 ajanlık kadro: departman başına 6 ajan, hepsi gerçek alt adıma bağlı (DEC-006, ürün sahibi isteği) | MUST | 8 | ✅ 27/30 gerçek işte, 3'ü S5 |
+| PB-25 | Koşullu uzman çağırma: kalite sorunu, çelişki, belirsizlik; en az 3 iz | MUST | 8 | ✅ |
+| PB-26 | Şemalı ajan mesajları, izin/şema kapısı, katalog dışı eylem reddi | MUST | 5 | ✅ |
+| PB-28 | Yeniden bağlanma ve yenileme için otomatik tarayıcı testi | MUST | 3 | ✅ |
+| PB-29 | Düşük güç / 2D modu ve FPS ölçümü | MUST | 2 | ✅ (ağır yük ölçümü S6) |
+| PB-30 | Bekleyen insan kararı ve inceleme kaydı | MUST | 3 | ✅ |
+| PB-49 | Docker imajını torch'suz API + worker olarak bölmek | SHOULD | 2 | ⏳ S6'ya taşındı |
 
 ## Sprint 5 — D-BADE araştırma konsolu
 
