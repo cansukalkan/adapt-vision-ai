@@ -152,6 +152,26 @@ def experiment_start(
     engine.dispose()
 
 
+@experiment_app.command("report")
+def experiment_report(
+    category: str = typer.Option("capsule", help="Kategori"),
+    out: str = typer.Option("docs/results/pilot_s3_capsule.md", help="Çıktı dosyası"),
+) -> None:
+    """Tamamlanmış kampanyalardan pilot raporu yazar (yalnız dev_search sonuçları)."""
+    from adapt_vision.experiments.report import render_markdown
+    from adapt_vision.storage.campaigns_repo import campaign_view, list_campaigns
+    from adapt_vision.storage.db import session_scope
+
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        views = [campaign_view(session, c, True) for c in list_campaigns(session, 200)]
+    engine.dispose()
+    target = get_settings().project_root / out
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render_markdown(views, category), encoding="utf-8")
+    typer.echo(f"Yazıldı: {target}")
+
+
 backup_app = typer.Typer(help="Yedek alma ve geri yükleme doğrulaması", no_args_is_help=True)
 app.add_typer(backup_app, name="backup")
 

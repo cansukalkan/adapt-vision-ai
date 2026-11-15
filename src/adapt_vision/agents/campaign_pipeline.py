@@ -33,8 +33,10 @@ from adapt_vision.experiments.evaluate import ModelConfig
 from adapt_vision.experiments.policies import POLICIES, Catalog, order_actions
 from adapt_vision.storage import campaigns_repo as repo
 from adapt_vision.storage import jobs
+from adapt_vision.storage.dataset_versions_repo import register_condition
 from adapt_vision.storage.db import session_scope
 from adapt_vision.storage.events import append_event
+from adapt_vision.storage.health_repo import latest_health
 from adapt_vision.storage.models import AgentResult, Campaign, Job
 from adapt_vision.storage.sessions_repo import make_gate
 
@@ -111,7 +113,7 @@ class CampaignPipeline:
                                         {"policy": campaign.policy, "llm_used": False}), done)
         quality = self._fixed_step(
             job, campaign, "c_quality", "data_reliability", "Koşulun kalite sinyali ölçülüyor",
-            "supervisor", lambda: self._quality(campaign.category, spec), done)
+            "supervisor", lambda: self._quality(campaign.category, spec, campaign.condition), done)
 
         def failure() -> tuple[str, dict[str, Any]]:
             base = ModelConfig.from_dict(catalog.baseline)
@@ -236,7 +238,14 @@ class CampaignPipeline:
             jobs.finish(session, job.id, self.worker_id, "completed")
         return "completed"
 
-    def _quality(self, category: str, spec: dict[str, Any] | None) -> tuple[str, dict[str, Any]]:
+    def _quality(self, category: str, spec: dict[str, Any] | None,
+                 condition: str = "") -> tuple[str, dict[str, Any]]:
         signal = self.quality_for(category, spec)
+        with session_scope(self.factory) as session:
+            run, _ = latest_health(session, category)
+            if run is not None and condition:
+                version = register_condition(session, category=category, condition=condition,
+                                             transform=spec, split_sha256=run.split_sha256)
+                signal = {**signal, "dataset_version_id": version.id}
         return (f"Parlaklık oranı {signal['brightness_ratio']:.2f}, keskinlik oranı "
                 f"{signal['sharpness_ratio']:.2f} (temiz eğitim referansına göre)", signal)

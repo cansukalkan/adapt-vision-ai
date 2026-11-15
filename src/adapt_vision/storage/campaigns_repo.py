@@ -16,14 +16,15 @@ from sqlalchemy.orm import Session
 
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.experiments.campaign import CandidateOutcome
-from adapt_vision.experiments.policies import POLICIES, Catalog
+from adapt_vision.experiments.policies import POLICIES, Catalog, load_catalog
 from adapt_vision.storage import jobs
 from adapt_vision.storage.events import append_event
 from adapt_vision.storage.health_repo import latest_health
-from adapt_vision.storage.models import Campaign, CampaignCandidate
+from adapt_vision.storage.models import AgentResult, Campaign, CampaignCandidate
 from adapt_vision.storage.sessions_repo import get_status
 
 CAMPAIGN_JOB = "experiment_campaign"
+STEP_ORDER = ("c_intake", "c_quality", "c_failure", "c_plan", "c_finalize")
 
 
 def create_campaign(session: Session, *, policy: str, category: str, condition: str,
@@ -95,3 +96,49 @@ def update_campaign(session: Session, campaign_id: str, **fields: Any) -> Campai
 def list_campaigns(session: Session, limit: int = 50) -> list[Campaign]:
     return list(session.scalars(select(Campaign).order_by(Campaign.created_at.desc())
                                 .limit(limit)))
+
+
+def _steps(session: Session, campaign: Campaign) -> dict[str, Any]:
+    if not campaign.job_id:
+        return {}
+    rows = session.scalars(select(AgentResult).where(AgentResult.job_id == campaign.job_id)
+                           .order_by(AgentResult.created_at))
+    return {r.step: {"role_id": r.role_id, "status": r.status, "output": r.output,
+                     "duration_ms": r.duration_ms} for r in rows}
+
+
+def campaign_view(session: Session, campaign: Campaign, detailed: bool) -> dict[str, Any]:
+    """Arayüz ve raporlar için kampanya özeti; ``detailed`` adayları ve ajan adımlarını ekler."""
+    steps = _steps(session, campaign)
+    baseline = steps.get("c_failure", {}).get("output", {})
+    rows = candidates(session, campaign.id)
+    data: dict[str, Any] = {
+        "id": campaign.id, "policy": campaign.policy,
+        "policy_label": POLICIES.get(campaign.policy, campaign.policy),
+        "category": campaign.category, "condition": campaign.condition, "seed": campaign.seed,
+        "status": campaign.status, "session_id": campaign.session_id,
+        "baseline_auroc": baseline.get("target_auroc"),
+        "baseline_clean_auroc": baseline.get("clean_auroc"),
+        "incumbent_auroc": campaign.incumbent.get("auroc"),
+        "incumbent_clean_auroc": campaign.incumbent.get("clean_auroc"),
+        "accepted": sum(1 for r in rows if r.decision == "accepted"),
+        "candidate_count": len(rows), "spent": campaign.spent,
+        "stop_reason": campaign.stop_reason,
+        "created_at": campaign.created_at.isoformat(),
+        "updated_at": campaign.updated_at.isoformat(),
+    }
+    if detailed:
+        labels = {a.action_id: a.label_tr for a in load_catalog().actions}
+        data["incumbent_config"] = campaign.incumbent.get("config")
+        data["plan"] = [{"action_id": a, "label": labels.get(a, a)} for a in campaign.plan]
+        data["steps"] = [{"step": s, **steps[s]} for s in STEP_ORDER if s in steps]
+        data["candidates"] = [{
+            "step_index": r.step_index, "action_id": r.action_id,
+            "label": labels.get(r.action_id, r.action_id), "family": r.family,
+            "decision": r.decision, "auroc": r.auroc, "clean_auroc": r.clean_auroc,
+            "delta": r.delta, "reason": r.reason,
+            "wall_seconds": r.cost.get("wall_seconds"),
+            "cpu_seconds": r.cost.get("cpu_seconds"),
+            "estimate_seconds": r.cost.get("estimate_seconds"),
+        } for r in rows]
+    return data

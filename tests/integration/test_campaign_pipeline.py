@@ -94,3 +94,21 @@ def test_campaign_pauses_at_minute_55_and_resumes_without_repeating(session_fact
     with session_scope(session_factory) as session:
         steps = [r.step_index for r in campaigns_repo.candidates(session, campaign_id)]
     assert steps == list(range(len(steps))) and len(steps) >= 1
+
+
+def test_campaign_registers_its_condition_as_a_dataset_version(session_factory):
+    from adapt_vision.storage.models import DatasetVersion
+
+    for _ in range(2):  # ikinci kampanya aynı sürümü yeniden kullanır
+        campaign_id = _campaign(session_factory)
+        assert _pipeline(session_factory, ScriptedEvaluator(SCORES)).run(
+            _claim(session_factory)) == "completed"
+        with session_scope(session_factory) as session:
+            sessions.close_session(session, sessions.open_session(session).id)
+    with session_scope(session_factory) as session:
+        versions = {v.kind: v for v in session.scalars(select(DatasetVersion))}
+        assert set(versions) == {"split", "capsule/blur_s1"}
+        child = versions["capsule/blur_s1"]
+        assert child.parent_id == versions["split"].id
+        assert child.params["transform"] == {"kind": "blur", "sigma": 2.0}
+        assert session.get(Campaign, campaign_id).status == "completed"
