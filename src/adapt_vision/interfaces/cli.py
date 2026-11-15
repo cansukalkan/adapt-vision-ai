@@ -10,6 +10,8 @@
 
 from __future__ import annotations
 
+import json
+
 import typer
 
 from adapt_vision.config import get_settings
@@ -17,7 +19,48 @@ from adapt_vision.data import commands as data_commands
 
 app = typer.Typer(help="ADAPT-Vision AI komutları", no_args_is_help=True)
 data_app = typer.Typer(help="Veri seti işlemleri", no_args_is_help=True)
+db_app = typer.Typer(help="Veri tabanı işlemleri", no_args_is_help=True)
 app.add_typer(data_app, name="data")
+app.add_typer(db_app, name="db")
+
+
+@db_app.command("upgrade")
+def db_upgrade() -> None:
+    """Veri tabanı şemasını en son sürüme getirir (veri silmez)."""
+    from adapt_vision.storage.db import current_revision, make_engine, upgrade_database
+
+    settings = get_settings()
+    upgrade_database(settings.database_url)
+    engine = make_engine(settings.database_url)
+    typer.echo(f"Şema sürümü: {current_revision(engine)}")
+    engine.dispose()
+
+
+@db_app.command("seed")
+def db_seed() -> None:
+    """Demo görüntülerini veri tabanına kaydeder. Tekrar çalıştırmak kayıt çoğaltmaz."""
+    from adapt_vision.storage.db import make_engine, make_session_factory, session_scope
+    from adapt_vision.storage.repositories import seed_fixtures
+
+    settings = get_settings()
+    paths = data_commands.Paths(settings)
+    index = json.loads(paths.fixtures_index.read_text(encoding="utf-8"))
+    engine = make_engine(settings.database_url)
+    with session_scope(make_session_factory(engine)) as session:
+        report = seed_fixtures(session, index, data_commands.MVTEC_SOURCE)
+    engine.dispose()
+    typer.echo(f"Eklenen: {report.inserted}, zaten vardı: {report.skipped}")
+
+
+@app.command("serve")
+def serve() -> None:
+    """API'yi ve 3D ofisi başlatır (yalnız bu bilgisayardan erişilir)."""
+    import uvicorn
+
+    settings = get_settings()
+    typer.echo(f"Ofis adresi: http://{settings.api_host}:{settings.api_port}  (durdurmak: Ctrl+C)")
+    uvicorn.run("adapt_vision.interfaces.api:create_app", factory=True, host=settings.api_host,
+                port=settings.api_port, log_level="info")
 
 
 @data_app.command("manifest")

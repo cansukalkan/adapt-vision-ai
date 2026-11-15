@@ -30,6 +30,15 @@ ATTRIBUTION = (
     "MVTec AD — Bergmann, Fauser, Sattlegger, Steger. A Comprehensive Real-World Dataset for "
     "Unsupervised Anomaly Detection. CVPR 2019. Lisans: CC BY-NC-SA 4.0 (MVTec Software GmbH)."
 )
+MVTEC_SOURCE: dict[str, Any] = {
+    "id": MVTEC_SOURCE_ID,
+    "name": "MVTec Anomaly Detection Dataset (MVTec AD)",
+    "uri": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+    "license_id": "CC-BY-NC-SA-4.0",
+    "access_scope": "development",
+    "source_version": f"archive-sha256:{MVTEC_ARCHIVE_SHA256}",
+    "attribution": ATTRIBUTION,
+}
 
 
 class Paths:

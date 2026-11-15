@@ -1,0 +1,38 @@
+{
+ "schema_version": "1.0",
+ "note": "3D ofisteki dört avatar ve temsil ettikleri backend rolleri (needs §28.1). Konumlar metre cinsindendir (x, z).",
+ "roles": [
+  {
+   "role_id": "supervisor",
+   "display_name": "Koordinatör",
+   "backend_roles": ["Supervisor"],
+   "desk": {"x": 0.0, "z": -2.6},
+   "color": "#4C6EF5",
+   "description": "Vakayı kabul eder, hangi uzmanın çalışacağına karar verir ve gerektiğinde işi durdurur."
+  },
+  {
+   "role_id": "data_reliability",
+   "display_name": "Veri uzmanı",
+   "backend_roles": ["Data Reliability"],
+   "desk": {"x": -3.2, "z": 0.4},
+   "color": "#2F9E44",
+   "description": "Dosyanın sağlam olup olmadığını, görüntü kalitesini ve split kurallarını kontrol eder."
+  },
+  {
+   "role_id": "vision_analyst",
+   "display_name": "Görsel analiz uzmanı",
+   "backend_roles": ["Vision Analysis", "Failure Analysis"],
+   "desk": {"x": 3.2, "z": 0.4},
+   "color": "#E8590C",
+   "description": "Görüntüdeki olağan dışı bölgeleri bulur, ısı haritası ve anomali skoru üretir, hataları inceler."
+  },
+  {
+   "role_id": "experiment",
+   "display_name": "Deney uzmanı",
+   "backend_roles": ["Hypothesis/Experiment Planner", "D-BADE Decision", "Experiment Runner"],
+   "desk": {"x": 0.0, "z": 3.0},
+   "color": "#9C36B5",
+   "description": "Bütçe içinde hangi veri veya model deneyinin yapılacağını seçer ve sonuçları karşılaştırır."
+  }
+ ]
+}
