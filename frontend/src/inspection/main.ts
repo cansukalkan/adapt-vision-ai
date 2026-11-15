@@ -19,13 +19,39 @@ const FLAG_TEXT: Record<string, string> = {
   low_contrast: "düşük kontrast",
 };
 const STEP_TEXT: Record<string, string> = {
-  intake: "Vaka kabulü ve rota",
-  data: "Dosya ve kalite kontrolü",
-  vision: "Görsel analiz",
-  validate: "Denetim",
-  finalize: "Sonucun toplanması",
+  claim: "İşin sahiplenilmesi",
+  intake: "Vaka kabulü",
+  route: "İlk rota",
+  integrity: "Dosya bütünlüğü",
+  split: "Split kontrolü",
+  quality: "Kalite ölçümü",
+  duplicates: "Yakın tekrar kontrolü",
+  data: "Kalite bulgusunun yorumu",
+  bank: "Normal referans bankası",
+  features: "Özellik çıkarımı",
+  match: "Patch eşleştirme (skor)",
+  heatmap: "Isı haritası",
+  lineage: "Dosya kaynağı ve özeti",
+  vision: "Görsel bulgu",
+  route_review: "Ek uzman kararı",
+  schema: "Mesaj şeması kapısı",
+  permission: "Eylem izni kapısı",
+  budget: "Ek uzman bütçesi",
+  reanalysis_features: "Yeniden analiz: özellikler",
+  reanalysis_match: "Yeniden analiz: skor",
+  reanalysis: "İki analizin karşılaştırılması",
+  second_opinion: "Klasik modelle ikinci görüş",
+  validate: "Denetim ve son karar",
+  report: "Vaka raporu",
+  finalize: "İnsan Onay Masası'na gönderim",
 };
-const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed"]);
+const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed", "approved", "rejected", "needs_evidence"]);
+const REVIEWABLE = new Set(["awaiting_review", "needs_evidence"]);
+const ROUTE_TEXT: Record<string, string> = {
+  standart: "Standart: temiz ve açık vaka, ek uzman çağrılmadı",
+  kalite: "Kalite: görüntü kalitesi sorunu, Veri Uzmanı yeniden analiz istedi",
+  belirsiz: "Belirsiz: skor sınıra yakın, Hata Analisti ikinci görüş aldı",
+};
 
 let layout: Layout | null = null;
 let assets: Asset[] = [];
@@ -163,6 +189,70 @@ function qualitySection(item: Case): HTMLElement {
   return box;
 }
 
+function routeSection(item: Case): HTMLElement {
+  const box = el("div", { className: "route-box" }, el("h3", { text: "Yönlendirici: hangi uzmanlar neden çağrıldı?" }));
+  if (!item.route) {
+    box.append(el("p", { className: "muted", text: "Rota görsel bulgudan sonra belirlenir." }));
+    return box;
+  }
+  const label = item.route.route.split("+").map((r) => ROUTE_TEXT[r] ?? r).join(" · ");
+  box.append(el("p", {}, el("strong", { text: "Rota: " }), label));
+  for (const reason of item.route.reasons) box.append(el("p", { className: "muted", text: reason }));
+  if (item.route.not_called.length) {
+    box.append(el("details", {}, el("summary", { text: `Çağrılmayan ${item.route.not_called.length} rol ve gerekçesi` }),
+      el("ul", { className: "notes" }, ...item.route.not_called.map((n) =>
+        el("li", {}, el("strong", { text: `${roleName(n.role_id)}: ` }), n.reason)))));
+  }
+  return box;
+}
+
+function verdictBanner(item: Case): HTMLElement | null {
+  if (!item.verdict || item.verdict.status !== "insufficient_evidence") return null;
+  return el("div", { className: "insufficient", attrs: { role: "alert" } },
+    el("strong", { text: "⚠ Yetersiz kanıt: kesin karar üretilmedi." }),
+    el("ul", {}, ...item.verdict.uncertainties.map((u) => el("li", { text: u }))),
+    el("p", { text: item.verdict.request ?? "" }));
+}
+
+function reviewSection(item: Case): HTMLElement {
+  const box = el("div", { className: "review-box" }, el("h3", { text: "İnsan Onay Masası: kararı sen ver" }));
+  if (REVIEWABLE.has(item.status)) {
+    const note = el("input", { attrs: { maxlength: "1000", placeholder: "Not (isteğe bağlı), ör. yakın çekim fotoğraf gerekli", "aria-label": "Karar notu" } });
+    const message = el("p", { className: "form-message", attrs: { role: "status", "aria-live": "polite" } });
+    const choices: ["approve" | "reject" | "needs_evidence", string, string][] = [
+      ["approve", "✓ Onayla", "primary"], ["needs_evidence", "? Ek kanıt iste", "secondary"],
+      ["reject", "✕ Reddet", "secondary danger"]];
+    const buttons = choices.map(([decision, text, cls]) => {
+      const button = el("button", { className: cls, text, attrs: { type: "button" } });
+      button.addEventListener("click", async () => {
+        buttons.forEach((b) => { b.disabled = true; });
+        message.textContent = "Kaydediliyor…"; // sunucu onayı gelmeden "kaydedildi" denmez
+        try {
+          await api.review(item.id, decision, (note as HTMLInputElement).value);
+          await refreshCases();
+          await showCase(item.id);
+        } catch (error) {
+          message.textContent = error instanceof ApiError ? error.message : "Kaydedilemedi.";
+          buttons.forEach((b) => { b.disabled = false; });
+        }
+      });
+      return button;
+    });
+    box.append(el("p", { className: "muted", text: "Sistem senin kararın olmadan \"onaylandı\" demez. Kararın notuyla ve zamanıyla kaydedilir." }),
+      note, el("div", { className: "review-buttons" }, ...buttons), message);
+  } else if (!item.reviews.length) {
+    box.append(el("p", { className: "muted", text: "Ajanlar işini bitirince karar burada verilir." }));
+  }
+  if (item.reviews.length) {
+    box.append(el("ol", { className: "trail" }, ...item.reviews.map((r) => el("li", {},
+      el("span", { className: r.decision === "approve" ? "icon-completed" : r.decision === "reject" ? "icon-failed" : "icon-waiting" }),
+      el("div", {}, el("div", { className: "who", text: `${r.decision_label} · ${r.reviewer}` }),
+        el("div", { className: "muted", text: r.note ?? "Not yok" })),
+      el("span", { className: "ms", text: formatTime(r.created_at) })))));
+  }
+  return box;
+}
+
 function trailSection(item: Case): HTMLElement {
   const box = el("div", {}, el("h3", { text: "Ajan izi (kim, ne yaptı, ne kadar sürdü)" }));
   if (item.trail.length === 0) {
@@ -228,7 +318,10 @@ async function showCase(caseId: string): Promise<void> {
         el("p", { className: "muted", text: `Vaka ${item.id} · ${formatTime(item.created_at)} · ` }, el("span", { className: `pill pill-${item.status}`, text: item.status_label }))),
       actions),
     el("div", { className: "images" }, original, heat),
+    ...[verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
     scoreSection(item),
+    reviewSection(item),
+    routeSection(item),
     quality,
     el("div", { className: "sections" }, qualitySection(item), trailSection(item)),
     el("p", { className: "muted", text: item.analysis ? `Model: ${item.analysis.model_version}` : "" }));

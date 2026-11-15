@@ -55,8 +55,33 @@ export interface Case {
     rules_version: string | null;
   } | null;
   trail: TrailStep[];
+  route: {
+    route: string;
+    called: string[];
+    not_called: { role_id: string; reason: string }[];
+    reasons: string[];
+    optional_steps: string[];
+  } | null;
+  verdict: {
+    status: "clear" | "insufficient_evidence";
+    reference_position: string;
+    sides: Record<string, boolean>;
+    uncertainties: string[];
+    request: string | null;
+  } | null;
+  reviews: Review[];
   created_at: string;
   asset: Asset;
+}
+
+export interface Review {
+  id: string;
+  decision: "approve" | "reject" | "needs_evidence";
+  decision_label: string;
+  note: string | null;
+  reviewer: string;
+  prediction_id: string | null;
+  created_at: string;
 }
 
 export interface OfficeEvent {

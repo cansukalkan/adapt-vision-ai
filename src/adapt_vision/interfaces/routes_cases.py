@@ -3,27 +3,34 @@
 from __future__ import annotations
 
 import json
+import uuid
 
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from adapt_vision.agents.validator import STANDARD_NOTES
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.schemas import (
     CASE_STATUS_LABELS,
+    REVIEW_LABELS,
+    REVIEW_TO_STATUS,
     AnalysisOut,
     AssetOut,
     CaseCreate,
     CaseOut,
+    ReviewIn,
+    ReviewOut,
     TrailStep,
 )
 from adapt_vision.interfaces.deps import get_session, research_file, safe_file
 from adapt_vision.storage import repositories as repo
-from adapt_vision.storage.models import AgentResult, Asset, Case, Prediction
+from adapt_vision.storage.models import AgentResult, Asset, Case, HumanReview, Prediction
 
-REANALYZABLE = ("created", "failed", "awaiting_review", "analyzed")
+REANALYZABLE = ("created", "failed", "awaiting_review", "analyzed", "approved", "rejected",
+                "needs_evidence")
+REVIEWABLE = ("awaiting_review", "needs_evidence")
 
 
 def asset_out(asset: Asset) -> AssetOut:
@@ -74,6 +81,14 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
                    "flags": data_step.output.get("flags", []),
                    "measurements": data_step.output.get("measurements"),
                    "rules_version": data_step.output.get("rules_version")}
+    route = latest.get("route_review")
+    verdict_step = latest.get("validate")
+    reviews = [ReviewOut(id=r.id, decision=r.decision,
+                         decision_label=REVIEW_LABELS.get(r.decision, r.decision), note=r.note,
+                         reviewer=r.reviewer, prediction_id=r.prediction_id,
+                         created_at=r.created_at)
+               for r in session.scalars(select(HumanReview).where(HumanReview.case_id == case.id)
+                                        .order_by(HumanReview.created_at.desc()))]
     trail = [TrailStep(step=r.step, role_id=r.role_id, status=r.status,
                        summary=r.output.get("summary", ""), flags=r.output.get("flags", []),
                        duration_ms=r.duration_ms, created_at=r.created_at)
@@ -82,6 +97,10 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
         id=case.id, asset_id=case.asset_id, title=case.title, note=case.note, status=case.status,
         status_label=CASE_STATUS_LABELS.get(case.status, case.status),
         analysis=_analysis(prediction, latest.get("validate")), quality=quality, trail=trail,
+        route=({k: route.output.get(k) for k in ("route", "called", "not_called", "reasons",
+                                                   "optional_steps")} if route else None),
+        verdict=(verdict_step.output.get("verdict") if verdict_step else None),
+        reviews=reviews,
         created_at=case.created_at, asset=asset_out(asset),
     )
 
@@ -133,6 +152,29 @@ def build_case_router() -> APIRouter:
         case = repo.get_case(session, case_id)
         if case.status in REANALYZABLE:
             repo.queue_analysis(session, case)
+        return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+
+    @router.post("/cases/{case_id}/review", response_model=CaseOut)
+    def review_case(case_id: str, body: ReviewIn,
+                    session: Session = Depends(get_session)) -> CaseOut:
+        """İnsan Onay Masası kararı. Yalnız insan incelemesi bekleyen (veya ek kanıt istenmiş)
+        vakada verilebilir; karar not ve zamanla kaydedilir (DEC-005 Karar 4)."""
+        case = repo.get_case(session, case_id)
+        if case.status not in REVIEWABLE:
+            raise AppError(ErrorCode.INVALID_SCHEMA,
+                           f"Bu vaka karar beklemiyor (durum: {case.status}).", 409)
+        prediction = session.scalars(select(Prediction).where(Prediction.case_id == case.id)
+                                     .order_by(Prediction.created_at.desc()).limit(1)).first()
+        session.add(HumanReview(id=f"rev_{uuid.uuid4().hex[:12]}", case_id=case.id,
+                                prediction_id=prediction.id if prediction else None,
+                                decision=body.decision, note=body.note))
+        case.status = REVIEW_TO_STATUS[body.decision]
+        case.updated_at = func.clock_timestamp()
+        repo.append_event(session, event_type="review_completed", trace_id=case.id,
+                          role_id="human_review", status="completed",
+                          summary=f"İnsan kararı: {REVIEW_LABELS[body.decision]}"
+                                  + (f" — {body.note}" if body.note else ""))
+        session.flush()
         return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
 
     @router.get("/models/quality/{category}")

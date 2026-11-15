@@ -62,3 +62,19 @@ dl.kv dd { margin: 0; word-break: break-all; }
 .model-quality { background: #edf2ff; border: 1px solid #bac8ff; border-radius: 8px; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
 .model-quality h3 { font-size: 14px; margin-bottom: 4px; }
 .model-quality p { margin: 4px 0; }
+
+.route-box, .review-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 12px 0; background: #fbfcfd; }
+.route-box h3, .review-box h3 { font-size: 14px; margin-bottom: 6px; }
+.route-box p { margin: 4px 0; font-size: 13px; }
+.route-box details { font-size: 13px; margin-top: 6px; }
+.review-box input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; }
+.review-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.review-buttons button:disabled { opacity: .5; cursor: wait; }
+.danger { color: var(--bad); border-color: #ffc9c9; }
+.insufficient { background: #fff4e6; border: 1px solid #ffc078; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
+.insufficient ul { margin: 6px 0; padding-left: 18px; }
+.insufficient p { margin: 4px 0 0; }
+.trail .icon-waiting::before { content: "?"; color: #e8590c; font-weight: 700; }
+.pill-approved { background: #d3f9d8; color: #1b5e20; }
+.pill-rejected { background: #ffe3e3; color: #8b0000; }
+.pill-needs_evidence { background: #fff4e6; color: #a34700; }

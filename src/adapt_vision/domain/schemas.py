@@ -73,6 +73,27 @@ class TrailStep(BaseModel):
     created_at: datetime
 
 
+REVIEW_LABELS = {"approve": "Onaylandı", "reject": "Reddedildi",
+                 "needs_evidence": "Ek kanıt istendi"}
+REVIEW_TO_STATUS = {"approve": "approved", "reject": "rejected",
+                    "needs_evidence": "needs_evidence"}
+
+
+class ReviewIn(StrictModel):
+    decision: str = Field(pattern="^(approve|reject|needs_evidence)$")
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class ReviewOut(BaseModel):
+    id: str
+    decision: str
+    decision_label: str
+    note: str | None
+    reviewer: str
+    prediction_id: str | None
+    created_at: datetime
+
+
 class CaseOut(BaseModel):
     id: str
     asset_id: str
@@ -83,6 +104,9 @@ class CaseOut(BaseModel):
     analysis: AnalysisOut | None = None
     quality: dict[str, Any] | None = None  # Veri Uzmanı'nın ölçümleri ve uyarıları
     trail: list[TrailStep] = []  # ajan izi: hangi rol hangi adımı ne sürede yaptı
+    route: dict[str, Any] | None = None  # Yönlendirici kararı: rota, çağrılanlar, çağrılmayanlar
+    verdict: dict[str, Any] | None = None  # Denetçi: açık / yetersiz kanıt
+    reviews: list[ReviewOut] = []  # İnsan Onay Masası kararları (en yeni önce)
     created_at: datetime
     asset: AssetOut
 

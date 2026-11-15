@@ -48,6 +48,10 @@ export const api = {
   cases: () => request<Case[]>("/api/cases"),
   caseDetail: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}`),
   analyze: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}/analyze`, { method: "POST" }),
+  review: (id: string, decision: "approve" | "reject" | "needs_evidence", note?: string) =>
+    request<Case>(`/api/cases/${encodeURIComponent(id)}/review`, {
+      method: "POST", body: JSON.stringify({ decision, note: note || null }),
+    }),
   modelQuality: (category: string) =>
     request<ModelQuality>(`/api/models/quality/${encodeURIComponent(category)}`),
   createCase: (body: { asset_id: string; title?: string; idempotency_key: string }) =>

@@ -259,3 +259,34 @@ def test_model_quality_reports_dev_measurements_and_404_for_unknown(client):
     assert quality["models"]["mobilenet"]["partition"] == "dev_search"
     assert 0 <= quality["models"]["mobilenet"]["image"]["auroc"] <= 1
     assert client.get("/api/models/quality/yok").status_code == 404
+
+
+def test_human_review_is_recorded_and_changes_the_case_status(client, session_factory):
+    from adapt_vision.agents.pipeline import CasePipeline
+    from adapt_vision.storage import jobs
+    from tests.integration.test_pipeline import FakeTools
+
+    asset = next(a for a in client.get("/api/assets").json() if a["is_anomaly"])
+    case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    early = client.post(f"/api/cases/{case['id']}/review", json={"decision": "approve"})
+    assert early.status_code == 409  # analiz bitmeden karar verilmez
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, "api:test", 60)
+    CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
+
+    detail = client.get(f"/api/cases/{case['id']}").json()
+    assert detail["route"]["route"] == "standart" and detail["verdict"]["status"] == "clear"
+    more = client.post(f"/api/cases/{case['id']}/review",
+                       json={"decision": "needs_evidence", "note": "Yakın çekim gerekli"}).json()
+    assert more["status"] == "needs_evidence"
+    done = client.post(f"/api/cases/{case['id']}/review", json={"decision": "approve"}).json()
+    assert done["status"] == "approved" and done["status_label"] == "İnsan onayladı"
+    assert [r["decision"] for r in done["reviews"]] == ["approve", "needs_evidence"]
+    assert client.post(f"/api/cases/{case['id']}/review",
+                       json={"decision": "reject"}).status_code == 409
+    assert client.post(f"/api/cases/{case['id']}/review",
+                       json={"decision": "maybe"}).status_code == 422
+    events = client.get("/api/office/events", params={"trace_id": case["id"],
+                                                       "limit": 500}).json()["events"]
+    assert events[-1]["event_type"] == "review_completed"
+    assert events[-1]["role_id"] == "human_review"
