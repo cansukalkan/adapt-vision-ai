@@ -14,7 +14,11 @@ import { SEAT_OFFSET, spotOf } from "./pathing";
 
 const FRAME_MS = 1000 / 30;
 const WALL_HEIGHT = 1.15;
-const HOME_CAMERA = { position: new THREE.Vector3(0, 23, 21.5), target: new THREE.Vector3(0, 0, 0.9) };
+/** Tüm ofisi gösteren kamera; zemin büyüdükçe orantılı uzaklaşır (28 × 21 m'de 0, 23, 21.5). */
+function homeCamera(layout: Layout) {
+  const { width, depth } = layout.floor;
+  return { position: new THREE.Vector3(0, width * 0.8, depth * 0.98), target: new THREE.Vector3(0, 0, 0.9) };
+}
 const HAIR_COLORS = ["#2b2118", "#5a3825", "#1c1c1c", "#8d5524", "#3b2f2f", "#a0522d", "#222", "#6b4226", "#2e2e2e"];
 const LIGHT_COLORS: Record<string, string> = {
   idle: "#adb5bd", assigned: "#4dabf7", running: "#40c057", waiting_tool: "#fab005",
@@ -50,6 +54,7 @@ export class OfficeWorld {
   private readonly labels: CSS2DRenderer;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+  private readonly home: ReturnType<typeof homeCamera>;
   private readonly controls: OrbitControls;
   private readonly raycaster = new THREE.Raycaster();
   private readonly floors: THREE.Mesh[] = [];
@@ -73,12 +78,13 @@ export class OfficeWorld {
     this.labels.domElement.className = "label-layer";
     container.appendChild(this.labels.domElement);
 
-    this.camera.position.copy(HOME_CAMERA.position);
+    this.home = homeCamera(layout);
+    this.camera.position.copy(this.home.position);
     this.controls = new OrbitControls(this.camera, this.labels.domElement);
-    this.controls.target.copy(HOME_CAMERA.target);
+    this.controls.target.copy(this.home.target);
     this.controls.enableDamping = true;
     this.controls.minDistance = 6;
-    this.controls.maxDistance = 38;
+    this.controls.maxDistance = layout.floor.width * 1.6;
     this.controls.maxPolarAngle = 1.25;
     this.controls.addEventListener("change", () => this.requestRender());
 
@@ -417,10 +423,10 @@ export class OfficeWorld {
 
   focusDepartment(departmentId: string | null): void {
     const department = this.layout.departments.find((d) => d.department_id === departmentId);
-    const target = department ? new THREE.Vector3(department.center.x, 0, department.center.z) : HOME_CAMERA.target.clone();
+    const target = department ? new THREE.Vector3(department.center.x, 0, department.center.z) : this.home.target.clone();
     const position = department
       ? target.clone().add(new THREE.Vector3(0, 8.5, department.center.z < 0 ? 8.5 : 9.5))
-      : HOME_CAMERA.position.clone();
+      : this.home.position.clone();
     this.cameraTween = { from: this.camera.position.clone(), to: position, fromT: this.controls.target.clone(), toT: target, t: 0 };
     this.requestRender();
   }

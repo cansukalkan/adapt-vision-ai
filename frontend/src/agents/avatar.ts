@@ -146,6 +146,7 @@ export class Avatar {
   setSelected(selected: boolean): void {
     this.ring.visible = selected;
     this.label.classList.toggle("selected", selected);
+    this.renderLabel();
   }
 
   setDimmed(dimmed: boolean): void {
@@ -188,6 +189,8 @@ export class Avatar {
       chip.className = `status status-${this.status}`;
       chip.textContent = icon + (STATUS_LABELS[this.status] ?? this.status);
     }
+    // 30 ajanlık ofiste boştaki ajanın etiketi küçük kalır; çalışan veya seçili olan tam görünür.
+    this.label.classList.toggle("compact", !this.isActive && !this.ring.visible && this.hop <= 0);
     this.label.append(name, chip);
     if (this.summary && ["assigned", "running", "waiting_tool", "waiting_human"].includes(this.status)) {
       const task = document.createElement("small");
@@ -315,6 +318,7 @@ export class Avatar {
     if (this.hop > 0) {
       this.hop = Math.max(0, this.hop - dt);
       this.body.position.y = Math.sin((1 - this.hop / HOP_SECONDS) * Math.PI) * 0.22;
+      if (this.hop === 0) this.renderLabel(); // sevinç zıplaması bitti: etiket küçülür
       changed = true;
     } else if (this.body.position.y !== 0) {
       this.body.position.y = 0;

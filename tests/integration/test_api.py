@@ -109,14 +109,14 @@ def test_event_cursor_returns_only_newer_events(client):
 def test_office_state_shows_idle_agents_in_live_mode(client):
     state = client.get("/api/office/state").json()
     assert state["mode"] == "live"
-    assert len(state["agents"]) == 11  # 9 ajan + sunucu + onay masası
+    assert len(state["agents"]) == 32  # 30 ajan + sunucu + onay masası
     assert {a["status"] for a in state["agents"]} == {"idle"}
 
 
 def test_office_layout_lists_departments_agents_and_stations(client):
     layout = client.get("/api/office/layout").json()
     assert len(layout["departments"]) == 5
-    assert len(layout["agents"]) == 9
+    assert len(layout["agents"]) == 30
     assert {s["kind"] for s in layout["stations"]} == {"server_rack", "review_desk"}
 
 

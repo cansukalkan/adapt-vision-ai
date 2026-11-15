@@ -12,53 +12,56 @@ type Step =
   | { handoff: [string, string]; summary: string }
   | { role: string; status: string; summary: string; type?: string; progress?: [number, number] };
 
-const SCRIPT: Step[] = [
-  { role: "supervisor", status: "running", summary: "Örnek vaka kabul ediliyor" },
-  { role: "supervisor", status: "completed", type: "tool_completed",
-    summary: "Rota: Veri → Görsel → Hata → Deney → D-BADE → Kanıt → Denetim → Bakım" },
-  { handoff: ["supervisor", "data_reliability"], summary: "Dosya kontrolü için devredildi" },
-  { role: "data_reliability", status: "running", summary: "Parmak izi ve kalite kontrolü" },
-  { role: "data_reliability", status: "completed", type: "tool_completed",
-    summary: "Dosya sağlam; örnek uyarı: hafif bulanıklık" },
-  { handoff: ["data_reliability", "vision_analyst"], summary: "Görsel analize devredildi" },
-  { role: "vision_analyst", status: "running", summary: "Normal referans bankası", progress: [30, 100] },
-  { role: "vision_analyst", status: "running", summary: "Normal referans bankası", progress: [70, 100] },
-  { role: "vision_analyst", status: "completed", type: "tool_completed",
-    summary: "Örnek skor üretildi ve ısı haritası çizildi" },
-  { handoff: ["vision_analyst", "failure_analyst"], summary: "Hata profili için devredildi" },
-  { role: "failure_analyst", status: "running", summary: "Yanlış alarm ve kaçırma hipotezleri" },
-  { role: "failure_analyst", status: "completed", type: "tool_completed",
-    summary: "Örnek hipotez: aydınlatma farkı" },
-  { handoff: ["failure_analyst", "experiment_planner"], summary: "Deney planı için devredildi" },
-  { role: "experiment_planner", status: "running", summary: "İzinli katalogdan deney adayları" },
-  { role: "experiment_planner", status: "completed", type: "tool_completed",
-    summary: "2 aday: ışık normalizasyonu, banka boyutu" },
-  { handoff: ["experiment_planner", "dbade_decision"], summary: "Seçim için devredildi" },
-  { role: "dbade_decision", status: "running", summary: "Bütçe ve beklenen fayda karşılaştırılıyor" },
-  { role: "dbade_decision", status: "completed", type: "tool_completed",
-    summary: "Seçilen: ışık normalizasyonu (örnek)" },
-  { handoff: ["dbade_decision", "experiment_runner"], summary: "Deney sunucuya gönderildi" },
-  { role: "experiment_runner", status: "running", summary: "İzole deney çalışıyor", progress: [1, 3] },
-  { role: "experiment_runner", status: "running", summary: "İzole deney çalışıyor", progress: [3, 3] },
-  { role: "experiment_runner", status: "completed", type: "tool_completed",
-    summary: "Deney bitti (örnek maliyet kaydı)" },
-  { handoff: ["dbade_decision", "evidence_researcher"], summary: "Kanıt araştırmasına devredildi" },
-  { role: "evidence_researcher", status: "running", summary: "Onaylı belgelerde pasaj aranıyor" },
-  { role: "evidence_researcher", status: "completed", type: "tool_completed",
-    summary: "1 destekleyen, 1 çelişen örnek pasaj" },
-  { handoff: ["evidence_researcher", "validator"], summary: "Denetime devredildi" },
-  { role: "validator", status: "running", summary: "İddialar kaynaklarla karşılaştırılıyor" },
-  { role: "validator", status: "completed", type: "tool_completed",
-    summary: "Desteksiz 1 iddia çıkarıldı (örnek)" },
-  { handoff: ["validator", "maintenance_advisor"], summary: "Bakım önerisi için devredildi" },
-  { role: "maintenance_advisor", status: "running", summary: "İnceleme önceliği hazırlanıyor" },
-  { role: "maintenance_advisor", status: "completed", type: "tool_completed",
-    summary: "Öneri: ek fotoğraf ve uzman incelemesi (örnek)" },
-  { handoff: ["maintenance_advisor", "supervisor"], summary: "Rapor koordinatöre döndü" },
-  { role: "supervisor", status: "completed", type: "tool_completed", summary: "Örnek rapor toplandı" },
+// Zincir: [rol, çalışırken yazan, bitince yazan]. Her halka bir önceki rolden görev devri alır.
+// 30 ajanın ve iki istasyonun hepsi en az bir kez çalışır (DEC-006).
+const CHAIN: [string, string, string][] = [
+  ["supervisor", "Örnek vaka kabul ediliyor", "Vaka kabul edildi"],
+  ["queue_manager", "İş kuyruğa alınıyor", "İş sahiplenildi (örnek)"],
+  ["router", "Rota kuralla belirleniyor", "Rota: kalite → görsel → ikinci görüş → deney → kanıt"],
+  ["integrity_checker", "Parmak izi ve açılabilirlik", "Dosya sağlam"],
+  ["split_guardian", "Bölüm kontrolü", "Araştırmaya açık bölüm (dev)"],
+  ["quality_inspector", "Bulanıklık ve pozlama ölçülüyor", "Örnek uyarı: düşük pozlama"],
+  ["duplicate_detector", "Yakın tekrar aranıyor", "Tekrar yok"],
+  ["data_reliability", "Kalite bulgusu yorumlanıyor", "Işık normalizasyonuyla yeniden analiz istendi"],
+  ["lineage_keeper", "Türetilmiş görüntü kaydı", "Veri sürümü yazıldı (örnek)"],
+  ["bank_keeper", "Normal referans bankası", "Banka önbellekten yüklendi"],
+  ["feature_extractor", "Özellikler çıkarılıyor", "Özellik haritası hazır"],
+  ["patch_matcher", "Bölgeler eşleştiriliyor", "Örnek skor üretildi"],
+  ["heatmap_artist", "Isı haritası çiziliyor", "Isı haritası ve bindirme hazır"],
+  ["vision_analyst", "Skor referansla karşılaştırılıyor", "Skor referans sınırına yakın"],
+  ["failure_analyst", "Klasik modelle ikinci görüş", "Örnek hipotez: aydınlatma farkı"],
+  ["campaign_manager", "Örnek kampanya açılıyor", "Kampanya açıldı"],
+  ["condition_designer", "Koşul tanımlanıyor", "Koşul: aydınlatma kayması (örnek)"],
+  ["experiment_planner", "İzinli katalogdan adaylar", "2 aday hazır"],
+  ["policy_selector", "Aday sırası", "Sıra: ışık normalizasyonu, banka boyutu"],
+  ["cost_estimator", "Süre tahmini", "Tahmin oturuma sığıyor"],
+  ["session_manager", "Oturum kapısı", "Yeni iş başlatılabilir"],
+  ["dbade_decision", "Bütçe ve beklenen fayda", "Seçilen: ışık normalizasyonu (örnek)"],
+  ["experiment_runner", "İzole deney çalışıyor", "Deney bitti (örnek maliyet kaydı)"],
+  ["acceptance_judge", "Kabul kapısı uygulanıyor", "KABUL (örnek)"],
+  ["budget_keeper", "Bütçe sayılıyor", "Bütçe içinde"],
+  ["evidence_researcher", "Onaylı belgelerde pasaj aranıyor", "1 destekleyen, 1 çelişen örnek pasaj"],
+  ["schema_gatekeeper", "Mesaj şeması denetleniyor", "Şema geçerli"],
+  ["permission_gatekeeper", "Eylem izni denetleniyor", "İzinli eylem"],
+  ["validator", "İddialar kaynaklarla karşılaştırılıyor", "Desteksiz 1 iddia çıkarıldı (örnek)"],
+  ["maintenance_advisor", "İnceleme önceliği hazırlanıyor", "Öneri: ek fotoğraf ve uzman incelemesi (örnek)"],
+  ["reporter", "Rapor yazılıyor", "Örnek rapor hazır"],
+];
+
+const SCRIPT: Step[] = [];
+CHAIN.forEach(([role, working, done], index) => {
+  if (index > 0) SCRIPT.push({ handoff: [CHAIN[index - 1][0], role], summary: `Görev devredildi: ${working}` });
+  SCRIPT.push({ role, status: "running", summary: working });
+  if (role === "bank_keeper" || role === "experiment_runner") {
+    SCRIPT.push({ role, status: "running", summary: working, progress: [2, 3] });
+  }
+  SCRIPT.push({ role, status: "completed", type: "tool_completed", summary: done });
+});
+SCRIPT.push(
+  { handoff: ["reporter", "human_review"], summary: "Rapor İnsan Onay Masası'na gönderildi" },
   { role: "human_review", status: "waiting_human", type: "review_requested",
     summary: "Örnek vaka insan onayını bekliyor" },
-];
+);
 
 export function buildSyntheticScenario(startSeq = 1, now = new Date()): OfficeEvent[] {
   return SCRIPT.map((step, index) => {

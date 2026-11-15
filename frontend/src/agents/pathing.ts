@@ -1,6 +1,4 @@
-// Ofiste yürüme yolları: avatar masasının arkasından kalkar, masanın yanından öne geçer,
-// departman girişinden koridora çıkar, koridor boyunca hedef departmanın girişine yürür ve
-// hedef masanın önüne gelir. Aynı departmandaki iki masa arasında koridora çıkılmaz.
+// Ofiste yürüme yolları (DEC-006: departman başına iki sıra masa). Ayrıntı planPath'te.
 
 import type { AgentDef, Layout, Point, StationDef } from "../shared/types";
 
@@ -51,28 +49,37 @@ function dedupe(points: Point[]): Point[] {
   return points.filter((p, i) => i === 0 || Math.hypot(p.x - points[i - 1].x, p.z - points[i - 1].z) > 1e-6);
 }
 
-/** `from` rolünün masasından `to` rolünün masasının önüne giden ara noktalar. */
+/** Rolün departmanının koridora bakan kenarı (departmansız istasyonda koridor). */
+function edgeZ(layout: Layout, spot: Spot): number {
+  return spot.departmentId === null ? layout.corridor_z : spot.entrance.z;
+}
+
+/** Masalar iki sıra olduğundan ajan kendi sütununun yan koridorunu kullanır. */
+function aisleX(spot: Spot): number {
+  return spot.isStation ? spot.visitor.x : spot.visitor.x + SIDE_OFFSET;
+}
+
+/** `from` rolünün masasından `to` rolünün masasının önüne giden ara noktalar.
+ *
+ * Çıkış: masanın arkası → yan koridor → departmanın ön kenarı. Varış: ön kenar → hedef
+ * masanın yan koridoru → masanın önü. Farklı departmanlar arasında ana koridordan geçilir;
+ * aynı departmanda ön kenar boyunca yürünür. Böylece yol hiçbir masanın üstünden geçmez.
+ */
 export function planPath(layout: Layout, fromRole: string, toRole: string): Point[] {
   const a = spotOf(layout, fromRole);
   const b = spotOf(layout, toRole);
-  const points: Point[] = [a.seat];
-  if (!a.isStation) {
-    const sideX = a.seat.x + SIDE_OFFSET;
-    points.push({ x: sideX, z: a.seat.z }, { x: sideX, z: a.visitor.z });
-  }
+  const ax = aisleX(a);
+  const bx = aisleX(b);
+  const aEdge = edgeZ(layout, a);
+  const bEdge = edgeZ(layout, b);
+  const points: Point[] = [a.seat, { x: ax, z: a.seat.z }, { x: ax, z: aEdge }];
   if (a.departmentId !== null && a.departmentId === b.departmentId) {
-    points.push(b.visitor);
-    return dedupe(points);
+    points.push({ x: bx, z: bEdge });
+  } else {
+    const corridor = layout.corridor_z;
+    points.push({ x: ax, z: corridor }, { x: bx, z: corridor }, { x: bx, z: bEdge });
   }
-  const corridor = layout.corridor_z;
-  points.push(
-    { x: a.entrance.x, z: a.entrance.z },
-    { x: a.entrance.x, z: corridor },
-    { x: b.entrance.x, z: corridor },
-    { x: b.entrance.x, z: b.entrance.z },
-    { x: b.visitor.x, z: b.entrance.z },
-    b.visitor,
-  );
+  points.push({ x: bx, z: b.visitor.z }, b.visitor);
   return dedupe(points);
 }
 

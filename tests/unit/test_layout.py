@@ -8,11 +8,13 @@ def _event(seq, role_id, status, summary="iş", mode="live"):
                            event_type="tool_started", occurred_at=None, trace_id="case_x")
 
 
-def test_layout_has_five_departments_and_nine_agents():
+def test_layout_has_five_departments_with_six_agents_each():
     layout = load_layout()
     assert [d.department_id for d in layout.departments] == [
         "coordination", "data", "vision", "research", "evidence"]
-    assert len(layout.agents) == 9
+    assert len(layout.agents) == 30  # DEC-006
+    for department in layout.departments:
+        assert sum(a.department_id == department.department_id for a in layout.agents) >= 6
     assert {a.role_id for a in layout.stations} == {"experiment_runner", "human_review"}
     departments = {d.department_id for d in layout.departments}
     assert all(a.department_id in departments for a in layout.agents)
@@ -41,3 +43,21 @@ def test_latest_live_event_sets_state_and_synthetic_events_are_ignored():
     assert states["vision_analyst"].current_task == "bitti"
     assert states["validator"].status == "idle"
     assert states["human_review"].status == "idle"
+
+
+def test_a_department_with_fewer_than_six_agents_is_rejected():
+    import pytest
+
+    from adapt_vision.office.layout import Layout
+
+    data = load_layout().model_dump()
+    data["agents"] = [a for a in data["agents"] if a["role_id"] != "reporter"]
+    with pytest.raises(ValueError, match="en az 6"):
+        Layout.model_validate(data)
+
+
+def test_desks_do_not_overlap():
+    agents = load_layout().agents
+    for i, a in enumerate(agents):
+        for b in agents[i + 1:]:
+            assert abs(a.desk.x - b.desk.x) >= 2.8 or abs(a.desk.z - b.desk.z) >= 3.0, (a, b)

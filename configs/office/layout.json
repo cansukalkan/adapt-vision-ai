@@ -1,61 +1,555 @@
 {
- "schema_version": "1.0",
+ "schema_version": "2.0",
  "current_sprint": 3,
- "note": "Ajanlar ofisinin yerleşimi (DEC-002). Birim metre; x sağa, z kameraya doğru. 'facing' masanın koridora baktığı yöndür (+z veya -z).",
- "floor": {"width": 28, "depth": 21},
- "corridor_z": -0.2,
+ "note": "Ajanlar ofisinin yerleşimi (DEC-002, DEC-006). scripts/build_office_layout.py ile üretilir; elle düzenleme. Birim metre; x sağa, z kameraya doğru.",
+ "floor": {
+  "width": 35,
+  "depth": 25
+ },
+ "corridor_z": 0.0,
  "departments": [
-  {"department_id": "coordination", "name": "Koordinasyon Merkezi", "color": "#dbe4ff", "accent": "#4c6ef5",
-   "center": {"x": 0, "z": -6.6}, "size": {"w": 8.5, "d": 6}, "entrance": {"x": 0, "z": -3.4},
-   "description": "Vakaları kabul eder, hangi uzmanın çalışacağına karar verir ve zinciri kapatır."},
-  {"department_id": "data", "name": "Veri Güvenilirliği", "color": "#d3f9d8", "accent": "#2f9e44",
-   "center": {"x": -9.4, "z": -6.6}, "size": {"w": 8, "d": 6}, "entrance": {"x": -9.4, "z": -3.4},
-   "description": "Dosyanın sağlamlığını, görüntü kalitesini ve split kurallarını denetler."},
-  {"department_id": "vision", "name": "Görsel Analiz", "color": "#ffe8cc", "accent": "#e8590c",
-   "center": {"x": 9.4, "z": -6.6}, "size": {"w": 8, "d": 6}, "entrance": {"x": 9.4, "z": -3.4},
-   "description": "Görüntüdeki olağan dışı bölgeleri bulur; skor ve ısı haritası üretir; hataları inceler."},
-  {"department_id": "research", "name": "Araştırma & Deney", "color": "#f3d9fa", "accent": "#9c36b5",
-   "center": {"x": -8.6, "z": 6.4}, "size": {"w": 9.5, "d": 6.5}, "entrance": {"x": -8.6, "z": 3.0},
-   "description": "Bütçe içinde hangi veri veya model deneyinin yapılacağını planlar, seçer ve yürütür."},
-  {"department_id": "evidence", "name": "Kanıt & Doğrulama", "color": "#ffe3e3", "accent": "#c92a2a",
-   "center": {"x": 8.6, "z": 6.4}, "size": {"w": 9.5, "d": 6.5}, "entrance": {"x": 8.6, "z": 3.0},
-   "description": "Sonuçları kaynaklarla karşılaştırır, desteksiz iddiaları ayıklar ve bakım önerisini hazırlar."}
+  {
+   "department_id": "coordination",
+   "name": "Koordinasyon Merkezi",
+   "color": "#dbe4ff",
+   "accent": "#4c6ef5",
+   "center": {
+    "x": 0.0,
+    "z": -7.2
+   },
+   "size": {
+    "w": 10.1,
+    "d": 8.0
+   },
+   "entrance": {
+    "x": 0.0,
+    "z": -3.0
+   },
+   "description": "Vakaları kabul eder, uzmanları kuralla seçer, oturum, kuyruk ve bütçeyi yönetir."
+  },
+  {
+   "department_id": "data",
+   "name": "Veri Güvenilirliği",
+   "color": "#d3f9d8",
+   "accent": "#2f9e44",
+   "center": {
+    "x": -11.5,
+    "z": -7.2
+   },
+   "size": {
+    "w": 10.1,
+    "d": 8.0
+   },
+   "entrance": {
+    "x": -11.5,
+    "z": -3.0
+   },
+   "description": "Dosyanın sağlamlığını, görüntü kalitesini, tekrarları ve split kurallarını denetler."
+  },
+  {
+   "department_id": "vision",
+   "name": "Görsel Analiz",
+   "color": "#ffe8cc",
+   "accent": "#e8590c",
+   "center": {
+    "x": 11.5,
+    "z": -7.2
+   },
+   "size": {
+    "w": 10.1,
+    "d": 8.0
+   },
+   "entrance": {
+    "x": 11.5,
+    "z": -3.0
+   },
+   "description": "Normal bankayı kurar, özellik çıkarır, bölgeleri eşleştirir; skor ve ısı haritası üretir."
+  },
+  {
+   "department_id": "research",
+   "name": "Araştırma & Deney",
+   "color": "#f3d9fa",
+   "accent": "#9c36b5",
+   "center": {
+    "x": -10.0,
+    "z": 7.2
+   },
+   "size": {
+    "w": 13.0,
+    "d": 8.0
+   },
+   "entrance": {
+    "x": -10.0,
+    "z": 3.0
+   },
+   "description": "Bozulma koşullarını uygular, deney adaylarını sıralar, maliyeti tahmin eder, yürütür."
+  },
+  {
+   "department_id": "evidence",
+   "name": "Kanıt & Doğrulama",
+   "color": "#ffe3e3",
+   "accent": "#c92a2a",
+   "center": {
+    "x": 11.0,
+    "z": 7.2
+   },
+   "size": {
+    "w": 10.1,
+    "d": 8.0
+   },
+   "entrance": {
+    "x": 11.0,
+    "z": 3.0
+   },
+   "description": "Mesaj şemasını ve izinleri denetler, kabul kapısını uygular, desteksiz iddiaları ayıklar."
+  }
  ],
  "agents": [
-  {"role_id": "supervisor", "display_name": "Koordinatör", "department_id": "coordination",
-   "backend_role": "Supervisor", "desk": {"x": 0, "z": -6.4}, "facing": "+z", "shirt": "#4c6ef5",
-   "active_from_sprint": 2, "duty": "Vakayı kabul eder, rotayı belirler, gerekirse durdurur."},
-  {"role_id": "data_reliability", "display_name": "Veri Uzmanı", "department_id": "data",
-   "backend_role": "Data Reliability", "desk": {"x": -9.4, "z": -6.4}, "facing": "+z", "shirt": "#2f9e44",
-   "active_from_sprint": 2, "duty": "Parmak izi, açılabilirlik, boyut, bulanıklık ve pozlama kontrolü."},
-  {"role_id": "vision_analyst", "display_name": "Görsel Analist", "department_id": "vision",
-   "backend_role": "Vision Analysis", "desk": {"x": 7.6, "z": -6.4}, "facing": "+z", "shirt": "#e8590c",
-   "active_from_sprint": 2, "duty": "MobileNetV3 özellikleri ve patch-NN ile skor ve ısı haritası üretir."},
-  {"role_id": "failure_analyst", "display_name": "Hata Analisti", "department_id": "vision",
-   "backend_role": "Failure Analysis", "desk": {"x": 11.2, "z": -6.4}, "facing": "+z", "shirt": "#f08c00",
-   "active_from_sprint": 3, "duty": "Geliştirme verisindeki yanlış alarm ve kaçırmaları inceleyip hipotez üretir."},
-  {"role_id": "experiment_planner", "display_name": "Deney Planlayıcı", "department_id": "research",
-   "backend_role": "Hypothesis/Experiment Planner", "desk": {"x": -11.0, "z": 6.0}, "facing": "-z", "shirt": "#9c36b5",
-   "active_from_sprint": 3, "duty": "Hata profilinden izinli veri/model deney adayları hazırlar."},
-  {"role_id": "dbade_decision", "display_name": "D-BADE Karar Uzmanı", "department_id": "research",
-   "backend_role": "D-BADE Decision", "desk": {"x": -7.4, "z": 6.0}, "facing": "-z", "shirt": "#ae3ec9",
-   "active_from_sprint": 5, "duty": "Bütçe ve beklenen faydaya göre bir sonraki deneyi seçer."},
-  {"role_id": "evidence_researcher", "display_name": "Kanıt Araştırmacısı", "department_id": "evidence",
-   "backend_role": "Evidence Research", "desk": {"x": 5.6, "z": 6.0}, "facing": "-z", "shirt": "#e03131",
-   "active_from_sprint": 5, "duty": "Onaylı teknik belgelerde bulguyu destekleyen veya çürüten pasajları arar."},
-  {"role_id": "validator", "display_name": "Denetçi", "department_id": "evidence",
-   "backend_role": "Validation/Critic", "desk": {"x": 8.6, "z": 6.0}, "facing": "-z", "shirt": "#c2255c",
-   "active_from_sprint": 2, "duty": "Sonucun şemasını ve iddia sınırlarını denetler; desteksiz iddiayı reddeder."},
-  {"role_id": "maintenance_advisor", "display_name": "Bakım Danışmanı", "department_id": "evidence",
-   "backend_role": "Maintenance Support", "desk": {"x": 11.6, "z": 6.0}, "facing": "-z", "shirt": "#a61e4d",
-   "active_from_sprint": 5, "duty": "Doğrulanmış bulgu ve kanıttan inceleme önceliği önerir; komut göndermez."}
+  {
+   "role_id": "supervisor",
+   "display_name": "Koordinatör",
+   "department_id": "coordination",
+   "backend_role": "Supervisor",
+   "desk": {
+    "x": 0.0,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#4c6ef5",
+   "active_from_sprint": 2,
+   "duty": "Vakayı kabul eder, zinciri başlatır ve kapatır."
+  },
+  {
+   "role_id": "router",
+   "display_name": "Yönlendirici",
+   "department_id": "coordination",
+   "backend_role": "Supervisor · rule_router_v2",
+   "desk": {
+    "x": -2.9,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#5c7cfa",
+   "active_from_sprint": 4,
+   "duty": "Her adımdan sonra hangi uzmanın çağrılacağına kuralla karar verir; çağrılmayanları gerekçeleriyle yazar."
+  },
+  {
+   "role_id": "session_manager",
+   "display_name": "Oturum Yöneticisi",
+   "department_id": "coordination",
+   "backend_role": "Supervisor · oturum kapısı",
+   "desk": {
+    "x": 2.9,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#3b5bdb",
+   "active_from_sprint": 4,
+   "duty": "60 dakikalık oturumu izler; 55. dakikadan sonra yeni deneyi durdurur."
+  },
+  {
+   "role_id": "queue_manager",
+   "display_name": "Kuyruk Sorumlusu",
+   "department_id": "coordination",
+   "backend_role": "Supervisor · iş kuyruğu",
+   "desk": {
+    "x": 0.0,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#748ffc",
+   "active_from_sprint": 4,
+   "duty": "İşleri sahiplenir, kirasını yeniler, yarım kalan işi kuyruğa geri alır."
+  },
+  {
+   "role_id": "budget_keeper",
+   "display_name": "Bütçe Sorumlusu",
+   "department_id": "coordination",
+   "backend_role": "Supervisor · bütçe",
+   "desk": {
+    "x": -2.9,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#364fc7",
+   "active_from_sprint": 4,
+   "duty": "Rol aktivasyonu, yeniden analiz ve deney bütçesini sayar; sınırda durdurur."
+  },
+  {
+   "role_id": "reporter",
+   "display_name": "Raporlayıcı",
+   "department_id": "coordination",
+   "backend_role": "Supervisor · rapor",
+   "desk": {
+    "x": 2.9,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#91a7ff",
+   "active_from_sprint": 4,
+   "duty": "Adım sonuçlarını toplayıp vaka ve kampanya özetini yazar."
+  },
+  {
+   "role_id": "data_reliability",
+   "display_name": "Veri Uzmanı",
+   "department_id": "data",
+   "backend_role": "Data Reliability",
+   "desk": {
+    "x": -11.5,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#2f9e44",
+   "active_from_sprint": 2,
+   "duty": "Kalite bulgusunu yorumlar; gerekirse izinli düzeltmeyle yeniden analiz ister."
+  },
+  {
+   "role_id": "integrity_checker",
+   "display_name": "Bütünlük Denetçisi",
+   "department_id": "data",
+   "backend_role": "Data Reliability · bütünlük",
+   "desk": {
+    "x": -14.4,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#37b24d",
+   "active_from_sprint": 4,
+   "duty": "Dosya var mı, parmak izi aynı mı, açılıyor mu, boyutu doğru mu kontrol eder."
+  },
+  {
+   "role_id": "quality_inspector",
+   "display_name": "Kalite Ölçümcüsü",
+   "department_id": "data",
+   "backend_role": "Data Reliability · kalite",
+   "desk": {
+    "x": -8.6,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#2b8a3e",
+   "active_from_sprint": 4,
+   "duty": "Bulanıklık, pozlama ve kontrastı ölçer."
+  },
+  {
+   "role_id": "duplicate_detector",
+   "display_name": "Tekrar Avcısı",
+   "department_id": "data",
+   "backend_role": "Data Reliability · yakın tekrar",
+   "desk": {
+    "x": -11.5,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#40c057",
+   "active_from_sprint": 4,
+   "duty": "Yakın tekrarları ve bölümler arası çakışmayı arar."
+  },
+  {
+   "role_id": "split_guardian",
+   "display_name": "Split Bekçisi",
+   "department_id": "data",
+   "backend_role": "Data Reliability · split kapısı",
+   "desk": {
+    "x": -14.4,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#087f5b",
+   "active_from_sprint": 4,
+   "duty": "Görüntünün araştırmaya açık bölümde olduğunu doğrular; final teste erişimi engeller."
+  },
+  {
+   "role_id": "lineage_keeper",
+   "display_name": "Lineage Kayıtçısı",
+   "department_id": "data",
+   "backend_role": "Data Reliability · lineage",
+   "desk": {
+    "x": -8.6,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#0ca678",
+   "active_from_sprint": 4,
+   "duty": "Türetilmiş veri sürümlerini ve karantina kayıtlarını yazar."
+  },
+  {
+   "role_id": "vision_analyst",
+   "display_name": "Görsel Analist",
+   "department_id": "vision",
+   "backend_role": "Vision Analysis",
+   "desk": {
+    "x": 11.5,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#e8590c",
+   "active_from_sprint": 2,
+   "duty": "Skoru normal referansla karşılaştırıp görsel bulguyu yazar."
+  },
+  {
+   "role_id": "bank_keeper",
+   "display_name": "Banka Sorumlusu",
+   "department_id": "vision",
+   "backend_role": "Vision Analysis · normal banka",
+   "desk": {
+    "x": 8.6,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#fd7e14",
+   "active_from_sprint": 4,
+   "duty": "Kategorinin normal referans bankasını kurar veya önbellekten yükler."
+  },
+  {
+   "role_id": "feature_extractor",
+   "display_name": "Özellik Çıkarıcı",
+   "department_id": "vision",
+   "backend_role": "Vision Analysis · encoder",
+   "desk": {
+    "x": 14.4,
+    "z": -6.0
+   },
+   "facing": "+z",
+   "shirt": "#d9480f",
+   "active_from_sprint": 4,
+   "duty": "MobileNetV3 özelliklerini çıkarır (önbellekli)."
+  },
+  {
+   "role_id": "patch_matcher",
+   "display_name": "Patch Eşleştirici",
+   "department_id": "vision",
+   "backend_role": "Vision Analysis · patch-NN",
+   "desk": {
+    "x": 11.5,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#f76707",
+   "active_from_sprint": 4,
+   "duty": "Her bölgeyi en yakın normal bölgeyle karşılaştırıp skor üretir."
+  },
+  {
+   "role_id": "heatmap_artist",
+   "display_name": "Isı Haritası Uzmanı",
+   "department_id": "vision",
+   "backend_role": "Vision Analysis · ısı haritası",
+   "desk": {
+    "x": 8.6,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#ff922b",
+   "active_from_sprint": 4,
+   "duty": "Isı haritasını ve bindirme görüntüsünü üretir."
+  },
+  {
+   "role_id": "failure_analyst",
+   "display_name": "Hata Analisti",
+   "department_id": "vision",
+   "backend_role": "Failure Analysis",
+   "desk": {
+    "x": 14.4,
+    "z": -9.2
+   },
+   "facing": "+z",
+   "shirt": "#f08c00",
+   "active_from_sprint": 3,
+   "duty": "Belirsiz skorda klasik modelle ikinci görüş alır; kampanyada hata profilini çıkarır."
+  },
+  {
+   "role_id": "experiment_planner",
+   "display_name": "Deney Planlayıcı",
+   "department_id": "research",
+   "backend_role": "Hypothesis/Experiment Planner",
+   "desk": {
+    "x": -11.45,
+    "z": 6.0
+   },
+   "facing": "-z",
+   "shirt": "#9c36b5",
+   "active_from_sprint": 3,
+   "duty": "Hata profilinden izinli veri/model deney adaylarını hazırlar."
+  },
+  {
+   "role_id": "campaign_manager",
+   "display_name": "Kampanya Yöneticisi",
+   "department_id": "research",
+   "backend_role": "Experiment Planner · kampanya",
+   "desk": {
+    "x": -14.35,
+    "z": 6.0
+   },
+   "facing": "-z",
+   "shirt": "#862e9c",
+   "active_from_sprint": 4,
+   "duty": "Kampanyayı açar, duraklatır ve kaldığı yerden sürdürür."
+  },
+  {
+   "role_id": "condition_designer",
+   "display_name": "Koşul Tasarımcısı",
+   "department_id": "research",
+   "backend_role": "Experiment Planner · koşul",
+   "desk": {
+    "x": -8.55,
+    "z": 6.0
+   },
+   "facing": "-z",
+   "shirt": "#be4bdb",
+   "active_from_sprint": 4,
+   "duty": "Bozulma koşulunu tanımlar, kalite sinyalini ölçtürür."
+  },
+  {
+   "role_id": "policy_selector",
+   "display_name": "Seçici Uzmanı",
+   "department_id": "research",
+   "backend_role": "Experiment Planner · seçici",
+   "desk": {
+    "x": -11.45,
+    "z": 9.2
+   },
+   "facing": "-z",
+   "shirt": "#cc5de8",
+   "active_from_sprint": 4,
+   "duty": "B0 / B1 / B6 seçicisiyle aday sırasını üretir."
+  },
+  {
+   "role_id": "cost_estimator",
+   "display_name": "Maliyet Tahmincisi",
+   "department_id": "research",
+   "backend_role": "Experiment Planner · maliyet",
+   "desk": {
+    "x": -14.35,
+    "z": 9.2
+   },
+   "facing": "-z",
+   "shirt": "#da77f2",
+   "active_from_sprint": 4,
+   "duty": "Adayın süresini tahmin eder ve oturum kapısına sorar."
+  },
+  {
+   "role_id": "dbade_decision",
+   "display_name": "D-BADE Karar Uzmanı",
+   "department_id": "research",
+   "backend_role": "D-BADE Decision",
+   "desk": {
+    "x": -8.55,
+    "z": 9.2
+   },
+   "facing": "-z",
+   "shirt": "#ae3ec9",
+   "active_from_sprint": 5,
+   "duty": "Bütçe ve beklenen faydaya göre bir sonraki deneyi seçer."
+  },
+  {
+   "role_id": "validator",
+   "display_name": "Denetçi",
+   "department_id": "evidence",
+   "backend_role": "Validation/Critic",
+   "desk": {
+    "x": 11.0,
+    "z": 6.0
+   },
+   "facing": "-z",
+   "shirt": "#c2255c",
+   "active_from_sprint": 2,
+   "duty": "Sonucun iddia sınırlarını denetler; desteksiz iddiayı reddeder."
+  },
+  {
+   "role_id": "schema_gatekeeper",
+   "display_name": "Şema Kapısı",
+   "department_id": "evidence",
+   "backend_role": "Validation · şema",
+   "desk": {
+    "x": 8.1,
+    "z": 6.0
+   },
+   "facing": "-z",
+   "shirt": "#e64980",
+   "active_from_sprint": 4,
+   "duty": "Ajan mesajlarının şemasını denetler; bir düzeltme hakkı verir."
+  },
+  {
+   "role_id": "permission_gatekeeper",
+   "display_name": "İzin Kapısı",
+   "department_id": "evidence",
+   "backend_role": "Validation · izin",
+   "desk": {
+    "x": 13.9,
+    "z": 6.0
+   },
+   "facing": "-z",
+   "shirt": "#a61e4d",
+   "active_from_sprint": 4,
+   "duty": "Önerilen eylem rolün izinli listesinde mi bakar; değilse reddeder."
+  },
+  {
+   "role_id": "acceptance_judge",
+   "display_name": "Kabul Hakemi",
+   "department_id": "evidence",
+   "backend_role": "Validation · kabul kapısı",
+   "desk": {
+    "x": 11.0,
+    "z": 9.2
+   },
+   "facing": "-z",
+   "shirt": "#f06595",
+   "active_from_sprint": 4,
+   "duty": "Deney adayına önceden yazılmış kabul kapısını uygular."
+  },
+  {
+   "role_id": "evidence_researcher",
+   "display_name": "Kanıt Araştırmacısı",
+   "department_id": "evidence",
+   "backend_role": "Evidence Research",
+   "desk": {
+    "x": 8.1,
+    "z": 9.2
+   },
+   "facing": "-z",
+   "shirt": "#e03131",
+   "active_from_sprint": 5,
+   "duty": "Onaylı teknik belgelerde bulguyu destekleyen veya çürüten pasajları arar."
+  },
+  {
+   "role_id": "maintenance_advisor",
+   "display_name": "Bakım Danışmanı",
+   "department_id": "evidence",
+   "backend_role": "Maintenance Support",
+   "desk": {
+    "x": 13.9,
+    "z": 9.2
+   },
+   "facing": "-z",
+   "shirt": "#c92a2a",
+   "active_from_sprint": 5,
+   "duty": "Doğrulanmış bulgu ve kanıttan inceleme önceliği önerir; komut göndermez."
+  }
  ],
  "stations": [
-  {"role_id": "experiment_runner", "display_name": "Deney Sunucusu", "department_id": "research",
-   "kind": "server_rack", "position": {"x": -9.2, "z": 8.9}, "active_from_sprint": 3,
-   "duty": "Onaylı deneyleri izole biçimde çalıştıran araç servisi. Bir ajan değildir."},
-  {"role_id": "human_review", "display_name": "İnsan Onay Masası", "department_id": null,
-   "kind": "review_desk", "position": {"x": 0, "z": 6.6}, "active_from_sprint": 2,
-   "duty": "Ajanların hazırladığı sonuç burada insan kararını bekler."}
+  {
+   "role_id": "experiment_runner",
+   "display_name": "Deney Sunucusu",
+   "department_id": "research",
+   "kind": "server_rack",
+   "position": {
+    "x": -5.65,
+    "z": 6.0
+   },
+   "active_from_sprint": 3,
+   "duty": "Onaylı deneyleri izole biçimde çalıştıran araç servisi. Bir ajan değildir."
+  },
+  {
+   "role_id": "human_review",
+   "display_name": "İnsan Onay Masası",
+   "department_id": null,
+   "kind": "review_desk",
+   "position": {
+    "x": 0.0,
+    "z": 6.6
+   },
+   "active_from_sprint": 2,
+   "duty": "Ajanların hazırladığı sonuç burada insan kararını bekler."
+  }
  ]
 }
