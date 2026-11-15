@@ -1,0 +1,337 @@
+{
+ "schema_version": "1.0",
+ "measured_at": "2026-11-15T12:12:52+00:00",
+ "category": "tile",
+ "model": "classic",
+ "model_version": "classic-color-gradhist8-cell16-224-letterbox-v1",
+ "split_id": "split_v1",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "partition": "dev_search",
+ "bank": {
+  "bank_version": "patchnn-v1",
+  "encoder": "classic-color-gradhist8-cell16-224-letterbox-v1",
+  "key": "a9496ef16e50cebb",
+  "name": "tile",
+  "n_bank_images": 90,
+  "n_reference_images": 10,
+  "patches": 5000,
+  "seed": 20261116
+ },
+ "image": {
+  "n": 48,
+  "n_anomalous": 35,
+  "n_normal": 13,
+  "prevalence": 0.7292,
+  "auroc": 0.9054945054945055,
+  "auprc": 0.9630166915114544,
+  "undefined_reason": null,
+  "auroc_ci95": {
+   "low": 0.8021978021978022,
+   "high": 0.9802197802197802,
+   "resamples": 2000,
+   "level": 0.95,
+   "undefined_reason": null
+  }
+ },
+ "pixel": {
+  "pixels": 3145728,
+  "anomalous_pixels": 221373,
+  "pixel_auroc": 0.8536970131819362,
+  "undefined_reason": null,
+  "resolution": 256
+ },
+ "by_defect_type": {
+  "crack": {
+   "n": 21,
+   "n_anomalous": 8,
+   "n_normal": 13,
+   "prevalence": 0.381,
+   "auroc": 0.9903846153846154,
+   "auprc": 0.9861111111111112,
+   "undefined_reason": null
+  },
+  "glue_strip": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.8681318681318682,
+   "auprc": 0.7858070500927643,
+   "undefined_reason": null
+  },
+  "gray_stroke": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.9780219780219781,
+   "auprc": 0.9617346938775508,
+   "undefined_reason": null
+  },
+  "oil": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.8791208791208791,
+   "auprc": 0.7881880024737167,
+   "undefined_reason": null
+  },
+  "rough": {
+   "n": 19,
+   "n_anomalous": 6,
+   "n_normal": 13,
+   "prevalence": 0.3158,
+   "auroc": 0.782051282051282,
+   "auprc": 0.734090909090909,
+   "undefined_reason": null
+  }
+ },
+ "timing": {
+  "bank_build_seconds": 3.79,
+  "per_image_ms_mean": 48.6,
+  "per_image_ms_p95": 57.7
+ },
+ "scores": [
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.2201
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.3431
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.257
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.2629
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.1464
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.3153
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.4414
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 0.1791
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.2196
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.163
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.1238
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.1302
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.1938
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.159
+  },
+  {
+   "defect_type": "glue_strip",
+   "is_anomaly": true,
+   "score": 0.123
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1178
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.0936
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1141
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.0845
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1257
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1085
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1733
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1417
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.0901
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1181
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.0983
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1287
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 0.1084
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.1858
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.1714
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.1421
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.1827
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.1791
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.1757
+  },
+  {
+   "defect_type": "gray_stroke",
+   "is_anomaly": true,
+   "score": 0.2483
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.1743
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.1194
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.1323
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.1785
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.14
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.1553
+  },
+  {
+   "defect_type": "oil",
+   "is_anomaly": true,
+   "score": 0.1344
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 0.1156
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 0.3087
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 0.2218
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 0.1593
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 0.1052
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 0.1522
+  }
+ ]
+}

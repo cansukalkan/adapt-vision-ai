@@ -13,13 +13,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image
 
 from adapt_vision.data.split_guard import SplitGuard
 from adapt_vision.data.split_lock import load_locked_split
 from adapt_vision.vision.bank import DEFAULT_BANK_CONFIG, Bank, BankConfig, build_bank
 from adapt_vision.vision.encoder import Encoder
-from adapt_vision.vision.heatmap import render
+from adapt_vision.vision.heatmap import render, to_original_coordinates
 
 REFERENCE_SCALE = 2.0  # renk ölçeği üst sınırı = normal referans aralığı × 2
 
@@ -66,6 +67,17 @@ class Analyzer:
             total = meta["n_bank_images"] + meta["n_reference_images"]
             progress(total, total)
         return self._banks[category]
+
+    def score_map(self, image_path: Path, category: str, out_size: int) -> tuple[float, np.ndarray]:
+        """Ölçüm için: dosya yazmadan skor ve ``out_size``×``out_size`` mesafe haritası."""
+        self.guard.assert_research_access(image_path)
+        bank = self.bank_for(category)
+        with Image.open(image_path) as image:
+            features, box = self.encoder.extract(image.convert("RGB"))
+        score, grid = bank.score(features)
+        full = to_original_coordinates(grid, box)
+        resized = Image.fromarray(full, mode="F").resize((out_size, out_size), Image.BILINEAR)
+        return score, np.asarray(resized, dtype=np.float32)
 
     def analyze(self, image_path: Path, category: str,
                 progress: Callable[[int, int], None] | None = None) -> dict[str, Any]:

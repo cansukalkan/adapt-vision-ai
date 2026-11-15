@@ -52,6 +52,39 @@ def db_seed() -> None:
     typer.echo(f"Eklenen: {report.inserted}, zaten vardı: {report.skipped}")
 
 
+eval_app = typer.Typer(help="Geliştirme ölçümleri (yalnız dev_search)", no_args_is_help=True)
+app.add_typer(eval_app, name="eval")
+
+
+@eval_app.command("dev")
+def eval_dev(
+    category: str = typer.Option("capsule", help="Kategori"),
+    model: str = typer.Option("mobilenet", help="mobilenet | classic"),
+) -> None:
+    """Bir modeli bir kategorinin dev_search bölmesinde ölçer; raporu reports/dev/ altına yazar."""
+    from adapt_vision.evaluation.dev_eval import evaluate_partition
+    from adapt_vision.execution.worker import analyzer_paths
+    from adapt_vision.files import write_json_atomic
+    from adapt_vision.vision.analyzer import Analyzer
+    from adapt_vision.vision.classic import ClassicEncoder
+
+    if model not in ("mobilenet", "classic"):
+        typer.echo("Model 'mobilenet' ya da 'classic' olmalı.")
+        raise typer.Exit(code=1)
+    settings = get_settings()
+    encoder = ClassicEncoder() if model == "classic" else None
+    report = evaluate_partition(Analyzer(analyzer_paths(settings), encoder=encoder), category,
+                                model)
+    out = settings.project_root / "reports" / "dev" / f"{category}_{model}_dev_search.json"
+    write_json_atomic(report, out)
+    image, pixel = report["image"], report["pixel"]
+    ci = image["auroc_ci95"]
+    typer.echo(f"{category} · {model}: AUROC={image['auroc']:.3f} "
+               f"[%95 GA {ci['low']:.3f}–{ci['high']:.3f}] AUPRC={image['auprc']:.3f} "
+               f"pixel-AUROC={pixel['pixel_auroc']:.3f} (n={image['n']}, "
+               f"kusurlu={image['n_anomalous']}) → {out}")
+
+
 @app.command("worker")
 def worker(once: bool = typer.Option(False, help="Tek iş yapıp çık (test için)")) -> None:
     """Ajan sürecini başlatır: vakaları kuyruktan alır ve ajan zincirini çalıştırır."""

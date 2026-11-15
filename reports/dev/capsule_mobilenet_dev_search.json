@@ -1,0 +1,367 @@
+{
+ "schema_version": "1.0",
+ "measured_at": "2026-11-15T12:12:26+00:00",
+ "category": "capsule",
+ "model": "mobilenet",
+ "model_version": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+ "split_id": "split_v1",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "partition": "dev_search",
+ "bank": {
+  "bank_version": "patchnn-v1",
+  "encoder": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+  "key": "5aeed7dca601820c",
+  "name": "capsule",
+  "n_bank_images": 90,
+  "n_reference_images": 10,
+  "patches": 5000,
+  "seed": 20261116
+ },
+ "image": {
+  "n": 54,
+  "n_anomalous": 45,
+  "n_normal": 9,
+  "prevalence": 0.8333,
+  "auroc": 0.8518518518518519,
+  "auprc": 0.9666755378276108,
+  "undefined_reason": null,
+  "auroc_ci95": {
+   "low": 0.7135802469135802,
+   "high": 0.9604938271604938,
+   "resamples": 2000,
+   "level": 0.95,
+   "undefined_reason": null
+  }
+ },
+ "pixel": {
+  "pixels": 3538944,
+  "anomalous_pixels": 30651,
+  "pixel_auroc": 0.9833624496661117,
+  "undefined_reason": null,
+  "resolution": 256
+ },
+ "by_defect_type": {
+  "crack": {
+   "n": 19,
+   "n_anomalous": 10,
+   "n_normal": 9,
+   "prevalence": 0.5263,
+   "auroc": 0.8444444444444444,
+   "auprc": 0.9007815713698066,
+   "undefined_reason": null
+  },
+  "faulty_imprint": {
+   "n": 18,
+   "n_anomalous": 9,
+   "n_normal": 9,
+   "prevalence": 0.5,
+   "auroc": 0.8395061728395061,
+   "auprc": 0.8651385651385652,
+   "undefined_reason": null
+  },
+  "poke": {
+   "n": 18,
+   "n_anomalous": 9,
+   "n_normal": 9,
+   "prevalence": 0.5,
+   "auroc": 0.8148148148148149,
+   "auprc": 0.8298821548821549,
+   "undefined_reason": null
+  },
+  "scratch": {
+   "n": 18,
+   "n_anomalous": 9,
+   "n_normal": 9,
+   "prevalence": 0.5,
+   "auroc": 0.7777777777777778,
+   "auprc": 0.7685777185777187,
+   "undefined_reason": null
+  },
+  "squeeze": {
+   "n": 17,
+   "n_anomalous": 8,
+   "n_normal": 9,
+   "prevalence": 0.4706,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "undefined_reason": null
+  }
+ },
+ "timing": {
+  "bank_build_seconds": 3.03,
+  "per_image_ms_mean": 70.9,
+  "per_image_ms_p95": 80.5
+ },
+ "scores": [
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 11.4663
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 5.6857
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 7.4387
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 3.8617
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 5.5517
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 6.2593
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 11.3779
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 4.8639
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 6.2234
+  },
+  {
+   "defect_type": "crack",
+   "is_anomaly": true,
+   "score": 3.3217
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 6.2791
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 5.4069
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 5.4771
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 5.0947
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 3.9733
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 4.7761
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 4.5667
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 6.503
+  },
+  {
+   "defect_type": "faulty_imprint",
+   "is_anomaly": true,
+   "score": 8.1565
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 2.7641
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 5.1948
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 2.5474
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 5.3505
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.3365
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.6957
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 5.266
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 4.1844
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.3248
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 7.889
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 4.9167
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 4.7223
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 7.0591
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 5.4953
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 7.9171
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 4.2439
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 4.9973
+  },
+  {
+   "defect_type": "poke",
+   "is_anomaly": true,
+   "score": 4.7687
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 4.4381
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 5.3978
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 4.6287
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 4.3691
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 5.2558
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 5.2292
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 5.2908
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 6.1974
+  },
+  {
+   "defect_type": "scratch",
+   "is_anomaly": true,
+   "score": 4.1437
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 5.6892
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 6.8808
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 6.0518
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 9.9531
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 8.6251
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 7.4226
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 8.8654
+  },
+  {
+   "defect_type": "squeeze",
+   "is_anomaly": true,
+   "score": 6.1716
+  }
+ ]
+}

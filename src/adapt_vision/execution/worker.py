@@ -33,16 +33,20 @@ def default_worker_id() -> str:
     return f"{socket.gethostname()}:worker"
 
 
-def make_vision_tool(settings: Settings):
+def analyzer_paths(settings: Settings) -> AnalyzerPaths:
     root = settings.project_root
-    analyzer = Analyzer(AnalyzerPaths(
+    return AnalyzerPaths(
         project_root=root,
         raw_root=settings.raw_root / "mvtec_ad",
         split_file=settings.locked_split_file,  # kilitli split zorunlu (DEC-003)
         fixtures_file=root / "demo" / "fixtures" / "fixtures.json",
         cache_dir=root / "cache",
         artifacts_dir=root / "artifacts",
-    ))
+    )
+
+
+def make_vision_tool(settings: Settings):
+    analyzer = Analyzer(analyzer_paths(settings))
 
     def tool(image_path, category, progress):
         return analyzer.analyze(image_path, category, progress)

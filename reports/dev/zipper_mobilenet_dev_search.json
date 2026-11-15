@@ -1,0 +1,425 @@
+{
+ "schema_version": "1.0",
+ "measured_at": "2026-11-15T12:13:04+00:00",
+ "category": "zipper",
+ "model": "mobilenet",
+ "model_version": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+ "split_id": "split_v1",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "partition": "dev_search",
+ "bank": {
+  "bank_version": "patchnn-v1",
+  "encoder": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+  "key": "78b8ec0476ff826c",
+  "name": "zipper",
+  "n_bank_images": 90,
+  "n_reference_images": 10,
+  "patches": 5000,
+  "seed": 20261116
+ },
+ "image": {
+  "n": 62,
+  "n_anomalous": 49,
+  "n_normal": 13,
+  "prevalence": 0.7903,
+  "auroc": 0.9466248037676609,
+  "auprc": 0.984720057343742,
+  "undefined_reason": null,
+  "auroc_ci95": {
+   "low": 0.8712715855572999,
+   "high": 0.9937205651491365,
+   "resamples": 2000,
+   "level": 0.95,
+   "undefined_reason": null
+  }
+ },
+ "pixel": {
+  "pixels": 4063232,
+  "anomalous_pixels": 84983,
+  "pixel_auroc": 0.9622746978264114,
+  "undefined_reason": null,
+  "resolution": 256
+ },
+ "by_defect_type": {
+  "broken_teeth": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.967032967032967,
+   "auprc": 0.9379251700680271,
+   "undefined_reason": null
+  },
+  "combined": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.989010989010989,
+   "auprc": 0.982142857142857,
+   "undefined_reason": null
+  },
+  "fabric_border": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 1.0,
+   "auprc": 0.9999999999999998,
+   "undefined_reason": null
+  },
+  "fabric_interior": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.9010989010989012,
+   "auprc": 0.8690476190476191,
+   "undefined_reason": null
+  },
+  "rough": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.989010989010989,
+   "auprc": 0.982142857142857,
+   "undefined_reason": null
+  },
+  "split_teeth": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.8901098901098901,
+   "auprc": 0.7738095238095237,
+   "undefined_reason": null
+  },
+  "squeezed_teeth": {
+   "n": 20,
+   "n_anomalous": 7,
+   "n_normal": 13,
+   "prevalence": 0.35,
+   "auroc": 0.8901098901098902,
+   "auprc": 0.8404761904761904,
+   "undefined_reason": null
+  }
+ },
+ "timing": {
+  "bank_build_seconds": 6.18,
+  "per_image_ms_mean": 46.4,
+  "per_image_ms_p95": 52.4
+ },
+ "scores": [
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 7.3729
+  },
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 5.2721
+  },
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 6.4877
+  },
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 5.4387
+  },
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 10.1668
+  },
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 5.2675
+  },
+  {
+   "defect_type": "broken_teeth",
+   "is_anomaly": true,
+   "score": 4.821
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 6.5544
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 4.9105
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 9.4987
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 6.7763
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 6.5963
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 10.7925
+  },
+  {
+   "defect_type": "combined",
+   "is_anomaly": true,
+   "score": 10.0399
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 10.0382
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 9.3409
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 10.3571
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 9.9491
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 8.995
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 8.3505
+  },
+  {
+   "defect_type": "fabric_border",
+   "is_anomaly": true,
+   "score": 8.5141
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 4.3533
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 5.1109
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 3.8404
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 7.6539
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 5.5112
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 5.7266
+  },
+  {
+   "defect_type": "fabric_interior",
+   "is_anomaly": true,
+   "score": 7.5272
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 4.0625
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.5663
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 5.3292
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 4.1617
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.6319
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.6387
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.657
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.6822
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.3636
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 4.6049
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 4.6
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.5704
+  },
+  {
+   "defect_type": "good",
+   "is_anomaly": false,
+   "score": 3.4367
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 7.1523
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 5.6149
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 5.2155
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 5.6438
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 8.5813
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 8.0148
+  },
+  {
+   "defect_type": "rough",
+   "is_anomaly": true,
+   "score": 5.9595
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 5.1014
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 4.6374
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 4.7317
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 4.5488
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 4.4111
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 5.0852
+  },
+  {
+   "defect_type": "split_teeth",
+   "is_anomaly": true,
+   "score": 5.6102
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 5.8537
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 5.3286
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 4.3206
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 3.7494
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 5.8068
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 4.8554
+  },
+  {
+   "defect_type": "squeezed_teeth",
+   "is_anomaly": true,
+   "score": 6.2356
+  }
+ ]
+}
