@@ -1,0 +1,42 @@
+# ADAPT-Vision AI — Docker Compose
+#
+# Sprint 1'de yalnız veri tabanı (db) container'da çalışır ("local-light" profili).
+# API ve 3D ofis yerel Python süreci olarak açılır: `uv run adapt serve`.
+# Sprint 2'de api + worker servisleri "demo" profiliyle eklenecek.
+#
+#   Başlat:   docker compose up -d db
+#   Durum:    docker compose ps
+#   Durdur:   docker compose stop        (veriler korunur)
+#
+# DİKKAT: `docker compose down -v` veri tabanı volume'unu SİLER. Normal kapatmada kullanmayın.
+
+name: adapt-vision
+
+services:
+  db:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-adapt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-adapt_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-adapt}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "127.0.0.1:5433:5432"   # yalnız bu bilgisayardan erişilir
+    volumes:
+      - adapt_pgdata:/var/lib/postgresql/data
+      - ./docker/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+volumes:
+  adapt_pgdata:
+    name: adapt_pgdata

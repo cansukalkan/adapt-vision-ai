@@ -1,0 +1,167 @@
+"""PostgreSQL tabloları (SQLAlchemy ORM).
+
+Görüntü baytları tabloya yazılmaz; yalnız dosya yolu (URI) ve SHA-256 tutulur
+(needs §6.1). Bütün zamanlar UTC ve saat dilimi bilgilidir.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any
+
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Identity,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+CASE_STATUSES = ("created", "queued", "analyzing", "analyzed", "failed", "cancelled")
+SESSION_STATUSES = ("active", "paused", "closed")
+JOB_STATUSES = ("queued", "running", "paused", "completed", "failed", "cancelled", "interrupted")
+EVENT_MODES = ("live", "replay", "synthetic")
+
+
+def _in(column: str, values: tuple[str, ...]) -> str:
+    quoted = ", ".join(f"'{v}'" for v in values)
+    return f"{column} IN ({quoted})"
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+def _created() -> Mapped[datetime]:
+    return mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class Source(Base):
+    __tablename__ = "sources"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    uri: Mapped[str] = mapped_column(Text, nullable=False)
+    license_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    access_scope: Mapped[str] = mapped_column(String(32), nullable=False)
+    source_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    attribution: Mapped[str] = mapped_column(Text, nullable=False)
+    acquired_at: Mapped[datetime] = _created()
+
+
+class Asset(Base):
+    __tablename__ = "assets"
+    __table_args__ = (
+        UniqueConstraint("source_id", "sha256", "raw_uri", name="uq_assets_source_sha_uri"),
+        CheckConstraint(_in("asset_type", ("image", "mask")), name="ck_assets_type"),
+        CheckConstraint("char_length(sha256) = 64", name="ck_assets_sha256_len"),
+        CheckConstraint("width > 0 AND height > 0", name="ck_assets_dimensions"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    source_id: Mapped[str] = mapped_column(ForeignKey("sources.id"), nullable=False)
+    raw_uri: Mapped[str] = mapped_column(Text, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    mime: Mapped[str] = mapped_column(String(64), nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
+    group_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    asset_type: Mapped[str] = mapped_column(String(16), nullable=False)
+    category: Mapped[str | None] = mapped_column(String(64))
+    official_split: Mapped[str | None] = mapped_column(String(16))
+    defect_type: Mapped[str | None] = mapped_column(String(64))
+    is_anomaly: Mapped[bool | None] = mapped_column(Boolean)
+    mask_uri: Mapped[str | None] = mapped_column(Text)
+    source_path: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created()
+
+
+class Case(Base):
+    __tablename__ = "cases"
+    __table_args__ = (CheckConstraint(_in("status", CASE_STATUSES), name="ck_cases_status"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id"), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="created")
+    idempotency_key: Mapped[str | None] = mapped_column(String(128), unique=True)
+    request_hash: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
+class WorkSession(Base):
+    """Kullanıcının en fazla 60 dakikalık çalışma oturumu (needs §27)."""
+
+    __tablename__ = "sessions"
+    __table_args__ = (
+        CheckConstraint(_in("status", SESSION_STATUSES), name="ck_sessions_status"),
+        CheckConstraint("time_limit_seconds > 0 AND time_limit_seconds <= 3600",
+                        name="ck_sessions_time_limit"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="active")
+    time_limit_seconds: Mapped[int] = mapped_column(Integer, nullable=False,
+                                                    server_default=text("3600"))
+    started_at: Mapped[datetime] = _created()
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Job(Base):
+    """Kalıcı hesaplama işi; S2'de worker tarafından kullanılacak."""
+
+    __tablename__ = "jobs"
+    __table_args__ = (CheckConstraint(_in("status", JOB_STATUSES), name="ck_jobs_status"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="queued")
+    case_id: Mapped[str | None] = mapped_column(ForeignKey("cases.id"))
+    session_id: Mapped[str | None] = mapped_column(ForeignKey("sessions.id"))
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                    server_default=text("'{}'::jsonb"))
+    lease_owner: Mapped[str | None] = mapped_column(String(128))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
+class Event(Base):
+    """Yalnız eklenen olay kaydı. Ofis ekranı durumunu buradan okur (needs §28.3)."""
+
+    __tablename__ = "events"
+    __table_args__ = (
+        CheckConstraint(_in("mode", EVENT_MODES), name="ck_events_mode"),
+        Index("ix_events_trace_seq", "trace_id", "seq"),
+    )
+
+    seq: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    event_id: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    schema_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    trace_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    session_id: Mapped[str | None] = mapped_column(String(64))
+    run_id: Mapped[str | None] = mapped_column(String(64))
+    task_id: Mapped[str | None] = mapped_column(String(64))
+    role_id: Mapped[str | None] = mapped_column(String(64))
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[str | None] = mapped_column(String(32))
+    occurred_at: Mapped[datetime] = _created()
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    progress: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    artifact_refs: Mapped[list[Any]] = mapped_column(JSONB, nullable=False,
+                                                     server_default=text("'[]'::jsonb"))
+    cost_delta: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    mode: Mapped[str] = mapped_column(String(16), nullable=False, server_default="live")
