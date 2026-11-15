@@ -46,8 +46,8 @@ def test_create_list_and_get_case(client):
     created = client.post("/api/cases", json={"asset_id": asset["id"], "title": "İlk vaka"})
     assert created.status_code == 201
     case = created.json()
-    assert case["status"] == "created"
-    assert case["status_label"] == "Henüz analiz edilmedi"
+    assert case["status"] == "queued"
+    assert case["status_label"] == "Analiz sırasında"
     assert case["analysis"] is None
     assert case["asset"]["id"] == asset["id"]
     assert [c["id"] for c in client.get("/api/cases").json()] == [case["id"]]
@@ -101,8 +101,8 @@ def test_event_cursor_returns_only_newer_events(client):
         client.post("/api/cases", json={"asset_id": asset["id"], "title": f"v{i}"})
     page = client.get("/api/office/events", params={"after_seq": 1, "limit": 1}).json()
     assert [e["seq"] for e in page["events"]] == [2]
-    assert page["last_seq"] == 3
-    assert page["events"][0]["event_type"] == "case_created"
+    assert page["last_seq"] == 6  # her vaka: case_created + job_queued
+    assert page["events"][0]["event_type"] == "job_queued"
     assert client.get("/api/office/events", params={"limit": 501}).status_code == 422
 
 

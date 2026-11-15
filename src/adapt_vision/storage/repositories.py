@@ -19,9 +19,12 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from adapt_vision.domain.errors import AppError, ErrorCode, not_found
-from adapt_vision.storage.models import Asset, Case, Event, Source
-
-EVENT_SCHEMA_VERSION = "1.0"
+from adapt_vision.storage.events import (  # noqa: F401 - API bu adlarla kullanır
+    append_event,
+    last_event_seq,
+    list_events_after,
+)
+from adapt_vision.storage.models import Asset, Case, Source
 
 
 @dataclass(frozen=True)
@@ -80,55 +83,6 @@ def get_asset(session: Session, asset_id: str) -> Asset:
     return asset
 
 
-def append_event(
-    session: Session,
-    *,
-    event_type: str,
-    trace_id: str,
-    summary: str,
-    role_id: str | None = None,
-    status: str | None = None,
-    mode: str = "live",
-    session_id: str | None = None,
-    run_id: str | None = None,
-    task_id: str | None = None,
-    progress: dict[str, Any] | None = None,
-    artifact_refs: list[str] | None = None,
-    cost_delta: dict[str, Any] | None = None,
-    error_code: str | None = None,
-) -> Event:
-    event = Event(
-        event_id=f"evt_{uuid.uuid4().hex}",
-        schema_version=EVENT_SCHEMA_VERSION,
-        trace_id=trace_id,
-        session_id=session_id,
-        run_id=run_id,
-        task_id=task_id,
-        role_id=role_id,
-        event_type=event_type,
-        status=status,
-        summary=summary,
-        progress=progress,
-        artifact_refs=artifact_refs or [],
-        cost_delta=cost_delta,
-        error_code=error_code,
-        mode=mode,
-    )
-    session.add(event)
-    session.flush()  # seq ve occurred_at veri tabanından gelir
-    session.refresh(event)
-    return event
-
-
-def list_events_after(session: Session, after_seq: int, limit: int) -> list[Event]:
-    query = select(Event).where(Event.seq > after_seq).order_by(Event.seq).limit(limit)
-    return list(session.scalars(query))
-
-
-def last_event_seq(session: Session) -> int:
-    return session.scalar(select(Event.seq).order_by(Event.seq.desc()).limit(1)) or 0
-
-
 def _request_hash(asset_id: str, title: str, note: str | None) -> str:
     payload = json.dumps({"asset_id": asset_id, "title": title, "note": note}, sort_keys=True,
                          ensure_ascii=False)
@@ -154,6 +108,7 @@ def create_case(
     title: str,
     note: str | None,
     idempotency_key: str | None,
+    auto_analyze: bool = True,
 ) -> tuple[Case, bool]:
     """Vaka oluşturur ve aynı transaction'da ``case_created`` olayını yazar.
 
@@ -196,7 +151,22 @@ def create_case(
         summary=f"Yeni vaka oluşturuldu: {title}",
         artifact_refs=[asset_id],
     )
+    if auto_analyze:
+        queue_analysis(session, case)
     return case, True
+
+
+def queue_analysis(session: Session, case: Case) -> Case:
+    """Vakanın ajan zincirini kuyruğa alır. Zaten sırada/çalışıyorsa yeni iş açmaz."""
+    from adapt_vision.storage import jobs  # döngüsel import olmasın diye burada
+
+    if jobs.active_job_for_case(session, case.id) is None:
+        attempt = jobs.count_attempt_keys(session, case.id) + 1
+        jobs.enqueue(session, jobs.CASE_PIPELINE, case.id, {"case_id": case.id},
+                     dedupe_key=f"{jobs.CASE_PIPELINE}:{case.id}:{attempt}")
+        case.status = "queued"
+        session.flush()
+    return case
 
 
 def list_cases(session: Session, limit: int = 50) -> list[Case]:

@@ -53,10 +53,10 @@ def test_seed_is_idempotent(session_factory):
 def test_create_case_writes_case_and_event_together(seeded):
     with session_scope(seeded) as session:
         case, created = repo.create_case(session, "ast_" + "b" * 16, "Çatlak şüphesi", None, None)
-    assert created and case.status == "created" and case.id.startswith("case_")
+    assert created and case.status == "queued" and case.id.startswith("case_")
     with session_scope(seeded) as session:
         events = repo.list_events_after(session, 0, 10)
-    assert [e.event_type for e in events] == ["case_created"]
+    assert [e.event_type for e in events] == ["case_created", "job_queued"]
     assert events[0].trace_id == case.id
     assert events[0].artifact_refs == ["ast_" + "b" * 16]
     assert events[0].mode == "live"
@@ -79,7 +79,7 @@ def test_same_idempotency_key_and_payload_returns_existing_case(seeded):
         first, created_1 = repo.create_case(session, "ast_" + "a" * 16, "t", "n", "key-1")
     with session_scope(seeded) as session:
         again, created_2 = repo.create_case(session, "ast_" + "a" * 16, "t", "n", "key-1")
-        assert session.scalar(select(func.count()).select_from(Event)) == 1
+        assert session.scalar(select(func.count()).select_from(Event)) == 2  # vaka + kuyruk
     assert created_1 and not created_2 and again.id == first.id
 
 
