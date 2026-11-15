@@ -1,5 +1,7 @@
 # Split Taslağı (v0) — Görüntüler hangi işe ayrıldı?
 
+> **15 Kasım 2026: Bu taslak değiştirilmeden `manifests/split_v1.json` olarak KİLİTLENDİ** ([DEC-003](decisions/DEC-003-category-and-split-lock.md)). Ana kategori `capsule`; ikinciller `tile`, `zipper`. İçerik özeti `d3aec4edee3c6bc5…`. Final test görüntüleri (688) ve maskeleri proje dışındaki değerlendirme alanına kopyalandı (1.190 dosya). Araştırma kodu final teste erişemez (`SPLIT_VIOLATION`).
+
 **Split**, görüntülerin farklı işler için gruplara ayrılmasıdır. Amaç, modeli değerlendirdiğimiz görüntüleri ayarlama sırasında hiç göstermemektir. Aksi hâlde sonuç olduğundan iyi görünür ("kopya çekme").
 
 | Bölme | Ne için? | Kim görebilir? |

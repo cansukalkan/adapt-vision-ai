@@ -204,3 +204,31 @@ def test_stream_sends_existing_and_newly_written_events(client, engine):
                 seen.append(int(line[4:]))
                 break
     assert seen == [2, 3]
+
+
+def _raw_asset(engine, image_path: str, asset_id: str) -> None:
+    with engine.begin() as connection:
+        connection.execute(text(
+            "INSERT INTO assets (id, source_id, raw_uri, sha256, mime, width, height, group_id, "
+            "asset_type, category) VALUES (:i, 'mvtec_ad', :u, repeat('c', 64), 'image/png', "
+            "1, 1, 'g', 'image', 'capsule')"),
+            {"i": asset_id, "u": f"data/raw/mvtec_ad/{image_path}"})
+
+
+def _first_in(partition: str) -> str:
+    split = json.loads((PROJECT_ROOT / "manifests/split_v1.json").read_text(encoding="utf-8"))
+    return next(a["image_path"] for a in split["assignments"]
+                if a["category"] == "capsule" and a["split"] == partition)
+
+
+def test_final_test_images_cannot_become_cases_or_be_served(client, engine):
+    _raw_asset(engine, _first_in("final_test"), "ast_final")
+    created = client.post("/api/cases", json={"asset_id": "ast_final"})
+    image = client.get("/api/assets/ast_final/image")
+    assert created.status_code == 403 and created.json()["error"]["code"] == "SPLIT_VIOLATION"
+    assert image.status_code == 403 and image.json()["error"]["code"] == "SPLIT_VIOLATION"
+
+
+def test_development_images_from_raw_data_are_served(client, engine):
+    _raw_asset(engine, _first_in("dev_search"), "ast_dev")
+    assert client.get("/api/assets/ast_dev/image").status_code == 200

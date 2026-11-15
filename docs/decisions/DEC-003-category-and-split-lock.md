@@ -39,7 +39,7 @@ Kısmen. Bu karardan **önce** görülen tek model çıktısı, 6 demo görünt�
 4. **Final test erişimi:**
    - Ham veri (`data/raw`) değiştirilmez.
    - Araştırma tarafındaki kod (ajanlar, görsel model, API) final test görüntülerine ve maskelerine kod kapısıyla erişemez (`SPLIT_VIOLATION`).
-   - Final test görüntüleri ve maskeleri, proje dışındaki değerlendirme alanına (`ADAPT_FINAL_ROOT`, varsayılan `C:/adapt-final`) manifestle kopyalanır.
+   - Final test görüntüleri ve maskeleri, proje dışındaki değerlendirme alanına (`ADAPT_FINAL_ROOT`, bu bilgisayarda `C:/adapt-final/v3`; aynı klasörün üst dizinindeki eski v2 dosyalarına dokunulmaz) manifestle kopyalanır.
 5. **Etiket rejimi:**
    - Normal banka yalnız `train` bölmesindeki normal görüntülerden kurulur.
    - Kusurlu etiketler yalnız `dev_search` ve `dev_confirm` bölmelerinde ölçüm için kullanılır.
