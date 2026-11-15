@@ -60,6 +60,7 @@
 
 | ID | Madde | Öncelik | SP |
 |---|---|---|---|
+| PB-50 | 30 ajanlık kadro: departman başına 6 ajan, hepsi gerçek alt adıma bağlı (DEC-006, ürün sahibi isteği) | MUST | 8 |
 | PB-25 | Koşullu uzman çağırma: kalite sorunu, çelişki, kanıt boşluğuna göre farklı rotalar (en az 3 iz) | MUST | 8 |
 | PB-26 | Şemalı ajan mesajları, izin/şema kapısı, katalog dışı eylem reddi | MUST | 5 |
 | PB-28 | Yeniden bağlanma ve replay için otomatik tarayıcı testleri; canlıdan kopma görsel testi | MUST | 3 |

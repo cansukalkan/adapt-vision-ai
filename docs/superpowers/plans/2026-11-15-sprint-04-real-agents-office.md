@@ -4,9 +4,21 @@
 
 **Goal (needs §22 S4, §29.2):** Vakayı Supervisor'a ver → duruma göre doğru uzmanlar gerçek araçları çağırsın → doğru avatar etkinleşsin → kanıt/hata paneli güncellensin → tarayıcı yenilenince olay imlecinden kaldığı yerden bağlansın → insan kararı bekletilip kaydedilsin. Gerçek kayıt oynatma ayrı rozetli. 2D / düşük güç modu ve FPS ölçümü.
 
-**Karar:** [DEC-005](../../decisions/DEC-005-conditional-routing-and-messages.md). Yönlendirme yalnız kural tabanlıdır (ürün sahibinin kararı).
+**Kararlar:**
+- [DEC-005](../../decisions/DEC-005-conditional-routing-and-messages.md): yönlendirme yalnız kural tabanlıdır (ürün sahibinin kararı).
+- [DEC-006](../../decisions/DEC-006-thirty-agent-roster.md): her departmanda 6, toplam 30 ajan; hepsi gerçek alt adıma bağlı (ürün sahibinin isteği).
 
 ## Tasarım özeti
+
+### 0. 30 ajanlık kadro (PB-50, DEC-006)
+- `configs/office/layout.json`: 30 ajan ve 2 istasyon; 35 × 25 m zemin; departman başına iki sıra masa.
+- Yerleşim doğrulaması: her departmanda en az 6 ajan.
+- Yürüme yolları sıralar arası koridordan geçer.
+- Boştaki ajanın etiketi küçük gösterilir.
+- Zincirler alt adımlara bölünür; her alt adım kendi rolünün olaylarını üretir:
+  - **vaka:** Koordinatör → Yönlendirici → Bütünlük Denetçisi → Split Bekçisi → Kalite Ölçümcüsü → Veri Uzmanı → Banka Sorumlusu → Özellik Çıkarıcı → Patch Eşleştirici → Isı Haritası Uzmanı → Görsel Analist → (Hata Analisti) → Şema Kapısı → İzin Kapısı → Denetçi → Raporlayıcı → İnsan Onay Masası;
+  - **kampanya:** Kampanya Yöneticisi, Koşul Tasarımcısı, Lineage Kayıtçısı, Seçici Uzmanı, Maliyet Tahmincisi, Oturum Yöneticisi, Kabul Hakemi, Bütçe Sorumlusu;
+  - **iş kuyruğu:** Kuyruk Sorumlusu.
 
 ### A. Koşullu yönlendirme (PB-25)
 - `agents/router.py`: `rule_router_v2`. Saf fonksiyon: (vaka durumu, adım sonuçları) → (sonraki rol, çağrılmayanlar, gerekçe).
@@ -51,7 +63,8 @@
 - İmaj boyutu ölçümü. API imajı torch'suz ayrılırsa küçülme raporlanır.
 
 ## Görevler
-1. DEC-005 ve plan (ölçümden önce commit).
+1. DEC-005, DEC-006 ve plan (ölçümden önce commit).
+1b. 30 ajanlık yerleşim, yol planlama, etiketler (+ testler, ekran görüntüsü).
 2. Mesaj şeması, izinler, migration 0005, şema/izin kapıları (+ testler).
 3. Yönlendirici `rule_router_v2` ve vaka zincirine bağlanması; yeniden analiz ve ikinci görüş araçları (+ testler, 3 gerçek iz).
 4. İnsan kararı API'si ve Muayene ekranı (+ testler).
