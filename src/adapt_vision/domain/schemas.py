@@ -7,11 +7,12 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from adapt_vision.office.roles import RoleState
+from adapt_vision.office.layout import AgentState
 
 CASE_STATUS_LABELS = {
     "created": "Henüz analiz edilmedi",
     "queued": "Analiz sırasında",
+    "awaiting_review": "İnsan incelemesi bekliyor",
     "analyzing": "Analiz ediliyor",
     "analyzed": "Analiz edildi",
     "failed": "Analiz başarısız",
@@ -73,6 +74,7 @@ class EventOut(BaseModel):
     artifact_refs: list[Any]
     cost_delta: dict[str, Any] | None
     error_code: str | None
+    target_role_id: str | None
     mode: str
 
 
@@ -85,7 +87,7 @@ class OfficeState(BaseModel):
     mode: str
     server_time: datetime
     last_seq: int
-    roles: list[RoleState]
+    agents: list[AgentState]
 
 
 class Health(BaseModel):

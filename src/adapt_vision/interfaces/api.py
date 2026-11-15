@@ -31,7 +31,7 @@ from adapt_vision.domain.schemas import (
     Health,
     OfficeState,
 )
-from adapt_vision.office.roles import derive_role_states, load_roles
+from adapt_vision.office.layout import Layout, derive_agent_states, load_layout
 from adapt_vision.storage import repositories as repo
 from adapt_vision.storage.db import (
     EXPECTED_REVISION,
@@ -156,6 +156,10 @@ def build_router() -> APIRouter:
                                  for e in events],
                          last_seq=repo.last_event_seq(session))
 
+    @router.get("/office/layout", response_model=Layout)
+    def office_layout(request: Request) -> Layout:
+        return request.app.state.layout
+
     @router.get("/office/state", response_model=OfficeState)
     def office_state(request: Request, session: Session = Depends(get_session)) -> OfficeState:
         role_events = session.scalars(
@@ -166,7 +170,7 @@ def build_router() -> APIRouter:
             mode="live",
             server_time=datetime.now(UTC),
             last_seq=repo.last_event_seq(session),
-            roles=derive_role_states(request.app.state.roles, role_events),
+            agents=derive_agent_states(request.app.state.layout, role_events),
         )
 
     return router
@@ -186,7 +190,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = make_engine(settings.database_url)
     app.state.session_factory = make_session_factory(app.state.engine)
-    app.state.roles = load_roles()
+    app.state.layout = load_layout()
 
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:

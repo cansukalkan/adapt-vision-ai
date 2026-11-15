@@ -8,7 +8,7 @@ from adapt_vision.config import PROJECT_ROOT, Settings
 from adapt_vision.data.commands import MVTEC_SOURCE
 from adapt_vision.interfaces.api import create_app
 from adapt_vision.storage import repositories as repo
-from adapt_vision.storage.db import session_scope
+from adapt_vision.storage.db import EXPECTED_REVISION, session_scope
 
 FIXTURES = json.loads((PROJECT_ROOT / "demo/fixtures/fixtures.json").read_text(encoding="utf-8"))
 
@@ -28,8 +28,8 @@ def _first_asset(client):
 
 def test_health_reports_database_and_schema(client):
     body = client.get("/api/health").json()
-    assert body == {"status": "ok", "database": "ok", "schema_revision": "0001",
-                    "expected_revision": "0001"}
+    assert body == {"status": "ok", "database": "ok", "schema_revision": EXPECTED_REVISION,
+                    "expected_revision": EXPECTED_REVISION}
 
 
 def test_assets_are_listed_with_image_urls(client):
@@ -106,11 +106,18 @@ def test_event_cursor_returns_only_newer_events(client):
     assert client.get("/api/office/events", params={"limit": 501}).status_code == 422
 
 
-def test_office_state_shows_four_idle_roles_in_live_mode(client):
+def test_office_state_shows_idle_agents_in_live_mode(client):
     state = client.get("/api/office/state").json()
     assert state["mode"] == "live"
-    assert len(state["roles"]) == 4
-    assert {r["status"] for r in state["roles"]} == {"idle"}
+    assert len(state["agents"]) == 11  # 9 ajan + sunucu + onay masası
+    assert {a["status"] for a in state["agents"]} == {"idle"}
+
+
+def test_office_layout_lists_departments_agents_and_stations(client):
+    layout = client.get("/api/office/layout").json()
+    assert len(layout["departments"]) == 5
+    assert len(layout["agents"]) == 9
+    assert {s["kind"] for s in layout["stations"]} == {"server_rack", "review_desk"}
 
 
 def test_unreachable_database_gives_503(database_url):

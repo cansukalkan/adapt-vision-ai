@@ -14,6 +14,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
+    Float,
     ForeignKey,
     Identity,
     Index,
@@ -27,7 +28,10 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-CASE_STATUSES = ("created", "queued", "analyzing", "analyzed", "failed", "cancelled")
+CASE_STATUSES = (
+    "created", "queued", "analyzing", "awaiting_review", "analyzed", "failed", "cancelled",
+)
+AGENT_RESULT_STATUSES = ("completed", "failed", "skipped")
 SESSION_STATUSES = ("active", "paused", "closed")
 JOB_STATUSES = ("queued", "running", "paused", "completed", "failed", "cancelled", "interrupted")
 EVENT_MODES = ("live", "replay", "synthetic")
@@ -137,8 +141,51 @@ class Job(Base):
                                                     server_default=text("'{}'::jsonb"))
     lease_owner: Mapped[str | None] = mapped_column(String(128))
     lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    dedupe_key: Mapped[str | None] = mapped_column(String(128), unique=True)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    error_code: Mapped[str | None] = mapped_column(String(64))
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _created()
+
+
+class AgentResult(Base):
+    """Bir işin tek bir adımının sonucu. Aynı adım bir iş içinde yalnız bir kez kaydedilir;
+    böylece yarıda kalan iş yeniden başlayınca tamamlanmış adımlar tekrar yapılmaz."""
+
+    __tablename__ = "agent_results"
+    __table_args__ = (
+        UniqueConstraint("job_id", "step", name="uq_agent_results_job_step"),
+        CheckConstraint(_in("status", AGENT_RESULT_STATUSES), name="ck_agent_results_status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey("jobs.id"), nullable=False)
+    case_id: Mapped[str | None] = mapped_column(ForeignKey("cases.id"))
+    step: Mapped[str] = mapped_column(String(64), nullable=False)
+    role_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    output: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                   server_default=text("'{}'::jsonb"))
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = _created()
+
+
+class Prediction(Base):
+    """Görsel modelin bir görüntü için ürettiği sonuç. Skor bir olasılık değildir."""
+
+    __tablename__ = "predictions"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.id"), nullable=False)
+    asset_id: Mapped[str] = mapped_column(ForeignKey("assets.id"), nullable=False)
+    model_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    score: Mapped[float] = mapped_column(Float, nullable=False)
+    normal_reference_max: Mapped[float | None] = mapped_column(Float)
+    heatmap_uri: Mapped[str | None] = mapped_column(Text)
+    overlay_uri: Mapped[str | None] = mapped_column(Text)
+    details: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                    server_default=text("'{}'::jsonb"))
+    created_at: Mapped[datetime] = _created()
 
 
 class Event(Base):
@@ -158,6 +205,7 @@ class Event(Base):
     run_id: Mapped[str | None] = mapped_column(String(64))
     task_id: Mapped[str | None] = mapped_column(String(64))
     role_id: Mapped[str | None] = mapped_column(String(64))
+    target_role_id: Mapped[str | None] = mapped_column(String(64))  # görev devrinde alıcı
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)
     status: Mapped[str | None] = mapped_column(String(32))
     occurred_at: Mapped[datetime] = _created()
