@@ -6,7 +6,7 @@
    "role_id": "supervisor",
    "display_name": "Koordinatör",
    "backend_roles": ["Supervisor"],
-   "desk": {"x": 0.0, "z": -2.6},
+   "desk": {"x": 0.0, "z": -2.2},
    "color": "#4C6EF5",
    "description": "Vakayı kabul eder, hangi uzmanın çalışacağına karar verir ve gerektiğinde işi durdurur."
   },
