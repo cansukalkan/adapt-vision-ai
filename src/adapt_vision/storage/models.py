@@ -43,7 +43,10 @@ class Base(DeclarativeBase):
 
 
 def _created() -> Mapped[datetime]:
-    return mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    # clock_timestamp(): satırın gerçek yazılma anı. now() transaction başlangıcını verir ve
+    # aynı transaction'daki kayıtları ayırt edemez.
+    return mapped_column(DateTime(timezone=True), nullable=False,
+                         server_default=func.clock_timestamp())
 
 
 class Source(Base):

@@ -14,7 +14,7 @@ down_revision = None
 branch_labels = None
 depends_on = None
 
-NOW = sa.text("now()")
+NOW = sa.text("clock_timestamp()")  # satırın gerçek yazılma anı (UTC, timestamptz)
 
 
 def upgrade() -> None:
