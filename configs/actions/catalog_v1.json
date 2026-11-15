@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "catalog_id": "catalog_v1",
+ "decision_id": "DEC-004",
+ "seen_results": "Yalnız E0 başlangıç ölçümleri (dev_baseline_s2) görülmüştü; hiçbir aday deney çalıştırılmamıştı.",
+ "baseline": {"feature_layer": 9, "input_size": 224, "max_patches": 5000, "k": 1, "data_transform": null, "bank_augment": null},
+ "guardrails": {"min_gain": 0.005, "max_clean_drop": 0.01},
+ "budget": {"max_candidates": 4, "wall_seconds": 900, "cost_safety_factor": 1.5, "patience": 3},
+ "conditions": {
+  "clean": {"label_tr": "Temiz", "transform": null},
+  "illumination_s1": {"label_tr": "Aydınlatma kayması (şiddet 1)", "transform": {"kind": "illumination", "brightness": 0.55, "gamma": 1.4}},
+  "blur_s1": {"label_tr": "Bulanıklık (şiddet 1)", "transform": {"kind": "blur", "sigma": 2.0}}
+ },
+ "actions": [
+  {"action_id": "d_illum_norm", "family": "data", "label_tr": "Işık normalizasyonu", "changes": {"data_transform": "illum_norm"}, "prior_cost_seconds": 60},
+  {"action_id": "d_resolution_320", "family": "data", "label_tr": "Çözünürlük 320", "changes": {"input_size": 320}, "prior_cost_seconds": 120},
+  {"action_id": "d_bank_brightness_aug", "family": "data", "label_tr": "Bankaya parlaklık çeşitlemesi", "changes": {"bank_augment": "brightness"}, "prior_cost_seconds": 60},
+  {"action_id": "m_bank_10k", "family": "model", "label_tr": "Banka 10.000 patch", "changes": {"max_patches": 10000}, "prior_cost_seconds": 60},
+  {"action_id": "m_knn_3", "family": "model", "label_tr": "3 komşu ortalaması", "changes": {"k": 3}, "prior_cost_seconds": 60},
+  {"action_id": "m_layer_7", "family": "model", "label_tr": "Özellik katmanı 7", "changes": {"feature_layer": 7}, "prior_cost_seconds": 120}
+ ],
+ "rule_policy": {"dark_ratio": 0.7, "blur_ratio": 0.5}
+}
