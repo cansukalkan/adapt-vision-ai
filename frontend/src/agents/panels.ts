@@ -84,7 +84,8 @@ export function renderDepartments(world: OfficeWorld, onFocus: (id: string) => v
   }));
 }
 
-export function renderAgentDetail(world: OfficeWorld, roleId: string | null): void {
+export function renderAgentDetail(world: OfficeWorld, roleId: string | null,
+                                  entries: FeedEntry[] = []): void {
   const box = byId("agent-detail");
   if (!roleId) {
     box.replaceChildren(el("p", { className: "muted", text: "Bir ajana tıkla: ne yaptığını, hangi departmanda olduğunu ve görevini burada gör." }));
@@ -106,7 +107,57 @@ export function renderAgentDetail(world: OfficeWorld, roleId: string | null): vo
     el("p", {}, el("strong", { text: "Durum: " }), STATUS_LABELS[status] ?? status),
     el("p", {}, el("strong", { text: "Şu anki iş: " }), summary ?? "Yok"),
     el("p", { className: "muted", text: since > layout.current_sprint ? `Bu rol Sprint ${since}'te gerçek işe bağlanacak; şimdilik yalnız sentetik demoda hareket eder.` : "Bu rol şu an gerçek işte çalışıyor (kural tabanlı, LLM yok)." }),
+    evidencePanel(layout, roleId, entries),
   );
+}
+
+/** Seçili rolün son araç sonuçları: ne buldu, ne kadar sürdü, hangi vakada, hata kodu. */
+function evidencePanel(layout: Layout, roleId: string, entries: FeedEntry[]): HTMLElement {
+  const own = entries.filter(({ event }) => event.role_id === roleId
+    && ["tool_completed", "tool_failed", "review_requested", "review_completed"].includes(event.event_type)).slice(-5).reverse();
+  const box = el("div", { className: "evidence" }, el("h4", { text: "Kanıt: son araç sonuçları" }));
+  if (!own.length) {
+    box.append(el("p", { className: "muted", text: "Bu görünümde henüz sonucu yok." }));
+    return box;
+  }
+  box.append(el("ul", { className: "evidence-list" }, ...own.map(({ event }) => {
+    const ms = typeof event.cost_delta?.wall_ms === "number" ? ` · ${event.cost_delta.wall_ms} ms` : "";
+    const item = el("li", { className: event.event_type === "tool_failed" ? "failed" : "" },
+      el("span", { className: "when", text: `${formatTime(event.occurred_at)}${ms}` }),
+      el("span", { text: event.summary }));
+    if (event.error_code) item.append(el("span", { className: "code", text: `Hata kodu: ${event.error_code}` }));
+    if (event.trace_id?.startsWith("case_")) {
+      item.append(el("a", { text: "Vakayı Muayene'de aç (görüntü, ısı haritası) →", attrs: { href: `/#vaka=${encodeURIComponent(event.trace_id)}` } }));
+    } else if (event.trace_id?.startsWith("camp_")) {
+      item.append(el("a", { text: "Kampanyayı Deneyler'de aç →", attrs: { href: `/deneyler/?kampanya=${encodeURIComponent(event.trace_id)}` } }));
+    }
+    return item;
+  })));
+  void layout;
+  return box;
+}
+
+/** 2D görev panosu: 3D kapalıyken bütün ajanlar departmanlarıyla bir liste olarak. */
+export function renderTaskBoard(world: OfficeWorld, onSelect: (roleId: string) => void): void {
+  const board = byId("task-board");
+  const { layout } = world;
+  board.replaceChildren(...layout.departments.map((department) => {
+    const agents = layout.agents.filter((a) => a.department_id === department.department_id);
+    return el("section", { className: "board-column", attrs: { style: `border-top-color:${department.accent}` } },
+      el("h3", { text: department.name }),
+      el("ul", {}, ...agents.map((agent) => {
+        const avatar = world.avatars.get(agent.role_id);
+        const status = avatar?.status ?? "idle";
+        const later = agent.active_from_sprint > layout.current_sprint;
+        const button = el("button", { attrs: { type: "button" } },
+          el("strong", { text: agent.display_name }),
+          el("span", { className: `status status-${later && status === "idle" ? "inactive" : status}`,
+            text: later && status === "idle" ? `Sprint ${agent.active_from_sprint}'te` : (STATUS_LABELS[status] ?? status) }),
+          el("small", { text: avatar?.movement ?? avatar?.summary ?? "" }));
+        button.addEventListener("click", () => onSelect(agent.role_id));
+        return el("li", {}, button);
+      })));
+  }));
 }
 
 export function renderFeed(layout: Layout, entries: FeedEntry[], backlog: number): void {

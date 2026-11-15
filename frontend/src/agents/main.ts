@@ -15,7 +15,7 @@ import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import { LiveFeed } from "../shared/stream";
 import type { Case, Layout, OfficeEvent, OfficeState } from "../shared/types";
 import { DEFAULT_DIRECTOR_OPTIONS, Director } from "./director";
-import { type FeedEntry, type Mode, nameOf, renderActive, renderAgentDetail, renderDepartments, renderFeed, renderMode } from "./panels";
+import { type FeedEntry, type Mode, nameOf, renderActive, renderAgentDetail, renderDepartments, renderFeed, renderMode, renderTaskBoard } from "./panels";
 import { planPath } from "./pathing";
 import { buildSyntheticScenario } from "./synthetic";
 import { OfficeWorld } from "./world";
@@ -33,18 +33,21 @@ let feed: FeedEntry[] = [];
 let lastState: OfficeState | null = null;
 let replayTitle = "";
 let liveFeed: LiveFeed | null = null;
+type View = "3d" | "low" | "2d";
+let view: View = "3d";
 
 function selectRole(roleId: string | null): void {
   selectedRole = roleId;
   world.setSelected(roleId);
-  renderAgentDetail(world, roleId);
+  renderAgentDetail(world, roleId, feed);
 }
 
 function refreshPanels(): void {
   renderActive(world, (id) => selectRole(id));
   renderDepartments(world, (id) => world.focusDepartment(id));
-  renderAgentDetail(world, selectedRole);
+  renderAgentDetail(world, selectedRole, feed);
   renderFeed(layout, feed, director.backlog);
+  if (view === "2d") renderTaskBoard(world, (id) => selectRole(id));
   if (workingOnly) world.setWorkingOnly(true);
 }
 
@@ -205,16 +208,33 @@ async function start(): Promise<void> {
     workingButton.setAttribute("aria-pressed", String(workingOnly));
     world.setWorkingOnly(workingOnly);
   });
-  const pause3d = byId<HTMLButtonElement>("toggle-3d");
-  let enabled = true;
-  pause3d.addEventListener("click", () => {
-    enabled = !enabled;
-    world.setEnabled(enabled);
-    pause3d.textContent = enabled ? "3D'yi duraklat" : "3D'yi aç";
-    byId("office-off-note").hidden = enabled;
-  });
+  // Görünüm: 3D (30 FPS) · düşük güç (12 FPS) · 2D görev panosu (3D çizimi tamamen durur).
+  // Görünümü değiştirmek ajanların işini etkilemez; worker arka planda çalışmaya devam eder.
+  const setView = (next: View) => {
+    view = next;
+    world.setEnabled(next !== "2d");
+    world.setLowPower(next === "low");
+    byId("task-board").hidden = next !== "2d";
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-view]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.view === next));
+    }
+    try { localStorage.setItem("adapt.view", next); } catch { /* tarayıcı izin vermezse önemli değil */ }
+    refreshPanels();
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-view]")) {
+    button.addEventListener("click", () => setView(button.dataset.view as View));
+  }
+  const fpsBadge = byId("fps-badge");
+  window.setInterval(() => {
+    fpsBadge.textContent = view === "2d" ? "2D · 3D çizimi kapalı" : `${world.fps} FPS (sınır ${view === "low" ? 12 : 30})`;
+    (window as unknown as { __adaptFps?: number }).__adaptFps = view === "2d" ? 0 : world.fps;
+  }, 1000);
 
   const params = new URLSearchParams(window.location.hash.slice(1));
+  let savedView: string | null = null;
+  try { savedView = localStorage.getItem("adapt.view"); } catch { savedView = null; }
+  const wantedView = params.get("gorunum") ?? savedView;
+  if (wantedView === "2d" || wantedView === "low" || wantedView === "3d") setView(wantedView);
   await enterLive();
   liveFeed = new LiveFeed(liveLastSeq, {
     onEvents: onLiveEvents,

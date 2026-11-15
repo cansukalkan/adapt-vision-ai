@@ -12,7 +12,8 @@ import { STATUS_LABELS } from "../shared/types";
 import { Avatar } from "./avatar";
 import { SEAT_OFFSET, spotOf } from "./pathing";
 
-const FRAME_MS = 1000 / 30;
+const FULL_FPS = 30; // needs §28.6: 30 FPS tavanı
+export const LOW_POWER_FPS = 12; // düşük güç modu (needs §28.6: 10–15 FPS)
 const WALL_HEIGHT = 1.15;
 /** Tüm ofisi gösteren kamera; zemin büyüdükçe orantılı uzaklaşır (28 × 21 m'de 0, 23, 21.5). */
 function homeCamera(layout: Layout) {
@@ -62,6 +63,11 @@ export class OfficeWorld {
   private screenTexture!: THREE.CanvasTexture;
   private dirty = true;
   private lastFrame = 0;
+  private frameMs = 1000 / FULL_FPS;
+  private framesThisSecond = 0;
+  private fpsWindowStart = 0;
+  /** Son bir saniyede çizilen kare sayısı (ölçüm ve FPS sayacı için). */
+  fps = 0;
   private lastTick = performance.now();
   private enabled = true;
   private cameraTween: { from: THREE.Vector3; to: THREE.Vector3; fromT: THREE.Vector3; toT: THREE.Vector3; t: number } | null = null;
@@ -438,6 +444,12 @@ export class OfficeWorld {
     this.requestRender();
   }
 
+  /** Kare sınırı: normal 30, düşük güç 12 FPS. Hareketsiz sahnede zaten çizim yapılmaz. */
+  setLowPower(low: boolean): void {
+    this.frameMs = 1000 / (low ? LOW_POWER_FPS : FULL_FPS);
+    this.requestRender();
+  }
+
   requestRender(): void {
     this.dirty = true;
   }
@@ -471,6 +483,11 @@ export class OfficeWorld {
 
   private loop = (now: number): void => {
     requestAnimationFrame(this.loop);
+    if (now - this.fpsWindowStart >= 1000) {
+      this.fps = this.framesThisSecond;
+      this.framesThisSecond = 0;
+      this.fpsWindowStart = now;
+    }
     const dt = Math.min((now - this.lastTick) / 1000, 0.1);
     this.lastTick = now;
     this.onFrame(now);
@@ -494,8 +511,9 @@ export class OfficeWorld {
     }
     const moving = this.controls.update();
     if (!(changed || moving || this.dirty)) return;
-    if (now - this.lastFrame < FRAME_MS) return;
+    if (now - this.lastFrame < this.frameMs) return;
     this.lastFrame = now;
+    this.framesThisSecond += 1;
     this.dirty = false;
     this.renderer.render(this.scene, this.camera);
     this.labels.render(this.scene, this.camera);

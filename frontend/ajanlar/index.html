@@ -40,9 +40,14 @@
         <div class="office-toolbar">
           <button id="reset-camera" type="button">Tüm ofis</button>
           <button id="working-only" type="button" aria-pressed="false">Yalnız çalışanlar</button>
-          <button id="toggle-3d" type="button">3D'yi duraklat</button>
+          <span class="view-group" role="group" aria-label="Görünüm">
+            <button data-view="3d" type="button" aria-pressed="true">3D</button>
+            <button data-view="low" type="button" aria-pressed="false" title="12 FPS: worker çalışırken bilgisayarı yormaz">Düşük güç</button>
+            <button data-view="2d" type="button" aria-pressed="false" title="3D çizimi kapatır; ajanlar liste olarak görünür">2D liste</button>
+          </span>
+          <span id="fps-badge" class="fps-badge" aria-live="off">— FPS</span>
         </div>
-        <p id="office-off-note" class="office-off-note" hidden>3D görünüm duraklatıldı. Ajanlar çalışmaya devam eder; bilgiler sağdaki panelde.</p>
+        <div id="task-board" class="task-board" hidden aria-label="2D görev panosu"></div>
 
         <div class="legend" aria-label="Renklerin anlamı">
           <span><i style="background:#40c057"></i>Çalışıyor</span>

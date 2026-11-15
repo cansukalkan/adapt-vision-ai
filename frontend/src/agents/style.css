@@ -95,3 +95,25 @@
 .feed li.feed-synthetic { border-left-style: dashed; border-left-color: #e8590c; }
 .feed .when { color: var(--muted); font-variant-numeric: tabular-nums; }
 .feed .who { font-weight: 600; }
+
+.view-group { display: inline-flex; gap: 0; }
+.view-group button { border-radius: 0; margin-left: -1px; }
+.view-group button:first-child { border-radius: 8px 0 0 8px; }
+.view-group button:last-child { border-radius: 0 8px 8px 0; }
+.fps-badge { align-self: center; font-size: 11px; color: var(--muted); background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
+.task-board { position: absolute; inset: 120px 10px 50px 10px; z-index: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; overflow: auto; background: #f1f3f6; padding: 10px; border-radius: 10px; }
+@media (max-width: 1100px) { .task-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.board-column { background: #fff; border: 1px solid var(--line); border-top: 4px solid; border-radius: 10px; padding: 8px; }
+.board-column h3 { font-size: 13px; margin-bottom: 6px; }
+.board-column ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.board-column button { width: 100%; text-align: left; display: grid; gap: 2px; background: #f8f9fa; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+.board-column button:focus-visible { outline: 2px solid #3b5bdb; }
+.board-column small { color: var(--muted); font-size: 11px; }
+.board-column .status { justify-self: start; font-size: 10px; padding: 1px 6px; border-radius: 999px; }
+.evidence { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.evidence h4 { font-size: 13px; margin: 0 0 6px; }
+.evidence-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; }
+.evidence-list li { display: grid; gap: 2px; background: #f8f9fa; border-radius: 8px; padding: 6px 8px; }
+.evidence-list li.failed { background: #fff5f5; }
+.evidence-list .when { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.evidence-list .code { color: var(--bad); font-weight: 600; }
