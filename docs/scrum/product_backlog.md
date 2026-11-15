@@ -17,18 +17,23 @@
 | PB-09 | CPU kaynak pilotu (20 görüntü) | MUST | 2 | ✅ |
 | PB-10 | Sprint 1 kabulü, belgeler, ekran görüntüleri | MUST | 2 | ✅ |
 
-## Sprint 2 — Yerel görsel muayene MVP
+## Sprint 2 — Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene (DEC-002)
 
-| ID | Madde | Öncelik | SP |
-|---|---|---|---|
-| PB-11 | Ana kategori kararı (etiket yeterliliğine göre, sonuç görülmeden) ve split kilidi; final test ayrı köke | MUST | 3 |
-| PB-12 | MobileNetV3-Small özellik çıkarıcı + hash anahtarlı, parçalı disk önbelleği | MUST | 5 |
-| PB-13 | Yerel patch-NN anomali modeli, ısı haritası, orijinal koordinatlara geri eşleme | MUST | 5 |
-| PB-14 | Klasik özellik referansı (renk/doku/HOG + en yakın komşu) | MUST | 3 |
-| PB-15 | Kalıcı iş kuyruğu (`jobs`), lease ile tek worker, shard checkpoint, duraklat/devam | MUST | 8 |
-| PB-16 | Arayüzde analiz başlatma, skor/ısı haritası görüntüleme, vaka geçmişi | MUST | 5 |
-| PB-17 | `demo` Compose profili: db + api + worker container'ları | MUST | 3 |
-| PB-18 | Görüntü ve piksel metrikleri (AUROC, AUPRC, pixel-AUROC) ve elle doğrulanmış küçük test | MUST | 3 |
+| ID | Madde | Öncelik | SP | Durum |
+|---|---|---|---|---|
+| PB-40 | Şema 0002/0003: adım sonuçları, tahminler, NOTIFY, worker kalp atışı | MUST | 3 | ✅ |
+| PB-15 | Kalıcı iş kuyruğu: lease, uzlaştırma, düzgün kapanış, tamamlanan adımı tekrar etmeme | MUST | 5 | ✅ |
+| PB-41 | Veri Uzmanı (bütünlük/kalite) ve Denetçi (iddia sınırı) araçları | MUST | 3 | ✅ |
+| PB-12 | MobileNetV3-Small özellik çıkarıcı + hash anahtarlı disk önbelleği | MUST | 5 | ✅ |
+| PB-13 | Yerel patch-NN, normal referans aralığı, ısı haritası (orijinal koordinatlarda) | MUST | 5 | ✅ |
+| PB-42 | Koordinatör zinciri ve `adapt worker` | MUST | 5 | ✅ |
+| PB-43 | API: SSE canlı akış, analiz başlatma, ısı haritası, ajan izi | MUST | 5 | ✅ |
+| PB-16 | Muayene sekmesi: ısı haritası, skor/referans, kalite, ajan izi | MUST | 3 | ✅ |
+| PB-44 | Ajanlar sekmesi: 5 departman, 9 ajan, yürüyerek görev devri, canlı/kayıt/sentetik | MUST | 8 | ✅ |
+| PB-11 | Ana kategori kararı ve split kilidi; final test ayrı köke | MUST | 3 | ⏳ |
+| PB-14 | Klasik özellik referansı (renk/doku/HOG + en yakın komşu) | MUST | 3 | ⏳ |
+| PB-17 | `demo` Compose profili: db + api + worker container'ları | MUST | 3 | ⏳ |
+| PB-18 | AUROC, AUPRC, pixel-AUROC; elle doğrulanmış küçük test | MUST | 3 | ⏳ |
 
 ## Sprint 3 — Veri sağlığı ve deney masası
 
@@ -41,14 +46,13 @@
 | PB-23 | 60 dakikalık oturum kapısı (55. dakikada yeni iş yok) | MUST | 3 |
 | PB-24 | `pg_dump` yedeği + dosya manifesti, boş DB'ye geri yükleme testi | MUST | 3 |
 
-## Sprint 4 — Gerçek ajanlarla çalışan 3D ofis
+## Sprint 4 — Ajanlarda koşullu yönlendirme ve insan kararı (gerçek zincir S2'de kuruldu)
 
 | ID | Madde | Öncelik | SP |
 |---|---|---|---|
-| PB-25 | Supervisor durum makinesi ve koşullu uzman çağırma (en az 3 yönlendirme izi) | MUST | 8 |
+| PB-25 | Koşullu uzman çağırma: kalite sorunu, çelişki, kanıt boşluğuna göre farklı rotalar (en az 3 iz) | MUST | 8 |
 | PB-26 | Şemalı ajan mesajları, izin/şema kapısı, katalog dışı eylem reddi | MUST | 5 |
-| PB-27 | Avatar durumlarının gerçek olaylardan gelmesi, görev aktarım çizgisi | MUST | 5 |
-| PB-28 | Yeniden bağlanma ve imleç, canlı/kayıt/sentetik mod rozetleri, replay | MUST | 5 |
+| PB-28 | Yeniden bağlanma ve replay için otomatik tarayıcı testleri; canlıdan kopma görsel testi | MUST | 3 |
 | PB-29 | Düşük güç / 2D modu ve FPS ölçümü | MUST | 2 |
 | PB-30 | Bekleyen insan kararı ve inceleme kaydı | MUST | 3 |
 

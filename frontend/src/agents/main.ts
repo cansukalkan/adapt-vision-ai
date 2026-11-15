@@ -72,6 +72,7 @@ function play(now: number): void {
   if (anyWalking && now - lastPanelRefresh > PANEL_REFRESH_MS) {
     lastPanelRefresh = now;
     renderActive(world, (id) => selectRole(id));
+    renderDepartments(world, (id) => world.focusDepartment(id));
   } else if (!anyWalking && lastPanelRefresh > 0) {
     lastPanelRefresh = 0;
     refreshPanels();

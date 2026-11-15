@@ -5,28 +5,36 @@
 
 Bu depo bir bitirme tezi prototipidir.
 
-![3D ajan ofisi](releases/sprint-01/screenshots/01-ofis-genel-gorunum.png)
+![Ajanlar: departmanlara ayrılmış 3D ofiste gerçek ajanlar çalışırken](releases/sprint-02/screenshots/canli-16s.png)
 
 ## Bu proje ne yapıyor? (kısaca)
 
 1. **Fotoğrafa bakar:** Fabrika parçalarının fotoğraflarında olağan dışı izleri (çatlak, büküntü, çizik gibi **anomalileri**) bulur ve nerede olduklarını bir ısı haritasıyla gösterir.
 2. **Kararı insana bırakır:** Sistem "bu parça bozuk" demez; "şurası incelenmeli" der. Son kararı yetkili kişi verir.
 3. **Kendi deneylerini akıllıca seçer:** Sistemin kalitesi iki yoldan artırılabilir: veriyi düzeltmek (ör. bulanık görüntüleri temizlemek) ya da modeli ayarlamak. Bilgisayar zamanı sınırlıdır. Tezin önerdiği **D-BADE** yöntemi, bu bütçe içinde bir sonraki deneyin hangisi olacağını seçer.
-4. **Ne yaptığını gösterir:** Sistemin içindeki rolleri (**ajanları**) tarayıcıda küçük bir **3D ofiste** görürsün. Her avatarın ne yaptığı, backend'in kaydettiği gerçek olaylardan gelir.
+4. **Ne yaptığını gösterir:** **Ajanlar** sekmesinde, sistemin içindeki rolleri (**ajanları**) departmanlara ayrılmış bir **3D ofiste** çalışırken görürsün: biri işini bitirince dosyayı yürüyerek bir sonrakine götürür. Her hareket, backend'in kaydettiği gerçek bir olaydan gelir.
 
 > **Önemli sınırlar:** Anomali skoru bir arıza olasılığı değildir. Görüntüdeki çatlak benzeri bir iz, parçanın arızalanacağını kanıtlamaz. Sistem bakım emri vermez, yalnız inceleme önerir (needs §2.1).
 
-## Şu an ne çalışıyor? (Sprint 1)
+## Şu an ne çalışıyor? (Sprint 2 ara teslimi)
+
+Uygulamanın iki bölümü (sekmesi) var:
+
+| Bölüm | Adres | Ne yapılır? |
+|---|---|---|
+| **Muayene** | http://127.0.0.1:8000 | Görüntü seç, vaka aç. Sonuç gelince ısı haritasını, skoru, kalite kontrollerini ve ajan izini gör |
+| **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departmanlı 3D ofiste hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle |
 
 | Özellik | Durum |
 |---|---|
-| 3D ofis: tek oda, 4 masa, 4 avatar, ortak pano | ✅ |
-| Görüntü seçip **vaka** oluşturma; vaka PostgreSQL'e kaydedilir | ✅ |
-| Sunucu ve veri tabanı kapatılıp açıldığında vakaların durması | ✅ |
-| Bağlantı koptuğunda bunun ekranda açıkça yazması | ✅ |
-| MVTec AD veri seti (4,9 GB) parmak izi manifestiyle projede | ✅ |
-| Görsel model ile analiz (ısı haritası, skor) | ⏳ Sprint 2 |
-| Ajanların gerçekten çalışması | ⏳ Sprint 4 |
+| Vaka açılınca ajanlar otomatik çalışır: Koordinatör → Veri Uzmanı → Görsel Analist → Denetçi → İnsan Onay Masası | ✅ |
+| CPU görsel model: MobileNetV3-Small + patch-NN, ısı haritası ve skor | ✅ |
+| Ajanlar sekmesi: 5 departman, 9 ajan, yürüyerek görev devri, anlık olay akışı | ✅ |
+| Canlı / gerçek kayıt / sentetik demo modları (rozetlerle ayrılır) | ✅ |
+| Ajan süreci çökse bile iş kaldığı yerden sürer; bitmiş adımlar tekrar yapılmaz | ✅ |
+| Vakaların PostgreSQL'de kalıcı saklanması, veri setinin parmak izi manifestiyle doğrulanması | ✅ (Sprint 1) |
+| Split kilidi, `demo` Compose profili, AUROC metrikleri | ⏳ Sprint 2'nin kalanı |
+| D-BADE deney seçimi | ⏳ Sprint 5 |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
 
@@ -42,7 +50,7 @@ Copy-Item .env.example .env
 
 # 2) Python ortamını OneDrive DIŞINDA tut (OneDrive sanal ortam dosyalarını bozabilir)
 $env:UV_PROJECT_ENVIRONMENT = "$env:USERPROFILE\.venvs\adapt-vision-v3"
-uv sync --extra vision
+uv sync
 
 # 3) Veri tabanını başlat (Docker Desktop açık olmalı)
 docker compose up -d db
@@ -51,7 +59,7 @@ docker compose up -d db
 uv run adapt db upgrade
 uv run adapt db seed
 
-# 5) 3D ofisi derle
+# 5) Arayüzü derle
 cd frontend; npm install; npm run build; cd ..
 ```
 
@@ -65,14 +73,25 @@ Ayrıntılar: [veri kartı](docs/data_card.md).
 
 ## Her gün kullanım
 
+Üç parça çalışır: **veri tabanı**, **sunucu** (API + arayüz) ve **ajan süreci** (worker; ajanların asıl işi yaptığı program). İki PowerShell penceresi aç:
+
 ```powershell
+# 1. pencere
 $env:UV_PROJECT_ENVIRONMENT = "$env:USERPROFILE\.venvs\adapt-vision-v3"
 docker compose up -d db        # veri tabanı
-uv run adapt serve             # API + 3D ofis
+uv run adapt serve             # API + arayüz
 ```
 
-Tarayıcıda **http://127.0.0.1:8000** adresini aç. Kapatmak için:
-1. Terminalde `Ctrl+C`.
+```powershell
+# 2. pencere
+$env:UV_PROJECT_ENVIRONMENT = "$env:USERPROFILE\.venvs\adapt-vision-v3"
+uv run adapt worker            # ajan süreci
+```
+
+Tarayıcıda **http://127.0.0.1:8000** adresini aç. Ajan süreci kapalıysa sayfanın üstünde sarı bir uyarı çıkar ve vakalar sırada bekler.
+
+Kapatmak için:
+1. İki terminalde de `Ctrl+C`. Ajan süreci çalışan adımı bitirir ve işi kuyruğa geri bırakır; bir sonraki açılışta iş kaldığı yerden sürer.
 2. `docker compose stop`. Veriler silinmez.
 
 > ⚠️ `docker compose down -v` komutu veri tabanını **siler**. Normal kapatmada kullanma.
@@ -95,16 +114,19 @@ src/adapt_vision/
 ├── data/            # veri seti: manifest, tarama, kapsam matrisi, split, demo örnekleri
 ├── storage/         # PostgreSQL tabloları, oturum, kayıt işlemleri
 ├── domain/          # hata kodları ve API veri şemaları
-├── office/          # ofis rolleri ve avatar durumu
+├── office/          # ofis yerleşimi (departmanlar, ajanlar) ve ajan durumu
+├── agents/          # kural tabanlı ajanlar ve vaka zinciri
+├── vision/          # MobileNetV3 özellikleri, normal banka, ısı haritası
+├── execution/       # ajan süreci (worker)
 └── interfaces/      # komut satırı (adapt) ve HTTP API (FastAPI)
-frontend/            # 3D ofis (TypeScript + Three.js)
+frontend/            # arayüz: Muayene + Ajanlar (TypeScript + Three.js)
 migrations/          # veri tabanı şema sürümleri (Alembic)
 configs/             # roller, veri eşlemeleri
 manifests/           # veri parmak izleri ve split taslağı
 demo/                # lisanslı küçük demo görüntüleri ve demo senaryoları
 docs/                # veri kartı, kararlar, pilot raporları, Scrum kayıtları
 releases/            # her sprintin sürüm notu, kabul kaydı ve ekran görüntüleri
-scripts/             # ekran görüntüsü ve CPU pilotu betikleri
+scripts/             # ekran görüntüsü (sanal ve gerçek zamanlı) ve CPU pilotu betikleri
 tests/               # unit · integration (gerçek PostgreSQL)
 ```
 
@@ -120,6 +142,10 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | SHA-256 | Bir dosyanın içeriğinden hesaplanan parmak izi; dosya değişirse parmak izi de değişir |
 | Migration | Veri tabanı tablolarının sürümlü olarak oluşturulması ve güncellenmesi |
 | D-BADE | Tezde önerilen, bütçe içinde veri ya da model deneyi seçen yöntem |
+| Ajan süreci (worker) | Ajanların işini yapan, arka planda çalışan program (`uv run adapt worker`) |
+| Isı haritası | Görüntünün hangi bölgesinin normal örneklerden ne kadar farklı olduğunu renkle gösteren harita |
+| Normal referans aralığı | Modelin hiç görmediği 10 normal görüntünün aldığı en yüksek skor; yeni skor bununla karşılaştırılır |
+| Görev devri (handoff) | Bir ajanın işini bitirip sonucu bir sonraki ajana vermesi; ofiste dosya taşıyarak yürüme olarak görünür |
 
 ## Sprint takvimi
 
@@ -128,9 +154,9 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | Sprint | Tarih | Demo ürün | Durum |
 |---|---|---|---|
 | S1 | 16–29 Kasım 2026 | 3D ofis iskeleti + vaka kaydı | ✅ [sürüm notu](releases/sprint-01/release_notes.md) |
-| S2 | 30 Kasım–13 Aralık | CPU görsel muayene: ısı haritası, skor, duraklat/devam | ⏳ |
+| S2 | 30 Kasım–13 Aralık | Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene ([DEC-002](docs/decisions/DEC-002-agents-section-departments.md)) | 🔶 [ara teslim](releases/sprint-02/progress.md) |
 | S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ⏳ |
-| S4 | 28 Aralık–10 Ocak | Gerçek ajanlarla çalışan 3D ofis | ⏳ |
+| S4 | 28 Aralık–10 Ocak | İnsan kararı kaydı, LLM'li yönlendirme seçeneği, yeniden bağlanma ve replay testleri | ⏳ |
 | S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu | ⏳ |
 | S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün | ⏳ |
 
