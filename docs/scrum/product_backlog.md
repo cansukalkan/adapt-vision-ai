@@ -17,7 +17,7 @@
 | PB-09 | CPU kaynak pilotu (20 görüntü) | MUST | 2 | ✅ |
 | PB-10 | Sprint 1 kabulü, belgeler, ekran görüntüleri | MUST | 2 | ✅ |
 
-## Sprint 2 — Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene (DEC-002)
+## Sprint 2 — Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene (DEC-002) ✅
 
 | ID | Madde | Öncelik | SP | Durum |
 |---|---|---|---|---|
@@ -30,10 +30,10 @@
 | PB-43 | API: SSE canlı akış, analiz başlatma, ısı haritası, ajan izi | MUST | 5 | ✅ |
 | PB-16 | Muayene sekmesi: ısı haritası, skor/referans, kalite, ajan izi | MUST | 3 | ✅ |
 | PB-44 | Ajanlar sekmesi: 5 departman, 9 ajan, yürüyerek görev devri, canlı/kayıt/sentetik | MUST | 8 | ✅ |
-| PB-11 | Ana kategori kararı ve split kilidi; final test ayrı köke | MUST | 3 | ⏳ |
-| PB-14 | Klasik özellik referansı (renk/doku/HOG + en yakın komşu) | MUST | 3 | ⏳ |
-| PB-17 | `demo` Compose profili: db + api + worker container'ları | MUST | 3 | ⏳ |
-| PB-18 | AUROC, AUPRC, pixel-AUROC; elle doğrulanmış küçük test | MUST | 3 | ⏳ |
+| PB-11 | Ana kategori kararı ve split kilidi; final test ayrı köke | MUST | 3 | ✅ |
+| PB-14 | Klasik özellik referansı (renk/doku/HOG + en yakın komşu) | MUST | 3 | ✅ |
+| PB-17 | `demo` Compose profili: db + api + worker container'ları | MUST | 3 | ✅ |
+| PB-18 | AUROC, AUPRC, pixel-AUROC; elle doğrulanmış küçük test | MUST | 3 | ✅ |
 
 ## Sprint 3 — Veri sağlığı ve deney masası
 

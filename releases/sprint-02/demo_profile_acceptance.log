@@ -1,0 +1,15 @@
+﻿[15:28:43] 1) vaka açıldı: case_f7d52950a7e5
+[15:28:55]    container worker sonucu: awaiting_review · 16.25 / ref 7.18
+[15:28:55] 2) ham veriye yazma denemesi: touch: cannot touch '/app/data/raw/yazma_denemesi': Read-only file system cikis=True
+[15:28:58] 3a) docker compose --profile demo stop
+[15:29:16]     start sonrası vaka sayısı: 7; aynı vaka: awaiting_review
+[15:29:20] 3b) docker compose --profile demo down (volume korunarak; container sayısı: 0)
+[15:29:38]     up sonrası vaka sayısı: 7; sağlık: {"status":"ok","database":"ok","schema_revision":"0003","expected_revision":"0003"}
+[15:29:39]     ısı haritası hâlâ sunuluyor: 200
+[15:29:41] 4) bellek: adapt-vision-api-1=79.55MiB / 1GiB | adapt-vision-worker-1=132.6MiB / 4GiB | adapt-vision-db-1=26.82MiB / 1GiB
+[15:30:02.125] 5) vaka açıldı: case_687e60327f5f; hemen docker compose stop worker
+[15:30:14.514]    worker durdu
+[15:30:14.709]    tamamlanan adımlar: intake,data,vision
+[15:30:15.079]    iş: queued deneme=0 · olaylar: job_queued,job_paused
+[15:30:15.245]    worker son satırları: Durduruluyor: çalışan adım bitince iş kuyruğa geri bırakılacak… / İş bitti: job_d8531a47737b → paused / Ajan süreci kapandı.
+[15:30:20.463]    worker yeniden açıldı → vaka: awaiting_review; adımlar: intake,data,vision,validate,finalize

@@ -1,16 +1,42 @@
-# ADAPT-Vision AI — Docker Compose
+# ADAPT-Vision AI: Docker Compose
 #
-# Sprint 1'de yalnız veri tabanı (db) container'da çalışır ("local-light" profili).
-# API ve 3D ofis yerel Python süreci olarak açılır: `uv run adapt serve`.
-# Sprint 2'de api + worker servisleri "demo" profiliyle eklenecek.
+# İki çalışma biçimi var (needs §30.1):
 #
-#   Başlat:   docker compose up -d db
-#   Durum:    docker compose ps
-#   Durdur:   docker compose stop        (veriler korunur)
+#   local-light (günlük geliştirme): yalnız veri tabanı container'da, API ve ajan süreci yerel Python.
+#       docker compose up -d db
+#       uv run adapt serve          # 1. terminal
+#       uv run adapt worker         # 2. terminal
 #
+#   demo (tek komutla bütün ürün): veri tabanı + şema kurulumu + API/arayüz + ajan süreci.
+#       docker compose --profile demo up -d --build
+#       → http://127.0.0.1:8000
+#       docker compose --profile demo stop      (veriler korunur)
+#
+# Aynı anda ikisini çalıştırmayın: ikisi de 8000 portunu kullanır.
 # DİKKAT: `docker compose down -v` veri tabanı volume'unu SİLER. Normal kapatmada kullanmayın.
 
 name: adapt-vision
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/app/Dockerfile
+  image: adapt-vision-app:dev
+  environment:
+    ADAPT_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-adapt}:${POSTGRES_PASSWORD:-adapt_local_dev}@db:5432/${POSTGRES_DB:-adapt}
+    TZ: UTC
+  volumes:
+    # Ham veri ve sürümlü veri dosyaları SALT-OKUNUR bağlanır: container bunları değiştiremez.
+    - ./data/raw:/app/data/raw:ro
+    - ./demo:/app/demo:ro
+    - ./manifests:/app/manifests:ro
+    - ./reports:/app/reports:ro
+    # Üretilen dosyalar dışarıda kalır; container silinince kaybolmaz.
+    - ./cache:/app/cache
+    - ./artifacts:/app/artifacts
+  depends_on:
+    db:
+      condition: service_healthy
 
 services:
   db:
@@ -36,6 +62,51 @@ services:
       resources:
         limits:
           memory: 1g
+
+  migrate:
+    <<: *app
+    profiles: ["demo"]
+    command: ["sh", "-c", "adapt db upgrade && adapt db seed"]
+    restart: "no"
+
+  api:
+    <<: *app
+    profiles: ["demo"]
+    command: ["adapt", "serve"]
+    restart: unless-stopped
+    environment:
+      ADAPT_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-adapt}:${POSTGRES_PASSWORD:-adapt_local_dev}@db:5432/${POSTGRES_DB:-adapt}
+      ADAPT_API_HOST: 0.0.0.0      # container içinde; dışarıya yalnız 127.0.0.1 açılır
+      TZ: UTC
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  worker:
+    <<: *app
+    profiles: ["demo"]
+    command: ["adapt", "worker"]
+    restart: unless-stopped
+    hostname: adapt-worker          # sabit ajan süreci kimliği: yeniden başlayınca kendi işini tanır
+    stop_grace_period: 60s          # çalışan adım bitsin, iş kuyruğa düzgün bırakılsın
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          memory: 4g
 
 volumes:
   adapt_pgdata:

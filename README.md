@@ -16,7 +16,7 @@ Bu depo bir bitirme tezi prototipidir.
 
 > **Önemli sınırlar:** Anomali skoru bir arıza olasılığı değildir. Görüntüdeki çatlak benzeri bir iz, parçanın arızalanacağını kanıtlamaz. Sistem bakım emri vermez, yalnız inceleme önerir (needs §2.1).
 
-## Şu an ne çalışıyor? (Sprint 2 ara teslimi)
+## Şu an ne çalışıyor? (Sprint 2)
 
 Uygulamanın iki bölümü (sekmesi) var:
 
@@ -33,12 +33,29 @@ Uygulamanın iki bölümü (sekmesi) var:
 | Canlı / gerçek kayıt / sentetik demo modları (rozetlerle ayrılır) | ✅ |
 | Ajan süreci çökse bile iş kaldığı yerden sürer; bitmiş adımlar tekrar yapılmaz | ✅ |
 | Vakaların PostgreSQL'de kalıcı saklanması, veri setinin parmak izi manifestiyle doğrulanması | ✅ (Sprint 1) |
-| Split kilidi, `demo` Compose profili, AUROC metrikleri | ⏳ Sprint 2'nin kalanı |
+| Split kilitli; final test görüntülerine araştırma kodu erişemez | ✅ |
+| Ölçülmüş başarı (capsule AUROC 0,852; klasik referans 0,706), Muayene ekranında gösterilir | ✅ |
+| Tek komutla Docker demosu | ✅ |
 | D-BADE deney seçimi | ⏳ Sprint 5 |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
 
-## Kurulum (ilk sefer)
+## En kolay yol: tek komutla Docker demosu
+
+Yalnız [Docker Desktop](https://www.docker.com/products/docker-desktop/) gerekir. Veri seti `data/raw/mvtec_ad/` klasöründe olmalıdır.
+
+```powershell
+docker compose --profile demo up -d --build
+```
+
+İlk derleme birkaç dakika sürer (bu bilgisayarda 5,5 dk; imaj 3,5 GB). Sonra **http://127.0.0.1:8000** adresini aç. Veri tabanı, sunucu ve ajan süreci container'larda çalışır; ham veri container'a salt-okunur bağlanır.
+
+- Kapatmak: `docker compose --profile demo stop` (veriler korunur)
+- Yeniden açmak: `docker compose --profile demo start`
+
+> Docker demosu açıkken aşağıdaki yerel `adapt serve` komutunu çalıştırma; ikisi de 8000 portunu kullanır.
+
+## Kurulum (ilk sefer, geliştirme için)
 
 **Gerekenler:** Windows 10/11, [Docker Desktop](https://www.docker.com/products/docker-desktop/), [uv](https://docs.astral.sh/uv/) (Python araç yöneticisi), [Node.js 20+](https://nodejs.org/) ve Git.
 
@@ -144,6 +161,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | D-BADE | Tezde önerilen, bütçe içinde veri ya da model deneyi seçen yöntem |
 | Ajan süreci (worker) | Ajanların işini yapan, arka planda çalışan program (`uv run adapt worker`) |
 | Isı haritası | Görüntünün hangi bölgesinin normal örneklerden ne kadar farklı olduğunu renkle gösteren harita |
+| AUROC | Rastgele bir kusurlu görüntünün skorunun rastgele bir normal görüntününkinden yüksek olma olasılığı (1 = kusursuz, 0,5 = yazı tura) |
 | Normal referans aralığı | Modelin hiç görmediği 10 normal görüntünün aldığı en yüksek skor; yeni skor bununla karşılaştırılır |
 | Görev devri (handoff) | Bir ajanın işini bitirip sonucu bir sonraki ajana vermesi; ofiste dosya taşıyarak yürüme olarak görünür |
 
@@ -154,7 +172,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | Sprint | Tarih | Demo ürün | Durum |
 |---|---|---|---|
 | S1 | 16–29 Kasım 2026 | 3D ofis iskeleti + vaka kaydı | ✅ [sürüm notu](releases/sprint-01/release_notes.md) |
-| S2 | 30 Kasım–13 Aralık | Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene ([DEC-002](docs/decisions/DEC-002-agents-section-departments.md)) | 🔶 [ara teslim](releases/sprint-02/progress.md) |
+| S2 | 30 Kasım–13 Aralık | Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene ([DEC-002](docs/decisions/DEC-002-agents-section-departments.md)) | ✅ [sürüm notu](releases/sprint-02/release_notes.md) |
 | S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ⏳ |
 | S4 | 28 Aralık–10 Ocak | İnsan kararı kaydı, LLM'li yönlendirme seçeneği, yeniden bağlanma ve replay testleri | ⏳ |
 | S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu | ⏳ |

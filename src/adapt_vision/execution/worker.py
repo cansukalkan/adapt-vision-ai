@@ -81,6 +81,7 @@ class Worker:
 
     def run(self, once: bool = False) -> None:
         signal.signal(signal.SIGINT, self._request_stop)
+        signal.signal(signal.SIGTERM, self._request_stop)  # docker stop
         with session_scope(self.factory) as session:
             requeued = jobs.reconcile_orphaned(session, self.worker_id)
         if requeued:

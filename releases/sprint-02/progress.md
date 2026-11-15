@@ -1,7 +1,8 @@
 # Sprint 2 Ara Teslimi: Ajanlar Bölümü, Gerçek Ajan Zinciri, CPU Görsel Muayene
 
 - **Tarih:** 15 Kasım 2026
-- **Durum:** Ara teslim. Sprint 2'nin çıkış kapısındaki üç iş henüz yapılmadığı için `sprint-02-demo` etiketi **atılmadı** (aşağıda "Kalanlar").
+- **Güncelleme:** Sprint 2 aynı gün tamamlandı; son kabul kaydı [acceptance.md](acceptance.md), sürüm notu [release_notes.md](release_notes.md). Bu belge ara teslimin tarihsel kaydıdır.
+- **Durum (ara teslim anında):** Ara teslim. Sprint 2'nin çıkış kapısındaki üç iş henüz yapılmadığı için `sprint-02-demo` etiketi **atılmadı** (aşağıda "Kalanlar").
 - **Karar:** [DEC-002](../../docs/decisions/DEC-002-agents-section-departments.md) (ürün sahibinin isteği: ayrı "Ajanlar" bölümü, departmanlı ve anlık 3D ofis)
 - **Demo:** [demo/sprint-02.md](../../demo/sprint-02.md)
 

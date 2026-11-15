@@ -26,6 +26,8 @@ uv run adapt worker
 
 Bir kategoride ilk analiz birkaç saniye sürer, çünkü o kategorinin normal bankası kurulur. Sonraki analizler önbellekten hızlıdır.
 
+**Docker ile (alternatif ön koşul):** İki pencere yerine tek komut yeter: `docker compose --profile demo up -d --build`. Aşağıdaki adımlar aynıdır. 8. adımda `Ctrl+C` yerine `docker compose stop worker`, 9. adımda `docker compose start worker` kullan.
+
 ## Adımlar
 
 | # | Ne yapılır | Ne görülür | Ne kanıtlanır |
@@ -34,7 +36,7 @@ Bir kategoride ilk analiz birkaç saniye sürer, çünkü o kategorinin normal b
 | 2 | Bir departman tabelasına tıkla; sonra "Tüm ofis" | Kamera o departmana gider ve geri döner | Gezinme |
 | 3 | İkinci sekmede http://127.0.0.1:8000 (Muayene). Kusurlu karo (tile) görüntüsünü seç, **Vaka oluştur ve analiz et** | "Vaka açıldı ve ajanlara gönderildi" | Vaka ve iş aynı transaction'da kuyruğa girdi |
 | 4 | Hemen Ajanlar sekmesine dön | Koordinatör çalışır, sonra elinde sarı dosyayla ("📁 → Veri Uzmanı") koridordan yürür. Veri Uzmanı kontrol eder, dosyayı Görsel Analist'e götürür; Görsel Analist çalışır ("Normal referans bankası: n/100"); Denetçi'ye, sonra Koordinatör'e geçer. İnsan Onay Masası "Senin onayını bekliyor" der. Sağda "Şu an çalışanlar" ve olay akışı | Her hareket gerçek bir olaydan gelir. Olay akışındaki zamanlar gerçek zamandır; animasyon sırayla oynatılır |
-| 5 | Muayene sekmesinde vakayı aç | Orijinal ve ısı haritası yan yana: çatlak bölgesi kırmızı. Skor çubuğu ve kesikli "normal referans" çizgisi. Veri Uzmanı ölçümleri ve 5 adımlı ajan izi (süreleriyle) | Gerçek model çıktısı ve izlenebilirlik |
+| 5 | Muayene sekmesinde vakayı aç | Orijinal ve ısı haritası yan yana: çatlak bölgesi kırmızı. Skor çubuğu ve kesikli "normal referans" çizgisi. "Bu modelin ölçülmüş başarısı" kutusu (AUROC, güven aralığı, klasik modelle karşılaştırma). Veri Uzmanı ölçümleri ve 5 adımlı ajan izi | Gerçek model çıktısı, ölçülmüş kalite ve izlenebilirlik |
 | 6 | Ajanlar'da "Gerçek kayıt" listesinden bu vakayı seç | Mavi **GERÇEK KAYIT** rozeti; aynı zincir baştan oynatılır | Geçmiş akış yeni hesaplama yapmadan izlenir |
 | 7 | **Sentetik demo** düğmesi | Turuncu kesikli **SENTETİK DEMO · gerçek iş değildir** rozeti. Bütün departmanlar sırayla çalışır: Hata Analisti → Deney Planlayıcı → D-BADE → sunucu dolabının LED'leri yanar → Kanıt → Denetçi → Bakım Danışmanı | Gelecekteki tam akış örneklenir; backend'e hiçbir şey yazılmaz |
 | 8 | **Canlı** düğmesine dön. 2. pencerede `Ctrl+C` | "Ajan süreci kapandı". Sayfanın üstünde sarı uyarı: "Ajan süreci kapalı…" | Kapalı süreç dürüstçe gösterilir |

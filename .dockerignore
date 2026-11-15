@@ -1,0 +1,21 @@
+# İmaja yalnız kod, bağımlılık kilidi ve arayüz kaynağı girer.
+.git
+.venv
+data
+cache
+artifacts
+checkpoints
+backups
+reports
+releases
+graphify-out
+docs
+demo
+manifests
+notebooks
+frontend/node_modules
+frontend/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.env
