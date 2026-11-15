@@ -2,7 +2,7 @@
 
 Tarayıcı veri tabanına doğrudan bağlanmaz; her şey bu API'den geçer.
 Bütün adresler ``/api`` ile başlar. ``frontend/dist`` varsa arayüz ``/`` (Muayene) ve
-``/ajanlar/`` (Ajanlar) adreslerinde açılır.
+``/ajanlar/`` (Ajanlar) ve ``/deneyler/`` (Deneyler) adreslerinde açılır.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from adapt_vision.data.split_lock import load_locked_split
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.schemas import Health
 from adapt_vision.interfaces.routes_cases import build_case_router
+from adapt_vision.interfaces.routes_experiments import build_experiment_router
 from adapt_vision.interfaces.routes_office import build_office_router
 from adapt_vision.office.layout import load_layout
 from adapt_vision.storage.db import (
@@ -86,6 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(build_case_router())
     app.include_router(build_office_router())
+    app.include_router(build_experiment_router())
 
     if settings.frontend_dist.is_dir():
         app.mount("/", StaticFiles(directory=settings.frontend_dist, html=True), name="ui")

@@ -1,5 +1,6 @@
 {
  "schema_version": "1.0",
+ "current_sprint": 3,
  "note": "Ajanlar ofisinin yerleşimi (DEC-002). Birim metre; x sağa, z kameraya doğru. 'facing' masanın koridora baktığı yöndür (+z veya -z).",
  "floor": {"width": 28, "depth": 21},
  "corridor_z": -0.2,

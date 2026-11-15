@@ -3,6 +3,7 @@
 import type { Layout } from "../shared/types";
 
 export const TEST_LAYOUT: Layout = {
+  current_sprint: 2,
   floor: { width: 28, depth: 21 },
   corridor_z: -0.2,
   departments: [

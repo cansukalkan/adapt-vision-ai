@@ -236,7 +236,7 @@ export class OfficeWorld {
     this.desks.set(agent.role_id, { light, screen });
 
     const spot = spotOf(this.layout, agent.role_id);
-    const inactive = agent.active_from_sprint > 2 ? `Sprint ${agent.active_from_sprint}'te` : null;
+    const inactive = agent.active_from_sprint > this.layout.current_sprint ? `Sprint ${agent.active_from_sprint}'te` : null;
     const avatar = new Avatar({
       roleId: agent.role_id, name: agent.display_name, shirt: agent.shirt,
       hair: HAIR_COLORS[index % HAIR_COLORS.length], seat: spot.seat,
@@ -304,7 +304,7 @@ export class OfficeWorld {
     const name = document.createElement("strong");
     name.textContent = station.def.display_name;
     const chip = document.createElement("span");
-    const inactive = station.status === "idle" && station.def.active_from_sprint > 2;
+    const inactive = station.status === "idle" && station.def.active_from_sprint > this.layout.current_sprint;
     chip.className = inactive ? "status status-inactive" : `status status-${station.status}`;
     chip.textContent = inactive ? `Sprint ${station.def.active_from_sprint}'te`
       : STATUS_LABELS[station.status] ?? station.status;

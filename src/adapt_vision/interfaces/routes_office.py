@@ -45,6 +45,12 @@ def _worker_status(session: Session) -> WorkerStatus:
         return WorkerStatus(online=False, status=None, last_seen_at=None, current_job_id=None)
     now = session.scalar(select(func.clock_timestamp()))
     fresh = now - row.last_seen_at < timedelta(seconds=WORKER_ONLINE_SECONDS)
+    if not fresh and row.status == "busy" and row.current_job_id:
+        # Uzun bir deney adımı sürerken süreç kalp atışı yazamaz; ama işin kirası (lease)
+        # her adımda yenilenir. Kirası geçerli bir iş varsa süreç çalışıyor demektir.
+        job = session.get(Job, row.current_job_id)
+        fresh = bool(job and job.status == "running" and job.lease_owner == row.id
+                     and job.lease_expires_at and job.lease_expires_at > now)
     return WorkerStatus(online=fresh and row.status != "stopped", status=row.status,
                         last_seen_at=row.last_seen_at, current_job_id=row.current_job_id)
 

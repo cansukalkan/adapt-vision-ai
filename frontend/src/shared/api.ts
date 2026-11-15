@@ -1,6 +1,9 @@
 // Backend API istemcisi. Bütün istekler aynı adresteki /api altına gider.
 
-import type { Asset, Case, EventPage, Layout, ModelQuality, OfficeState } from "./types";
+import type {
+  Asset, Campaign, Case, EventPage, ExperimentCatalog, HealthReport, Layout, ModelQuality,
+  OfficeState, WorkSession,
+} from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -49,4 +52,15 @@ export const api = {
     request<ModelQuality>(`/api/models/quality/${encodeURIComponent(category)}`),
   createCase: (body: { asset_id: string; title?: string; idempotency_key: string }) =>
     request<Case>("/api/cases", { method: "POST", body: JSON.stringify(body) }),
+  experimentCatalog: () => request<ExperimentCatalog>("/api/experiments/catalog"),
+  dataHealth: () => request<{ reports: HealthReport[] }>("/api/data-health"),
+  currentSession: () => request<{ session: WorkSession | null }>("/api/sessions/current"),
+  startSession: (note?: string) =>
+    request<{ session: WorkSession }>("/api/sessions", { method: "POST", body: JSON.stringify({ note }) }),
+  sessionAction: (action: "pause" | "resume" | "close") =>
+    request<{ session: WorkSession }>(`/api/sessions/current/${action}`, { method: "POST" }),
+  campaigns: () => request<{ campaigns: Campaign[] }>("/api/campaigns"),
+  campaign: (id: string) => request<{ campaign: Campaign }>(`/api/campaigns/${encodeURIComponent(id)}`),
+  createCampaign: (body: { policy: string; condition: string; seed: number; category: string }) =>
+    request<{ campaign: Campaign }>("/api/campaigns", { method: "POST", body: JSON.stringify(body) }),
 };

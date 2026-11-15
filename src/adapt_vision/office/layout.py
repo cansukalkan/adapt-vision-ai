@@ -72,6 +72,7 @@ class Floor(BaseModel):
 
 
 class Layout(BaseModel):
+    current_sprint: int = 2  # active_from_sprint bundan büyük roller yalnız sentetik demoda
     floor: Floor
     corridor_z: float
     departments: list[Department]

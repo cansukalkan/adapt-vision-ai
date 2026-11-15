@@ -124,6 +124,7 @@ export interface StationDef {
 }
 
 export interface Layout {
+  current_sprint: number;
   floor: { width: number; depth: number };
   corridor_z: number;
   departments: Department[];
@@ -179,4 +180,97 @@ export interface ModelMeasurement {
 export interface ModelQuality {
   category: string;
   models: { mobilenet?: ModelMeasurement; classic?: ModelMeasurement };
+}
+
+// ── Deneyler sekmesi ────────────────────────────────────────────────────────────────
+
+export interface WorkSession {
+  session_id: string;
+  status: "active" | "paused" | "closed";
+  elapsed_seconds: number;
+  remaining_seconds: number;
+  new_work_cutoff_seconds: number;
+  limit_seconds: number;
+  can_start_new_work: boolean;
+  started_at: string;
+  note: string | null;
+}
+
+export interface ExperimentCatalog {
+  catalog_id: string;
+  policies: { id: string; label: string }[];
+  conditions: { id: string; label_tr: string; transform: Record<string, unknown> | null }[];
+  actions: { id: string; label: string; family: string }[];
+  guardrails: Record<string, number>;
+  budget: Record<string, number>;
+  categories: string[];
+}
+
+export interface HealthIssue {
+  image_path: string;
+  partition: string;
+  issue_type: string;
+  severity: "info" | "warning" | "blocking";
+  disposition: string;
+  measurement: Record<string, unknown>;
+}
+
+export interface HealthReport {
+  category: string;
+  run_id: string | null;
+  rules_version?: string;
+  created_at?: string;
+  summary?: {
+    experiments_allowed?: boolean;
+    blocking?: number;
+    images_checked?: number;
+    per_partition?: Record<string, number>;
+    near_duplicate?: { reliable?: boolean; images_with_partner_ratio?: number;
+      closest_pairs?: { a: string; b: string; distance: number; crosses_partitions: boolean }[] };
+    reference?: { mean_brightness: number; laplacian_variance: number };
+  };
+  issue_counts?: Record<string, number>;
+  quarantined?: number;
+  issues?: HealthIssue[];
+  issues_truncated?: boolean;
+}
+
+export interface CampaignCandidate {
+  step_index: number;
+  action_id: string;
+  label: string;
+  family: string;
+  decision: "accepted" | "rejected" | "failed" | "skipped";
+  auroc: number | null;
+  clean_auroc: number | null;
+  delta: number | null;
+  reason: string;
+  wall_seconds: number | null;
+  cpu_seconds: number | null;
+  estimate_seconds: number | null;
+}
+
+export interface Campaign {
+  id: string;
+  policy: string;
+  policy_label: string;
+  category: string;
+  condition: string;
+  seed: number;
+  status: "queued" | "running" | "paused" | "completed" | "failed";
+  session_id: string | null;
+  baseline_auroc: number | null;
+  baseline_clean_auroc: number | null;
+  incumbent_auroc: number | null;
+  incumbent_clean_auroc: number | null;
+  accepted: number;
+  candidate_count: number;
+  spent: { wall_seconds?: number };
+  stop_reason: string | null;
+  created_at: string;
+  updated_at: string;
+  incumbent_config?: Record<string, unknown> | null;
+  plan?: { action_id: string; label: string }[];
+  steps?: { step: string; role_id: string; status: string; output: Record<string, unknown>; duration_ms: number | null }[];
+  candidates?: CampaignCandidate[];
 }

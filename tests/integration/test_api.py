@@ -138,6 +138,25 @@ def test_office_state_reports_worker_offline_and_queue_size(client):
     assert state["queue"] == {"queued": 1, "running": 0}
 
 
+def test_busy_worker_with_a_live_lease_counts_as_online(client, engine, session_factory):
+    from adapt_vision.storage import jobs
+
+    asset = _first_asset(client)
+    client.post("/api/cases", json={"asset_id": asset["id"]})
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, "pc:worker", 120)
+    with engine.begin() as connection:  # son kalp atışı 5 dk önce, ama iş kirası geçerli
+        connection.execute(text(
+            "INSERT INTO workers (id, status, pid, current_job_id, last_seen_at) VALUES "
+            "('pc:worker', 'busy', 1, :j, clock_timestamp() - interval '5 minutes')"),
+            {"j": job.id})
+    assert client.get("/api/office/state").json()["worker"]["online"] is True
+    with engine.begin() as connection:
+        connection.execute(text("UPDATE jobs SET lease_expires_at = clock_timestamp() - "
+                                "interval '1 second'"))
+    assert client.get("/api/office/state").json()["worker"]["online"] is False
+
+
 def test_events_can_be_filtered_by_trace(client):
     asset = _first_asset(client)
     first = client.post("/api/cases", json={"asset_id": asset["id"]}).json()

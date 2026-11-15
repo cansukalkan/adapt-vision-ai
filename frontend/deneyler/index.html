@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deneyler · ADAPT-Vision AI</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div><h1>ADAPT-Vision AI</h1><p>Endüstriyel görsel muayene</p></div>
+      </div>
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="/">Muayene</a>
+        <a href="/ajanlar/">Ajanlar</a>
+        <a href="/deneyler/" aria-current="page">Deneyler</a>
+      </nav>
+      <div id="connection-badge" class="badge badge-neutral" role="status" aria-live="polite">Bağlanıyor…</div>
+    </header>
+    <div id="worker-banner" class="worker-banner" role="alert" hidden></div>
+
+    <main class="experiments-layout">
+      <div class="column">
+        <section class="card" aria-labelledby="session-title">
+          <h2 id="session-title">Çalışma oturumu <span id="session-pill" class="pill">—</span></h2>
+          <p class="muted">Deneyler yalnız açık bir oturumda çalışır. Oturum en fazla 60 dakikadır; 55. dakikadan sonra yeni deney başlamaz, yarım kalan kampanya bir sonraki oturumda kaldığı yerden sürer.</p>
+          <div id="session-body"></div>
+          <div class="button-row">
+            <button id="session-start" type="button" class="primary">Oturum başlat</button>
+            <button id="session-pause" type="button" class="secondary">Duraklat</button>
+            <button id="session-resume" type="button" class="secondary">Sürdür</button>
+            <button id="session-close" type="button" class="secondary">Kapat</button>
+          </div>
+          <p id="session-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card" aria-labelledby="new-campaign-title">
+          <h2 id="new-campaign-title">Yeni deney kampanyası</h2>
+          <p class="muted">Bir seçici, sabit eylem kataloğundan en fazla 4 aday dener. Her aday kabul kapısından geçer: en az +0,005 kazanım ve temiz görüntülerde en fazla 0,01 düşüş.</p>
+          <form id="campaign-form">
+            <label class="field"><span>Seçici (yöntem)</span><select id="f-policy"></select></label>
+            <label class="field"><span>Koşul (görüntüye uygulanan bozulma)</span><select id="f-condition"></select></label>
+            <div class="field-row">
+              <label class="field"><span>Kategori</span><select id="f-category"></select></label>
+              <label class="field"><span>Seed</span><input id="f-seed" type="number" min="0" max="10000" value="0" /></label>
+            </div>
+            <button id="campaign-submit" type="submit" class="primary">Kampanyayı sıraya al</button>
+            <p id="campaign-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="health-title">
+          <h2 id="health-title">Veri sağlığı</h2>
+          <p class="muted">Veri Uzmanı her kategoriyi tarar. Engelleyici sorun (bozuk dosya, yanlış boyut, bölümler arası çakışma) varsa o kategoride deney açılamaz. Karantina yalnız kayıttır; ham dosyaya dokunulmaz.</p>
+          <div id="health-list" class="health-list"></div>
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="card" aria-labelledby="campaigns-title">
+          <h2 id="campaigns-title">Kampanyalar</h2>
+          <div class="table-wrap"><table id="campaign-table" class="data-table"></table></div>
+        </section>
+        <section class="card detail" aria-labelledby="detail-title">
+          <h2 id="detail-title">Kampanya ayrıntısı</h2>
+          <div id="campaign-detail"><p class="muted">Soldaki listeden bir kampanya seçin.</p></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/experiments/main.ts"></script>
+  </body>
+</html>

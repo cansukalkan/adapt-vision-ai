@@ -105,7 +105,7 @@ export function renderAgentDetail(world: OfficeWorld, roleId: string | null): vo
     el("p", { text: agent?.duty ?? station?.duty ?? "" }),
     el("p", {}, el("strong", { text: "Durum: " }), STATUS_LABELS[status] ?? status),
     el("p", {}, el("strong", { text: "Şu anki iş: " }), summary ?? "Yok"),
-    el("p", { className: "muted", text: since > 2 ? `Bu rol Sprint ${since}'te gerçek işe bağlanacak; şimdilik yalnız sentetik demoda hareket eder.` : "Bu rol şu an gerçek işte çalışıyor (kural tabanlı, LLM yok)." }),
+    el("p", { className: "muted", text: since > layout.current_sprint ? `Bu rol Sprint ${since}'te gerçek işe bağlanacak; şimdilik yalnız sentetik demoda hareket eder.` : "Bu rol şu an gerçek işte çalışıyor (kural tabanlı, LLM yok)." }),
   );
 }
 
