@@ -78,3 +78,26 @@ def test_analyze_pairs_cells_and_marks_planned_comparisons():
     assert (main["a"], main["b"], main["role"], main["n_cells"]) == ("dbade", "fixed", "ana", 2)
     assert math.isclose(main["mean_difference"], 0.04) and main["wins"] == 2
     assert paired_differences(report["cells"], "dbade", "fixed", "gain") == [0.0, 0.0]
+
+
+def test_report_renders_planned_and_exploratory_sections_with_confirmation():
+    from adapt_vision.experiments.analysis import render_markdown
+
+    protocol = {"protocol_id": "p", "category": "capsule", "not_run": {"B2_tpe": "kapsam dışı"},
+                "policies": ["fixed", "random", "rule", "dbade"],
+                "conditions": ["clean"], "seeds": [11, 12],
+                "budget": {"nominal_budget_seconds": 20.0},
+                "frozen": {"content_sha256": "a" * 64},
+                "metrics": {"primary": "auc_norm", "practical_difference": 0.005,
+                            "primary_comparison": ["dbade", "fixed"],
+                            "secondary_comparisons": [["dbade", "random"], ["dbade", "rule"]]}}
+    campaigns = [_campaign(policy, "clean", seed, 0.8, 0.9, [_c(0, "accepted", 0.9, cost)])
+                 for seed in (11, 12)
+                 for policy, cost in (("dbade", 2.0), ("fixed", 10.0), ("random", 10.0),
+                                      ("rule", 10.0))]
+    report = analyze(campaigns, protocol)
+    confirmation = {"campaigns": {c["id"]: {"confirm_gain": 0.02, "n": 26} for c in campaigns}}
+    text = render_markdown(report, confirmation, protocol)
+    assert "## 2. Ön kayıtlı karşılaştırmalar" in text and "| ana |" in text
+    assert "keşifsel" in text and "dev_confirm doğrulaması" in text
+    assert "8 kampanyanın 8 tanesinde" in text and "B2_tpe" in text

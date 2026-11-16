@@ -296,6 +296,52 @@ def protocol_freeze() -> None:
     typer.echo(f"Donduruldu: {protocol['frozen']['content_sha256']}")
 
 
+@experiment_app.command("confirm")
+def experiment_confirm() -> None:
+    """Matrisin incumbent'larını dev_confirm üzerinde BİR KEZ ölçer (DEC-007 Karar 5)."""
+    from adapt_vision.execution.worker import make_campaign_tools
+    from adapt_vision.experiments.confirm import run_confirmation
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.storage.db import session_scope
+
+    protocol = require_frozen()
+    engine, factory = _db()
+    catalog, evaluator_for, _, _ = make_campaign_tools(get_settings(), factory)
+    with session_scope(factory) as session:
+        rows = run_confirmation(session, protocol, catalog.baseline, evaluator_for)
+        typer.echo(f"dev_confirm ölçüldü: {len(rows)} satır. Bu komut bir daha çalışmaz.")
+    engine.dispose()
+
+
+@experiment_app.command("analyze")
+def experiment_analyze(out: str = typer.Option("docs/results/s5_matrix", help="Çıktı öneki"),
+                       ) -> None:
+    """Ön kayıtlı analizi üretir: <önek>.md ve <önek>.json."""
+    from adapt_vision.experiments.analysis import analyze, render_markdown
+    from adapt_vision.experiments.confirm import already_confirmed, confirmation_view
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.files import write_json_atomic
+    from adapt_vision.storage.campaigns_repo import campaign_view, list_campaigns
+    from adapt_vision.storage.db import session_scope
+
+    protocol = require_frozen()
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        views = [campaign_view(session, c, True) for c in list_campaigns(session, 1000)
+                 if c.protocol_id == protocol["protocol_id"]]
+        confirmation = (confirmation_view(session, protocol["protocol_id"])
+                        if already_confirmed(session, protocol["protocol_id"]) else None)
+    engine.dispose()
+    report = analyze(views, protocol)
+    target = get_settings().project_root / out
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_json_atomic({**report, "confirmation": confirmation}, target.with_suffix(".json"))
+    target.with_suffix(".md").write_text(render_markdown(report, confirmation, protocol),
+                                         encoding="utf-8")
+    typer.echo(f"Yazıldı: {target.with_suffix('.md')} "
+               f"({report['completed_campaigns']}/{report['expected_campaigns']} kampanya)")
+
+
 @experiment_app.command("matrix")
 def experiment_matrix(limit: int = typer.Option(0, help="En fazla bu kadar kampanya (0 = hepsi)"),
                       ) -> None:

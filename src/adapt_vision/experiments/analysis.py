@@ -142,3 +142,106 @@ def analyze(campaigns: list[dict[str, Any]], protocol: dict[str, Any]) -> dict[s
             "complete": len(done) == expected, "cells": cells, "summary": summary,
             "confirmatory": confirmatory, "exploratory": exploratory, "gain_comparisons": gains,
             "practical_difference": metrics["practical_difference"]}
+
+
+LABELS = {"fixed": "B0 / E3 sabit sıra", "random": "B1 rastgele", "rule": "B6 kural",
+          "fixed_data": "E1 yalnız veri", "fixed_model": "E2 yalnız model",
+          "dbade": "B5 / E4 D-BADE", "dbade_noq": "D-BADE (kalite sinyalsiz)",
+          "dbade_nocost": "D-BADE (maliyet terimsiz)"}
+
+
+def _f(value: float | None, digits: int = 3, signed: bool = False) -> str:
+    if value is None or value != value:  # None veya NaN
+        return "—"
+    return f"{value:+.{digits}f}" if signed else f"{value:.{digits}f}"
+
+
+def _comparison_rows(rows: list[dict[str, Any]], with_holm: bool) -> list[str]:
+    head = ("| Karşılaştırma | Rol | Hücre | Ortalama fark | %95 GA | Kazanan / eşit / kaybeden "
+            "| p (işaret çevirme) |" + (" p (Holm) |" if with_holm else ""))
+    lines = [head, "|---|---|---:|---:|---|---|---:|" + ("---:|" if with_holm else "")]
+    for r in rows:
+        line = (f"| {LABELS.get(r['a'], r['a'])} − {LABELS.get(r['b'], r['b'])} | {r['role']} | "
+                f"{r['n_cells']} | {_f(r['mean_difference'], 4, True)} | "
+                f"[{_f(r['ci95'][0], 4, True)}, {_f(r['ci95'][1], 4, True)}] | "
+                f"{r['wins']} / {r['ties']} / {r['losses']} | {_f(r['p_sign_flip'])} |")
+        lines.append(line + (f" {_f(r['p_holm'])} |" if with_holm else ""))
+    return lines
+
+
+def render_markdown(report: dict[str, Any], confirmation: dict[str, Any] | None,
+                    protocol: dict[str, Any]) -> str:
+    budget = report["nominal_budget_seconds"]
+    lines = [
+        "# Sprint 5: Ön Kayıtlı Deney Matrisi Sonuçları",
+        "",
+        f"- **Protokol:** `{report['protocol_id']}` (dondurulmuş, özet "
+        f"`{protocol['frozen']['content_sha256'][:16]}…`) · [DEC-007]"
+        "(../decisions/DEC-007-dbade-protocol-preregistration.md)",
+        f"- **Kapsam:** {protocol['category']} · {len(protocol['conditions'])} koşul × "
+        f"{len(protocol['seeds'])} seed × {len(protocol['policies'])} seçici · "
+        f"tamamlanan {report['completed_campaigns']}/{report['expected_campaigns']} kampanya",
+        f"- **Bölüm:** arama yalnız `dev_search`; final test kapalı. Nominal bütçe {budget} sn.",
+        "- Bu dosya `adapt experiment analyze` ile veri tabanından üretilir; elle düzenlenmez.",
+        "",
+        "> **Okuma kılavuzu.** `AUC_norm`: nominal maliyete karşı \"o ana kadarki en iyi\" "
+        "AUROC eğrisinin alanı (bütçeye bölünmüş); erken ve ucuz kazanç bu değeri yükseltir. "
+        f"Pratik anlamlı fark eşiği {report['practical_difference']}. 9 hücre ve 3 seed ile "
+        "güçlü genelleme iddiası kurulmaz. Deterministik seçicilerde seed yalnız banka "
+        "örneklemesini değiştirir; bağımsız veri tekrarı değildir.",
+        "",
+        "## 1. Seçici özeti",
+        "",
+        "| Seçici | Kampanya | AUC_norm (ort. ± ss) | Son AUROC (ort.) | Kazanç (ort.) | "
+        "Nominal harcama (sn) | Aday (ort.) | Kabul (ort.) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in report["summary"]:
+        lines.append(
+            f"| {LABELS.get(row['policy'], row['policy'])} | {row['n']} | "
+            f"{_f(row['auc_norm_mean'], 4)} ± {_f(row['auc_norm_sd'], 4)} | "
+            f"{_f(row['final_mean'])} | {_f(row['gain_mean'], 3, True)} | "
+            f"{_f(row['nominal_spent_mean'], 1)} | {_f(row['candidates_mean'], 1)} | "
+            f"{_f(row['accepted_mean'], 1)} |")
+    lines += ["", "## 2. Ön kayıtlı karşılaştırmalar (AUC_norm, Holm düzeltmeli)", ""]
+    lines += _comparison_rows(report["confirmatory"], True)
+    lines += ["", "## 3. Keşifsel karşılaştırmalar (düzeltme yok; hipotez üretir, kanıt değil)",
+              "", "### AUC_norm", ""]
+    lines += _comparison_rows(report["exploratory"], False)
+    lines += ["", "### Son incumbent kazancı (dev_search)", ""]
+    lines += _comparison_rows(report["gain_comparisons"], False)
+    lines += ["", "## 4. Hücre tablosu", "",
+              "| Koşul | Seed | Seçici | Başlangıç | Son | Kazanç | AUC_norm | Nominal (sn) | "
+              "Aday / kabul | dev_confirm kazancı | Durma nedeni |",
+              "|---|---:|---|---:|---:|---:|---:|---:|---|---:|---|"]
+    confirm = (confirmation or {}).get("campaigns", {})
+    order = {p: i for i, p in enumerate(protocol["policies"])}
+    for cell in sorted(report["cells"], key=lambda c: (c["condition"], c["seed"],
+                                                       order.get(c["policy"], 99))):
+        gain = confirm.get(cell["campaign_id"], {}).get("confirm_gain")
+        lines.append(
+            f"| {cell['condition']} | {cell['seed']} | "
+            f"{LABELS.get(cell['policy'], cell['policy'])} | {_f(cell['baseline_auroc'])} | "
+            f"{_f(cell['final_auroc'])} | {_f(cell['gain'], 3, True)} | "
+            f"{_f(cell['auc_norm'], 4)} | {_f(cell['nominal_spent'], 1)} | "
+            f"{cell['candidates']} / {cell['accepted']} | {_f(gain, 3, True)} | "
+            f"{cell['stop_reason'] or '—'} |")
+    if confirmation and confirm:
+        pairs = [(c["gain"], confirm[c["campaign_id"]]["confirm_gain"]) for c in report["cells"]
+                 if c["campaign_id"] in confirm and c["gain"] > 1e-9
+                 and confirm[c["campaign_id"]]["confirm_gain"] is not None]
+        same = sum(1 for _, g in pairs if g > 0)
+        n = next(iter(confirm.values()))["n"]
+        lines += ["", "## 5. dev_confirm doğrulaması (tek seferlik)", "",
+                  f"- `dev_confirm` küçüktür ({n} görüntü); yalnız yön kontrolü için kullanılır.",
+                  f"- dev_search'te kazanç gösteren {len(pairs)} kampanyanın {same} tanesinde "
+                  "dev_confirm kazancı da pozitif; "
+                  f"{len(pairs) - same} tanesinde sıfır veya negatif.",
+                  f"- Ortalama dev_search kazancı {_f(mean(a for a, _ in pairs), 3, True)}; "
+                  f"aynı kampanyalarda ortalama dev_confirm kazancı "
+                  f"{_f(mean(b for _, b in pairs), 3, True)}." if pairs else
+                  "- Kazanç gösteren kampanya yok."]
+    lines += ["", "## Çalıştırılmayanlar", "",
+              "| Kod | Neden |", "|---|---|"]
+    lines += [f"| {k} | {v} |" for k, v in protocol.get("not_run", {}).items()]
+    return "\n".join(lines) + "\n"

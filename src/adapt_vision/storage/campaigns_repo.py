@@ -24,7 +24,7 @@ from adapt_vision.storage.models import AgentResult, Campaign, CampaignCandidate
 from adapt_vision.storage.sessions_repo import get_status
 
 CAMPAIGN_JOB = "experiment_campaign"
-STEP_ORDER = ("c_intake", "c_quality", "c_failure", "c_plan", "c_finalize")
+STEP_ORDER = ("c_intake", "c_quality", "c_lineage", "c_failure", "c_plan", "c_finalize")
 
 
 def find_protocol_campaign(session: Session, protocol_id: str, policy: str, condition: str,
@@ -140,6 +140,7 @@ def campaign_view(session: Session, campaign: Campaign, detailed: bool) -> dict[
     if detailed:
         labels = {a.action_id: a.label_tr for a in load_catalog().actions}
         data["incumbent_config"] = campaign.incumbent.get("config")
+        data["final_decision"] = (campaign.spent or {}).get("final_decision")
         data["plan"] = [{"action_id": a, "label": labels.get(a, a)} for a in campaign.plan]
         data["steps"] = [{"step": s, **steps[s]} for s in STEP_ORDER if s in steps]
         data["candidates"] = [{
@@ -147,6 +148,8 @@ def campaign_view(session: Session, campaign: Campaign, detailed: bool) -> dict[
             "label": labels.get(r.action_id, r.action_id), "family": r.family,
             "decision": r.decision, "auroc": r.auroc, "clean_auroc": r.clean_auroc,
             "delta": r.delta, "reason": r.reason,
+            "nominal_seconds": r.cost.get("nominal_seconds"),
+            "decision_trace": r.cost.get("decision"),
             "wall_seconds": r.cost.get("wall_seconds"),
             "cpu_seconds": r.cost.get("cpu_seconds"),
             "estimate_seconds": r.cost.get("estimate_seconds"),

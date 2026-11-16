@@ -225,3 +225,34 @@ def test_candidates_over_the_nominal_budget_are_skipped_for_fixed_policies(sessi
         assert [r.action_id for r in rows] == ["d_illum_norm", "m_bank_10k", "m_knn_3"]
         assert rows[1].cost["decision"]["table"][0]["verdict"] == "bütçeye sığmıyor"
         assert session.get(Campaign, campaign_id).spent["nominal_seconds"] <= 50.0
+
+
+def test_dev_confirm_runs_once_after_the_matrix_and_is_refused_a_second_time(session_factory):
+    from adapt_vision.experiments.confirm import confirmation_view, run_confirmation
+
+    protocol = {"protocol_id": "p_test", "category": "capsule", "policies": ["rule"],
+                "conditions": ["blur_s1"], "seeds": [0]}
+
+    class Confirming(ScriptedEvaluator):
+        def evaluate(self, config, condition, partition="dev_search"):
+            result = super().evaluate(config, condition)
+            bonus = 0.01 if partition == "dev_confirm" else 0.0
+            return {**result, "auroc": result["auroc"] + bonus, "auroc_ci95": None, "n": 26,
+                    "n_anomalous": 20, "partition": partition}
+
+    evaluator = Confirming(SCORES)
+    with session_scope(session_factory) as session:
+        with pytest.raises(AppError, match="Matris bitmeden"):
+            run_confirmation(session, protocol, CATALOG.baseline, lambda c, s: evaluator)
+    campaign_id = _campaign(session_factory)
+    with session_scope(session_factory) as session:
+        session.get(Campaign, campaign_id).protocol_id = "p_test"
+    assert _pipeline(session_factory, evaluator).run(_claim(session_factory)) == "completed"
+    with session_scope(session_factory) as session:
+        rows = run_confirmation(session, protocol, CATALOG.baseline, lambda c, s: evaluator)
+        assert [r.kind for r in rows] == ["baseline", "campaign"]
+        view = confirmation_view(session, "p_test")
+        assert round(view["campaigns"][campaign_id]["confirm_gain"], 4) == 0.05  # 0,76 − 0,71
+    with pytest.raises(AppError, match="zaten kullanıldı"), \
+            session_scope(session_factory) as session:
+        run_confirmation(session, protocol, CATALOG.baseline, lambda c, s: evaluator)
