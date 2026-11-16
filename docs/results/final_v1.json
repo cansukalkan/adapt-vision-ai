@@ -1,0 +1,1051 @@
+{
+ "cells": [
+  {
+   "campaign_id": "camp_f8619adf86",
+   "policy": "dbade",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_6752381b9e",
+   "policy": "dbade_nocost",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_aaf1add8c2",
+   "policy": "dbade_noq",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_8683649b05",
+   "policy": "fixed",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_07d49d8785",
+   "policy": "fixed_data",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_6fc8d0bbdb",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_fb01ec0b3b",
+   "policy": "random",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_afa64afc64",
+   "policy": "rule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "final_auroc": 0.82687338501292,
+   "final_baseline": 0.82687338501292,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_cc64aecf8b",
+   "policy": "dbade",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_aea8205f64",
+   "policy": "dbade_nocost",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_9975a51618",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_a7b133b2dd",
+   "policy": "fixed",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_a0074d02a2",
+   "policy": "fixed_data",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_ebe21ec39a",
+   "policy": "fixed_model",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_2c7f05f8c9",
+   "policy": "random",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_7f7e9d4143",
+   "policy": "rule",
+   "condition": "clean",
+   "seed": 11,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.8294573643410852,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_7e1a4c3d57",
+   "policy": "dbade",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_35d1305c2b",
+   "policy": "dbade_nocost",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_3c843ac3c5",
+   "policy": "dbade_noq",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_1e05e944db",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_232a69f920",
+   "policy": "fixed_data",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_204c939ecf",
+   "policy": "fixed_model",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_178601d932",
+   "policy": "random",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_1f0fb3cd16",
+   "policy": "rule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "final_auroc": 0.6666666666666666,
+   "final_baseline": 0.6666666666666666,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_8398316ceb",
+   "policy": "dbade",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.028423772609819098,
+   "dev_gain": 0.02716049382716046,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_4dd460ee16",
+   "policy": "dbade_nocost",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.028423772609819098,
+   "dev_gain": 0.02716049382716046,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_b2a35fc638",
+   "policy": "dbade_noq",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.028423772609819098,
+   "dev_gain": 0.02716049382716046,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_cfa8718af2",
+   "policy": "fixed",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8501291989664083,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.0051679586563307955,
+   "dev_gain": 0.00987654320987652,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_cfa5db2100",
+   "policy": "fixed_data",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8501291989664083,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.0051679586563307955,
+   "dev_gain": 0.00987654320987652,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_0cd8ee6b85",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": -0.028423772609819098,
+   "dev_gain": 0.03456790123456788,
+   "sign_kept": false
+  },
+  {
+   "campaign_id": "camp_fa1b23c54f",
+   "policy": "random",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8449612403100775,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_b0716d4621",
+   "policy": "rule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8449612403100775,
+   "final_gain": 0.028423772609819098,
+   "dev_gain": 0.02716049382716046,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_96a2a71b1b",
+   "policy": "dbade",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.012919896640826822,
+   "dev_gain": 0.03950617283950608,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_36d77e2921",
+   "policy": "dbade_nocost",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.012919896640826822,
+   "dev_gain": 0.03950617283950608,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_11c0857828",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.012919896640826822,
+   "dev_gain": 0.03950617283950608,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_61f5871ca0",
+   "policy": "fixed",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.012919896640826822,
+   "dev_gain": 0.03950617283950608,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_858c193c29",
+   "policy": "fixed_data",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8604651162790697,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_3819cf091e",
+   "policy": "fixed_model",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.012919896640826822,
+   "dev_gain": 0.03950617283950608,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_e41c8d2c0b",
+   "policy": "random",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8501291989664083,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": -0.01033591731266148,
+   "dev_gain": 0.007407407407407418,
+   "sign_kept": false
+  },
+  {
+   "campaign_id": "camp_3d2526f343",
+   "policy": "rule",
+   "condition": "clean",
+   "seed": 12,
+   "final_auroc": 0.8733850129198966,
+   "final_baseline": 0.8604651162790697,
+   "final_gain": 0.012919896640826822,
+   "dev_gain": 0.03950617283950608,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_f757337ef3",
+   "policy": "dbade",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.6744186046511628,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.05426356589147274,
+   "dev_gain": 0.05679012345679013,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_4434cfad61",
+   "policy": "dbade_nocost",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.8811369509043927,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.2609819121447027,
+   "dev_gain": 0.15802469135802466,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_3038153e0c",
+   "policy": "dbade_noq",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.6744186046511628,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.05426356589147274,
+   "dev_gain": 0.05679012345679013,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_191dfb03ab",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.8811369509043927,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.2609819121447027,
+   "dev_gain": 0.15802469135802466,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_5469ce6c6d",
+   "policy": "fixed_data",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.8811369509043927,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.2609819121447027,
+   "dev_gain": 0.15802469135802466,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_67dc0e9586",
+   "policy": "fixed_model",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.7390180878552971,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.11886304909560708,
+   "dev_gain": 0.07160493827160486,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_f9ddfe1c03",
+   "policy": "random",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.6744186046511628,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.05426356589147274,
+   "dev_gain": 0.01728395061728405,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_b64f1d9b23",
+   "policy": "rule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "final_auroc": 0.8811369509043927,
+   "final_baseline": 0.62015503875969,
+   "final_gain": 0.2609819121447027,
+   "dev_gain": 0.15802469135802466,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_5281107d7a",
+   "policy": "dbade",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.813953488372093,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.025839793281653756,
+   "dev_gain": 0.00987654320987641,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_43990c12bd",
+   "policy": "dbade_nocost",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.813953488372093,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.025839793281653756,
+   "dev_gain": 0.00987654320987641,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_5cd2f01903",
+   "policy": "dbade_noq",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.813953488372093,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.025839793281653756,
+   "dev_gain": 0.00987654320987641,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_8ece8e1738",
+   "policy": "fixed",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.8268733850129198,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.03875968992248058,
+   "dev_gain": 0.02962962962962956,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_3544f9602d",
+   "policy": "fixed_data",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.8268733850129198,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.03875968992248058,
+   "dev_gain": 0.02962962962962956,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_fd580a1a02",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.813953488372093,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.025839793281653756,
+   "dev_gain": 0.00987654320987641,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_82e5179a79",
+   "policy": "random",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.8294573643410852,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.04134366925064592,
+   "dev_gain": 0.024691358024691135,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_e50d0460a5",
+   "policy": "rule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "final_auroc": 0.813953488372093,
+   "final_baseline": 0.7881136950904393,
+   "final_gain": 0.025839793281653756,
+   "dev_gain": 0.00987654320987641,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_7bf13322f7",
+   "policy": "dbade",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_65f58cec89",
+   "policy": "dbade_nocost",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_ed9242b1ce",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_72d6a237b7",
+   "policy": "fixed",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_913081629a",
+   "policy": "fixed_data",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_002579fd46",
+   "policy": "fixed_model",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_43d7edac86",
+   "policy": "random",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_3368f70f34",
+   "policy": "rule",
+   "condition": "clean",
+   "seed": 13,
+   "final_auroc": 0.8165374677002584,
+   "final_baseline": 0.8165374677002584,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_8cb075abb6",
+   "policy": "dbade",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.6459948320413438,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_622d38ba5c",
+   "policy": "dbade_nocost",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.8036175710594315,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.15762273901808777,
+   "dev_gain": 0.1703703703703705,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_505246978e",
+   "policy": "dbade_noq",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.6459948320413438,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_0337c5494b",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.8036175710594315,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.15762273901808777,
+   "dev_gain": 0.1703703703703705,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_be149461c0",
+   "policy": "fixed_data",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.8036175710594315,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.15762273901808777,
+   "dev_gain": 0.1703703703703705,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_ecdb7b5f3b",
+   "policy": "fixed_model",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.6459948320413438,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.0,
+   "dev_gain": 0.0,
+   "sign_kept": null
+  },
+  {
+   "campaign_id": "camp_e1e4f0ca64",
+   "policy": "random",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.8036175710594315,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.15762273901808777,
+   "dev_gain": 0.1703703703703705,
+   "sign_kept": true
+  },
+  {
+   "campaign_id": "camp_2126c5bb91",
+   "policy": "rule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "final_auroc": 0.8036175710594315,
+   "final_baseline": 0.6459948320413438,
+   "final_gain": 0.15762273901808777,
+   "dev_gain": 0.1703703703703705,
+   "sign_kept": true
+  }
+ ],
+ "summary": [
+  {
+   "policy": "dbade",
+   "n": 9,
+   "final_gain_mean": 0.013494114269308046,
+   "final_auroc_mean": 0.7800746482917026,
+   "dev_sign_kept": "4/4"
+  },
+  {
+   "policy": "dbade_nocost",
+   "n": 9,
+   "final_gain_mean": 0.05397645707723223,
+   "final_auroc_mean": 0.8205569910996267,
+   "dev_sign_kept": "5/5"
+  },
+  {
+   "policy": "dbade_noq",
+   "n": 9,
+   "final_gain_mean": 0.013494114269308046,
+   "final_auroc_mean": 0.7800746482917026,
+   "dev_sign_kept": "4/4"
+  },
+  {
+   "policy": "fixed",
+   "n": 9,
+   "final_gain_mean": 0.05282802182026985,
+   "final_auroc_mean": 0.8194085558426644,
+   "dev_sign_kept": "5/5"
+  },
+  {
+   "policy": "fixed_data",
+   "n": 9,
+   "final_gain_mean": 0.05139247774906687,
+   "final_auroc_mean": 0.8179730117714613,
+   "dev_sign_kept": "4/4"
+  },
+  {
+   "policy": "fixed_model",
+   "n": 9,
+   "final_gain_mean": 0.01435544071202984,
+   "final_auroc_mean": 0.7809359747344244,
+   "dev_sign_kept": "3/4"
+  },
+  {
+   "policy": "random",
+   "n": 9,
+   "final_gain_mean": 0.026988228538616106,
+   "final_auroc_mean": 0.7935687625610106,
+   "dev_sign_kept": "3/4"
+  },
+  {
+   "policy": "rule",
+   "n": 9,
+   "final_gain_mean": 0.05397645707723223,
+   "final_auroc_mean": 0.8205569910996267,
+   "dev_sign_kept": "5/5"
+  }
+ ],
+ "confirmatory": [
+  {
+   "a": "dbade",
+   "b": "fixed",
+   "metric": "final_gain",
+   "n_cells": 9,
+   "mean_difference": -0.039333907550961805,
+   "sd": 0.08243236060252285,
+   "ci95": [
+    -0.09732988802756241,
+    0.0037324145851277534
+   ],
+   "p_sign_flip": 0.375,
+   "wins": 1,
+   "ties": 5,
+   "losses": 3,
+   "p_holm": 1.0,
+   "role": "ana"
+  },
+  {
+   "a": "dbade",
+   "b": "random",
+   "metric": "final_gain",
+   "n_cells": 9,
+   "mean_difference": -0.013494114269308058,
+   "sd": 0.05567227954559362,
+   "ci95": [
+    -0.052540913006029255,
+    0.011484352569623867
+   ],
+   "p_sign_flip": 0.875,
+   "wins": 2,
+   "ties": 5,
+   "losses": 2,
+   "p_holm": 1.0,
+   "role": "ikincil"
+  },
+  {
+   "a": "dbade",
+   "b": "rule",
+   "metric": "final_gain",
+   "n_cells": 9,
+   "mean_difference": -0.04048234280792419,
+   "sd": 0.08126193898458078,
+   "ci95": [
+    -0.0984783232845248,
+    0.0
+   ],
+   "p_sign_flip": 0.5,
+   "wins": 0,
+   "ties": 7,
+   "losses": 2,
+   "p_holm": 1.0,
+   "role": "ikincil"
+  }
+ ],
+ "inspection": [
+  {
+   "n": 52,
+   "bank": "5aeed7dca601820c",
+   "auroc": 0.8423772609819122,
+   "pixel": {
+    "pixels": 3407872,
+    "pixel_auroc": 0.9839149368146388,
+    "anomalous_pixels": 33424,
+    "undefined_reason": null
+   },
+   "encoder": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+   "item_id": "inspection|mobilenet|capsule",
+   "auroc_ci95": {
+    "low": 0.7002583979328165,
+    "high": 0.9638242894056848,
+    "level": 0.95,
+    "resamples": 1000,
+    "undefined_reason": null
+   },
+   "n_anomalous": 43,
+   "model": "mobilenet",
+   "category": "capsule"
+  },
+  {
+   "n": 52,
+   "bank": "7fa5346f91767abd",
+   "auroc": 0.7700258397932818,
+   "pixel": {
+    "pixels": 3407872,
+    "pixel_auroc": 0.9650178456693213,
+    "anomalous_pixels": 33424,
+    "undefined_reason": null
+   },
+   "encoder": "classic-color-gradhist8-cell16-224-letterbox-v1",
+   "item_id": "inspection|classic|capsule",
+   "auroc_ci95": {
+    "low": 0.6175710594315246,
+    "high": 0.9043927648578811,
+    "level": 0.95,
+    "resamples": 1000,
+    "undefined_reason": null
+   },
+   "n_anomalous": 43,
+   "model": "classic",
+   "category": "capsule"
+  },
+  {
+   "n": 45,
+   "bank": "a46f5e1d94d499ee",
+   "auroc": 0.9086538461538461,
+   "pixel": {
+    "pixels": 2949120,
+    "pixel_auroc": 0.9047090331779273,
+    "anomalous_pixels": 218430,
+    "undefined_reason": null
+   },
+   "encoder": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+   "item_id": "inspection|mobilenet|tile",
+   "auroc_ci95": {
+    "low": 0.8076923076923077,
+    "high": 0.9784254807692306,
+    "level": 0.95,
+    "resamples": 1000,
+    "undefined_reason": null
+   },
+   "n_anomalous": 32,
+   "model": "mobilenet",
+   "category": "tile"
+  },
+  {
+   "n": 45,
+   "bank": "a9496ef16e50cebb",
+   "auroc": 0.9519230769230769,
+   "pixel": {
+    "pixels": 2949120,
+    "pixel_auroc": 0.8695566397735996,
+    "anomalous_pixels": 218430,
+    "undefined_reason": null
+   },
+   "encoder": "classic-color-gradhist8-cell16-224-letterbox-v1",
+   "item_id": "inspection|classic|tile",
+   "auroc_ci95": {
+    "low": 0.8822115384615384,
+    "high": 1.0,
+    "level": 0.95,
+    "resamples": 1000,
+    "undefined_reason": null
+   },
+   "n_anomalous": 32,
+   "model": "classic",
+   "category": "tile"
+  },
+  {
+   "n": 60,
+   "bank": "78b8ec0476ff826c",
+   "auroc": 0.783960720130933,
+   "pixel": {
+    "pixels": 3932160,
+    "pixel_auroc": 0.9520209340101353,
+    "anomalous_pixels": 83145,
+    "undefined_reason": null
+   },
+   "encoder": "mobilenet_v3_small-IMAGENET1K_V1-features9-224-letterbox-v1",
+   "item_id": "inspection|mobilenet|zipper",
+   "auroc_ci95": {
+    "low": 0.6006546644844517,
+    "high": 0.9328968903436988,
+    "level": 0.95,
+    "resamples": 1000,
+    "undefined_reason": null
+   },
+   "n_anomalous": 47,
+   "model": "mobilenet",
+   "category": "zipper"
+  },
+  {
+   "n": 60,
+   "bank": "4b56b93336f3f5d9",
+   "auroc": 0.6759410801963994,
+   "pixel": {
+    "pixels": 3932160,
+    "pixel_auroc": 0.9089079189420661,
+    "anomalous_pixels": 83145,
+    "undefined_reason": null
+   },
+   "encoder": "classic-color-gradhist8-cell16-224-letterbox-v1",
+   "item_id": "inspection|classic|zipper",
+   "auroc_ci95": {
+    "low": 0.4826923076923078,
+    "high": 0.8428805237315876,
+    "level": 0.95,
+    "resamples": 1000,
+    "undefined_reason": null
+   },
+   "n_anomalous": 47,
+   "model": "classic",
+   "category": "zipper"
+  }
+ ],
+ "practical_difference": 0.005
+}
