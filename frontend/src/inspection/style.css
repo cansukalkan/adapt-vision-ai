@@ -78,3 +78,19 @@ dl.kv dd { margin: 0; word-break: break-all; }
 .pill-approved { background: #d3f9d8; color: #1b5e20; }
 .pill-rejected { background: #ffe3e3; color: #8b0000; }
 .pill-needs_evidence { background: #fff4e6; color: #a34700; }
+
+.evidence-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 12px 0; background: #fbfcfd; }
+.evidence-box h3 { font-size: 14px; margin-bottom: 6px; }
+.claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
+.claims li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.claims li.missing { background: #fff5f5; border-color: #ffc9c9; }
+.claims .mark { font-weight: 700; }
+.claims li.ok .mark { color: #2b8a3e; }
+.claims li.missing .mark { color: #c92a2a; }
+.claims blockquote { grid-column: 2; margin: 4px 0 0; padding: 4px 8px; border-left: 3px solid #bac8ff; color: #343a40; font-size: 12px; }
+.claims cite { display: block; font-style: normal; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.advice { margin-top: 10px; border-radius: 8px; padding: 8px 10px; font-size: 13px; border: 1px solid var(--line); }
+.advice p { margin: 4px 0 0; }
+.advice-yüksek { background: #fff4e6; border-color: #ffc078; }
+.advice-orta { background: #fff9db; border-color: #ffe066; }
+.advice-düşük { background: #ebfbee; border-color: #b2f2bb; }

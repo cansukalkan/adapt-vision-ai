@@ -22,6 +22,9 @@ Standart akış::
     [budget      Bütçe Sorumlusu      ek aktivasyonlar sınır içinde mi]
     [reanalysis_* ve second_opinion   kalite / belirsiz rotası]
     validate     Denetçi              iddia sınırları ve son karar (açık / yetersiz kanıt)
+    evidence     Kanıt Araştırmacısı  iddialar için onaylı koleksiyonda pasaj (BM25, LLM yok)
+    claim_check  Denetçi              her iddianın dayanağı var mı (araç sonucu / pasaj)
+    maintenance  Bakım Danışmanı      inceleme önceliği önerisi (komut değil)
     report       Raporlayıcı          vaka özeti
     finalize     Koordinatör          İnsan Onay Masası'na gönderir
 
@@ -53,6 +56,13 @@ from adapt_vision.domain.messages import (
     permission_gate,
     schema_gate,
 )
+from adapt_vision.evidence.claims import (
+    attach_evidence,
+    build_claims,
+    check_claims,
+    maintenance_advice,
+)
+from adapt_vision.evidence.search import SEARCH_VERSION, default_index
 from adapt_vision.storage import jobs
 from adapt_vision.storage.db import session_scope
 from adapt_vision.storage.events import append_event
@@ -75,7 +85,9 @@ BEFORE_GATES = [
     ("vision", "vision_analyst"), ("route_review", "router"),
     ("schema", "schema_gatekeeper"), ("permission", "permission_gatekeeper"),
 ]
-AFTER = [("validate", "validator"), ("report", "reporter"), ("finalize", "supervisor")]
+AFTER = [("validate", "validator"), ("evidence", "evidence_researcher"),
+         ("claim_check", "validator"), ("maintenance", "maintenance_advisor"),
+         ("report", "reporter"), ("finalize", "supervisor")]
 STEPS = tuple(s for s, _ in BEFORE_GATES + AFTER)  # standart rota
 STEP_TITLES = {
     "claim": "İş kuyruktan sahipleniliyor",
@@ -101,6 +113,9 @@ STEP_TITLES = {
     "reanalysis": "İki analiz karşılaştırılıyor",
     "second_opinion": "Klasik modelle ikinci görüş alınıyor",
     "validate": "Sonucun iddia sınırları ve son karar denetleniyor",
+    "evidence": "Rapor iddiaları için onaylı koleksiyonda kanıt aranıyor",
+    "claim_check": "Her iddianın dayanağı (araç sonucu veya pasaj) denetleniyor",
+    "maintenance": "İnceleme önceliği önerisi hazırlanıyor",
     "report": "Vaka özeti yazılıyor",
     "finalize": "Sonuç İnsan Onay Masası'na gönderiliyor",
 }
@@ -113,7 +128,8 @@ STEP_ACTIONS = {  # adımın mesajındaki eylem (izin kapısı bunlara bakar)
     "permission": "accept_action", "budget": "allow_activation",
     "reanalysis_features": "extract_features", "reanalysis_match": "score_patches",
     "reanalysis": "report_finding", "second_opinion": "second_opinion_classic",
-    "validate": "accept_result", "report": "write_report", "finalize": "close_case",
+    "validate": "accept_result", "evidence": "search_evidence", "claim_check": "check_claims",
+    "maintenance": "recommend_inspection", "report": "write_report", "finalize": "close_case",
 }
 ACTION_OWNERS = {"request_reanalysis_illum_norm": "data_reliability",
                  "second_opinion_classic": "failure_analyst"}
@@ -127,8 +143,10 @@ class _Stop(Exception):
 
 class CasePipeline:
     def __init__(self, session_factory: sessionmaker[Session], project_root: Path,
-                 tools: CaseTools, worker_id: str):
+                 tools: CaseTools, worker_id: str,
+                 evidence_search: Callable[[str], list[dict[str, Any]]] | None = None):
         self.factory = session_factory
+        self.evidence_search = evidence_search or default_index().search
         self.root = project_root
         self.tools = tools
         self.worker_id = worker_id
@@ -366,6 +384,19 @@ class CasePipeline:
             return self._call(opinion, _opinion_summary), None
         if step == "validate":
             return self._validate(done), None
+        if step == "evidence":
+            return self._evidence(job, done), None
+        if step == "claim_check":
+            checked = check_claims(done["evidence"]["claims"])
+            missing = ", ".join(checked["unsupported"]) or "yok"
+            return ToolResult(True, f"{checked['supported']}/{checked['total']} iddia "
+                              f"dayanaklı; desteksiz: {missing}.", checked), None
+        if step == "maintenance":
+            verdict = done["validate"]["verdict"]
+            advice = maintenance_advice(verdict["status"], verdict["reference_position"] == "above",
+                                        done["quality"].get("flags", []))
+            return ToolResult(True, f"Öncelik {advice['priority']}: {advice['advice']}",
+                              advice), None
         if step == "report":
             return self._report(done), None
         if step == "finalize":
@@ -496,6 +527,26 @@ class CasePipeline:
                                           "proposed_action": action,
                                           "uncertainties": verdict["uncertainties"]})
 
+    def _evidence(self, job: Job, done: dict[str, dict[str, Any]]) -> ToolResult:
+        """Kanıt Araştırmacısı: iddiaları kurar ve literatür iddiaları için pasaj arar."""
+        with session_scope(self.factory) as session:
+            ids = list(session.scalars(select(AgentResult.id).where(
+                AgentResult.job_id == job.id, AgentResult.step.in_(("match", "vision")))))
+        verdict = done["validate"]["verdict"]
+        case = {"score": done["vision"]["score"],
+                "reference": done["vision"]["normal_reference_max"],
+                "above": verdict["reference_position"] == "above", "score_result_ids": ids,
+                "flags": done["quality"].get("flags", []), "verdict": verdict["status"]}
+        claims = attach_evidence(build_claims(case), self.evidence_search)
+        literature = [c for c in claims if c["kind"] == "literature"]
+        found = sum(bool(c["evidence"]) for c in literature)
+        return ToolResult(True, f"{len(literature)} literatür iddiasının {found} tanesi için "
+                          "onaylı koleksiyonda pasaj bulundu; bulunamayana kaynak uydurulmadı.",
+                          {"claims": claims, "collection": "evidence_v1",
+                           "search": SEARCH_VERSION,
+                           "evidence_ids": sorted({e["passage_id"] for c in literature
+                                                   for e in c["evidence"]})})
+
     def _report(self, done: dict[str, dict[str, Any]]) -> ToolResult:
         review = done["route_review"]
         verdict = done["validate"]["verdict"]
@@ -504,10 +555,16 @@ class CasePipeline:
                 f"{done['vision']['normal_reference_max']:.2f}; karar "
                 f"{'yetersiz kanıt' if verdict['status'] == 'insufficient_evidence' else 'açık'}"
                 + (f"; ek adımlar: {', '.join(extra)}" if extra else "") + ".")
+        checked = done["claim_check"]
+        advice = done["maintenance"]
+        text += (f" Dayanaklı iddia {checked['supported']}/{checked['total']}; öneri: "
+                 f"{advice['priority']} öncelik.")
         return ToolResult(True, f"Rapor: {text}",
                           {"route": review["route"], "verdict": verdict["status"],
                            "called": review.get("called", []),
-                           "not_called": review.get("not_called", []), "extra_steps": extra})
+                           "not_called": review.get("not_called", []), "extra_steps": extra,
+                           "claims_supported": checked["supported"],
+                           "claims_total": checked["total"], "priority": advice["priority"]})
 
     # ---- ana akış -----------------------------------------------------------------------
 

@@ -127,7 +127,7 @@ def test_standard_chain_hands_off_through_every_sub_role_in_order(setup):
         "quality_inspector", "duplicate_detector", "data_reliability", "bank_keeper",
         "feature_extractor", "patch_matcher", "heatmap_artist", "lineage_keeper",
         "vision_analyst", "router", "schema_gatekeeper", "permission_gatekeeper", "validator",
-        "reporter", "supervisor"]
+        "evidence_researcher", "validator", "maintenance_advisor", "reporter", "supervisor"]
     events = _live_events(factory)
     assert events[-1] == ("review_requested", "human_review", None, "waiting_human")
     assert any(t == "tool_progress" and r == "bank_keeper" for t, r, _, _ in events)
@@ -170,7 +170,7 @@ def test_clear_case_calls_no_extra_expert_and_records_why(setup):
             AgentResult.step == "route_review")).one().output
     assert review["route"] == "standart" and review["optional_steps"] == []
     skipped = {n["role_id"] for n in review["not_called"]}
-    assert {"failure_analyst", "evidence_researcher", "dbade_decision"} <= skipped
+    assert {"failure_analyst", "dbade_decision"} <= skipped
     assert "classic" not in tools.calls
 
 
@@ -311,3 +311,27 @@ def test_worker_processes_one_queued_case_end_to_end(setup, database_url, monkey
     with session_scope(factory) as session:
         assert session.get(Case, case.id).status == "awaiting_review"
         assert session.get(WorkerRow, "test:w2").status == "stopped"
+
+
+def test_report_claims_are_checked_against_the_evidence_collection(setup):
+    factory, case, tools, pipeline = setup
+    pipeline.run(_claim(factory))
+    with session_scope(factory) as session:
+        outputs = {r.step: r.output for r in session.scalars(select(AgentResult))}
+    evidence = outputs["evidence"]
+    method = next(c for c in evidence["claims"] if c["claim_id"] == "c_method")
+    assert method["evidence"] and method["evidence"][0]["license"] == "CC0-1.0"
+    assert outputs["claim_check"]["supported"] == outputs["claim_check"]["total"]
+    assert outputs["maintenance"]["priority"] == "yüksek"  # skor referansın üstünde
+    assert outputs["maintenance"]["proposed_action"] == "none"
+    assert outputs["report"]["claims_total"] == outputs["claim_check"]["total"]
+
+
+def test_a_claim_without_evidence_is_marked_unsupported_not_invented(session_factory):
+    case, pipeline = _setup(session_factory, FakeTools())
+    pipeline.evidence_search = lambda query: []  # koleksiyonda hiçbir şey bulunamasın
+    pipeline.run(_claim(session_factory))
+    with session_scope(session_factory) as session:
+        check = session.scalars(select(AgentResult).where(
+            AgentResult.step == "claim_check")).one().output
+    assert check["unsupported"] == ["c_method"] and check["supported"] == 1

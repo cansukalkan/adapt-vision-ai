@@ -70,8 +70,24 @@ export interface Case {
     request: string | null;
   } | null;
   reviews: Review[];
+  evidence: {
+    claims: EvidenceClaim[];
+    supported: number;
+    total: number;
+    unsupported: string[];
+  } | null;
+  advice: { priority: string; advice: string; limits: string } | null;
   created_at: string;
   asset: Asset;
+}
+
+export interface EvidenceClaim {
+  claim_id: string;
+  kind: "measured" | "literature";
+  text_tr: string;
+  supported: boolean;
+  support: string;
+  evidence?: { passage_id: string; title: string; url: string; location: string; text: string; license: string }[];
 }
 
 export interface Review {

@@ -2,32 +2,140 @@
  "schema_version": "1.0",
  "note": "Rol → önerebileceği eylemler (DEC-005 Karar 3). Listede olmayan eylem İzin Kapısı tarafından reddedilir ve yürütülmez. 'none' = eylem önermeyen rol.",
  "permissions": {
-  "supervisor": ["route_case", "close_case", "none"],
-  "router": ["call_role", "skip_role", "none"],
-  "queue_manager": ["claim_job", "release_job", "none"],
-  "session_manager": ["allow_work", "defer_work", "none"],
-  "budget_keeper": ["allow_activation", "deny_activation", "none"],
-  "reporter": ["write_report", "none"],
-  "data_reliability": ["request_reanalysis_illum_norm", "mark_uncertain", "none"],
-  "integrity_checker": ["block_case", "none"],
-  "quality_inspector": ["flag_quality", "none"],
-  "duplicate_detector": ["flag_duplicate", "none"],
-  "split_guardian": ["deny_access", "none"],
-  "lineage_keeper": ["register_version", "none"],
-  "vision_analyst": ["report_finding", "none"],
-  "bank_keeper": ["build_bank", "none"],
-  "feature_extractor": ["extract_features", "none"],
-  "patch_matcher": ["score_patches", "none"],
-  "heatmap_artist": ["render_heatmap", "none"],
-  "failure_analyst": ["second_opinion_classic", "report_hypothesis", "none"],
-  "experiment_planner": ["propose_candidates", "none"],
-  "campaign_manager": ["start_campaign", "pause_campaign", "none"],
-  "condition_designer": ["apply_condition", "none"],
-  "policy_selector": ["order_candidates", "none"],
-  "cost_estimator": ["estimate_cost", "none"],
-  "validator": ["accept_result", "reject_result", "abstain", "none"],
-  "schema_gatekeeper": ["accept_message", "reject_message", "none"],
-  "permission_gatekeeper": ["accept_action", "deny_action", "none"],
-  "acceptance_judge": ["accept_candidate", "reject_candidate", "none"]
+  "supervisor": [
+   "route_case",
+   "close_case",
+   "none"
+  ],
+  "router": [
+   "call_role",
+   "skip_role",
+   "none"
+  ],
+  "queue_manager": [
+   "claim_job",
+   "release_job",
+   "none"
+  ],
+  "session_manager": [
+   "allow_work",
+   "defer_work",
+   "none"
+  ],
+  "budget_keeper": [
+   "allow_activation",
+   "deny_activation",
+   "none"
+  ],
+  "reporter": [
+   "write_report",
+   "none"
+  ],
+  "data_reliability": [
+   "request_reanalysis_illum_norm",
+   "mark_uncertain",
+   "none"
+  ],
+  "integrity_checker": [
+   "block_case",
+   "none"
+  ],
+  "quality_inspector": [
+   "flag_quality",
+   "none"
+  ],
+  "duplicate_detector": [
+   "flag_duplicate",
+   "none"
+  ],
+  "split_guardian": [
+   "deny_access",
+   "none"
+  ],
+  "lineage_keeper": [
+   "register_version",
+   "none"
+  ],
+  "vision_analyst": [
+   "report_finding",
+   "none"
+  ],
+  "bank_keeper": [
+   "build_bank",
+   "none"
+  ],
+  "feature_extractor": [
+   "extract_features",
+   "none"
+  ],
+  "patch_matcher": [
+   "score_patches",
+   "none"
+  ],
+  "heatmap_artist": [
+   "render_heatmap",
+   "none"
+  ],
+  "failure_analyst": [
+   "second_opinion_classic",
+   "report_hypothesis",
+   "none"
+  ],
+  "experiment_planner": [
+   "propose_candidates",
+   "none"
+  ],
+  "campaign_manager": [
+   "start_campaign",
+   "pause_campaign",
+   "none"
+  ],
+  "condition_designer": [
+   "apply_condition",
+   "none"
+  ],
+  "policy_selector": [
+   "order_candidates",
+   "none"
+  ],
+  "cost_estimator": [
+   "estimate_cost",
+   "none"
+  ],
+  "validator": [
+   "accept_result",
+   "reject_result",
+   "abstain",
+   "check_claims",
+   "none"
+  ],
+  "schema_gatekeeper": [
+   "accept_message",
+   "reject_message",
+   "none"
+  ],
+  "permission_gatekeeper": [
+   "accept_action",
+   "deny_action",
+   "none"
+  ],
+  "acceptance_judge": [
+   "accept_candidate",
+   "reject_candidate",
+   "none"
+  ],
+  "evidence_researcher": [
+   "search_evidence",
+   "none"
+  ],
+  "maintenance_advisor": [
+   "recommend_inspection",
+   "none"
+  ],
+  "dbade_decision": [
+   "select_candidate",
+   "stop_campaign",
+   "none"
+  ]
  }
 }

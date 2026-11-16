@@ -29,10 +29,6 @@ REANALYSIS_STEPS = [("reanalysis_features", "feature_extractor"),
                     ("reanalysis", "vision_analyst")]
 SECOND_OPINION_STEPS = [("second_opinion", "failure_analyst")]
 LATER_ROLES = [
-    {"role_id": "evidence_researcher",
-     "reason": "Onaylı teknik belge koleksiyonu henüz yok (Sprint 5); kaynak uydurulmaz."},
-    {"role_id": "maintenance_advisor",
-     "reason": "Doğrulanmış kanıt olmadan bakım önerisi üretilmez (Sprint 5)."},
     {"role_id": "dbade_decision",
      "reason": "Muayene vakasında deney seçimi yok; D-BADE çağrılmadı."},
     {"role_id": "experiment_planner",

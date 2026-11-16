@@ -106,6 +106,8 @@ class CaseOut(BaseModel):
     trail: list[TrailStep] = []  # ajan izi: hangi rol hangi adımı ne sürede yaptı
     route: dict[str, Any] | None = None  # Yönlendirici kararı: rota, çağrılanlar, çağrılmayanlar
     verdict: dict[str, Any] | None = None  # Denetçi: açık / yetersiz kanıt
+    evidence: dict[str, Any] | None = None  # iddialar, dayanakları ve pasajlar (Sprint 5)
+    advice: dict[str, Any] | None = None  # Bakım Danışmanı'nın inceleme önceliği önerisi
     reviews: list[ReviewOut] = []  # İnsan Onay Masası kararları (en yeni önce)
     created_at: datetime
     asset: AssetOut

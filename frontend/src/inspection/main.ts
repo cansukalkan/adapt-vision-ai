@@ -42,6 +42,9 @@ const STEP_TEXT: Record<string, string> = {
   reanalysis: "İki analizin karşılaştırılması",
   second_opinion: "Klasik modelle ikinci görüş",
   validate: "Denetim ve son karar",
+  evidence: "Kanıt araması",
+  claim_check: "İddia–kaynak denetimi",
+  maintenance: "İnceleme önceliği önerisi",
   report: "Vaka raporu",
   finalize: "İnsan Onay Masası'na gönderim",
 };
@@ -206,6 +209,34 @@ function routeSection(item: Case): HTMLElement {
   return box;
 }
 
+function evidenceSection(item: Case): HTMLElement {
+  const box = el("div", { className: "evidence-box" }, el("h3", { text: "Kanıt ve öneri: her iddianın dayanağı" }));
+  if (!item.evidence) {
+    box.append(el("p", { className: "muted", text: "Kanıt denetimi ajanlar işi bitirince burada görünür." }));
+    return box;
+  }
+  box.append(el("p", { className: "muted", text: `${item.evidence.supported}/${item.evidence.total} iddia dayanaklı. Kaynaklar yalnız lisansı doğrulanmış açık yayın özetleridir (arXiv üst verisi, CC0). Dayanağı bulunamayan iddia "kanıt yok" diye gösterilir; kaynak uydurulmaz.` }));
+  box.append(el("ul", { className: "claims" }, ...item.evidence.claims.map((claim) => {
+    const li = el("li", { className: claim.supported ? "ok" : "missing" },
+      el("span", { className: "mark", text: claim.supported ? "✓" : "✕" }),
+      el("div", {}, el("div", { text: claim.text_tr }),
+        el("div", { className: "muted", text: claim.kind === "measured" ? "Dayanak: bu vakada ölçülen araç sonucu" : claim.supported ? "Dayanak: kaynaklı pasaj" : "Kanıt yok: onaylı koleksiyonda bu iddiayı destekleyen pasaj bulunamadı" })));
+    const first = claim.evidence?.[0];
+    if (first) {
+      li.append(el("blockquote", {}, `“${first.text}”`,
+        el("cite", {}, el("a", { text: first.title, attrs: { href: first.url, target: "_blank", rel: "noopener" } }),
+          ` · ${first.location} · ${first.license}`)));
+    }
+    return li;
+  })));
+  if (item.advice) {
+    box.append(el("div", { className: `advice advice-${item.advice.priority}` },
+      el("strong", { text: `Bakım Danışmanı önerisi — öncelik: ${item.advice.priority}` }),
+      el("p", { text: item.advice.advice }), el("p", { className: "muted", text: item.advice.limits })));
+  }
+  return box;
+}
+
 function verdictBanner(item: Case): HTMLElement | null {
   if (!item.verdict || item.verdict.status !== "insufficient_evidence") return null;
   return el("div", { className: "insufficient", attrs: { role: "alert" } },
@@ -321,6 +352,7 @@ async function showCase(caseId: string): Promise<void> {
     ...[verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
     scoreSection(item),
     reviewSection(item),
+    evidenceSection(item),
     routeSection(item),
     quality,
     el("div", { className: "sections" }, qualitySection(item), trailSection(item)),

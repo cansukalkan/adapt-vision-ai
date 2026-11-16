@@ -11,7 +11,7 @@ def test_clean_clear_case_calls_no_extra_expert_and_explains_why():
     plan = plan_after_vision([], ratio=2.3)
     assert plan.route == "standart" and plan.optional_steps == []
     assert any(n["role_id"] == "failure_analyst" for n in plan.not_called)
-    assert any(n["role_id"] == "evidence_researcher" for n in plan.not_called)
+    assert any(n["role_id"] == "dbade_decision" for n in plan.not_called)
 
 
 def test_exposure_flag_triggers_reanalysis_with_illumination_normalisation():

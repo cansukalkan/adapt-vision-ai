@@ -100,6 +100,11 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
         route=({k: route.output.get(k) for k in ("route", "called", "not_called", "reasons",
                                                    "optional_steps")} if route else None),
         verdict=(verdict_step.output.get("verdict") if verdict_step else None),
+        evidence=({k: latest["claim_check"].output.get(k) for k in
+                   ("claims", "supported", "total", "unsupported")}
+                  if latest.get("claim_check") else None),
+        advice=({k: latest["maintenance"].output.get(k) for k in ("priority", "advice", "limits")}
+                if latest.get("maintenance") else None),
         reviews=reviews,
         created_at=case.created_at, asset=asset_out(asset),
     )
