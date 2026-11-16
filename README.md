@@ -18,7 +18,7 @@ Bu depo bir bitirme tezi prototipidir.
 
 > **Önemli sınırlar:** Anomali skoru bir arıza olasılığı değildir. Görüntüdeki çatlak benzeri bir iz, parçanın arızalanacağını kanıtlamaz. Sistem bakım emri vermez, yalnız inceleme önerir (needs §2.1).
 
-## Şu an ne çalışıyor? (Sprint 5)
+## Şu an ne çalışıyor? (Sprint 6 — proje tamamlandı)
 
 Uygulamanın üç bölümü (sekmesi) var:
 
@@ -48,6 +48,8 @@ Uygulamanın üç bölümü (sekmesi) var:
 | 60 dakikalık çalışma oturumu: 55. dakikadan sonra yeni deney yok, yarım kalan kampanya sonraki oturumda sürer | ✅ (Sprint 3) |
 | Yedek alma ve boş veri tabanına geri yükleme doğrulaması | ✅ (Sprint 3) |
 | D-BADE deney seçimi, ön kayıtlı 72 kampanyalık matris, karar gerekçesi paneli (sonuç: belirsiz, [bulgular](docs/results/s5_findings.md)) | ✅ (Sprint 5) |
+| Final değerlendirme bir kez yapıldı ([final bulgular](docs/results/final_findings.md)): muayene modeli capsule 0,842 · tile 0,909 · zipper 0,784 AUROC; D-BADE final testte de sabit sıradan iyi değil | ✅ (Sprint 6) |
+| Hash doğrulamalı model geri dönüşü, boş önbellekle yeniden üretim, temiz Docker kurulumu | ✅ (Sprint 6) |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
@@ -136,6 +138,9 @@ uv run adapt experiment start --policy rule --condition blur_s1 --seed 0
 uv run adapt experiment report                # pilot raporu → docs/results/
 uv run adapt protocol status                  # ön kayıtlı protokol dondurulmuş ve sağlam mı?
 uv run adapt experiment analyze               # ön kayıtlı matris analizi → docs/results/s5_matrix.md
+uv run adapt experiment reproduce             # boş önbellekle yeniden üretim (3 kampanya)
+uv run adapt model list                       # muayene modeli sürümleri; promote / rollback
+uv run adapt final report                     # final sonuçları (final test bir kez açıldı)
 uv run adapt backup create                    # yedek → backups/<zaman>/ (git dışı)
 uv run adapt backup verify                    # yedeği geçici boş veri tabanına yükleyip karşılaştırır
 ```
@@ -209,7 +214,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ✅ [sürüm notu](releases/sprint-03/release_notes.md) |
 | S4 | 28 Aralık–10 Ocak | Gerçek ajanlarla çalışan 30 ajanlık ofis, koşullu yönlendirme (yalnız kural), insan kararı, yeniden bağlanma testleri | ✅ [sürüm notu](releases/sprint-04/release_notes.md) |
 | S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu, ön kayıtlı matris, kaynaklı kanıt | ✅ [sürüm notu](releases/sprint-05/release_notes.md) |
-| S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün | ⏳ |
+| S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün, final değerlendirme | ✅ [sürüm notu](releases/sprint-06/release_notes.md) |
 
 Gereksinimler: [needs.md](needs.md) · Tasarım: [docs/superpowers/specs](docs/superpowers/specs/2026-11-15-adapt-vision-v3-design.md) · Kararlar: [docs/decisions](docs/decisions/) · Scrum: [docs/scrum](docs/scrum/)
 

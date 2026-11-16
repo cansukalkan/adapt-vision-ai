@@ -1,0 +1,98 @@
+# Sprint 6 Kabul Kaydı ve Proje Kabul Tablosu (AC-01…AC-34)
+
+- **Tarih:** 16 Kasım 2026
+- **Ortam:** Intel Core Ultra 7 155H, Intel Arc grafik, 31,4 GB RAM, Windows 11, Docker Desktop (PostgreSQL 16.6), Python 3.12, torch 2.15.0+cpu
+- **Kapsam:** [Sprint 6 planı](../../docs/superpowers/plans/2026-11-16-sprint-06-integrated-product.md) · [DEC-008](../../docs/decisions/DEC-008-final-evaluation-protocol.md)
+- **Sonuçlar:**
+  - [final_findings.md](../../docs/results/final_findings.md) · [final_v1.md](../../docs/results/final_v1.md)
+  - [s5_findings.md](../../docs/results/s5_findings.md)
+  - [literatür matrisi](../../docs/literature_matrix.md) · [teslim paketi](../../docs/delivery_package.md)
+
+## Sprint 6 çıkış kapısı (needs §22 S6, §29.2)
+
+| Ölçüt | Durum | Kanıt |
+|---|---|---|
+| Kısa gerçek canlı vaka | ✅ | demo/sprint-06.md adım 1; Docker temiz kurulumda gerçek vaka (skor 16,2505) |
+| Kayıtlı gerçek deney oynatma | ✅ | Kayıt oynatma 1× / 4× / anında (PB-52); ekran 01 |
+| Sonuç / ablation raporu | ✅ | s5_matrix.md, final_v1.md, final_findings.md |
+| İnsan incelemesi | ✅ | Muayene karar düğmeleri (S4); `human_reviews` |
+| Sürüm geri dönüşü | ✅ | rollback.log: v1 → v2 → v1, banka özetleri doğrulandı, skor ve referans birebir geri geldi; şema 0006 → 0004 → 0006 testi |
+| Dondurulmuş final değerlendirme, bir kez | ✅ | final_v1 paketi commit `d00911e`; çalışma `final_9483e5e964`; ikinci çağrı reddedildi |
+| Güven aralıkları ve sınırlar | ✅ | final_v1.md §1–2, final_findings.md §6 |
+| Yeniden üretim | ✅ | reproduce.json: 3/3 kampanya boş önbellekle, fark 0 |
+| Paket demo | ✅ | Docker temiz kurulum 7/7 (docker_clean_install.log) |
+| Performans raporu | ✅ | performance.json (boşta / ağır yük) |
+
+## Proje kabul tablosu (needs §24)
+
+### Mühendislik
+
+| AC | Durum | Kanıt / not |
+|---|---|---|
+| AC-01 Kaynak, lisans, etiket, grup ve split manifesti | ✅ | data_card.md, manifests/split_v1.json (S1–S2) |
+| AC-02 Kritik decode/şema hataları engelleniyor, temiz örnek bloklanmıyor | ✅ | Hata enjeksiyonu: 5 türde recall 1,00, 0 yanlış alarm (S3) |
+| AC-03 Birebir tekrarlar engelleniyor, yakın tekrar ölçülüp sınırı yazılıyor | ✅ | SHA-256 grup kimliği; kalibre yakın tekrar ölçüsü ve "güvenilir değil" raporu (S3) |
+| AC-04 DL + klasik referans aynı protokolde; kusur türü uydurulmuyor | ✅ | final_v1.md §1; Denetçi kusur türü iddiasını reddeder |
+| AC-05 En az 3 senaryoda farklı rol/araç yolu, karar gerekçesi | ✅ | standart / kalite / belirsiz → yetersiz kanıt (S4) |
+| AC-06 D-BADE veri ve model eylemi seçiyor, bütünlük kapısını atlamıyor | ✅ | Matriste iki aileden de seçim; veri sağlığı kapısı bütün seçicilerde ortak |
+| AC-07 Bütçe / timeout / hata maliyeti fixture'larında sınır dışı iş yok | ✅ | Nominal bütçe testleri; başarısız deney maliyeti öder; iş kirası (lease) zaman aşımı testleri |
+| AC-08 Rapor iddiaları kaynağa veya açık eksik kanıt etiketine bağlı | ✅ | İddia–kaynak denetimi; "kanıt yok" (S5) |
+| AC-09 Hash doğrulamalı geri dönüş | ✅ | rollback.log; özet uyuşmazsa geçiş reddi (test) |
+| AC-10 Tam yeniden üretim metadata'sı; en az 3 run tolerans içinde | ✅ | reproduce.json (3/3, fark 0). Not: "temiz ortam" = aynı makinede boş önbellek; ayrıca Docker temiz kurulumu muayene skorunu birebir verdi |
+
+### Bilimsel
+
+| AC | Durum | Kanıt / not |
+|---|---|---|
+| AC-11 E0–E4 ve fixed/random/rule/D-BADE; ikincil koşulların durumu açık | ✅ | B2/B3/B4 çalıştırılmadı ve üstünlük iddiası yok |
+| AC-12 ≥3 tekrar; bütçe, aday uzayı, başlangıç eşitliği | ✅ | 3 seed; aynı katalog, nominal bütçe ve E0 |
+| AC-13 Ablation, alt grup hata analizi, başarısız denemeler, toplam maliyet | ✅ | 2 ablation; kusur türü profili (Hata Analisti); 0 başarısız; nominal + gerçek maliyet |
+| AC-14 Final öncesi dondurma kaydı; test erişimi ajanlardan ayrık | ✅ | protocol_v1 + final_v1 özetleri; final modülü yalnız CLI'dan, final alanı proje dışında |
+| AC-15 Ortalama, varyasyon, eşleştirilmiş fark, GA; sınırlar | ✅ | s5_matrix.md, final_v1.md |
+| AC-16 Üstünlük çıkmasa da hipotez durumu açık; seçici sunum yok | ✅ | Ana sonuç geliştirmede belirsiz, finalde D-BADE aleyhine (anlamlı değil); olduğu gibi raporlandı |
+| AC-17 Özgünlük literatür matrisiyle sınırlı; D-BADE "önerilen yöntem" | ✅ | literature_matrix.md (5 doğrulanmış kaynakla sınırlı; tam tarama tez metninde) |
+
+### Koşullu
+
+| AC | Durum | Not |
+|---|---|---|
+| AC-18 Sensör modülü | — | Açılmadı; iddia yok |
+| AC-19 Risk modülü | — | Açılmadı; iddia yok |
+| AC-20 İkinci veri seti yoksa genelleme iddiası yok | ✅ | Tek veri seti; metinlerde çoklu veri seti iddiası yok |
+
+### Yerel çalışma ve 3D ofis
+
+| AC | Durum | Kanıt / not |
+|---|---|---|
+| AC-21 CPU-only | ✅ | torch CPU; GPU gerekmiyor |
+| AC-22 60 dakika, 55. dakika kuralı, gerçek süreyle test | ✅ | session_60min.log (S3) |
+| AC-23 Duraklat / kapat / devam; ani sonlandırmada yalnız son parça | ✅ | S2–S3 testleri; S6'da veri tabanı kopunca yeniden bağlanma (PB-51) |
+| AC-24 RAM / CPU / gecikme pilotu | ✅ | cpu_pilot_s1.md, performance.json |
+| AC-25 Supervisor + ≥3 uzman avatarı, görev aktarımı, ayrıntı paneli | ✅ | 30 ajan, 30/30 gerçek işte |
+| AC-26 Canlı / kayıt / sentetik ayrımı | ✅ | Rozetler; gerçek ajan yokken "çalışıyor" gösterilmiyor |
+| AC-27 Tarayıcı kapanması worker'ı düşürmüyor; reconnect tutarlı; final sızmıyor | ✅ | Otomatik tarayıcı testi 8/8 (S4); final bilgisi arayüzde yok |
+| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ⚠️ | Headless Edge'de ~23 FPS: 30 hedefi tutmadı. Ağır yük FPS'i değiştirmedi. Kurala uygun olarak düşük güç (12 FPS) ve 2D fallback çalışıyor; temel 3D sahne korunuyor |
+| AC-29 Kayıtlı akış yeniden açılışta oynatılıyor, yeni hesaplama yok | ✅ | Kayıtlar veri tabanında; oynatma yalnız olay okur |
+| AC-30 S1–S6 demo, senaryo, sürüm notu, kabul | ✅ | releases/sprint-0{1…6}, demo/sprint-0{1…6}.md |
+| AC-31 Gerçek PostgreSQL: migration, job/event, tekrar önleme, kalıcılık | ✅ | 232 entegrasyon ve birim testi gerçek PostgreSQL'de |
+| AC-32 Compose: S6'da temiz kurulum / durdur / devam | ✅ | docker_clean_install.log 7/7 (ayrı test hacmiyle; asıl veri korunarak) |
+| AC-33 Boş veri tabanına restore | ✅ | S3 |
+| AC-34 Supabase | — | Seçilmedi; iddia yok |
+
+## Bu sprintte bulunan ve düzeltilen sorunlar
+
+- **Eski imajın migrate servisi:** Docker Desktop yeniden başlayınca eski imaj (şema 0005'e kadar) yeni veri tabanında çalıştı ve hata verdi. Sprint 5'teki açıklanamayan veri tabanı yeniden başlatmasının nedeni büyük olasılıkla buydu. İmaj yeniden derlendi; worker artık bağlantı kopunca yeniden bağlanıyor (PB-51, gerçek ortamda doğrulandı).
+- **Compose hacim adı sabit:** Ayrı bir proje aynı veri hacmini kullanırdı. Temiz kurulum testi bu yüzden ayrı bir ek dosyayla (`docker/compose.clean-test.yaml`) yapıldı.
+- **Performans betiği:** İlk iki denemede yük, bazı ölçümler bitmeden sona erdi. Ölçüm sırası ve yük süresi düzeltildi; geçersiz bir satır raporda işaretli.
+
+## Yapılmayanlar
+
+- **PB-49:** API imajını torch'suz ayırma yapılmadı; imaj 3,47 GB.
+- **PB-53:** D-BADE iyileştirmesi yeni ön kayıtla yapılmadı. Final, iyileştirilmemiş D-BADE ile yapıldı.
+- **PB-48:** bulanıklık kuralının karanlık görüntüyü ayırması yapılmadı.
+- **FPS ölçümü:** gerçek (headless olmayan) ekranda ayrıca ölçülmedi.
+
+## Testler
+
+- Python: **232 geçti** (unit + gerçek PostgreSQL), `ruff` temiz
+- Arayüz: **27 geçti**, `tsc` temiz

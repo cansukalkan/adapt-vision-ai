@@ -88,14 +88,21 @@
 | PB-52 | Kayıt oynatmada hız seçeneği | COULD | 1 | S6 |
 | PB-53 | D-BADE iyileştirme hipotezleri: yeni ön kayıt, yeni kategori | COULD | 5 | S6 (kapsam izin verirse) |
 
-## Sprint 6 — Bütünleşik ürün
+## Sprint 6 — Bütünleşik ürün ✅
 
-| ID | Madde | Öncelik | SP |
-|---|---|---|---|
-| PB-36 | Dondurulmuş final değerlendirme paketi, güven aralıkları | MUST | 5 |
-| PB-37 | Ablation ve sonuç raporu | MUST | 5 |
-| PB-38 | Model/veri sürümü geri alma (rollback) | MUST | 3 |
-| PB-39 | Temiz kurulumla yeniden üretim, performans ve kabul raporu | MUST | 3 |
+| ID | Madde | Öncelik | SP | Durum |
+|---|---|---|---|---|
+| PB-51 | Worker, veri tabanı bağlantısı koparsa yeniden bağlansın | SHOULD | 2 | ✅ |
+| PB-52 | Kayıt oynatmada hız seçeneği | COULD | 1 | ✅ |
+| PB-54 | Sürüm geri dönüşü: model (hash doğrulamalı) ve şema | MUST | 3 | ✅ |
+| PB-55 | Yeniden üretim testi (boş önbellek, ≥3 run) | MUST | 2 | ✅ 3/3 |
+| PB-56 | Ağır yük altında ofis performansı | MUST | 2 | ✅ |
+| PB-57 | Docker temiz kurulum / durdur / devam | MUST | 2 | ✅ |
+| PB-58 | Final değerlendirme (dondurulmuş paket, bir kez) | MUST | 5 | ✅ |
+| PB-59 | Teslim paketi, literatür matrisi, AC tablosu | MUST | 3 | ✅ |
+| PB-49 | Docker imajını torch'suz API + worker olarak bölmek | SHOULD | 2 | ⏳ yapılmadı |
+| PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ⏳ yapılmadı |
+| PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
 
 ## Sonraya kalanlar (COULD)
 
