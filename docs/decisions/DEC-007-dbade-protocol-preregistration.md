@@ -24,6 +24,8 @@ Pilotta süreler paylaşılan önbellekten etkilendi. Bundan sonra bütçe ve ka
 - Gerçek duvar saati ve CPU saniyesi de kaydedilir ve ayrıca raporlanır.
 - Başarısız deney nominal maliyetini öder.
 
+**Bütçeye sığmayan aday (bütün seçicilerde aynı kural):** Kalan nominal bütçeye sığmayan aday atlanır ve aday hakkı harcamaz; seçici sıradaki adaya geçer. Sığan aday kalmazsa kampanya "bütçeye sığan aday kalmadı" diye durur. Bu kural ilk kampanyadan önce eklendi (16 Kasım 2026).
+
 **Nominal bütçe:** Kampanya başına bütçe = başlangıçtan tek tek denenen altı eylemin temiz koşuldaki nominal maliyetleri toplamının **%60'ı**. Kalibrasyondan sonra, ilk kampanyadan önce sabitlenir. En fazla 4 aday ve sabır 3 kuralları sürer.
 
 ## Karar 2: D-BADE seçicisi (B5 / E4)
