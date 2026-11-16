@@ -33,6 +33,7 @@ from adapt_vision.experiments.campaign import (
 )
 from adapt_vision.experiments.evaluate import ModelConfig
 from adapt_vision.experiments.policies import POLICIES, Catalog, order_actions
+from adapt_vision.experiments.selector import DBADE_POLICIES, SelectionContext, select_next
 from adapt_vision.storage import campaigns_repo as repo
 from adapt_vision.storage import jobs
 from adapt_vision.storage.dataset_versions_repo import register_condition
@@ -43,14 +44,17 @@ from adapt_vision.storage.models import AgentResult, Campaign, Job
 from adapt_vision.storage.sessions_repo import get_status, make_gate
 
 LEASE_SECONDS = 300
-EvaluatorFactory = Callable[[str], Any]  # kategori → değerlendirici
-QualityFn = Callable[[str, dict[str, Any] | None], dict[str, Any]]
+EvaluatorFactory = Callable[[str, int], Any]  # (kategori, seed) → değerlendirici
+QualityFn = Callable[[str, dict[str, Any] | None, int], dict[str, Any]]
+ContextFn = Callable[[dict[str, Any]], SelectionContext]  # kalite sinyali → D-BADE bağlamı
 
 
 class CampaignPipeline:
     def __init__(self, factory: sessionmaker[Session], catalog: Catalog,
-                 evaluator_for: EvaluatorFactory, quality_for: QualityFn, worker_id: str):
+                 evaluator_for: EvaluatorFactory, quality_for: QualityFn, worker_id: str,
+                 context_for: ContextFn | None = None):
         self.factory = factory
+        self.context_for = context_for or (lambda signal: SelectionContext(signal=signal))
         self.catalog = catalog
         self.evaluator_for = evaluator_for
         self.quality_for = quality_for
@@ -108,7 +112,7 @@ class CampaignPipeline:
             session.expunge(campaign)
         catalog = self.catalog
         spec = catalog.conditions[campaign.condition]["transform"]
-        evaluator = self.evaluator_for(campaign.category)
+        evaluator = self.evaluator_for(campaign.category, campaign.seed)
         label = f"{POLICIES[campaign.policy]} · {campaign.condition} · seed {campaign.seed}"
 
         self._fixed_step(job, campaign, "c_intake", "campaign_manager",
@@ -117,7 +121,8 @@ class CampaignPipeline:
                                   {"policy": campaign.policy, "llm_used": False}), done)
         quality = self._fixed_step(
             job, campaign, "c_quality", "condition_designer", "Koşulun kalite sinyali ölçülüyor",
-            "campaign_manager", lambda: self._quality(campaign.category, spec), done)
+            "campaign_manager", lambda: self._quality(campaign.category, spec, campaign.seed),
+            done)
         self._fixed_step(job, campaign, "c_lineage", "lineage_keeper",
                          "Koşulun veri sürümü kaydediliyor", "condition_designer",
                          lambda: self._lineage(campaign.category, campaign.condition, spec), done)
@@ -161,6 +166,7 @@ class CampaignPipeline:
         for outcome in repo.as_outcomes(rows):  # kaldığı yerden devam: durumu yeniden kur
             state.history.append(outcome)
             state.spent_wall += outcome.cost.get("wall_seconds", 0.0)
+            state.spent_nominal += outcome.cost.get("nominal_seconds", 0.0)
             if outcome.decision == "accepted":
                 state.incumbent = ModelConfig.from_dict(outcome.config)
                 state.incumbent_auroc, state.incumbent_clean = outcome.auroc, outcome.clean_auroc
@@ -174,23 +180,45 @@ class CampaignPipeline:
         if current is None:
             return self._pause(job, campaign_id, "Açık çalışma oturumu yok.")
         gate = make_gate(self.factory, current.session_id)
+        context = self.context_for(quality)
         reason = None
         while True:
             remaining = remaining_actions(order, state)
             reason = stop_reason(state, remaining, catalog)
             if reason:
                 break
-            action = catalog.action(remaining[0])
             if should_stop and should_stop():
                 return self._pause(job, campaign_id, "Ajan süreci kapatıldı.")
+            decision = select_next(campaign.policy, order, state, catalog, evaluator, context)
+            adaptive = campaign.policy in DBADE_POLICIES
+            if decision.action_id is None:  # dur: geçerli bir karar (DEC-007)
+                with session_scope(self.factory) as session:
+                    self._event(session, job, campaign_id, event_type="tool_completed",
+                                role_id="dbade_decision" if adaptive else "experiment_planner",
+                                status="completed", summary=decision.reason)
+                    repo.update_campaign(session, campaign_id,
+                                         spent={**self._spent(state),
+                                                "final_decision": decision.to_dict()})
+                reason = decision.reason
+                break
+            action = catalog.action(decision.action_id)
             step = len(state.history) + 1
             with session_scope(self.factory) as session:
                 jobs.heartbeat(session, job.id, self.worker_id, LEASE_SECONDS)
                 self._event(session, job, campaign_id, event_type="tool_started",
                             role_id="experiment_planner", status="running",
-                            summary=f"Aday {step}: {action.label_tr}")
-                self._handoff(session, job, campaign_id, "experiment_planner",
-                              "cost_estimator", "Süre tahmini istendi")
+                            summary=f"Aday {step} için {len(decision.table)} öneri hazırlandı")
+                if adaptive:  # Deney Planlayıcı önerir, D-BADE Karar Uzmanı skorlar ve seçer
+                    self._handoff(session, job, campaign_id, "experiment_planner",
+                                  "dbade_decision", "Adaylar skorlanıyor")
+                    self._event(session, job, campaign_id, event_type="tool_completed",
+                                role_id="dbade_decision", status="completed",
+                                summary=f"Seçildi → {decision.reason}")
+                    self._handoff(session, job, campaign_id, "dbade_decision",
+                                  "cost_estimator", "Süre tahmini istendi")
+                else:
+                    self._handoff(session, job, campaign_id, "experiment_planner",
+                                  "cost_estimator", "Süre tahmini istendi")
             estimate = estimate_cost(action, state, catalog)
             with session_scope(self.factory) as session:
                 self._event(session, job, campaign_id, event_type="tool_completed",
@@ -215,6 +243,7 @@ class CampaignPipeline:
                             summary=f"Deney çalışıyor: {action.label_tr} "
                                     f"(tahmin ≤ {estimate:.0f} sn)")
             outcome = run_step(state, action, evaluator, catalog)
+            outcome.cost["decision"] = decision.to_dict()  # karar izi adayla birlikte saklanır
             verdict = {"accepted": "KABUL", "rejected": "RET", "failed": "HATA",
                        "skipped": "ATLANDI"}[outcome.decision]
             with session_scope(self.factory) as session:
@@ -248,12 +277,14 @@ class CampaignPipeline:
                                      incumbent={"config": state.incumbent.to_dict(),
                                                 "auroc": state.incumbent_auroc,
                                                 "clean_auroc": state.incumbent_clean},
-                                     spent={"wall_seconds": round(state.spent_wall, 2)})
+                                     spent=self._spent(state))
             if outcome.decision == "skipped":
                 reason = outcome.reason
                 break
 
         accepted = [o for o in state.history if o.decision == "accepted"]
+        with session_scope(self.factory) as session:
+            final = (session.get(Campaign, campaign_id).spent or {}).get("final_decision")
 
         def finalize() -> tuple[str, dict[str, Any]]:
             gain = state.incumbent_auroc - baseline["target_auroc"]
@@ -269,7 +300,8 @@ class CampaignPipeline:
                                  incumbent={"config": state.incumbent.to_dict(),
                                             "auroc": state.incumbent_auroc,
                                             "clean_auroc": state.incumbent_clean},
-                                 spent={"wall_seconds": round(state.spent_wall, 2)})
+                                 spent={**self._spent(state), **({"final_decision": final}
+                                                                 if final else {})})
             jobs.finish(session, job.id, self.worker_id, "completed")
         return "completed"
 
@@ -285,6 +317,11 @@ class CampaignPipeline:
                     f"{run.split_sha256[:12]}…", {"dataset_version_id": version.id,
                                                   "parent_id": version.parent_id})
 
+    @staticmethod
+    def _spent(state: CampaignState) -> dict[str, Any]:
+        return {"wall_seconds": round(state.spent_wall, 2),
+                "nominal_seconds": round(state.spent_nominal, 3)}
+
     def _handoff(self, session: Session, job: Job, campaign_id: str, source: str, target: str,
                  summary: str) -> None:
         self._event(session, job, campaign_id, event_type="handoff", role_id=source,
@@ -292,7 +329,8 @@ class CampaignPipeline:
         self._event(session, job, campaign_id, event_type="tool_started", role_id=target,
                     status="running", summary=summary)
 
-    def _quality(self, category: str, spec: dict[str, Any] | None) -> tuple[str, dict[str, Any]]:
-        signal = self.quality_for(category, spec)
+    def _quality(self, category: str, spec: dict[str, Any] | None,
+                 seed: int) -> tuple[str, dict[str, Any]]:
+        signal = self.quality_for(category, spec, seed)
         return (f"Parlaklık oranı {signal['brightness_ratio']:.2f}, keskinlik oranı "
                 f"{signal['sharpness_ratio']:.2f} (temiz eğitim referansına göre)", signal)

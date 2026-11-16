@@ -22,7 +22,13 @@ from adapt_vision.data.split_guard import SplitGuard
 from adapt_vision.experiments.conditions import apply_condition
 
 CATALOG_PATH = PROJECT_ROOT / "configs" / "actions" / "catalog_v1.json"
-POLICIES = {"fixed": "B0 sabit sıra", "random": "B1 rastgele", "rule": "B6 kural"}
+POLICIES = {
+    "fixed": "B0 sabit sıra", "random": "B1 rastgele", "rule": "B6 kural",
+    "fixed_data": "E1 yalnız veri", "fixed_model": "E2 yalnız model",
+    "dbade": "B5 D-BADE", "dbade_noq": "D-BADE (kalite sinyalsiz)",
+    "dbade_nocost": "D-BADE (maliyet terimsiz)",
+}
+PROTOCOL_FILE = PROJECT_ROOT / "configs" / "protocol" / "protocol_v1.json"
 
 
 @dataclass(frozen=True)
@@ -53,6 +59,13 @@ class Catalog:
 
 def load_catalog(path: Path = CATALOG_PATH) -> Catalog:
     data = json.loads(path.read_text(encoding="utf-8"))
+    budget = dict(data["budget"])
+    if PROTOCOL_FILE.is_file():  # nominal bütçe protokolden gelir (DEC-007); yoksa süre bütçesi
+        protocol = json.loads(PROTOCOL_FILE.read_text(encoding="utf-8"))
+        nominal = protocol.get("budget", {}).get("nominal_budget_seconds")
+        if nominal:
+            budget["nominal_seconds"] = float(nominal)
+    data = {**data, "budget": budget}
     return Catalog(
         catalog_id=data["catalog_id"], baseline=data["baseline"],
         actions=tuple(Action(**a) for a in data["actions"]), conditions=data["conditions"],
@@ -85,6 +98,12 @@ def order_actions(policy: str, catalog: Catalog, seed: int,
     ids = [a.action_id for a in catalog.actions]
     if policy == "fixed":
         return ids, ["Katalog sırası (B0)."]
+    if policy in ("fixed_data", "fixed_model"):
+        family = "data" if policy == "fixed_data" else "model"
+        return ([a.action_id for a in catalog.actions if a.family == family],
+                [f"Yalnız {'veri' if family == 'data' else 'model'} eylemleri, katalog sırası."])
+    if policy.startswith("dbade"):
+        return ids, ["Aday havuzu: bütün katalog. Sıra her adımda D-BADE skoruyla belirlenir."]
     if policy == "random":
         shuffled = ids[:]
         random.Random(seed).shuffle(shuffled)

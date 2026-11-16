@@ -33,7 +33,8 @@ def _healthy(factory, allowed=True):
 
 def test_catalog_lists_policies_conditions_and_guardrails(client):
     body = client.get("/api/experiments/catalog").json()
-    assert [p["id"] for p in body["policies"]] == ["fixed", "random", "rule"]
+    assert {"fixed", "random", "rule", "fixed_data", "fixed_model", "dbade"} <= {
+        p["id"] for p in body["policies"]}
     assert {c["id"] for c in body["conditions"]} == {"clean", "illumination_s1", "blur_s1"}
     assert body["guardrails"]["min_gain"] == 0.005
 
@@ -71,8 +72,9 @@ def test_campaign_is_refused_without_session_then_runs_and_shows_candidates(
     campaign_id = created.json()["campaign"]["id"]
 
     evaluator = ScriptedEvaluator(SCORES)
-    pipeline = CampaignPipeline(session_factory, load_catalog(), lambda c: evaluator,
-                                lambda c, s: {"brightness_ratio": 1.0, "sharpness_ratio": 0.3},
+    pipeline = CampaignPipeline(session_factory, load_catalog(), lambda c, seed: evaluator,
+                                lambda c, s, seed: {"brightness_ratio": 1.0,
+                                                    "sharpness_ratio": 0.3},
                                 "test:api")
     with session_scope(session_factory) as session:
         job = jobs.claim_next(session, "test:api", 300)

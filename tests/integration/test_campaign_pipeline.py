@@ -24,8 +24,8 @@ def _healthy(session, allowed=True):
 
 
 def _pipeline(factory, evaluator):
-    return CampaignPipeline(factory, CATALOG, lambda category: evaluator,
-                            lambda category, spec: {"brightness_ratio": 1.0,
+    return CampaignPipeline(factory, CATALOG, lambda category, seed: evaluator,
+                            lambda category, spec, seed: {"brightness_ratio": 1.0,
                                                     "sharpness_ratio": 0.3}, WORKER)
 
 
@@ -142,3 +142,86 @@ def test_gate_deferred_campaign_is_not_reclaimed_in_the_same_session_and_resumes
         assert campaign.session_id == second
         paused = session.scalars(select(Event).where(Event.event_type == "campaign_paused")).all()
         assert len(paused) == 1
+
+
+class CostedEvaluator(ScriptedEvaluator):
+    """Nominal maliyet de bildiren sahte değerlendirici: özellik yenileyen eylemler pahalı."""
+
+    def nominal_cost(self, config, condition):
+        base = CATALOG.baseline
+        heavy = any(getattr(config, k) != base[k] for k in ("input_size", "data_transform",
+                                                            "bank_augment", "feature_layer"))
+        return {"nominal_seconds": 40.0 if heavy else 2.0, "new_passes": 100 if heavy else 0}
+
+
+def _dbade_pipeline(factory, evaluator, priors_table):
+    from dataclasses import replace
+
+    from adapt_vision.experiments.dbade import DbadeParams, Priors
+    from adapt_vision.experiments.selector import SelectionContext
+
+    catalog = replace(CATALOG, budget={**CATALOG.budget, "nominal_seconds": 100.0})
+    signal = {"brightness_ratio": 1.0, "sharpness_ratio": 0.3}
+    return CampaignPipeline(
+        factory, catalog, lambda category, seed: evaluator, lambda category, spec, seed: signal,
+        WORKER, lambda s: SelectionContext(signal=s, priors=Priors(priors_table, {}),
+                                           params=DbadeParams()))
+
+
+def _flat_priors(**overrides):
+    row = {a.action_id: {"mu": 0.0, "sigma": 0.005} for a in CATALOG.actions}
+    row.update(overrides)
+    return {"hepsi": row}
+
+
+def test_dbade_campaign_chooses_by_score_and_stores_the_decision_trace(session_factory):
+    campaign_id = _campaign(session_factory, policy="dbade")
+    priors = _flat_priors(d_resolution_320={"mu": 0.05, "sigma": 0.01},
+                          m_bank_10k={"mu": 0.01, "sigma": 0.005})
+    pipeline = _dbade_pipeline(session_factory, CostedEvaluator(SCORES), priors)
+    assert pipeline.run(_claim(session_factory)) == "completed"
+    with session_scope(session_factory) as session:
+        rows = session.scalars(select(CampaignCandidate).order_by(
+            CampaignCandidate.step_index)).all()
+        campaign = session.get(Campaign, campaign_id)
+        roles = {e.role_id for e in session.scalars(select(Event))}
+        # ucuz model eylemi önce (0,0125/0,07), sonra pahalı ama kazançlı çözünürlük
+        assert [r.action_id for r in rows[:2]] == ["m_bank_10k", "d_resolution_320"]
+        trace = rows[0].cost["decision"]
+        assert trace["selector"] == "dbade" and trace["bucket"] == "bulanık"  # keskinlik 0,3
+        assert len(trace["table"]) == len(CATALOG.actions)
+        assert sum(r["verdict"] == "seçildi" for r in trace["table"]) == 1
+        assert "dbade_decision" in roles
+        assert campaign.spent["nominal_seconds"] == sum(
+            r.cost.get("nominal_seconds", 0) for r in rows)
+
+
+def test_dbade_stops_without_spending_the_budget_when_nothing_is_promising(session_factory):
+    campaign_id = _campaign(session_factory, policy="dbade")
+    pipeline = _dbade_pipeline(session_factory, CostedEvaluator(SCORES), _flat_priors())
+    assert pipeline.run(_claim(session_factory)) == "completed"
+    with session_scope(session_factory) as session:
+        campaign = session.get(Campaign, campaign_id)
+        assert session.scalars(select(CampaignCandidate)).all() == []
+        assert "Dur" in campaign.stop_reason and campaign.spent["nominal_seconds"] == 0
+        assert campaign.spent["final_decision"]["chosen"] is None
+
+
+def test_candidates_over_the_nominal_budget_are_skipped_for_fixed_policies(session_factory):
+    from dataclasses import replace
+
+    campaign_id = _campaign(session_factory, policy="fixed")
+    catalog = replace(CATALOG, budget={**CATALOG.budget, "nominal_seconds": 50.0})
+    evaluator = CostedEvaluator(SCORES)
+    pipeline = CampaignPipeline(session_factory, catalog, lambda c, seed: evaluator,
+                                lambda c, s, seed: {"brightness_ratio": 1.0,
+                                                    "sharpness_ratio": 0.3}, WORKER)
+    assert pipeline.run(_claim(session_factory)) == "completed"
+    with session_scope(session_factory) as session:
+        rows = session.scalars(select(CampaignCandidate).order_by(
+            CampaignCandidate.step_index)).all()
+        # bütçe 50: bir pahalı (40) aday sığar; sonraki pahalılar atlanır, ucuzlar denenir.
+        # Üç ret üst üste gelince sabır kuralı kampanyayı durdurur.
+        assert [r.action_id for r in rows] == ["d_illum_norm", "m_bank_10k", "m_knn_3"]
+        assert rows[1].cost["decision"]["table"][0]["verdict"] == "bütçeye sığmıyor"
+        assert session.get(Campaign, campaign_id).spent["nominal_seconds"] <= 50.0

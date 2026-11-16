@@ -21,6 +21,13 @@ class Evaluator(Protocol):
     def evaluate(self, config: ModelConfig, condition: str) -> dict[str, Any]: ...
 
 
+def nominal_of(evaluator: Any, config: ModelConfig, condition: str) -> float | None:
+    """Adayın nominal maliyeti (sn); değerlendirici desteklemiyorsa ``None``."""
+    fn = getattr(evaluator, "nominal_cost", None)
+    cost = fn(config, condition) if fn else None
+    return None if cost is None else float(cost["nominal_seconds"])
+
+
 # Oturum kapısı: tahmini süre (sn) → (izin var mı, gerekçe)
 Gate = Callable[[float], tuple[bool, str]]
 
@@ -46,6 +53,7 @@ class CampaignState:
     incumbent_auroc: float
     incumbent_clean: float
     spent_wall: float = 0.0
+    spent_nominal: float = 0.0
     history: list[CandidateOutcome] = field(default_factory=list)
     family_cost: dict[str, float] = field(default_factory=dict)
 
@@ -103,20 +111,30 @@ def run_step(state: CampaignState, action: Action, evaluator: Evaluator, catalog
         allowed, why = gate(estimate)
         if not allowed:
             return None
-    if state.spent_wall + estimate > catalog.budget["wall_seconds"]:
+    candidate = state.incumbent.with_changes(action.changes)
+    nominal = nominal_of(evaluator, candidate, state.condition)
+    nominal_budget = catalog.budget.get("nominal_seconds")
+    if nominal is not None and nominal_budget:
+        over = state.spent_nominal + nominal > nominal_budget
+        why = (f"Nominal bütçe yetmez: harcanan {state.spent_nominal:.1f} sn + aday "
+               f"{nominal:.1f} sn > {nominal_budget:.1f} sn.")
+    else:
+        over = state.spent_wall + estimate > catalog.budget["wall_seconds"]
+        why = (f"Bütçe yetmez: harcanan {state.spent_wall:.0f} sn + tahmin {estimate:.0f} sn > "
+               f"{catalog.budget['wall_seconds']:.0f} sn.")
+    if over:
         outcome = CandidateOutcome(step, action.action_id, action.family, "skipped", None, None,
-                                   None, {"estimate_seconds": round(estimate, 1)},
-                                   f"Bütçe yetmez: harcanan {state.spent_wall:.0f} sn + tahmin "
-                                   f"{estimate:.0f} sn > {catalog.budget['wall_seconds']:.0f} sn.")
+                                   None, {"estimate_seconds": round(estimate, 1)}, why)
         state.history.append(outcome)
         return outcome
-    candidate = state.incumbent.with_changes(action.changes)
+    extra = {} if nominal is None else {"nominal_seconds": round(nominal, 3)}
     try:
         target = evaluator.evaluate(candidate, state.condition)
         clean = target if state.condition == "clean" else evaluator.evaluate(candidate, "clean")
     except Exception as exc:  # başarısız deneme de maliyete ve geçmişe girer
+        state.spent_nominal += nominal or 0.0  # başarısız deney de nominal maliyetini öder
         outcome = CandidateOutcome(step, action.action_id, action.family, "failed", None, None,
-                                   None, {"estimate_seconds": round(estimate, 1)},
+                                   None, {"estimate_seconds": round(estimate, 1), **extra},
                                    f"Deney başarısız: {exc}", candidate.to_dict())
         state.history.append(outcome)
         return outcome
@@ -124,6 +142,7 @@ def run_step(state: CampaignState, action: Action, evaluator: Evaluator, catalog
     wall = sum(r["cost"]["wall_seconds"] for r in measured)
     cpu = sum(r["cost"]["cpu_seconds"] for r in measured)
     state.spent_wall += wall
+    state.spent_nominal += nominal or 0.0
     state.family_cost[_cost_family(action)] = max(wall, state.family_cost.get(
         _cost_family(action), 0.0))
     delta = target["auroc"] - state.incumbent_auroc
@@ -140,7 +159,7 @@ def run_step(state: CampaignState, action: Action, evaluator: Evaluator, catalog
     outcome = CandidateOutcome(step, action.action_id, action.family, decision, target["auroc"],
                                clean["auroc"], round(delta, 5),
                                {"wall_seconds": round(wall, 3), "cpu_seconds": round(cpu, 3),
-                                "estimate_seconds": round(estimate, 1)},
+                                "estimate_seconds": round(estimate, 1), **extra},
                                reason, candidate.to_dict())
     if decision == "accepted":
         state.incumbent = candidate

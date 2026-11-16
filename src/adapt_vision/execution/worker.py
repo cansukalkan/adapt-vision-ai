@@ -25,8 +25,12 @@ from adapt_vision.agents.pipeline import CasePipeline
 from adapt_vision.config import Settings
 from adapt_vision.data.split_guard import SplitGuard
 from adapt_vision.data.split_lock import load_locked_split
-from adapt_vision.experiments.evaluate import CandidateEvaluator
+from adapt_vision.experiments.cost import CostModel
+from adapt_vision.experiments.dbade import DbadeParams, Priors
+from adapt_vision.experiments.evaluate import CandidateEvaluator, ModelConfig
 from adapt_vision.experiments.policies import load_catalog, quality_signal
+from adapt_vision.experiments.protocol import PROTOCOL_PATH, load_protocol
+from adapt_vision.experiments.selector import SelectionContext
 from adapt_vision.storage import jobs
 from adapt_vision.storage.campaigns_repo import CAMPAIGN_JOB
 from adapt_vision.storage.db import make_engine, make_session_factory, session_scope
@@ -68,21 +72,34 @@ def make_campaign_tools(settings: Settings, factory):
     guard = SplitGuard(load_locked_split(paths.split_file), paths.raw_root)
     fixtures = json.loads(paths.fixtures_file.read_text(encoding="utf-8"))
     excluded = {paths.raw_root / f["source_path"] for f in fixtures["fixtures"]}
-    evaluators: dict[str, CandidateEvaluator] = {}
+    evaluators: dict[tuple[str, int], CandidateEvaluator] = {}
+    protocol = load_protocol() if PROTOCOL_PATH.is_file() else {}
+    root = settings.project_root
+    calibration = root / protocol.get("cost_calibration_file", "yok")
+    cost_model = CostModel.load(calibration) if calibration.is_file() else None
+    priors_file = root / protocol.get("priors_file", "yok")
+    priors = Priors.load(priors_file) if priors_file.is_file() else None
+    params = DbadeParams.from_protocol(protocol["dbade"]) if protocol.get("dbade") else None
 
-    def evaluator_for(category: str) -> CandidateEvaluator:
-        if category not in evaluators:
-            evaluators[category] = CandidateEvaluator(guard, category, catalog.conditions,
-                                                      paths.cache_dir, excluded)
-        return evaluators[category]
+    def evaluator_for(category: str, seed: int) -> CandidateEvaluator:
+        """Seed banka örneklemesini belirler; 0 eski varsayılan örneklemdir (S3 pilotu)."""
+        if (category, seed) not in evaluators:
+            evaluators[(category, seed)] = CandidateEvaluator(
+                guard, category, catalog.conditions, paths.cache_dir, excluded,
+                seed=seed or None, cost_model=cost_model,
+                baseline=ModelConfig.from_dict(catalog.baseline))
+        return evaluators[(category, seed)]
 
-    def quality_for(category: str, spec):
+    def quality_for(category: str, spec, seed: int = 0):
         with session_scope(factory) as session:
             run, _ = latest_health(session, category)
             reference = run.summary["reference"]
-        return quality_signal(guard, category, spec, reference)
+        return quality_signal(guard, category, spec, reference, seed=seed)
 
-    return catalog, evaluator_for, quality_for
+    def context_for(signal) -> SelectionContext:
+        return SelectionContext(signal=signal, priors=priors, params=params)
+
+    return catalog, evaluator_for, quality_for, context_for
 
 
 class Worker:
@@ -109,9 +126,10 @@ class Worker:
     @property
     def campaigns(self) -> CampaignPipeline:
         if self._campaigns is None:
-            catalog, evaluator_for, quality_for = make_campaign_tools(self.settings, self.factory)
+            catalog, evaluator_for, quality_for, context_for = make_campaign_tools(
+                self.settings, self.factory)
             self._campaigns = CampaignPipeline(self.factory, catalog, evaluator_for, quality_for,
-                                               self.worker_id)
+                                               self.worker_id, context_for)
         return self._campaigns
 
     def _claimable(self, session) -> tuple[tuple[str, ...], str | None]:

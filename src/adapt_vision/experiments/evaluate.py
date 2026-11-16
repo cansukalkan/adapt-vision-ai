@@ -1,9 +1,13 @@
 """Aday değerlendirici: bir model yapılandırmasını bir koşulda ``dev_search`` üzerinde ölçer.
 
-Final test ve ``dev_confirm`` hiç kullanılmaz. Maliyet olarak gerçek geçen duvar saati ve
-süreç CPU saniyesi kaydedilir. Önbelleğe alınmış özellikler bütün yöntemler için aynı biçimde
-paylaşılır; bu yüzden önbellek hiçbir seçiciye haksız avantaj sağlamaz (needs §12.2). Yine de
-her adayın gerçek süresi ayrı yazılır.
+Arama yalnız ``dev_search`` kullanır. ``dev_confirm`` yalnız tek seferlik doğrulama
+komutuyla (``partition="dev_confirm"``) ölçülür; final test hiç kullanılmaz.
+
+Maliyet iki biçimde kaydedilir (DEC-007):
+- **nominal:** önbellekten ve kampanya sırasından bağımsız; bütçe ve karşılaştırma bununla;
+- **gerçek:** geçen duvar saati ve süreç CPU saniyesi (önbellek isabetinden etkilenir).
+
+``seed`` banka ve referans görüntülerinin örneklemesini belirler.
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ from typing import Any
 from adapt_vision.data.split_guard import SplitGuard
 from adapt_vision.evaluation.metrics import bootstrap_auroc_ci, image_metrics
 from adapt_vision.experiments.conditions import apply_condition
-from adapt_vision.vision.bank import BankConfig, build_bank, cached_features
+from adapt_vision.vision.bank import BankConfig, build_bank, cached_features, select_images
 from adapt_vision.vision.encoder import Encoder
 
 EVALUATOR_VERSION = "candidate-eval-v1"
@@ -63,15 +67,20 @@ def _by_defect(labels: list[int], scores: list[float], defects: list[str]) -> di
 class CandidateEvaluator:
     def __init__(self, guard: SplitGuard, category: str, conditions: dict[str, Any],
                  cache_dir: Path, excluded_train: set[Path] | None = None,
-                 bank_base: BankConfig = BankConfig()):  # noqa: B008 - değişmez dataclass
+                 bank_base: BankConfig = BankConfig(),  # noqa: B008 - değişmez dataclass
+                 seed: int | None = None, cost_model: Any = None,
+                 baseline: ModelConfig | None = None):
         self.guard = guard
         self.category = category
         self.conditions = conditions
         self.cache_dir = cache_dir
         self.excluded = excluded_train or set()
-        self.bank_base = bank_base
+        self.bank_base = bank_base if seed is None else replace(bank_base, seed=seed)
+        self.seed = seed
+        self.cost_model = cost_model
+        self.baseline = baseline or ModelConfig()
         self._encoders: dict[tuple, Encoder] = {}
-        self._results: dict[tuple[str, str], dict[str, Any]] = {}
+        self._results: dict[tuple[str, str, str], dict[str, Any]] = {}
 
     def _encoder(self, config: ModelConfig) -> Encoder:
         key = (config.feature_layer, config.input_size, config.data_transform)
@@ -81,8 +90,28 @@ class CandidateEvaluator:
                                           transform=config.data_transform)
         return self._encoders[key]
 
-    def evaluate(self, config: ModelConfig, condition: str) -> dict[str, Any]:
-        cache_key = (config.key(), condition)
+    def _train(self) -> list[Path]:
+        return [p for p in self.guard.research_paths(self.category, ("train",))
+                if p not in self.excluded]
+
+    def nominal_cost(self, config: ModelConfig, condition: str) -> dict[str, Any] | None:
+        """Adayın nominal maliyeti (deneyden önce bilinir). Maliyet modeli yoksa ``None``."""
+        if self.cost_model is None:
+            return None
+        root = self.guard.raw_root
+        bank, reference = select_images(self._train(), self.bank_base)
+        dev = self.guard.research_paths(self.category, ("dev_search",))
+        variant = condition if self.conditions[condition]["transform"] is not None else None
+
+        def rel(paths: list[Path]) -> list[str]:
+            return [p.relative_to(root).as_posix() for p in paths]
+
+        return self.cost_model.nominal(config, self.baseline, variant, rel(bank),
+                                       rel(reference), rel(dev))
+
+    def evaluate(self, config: ModelConfig, condition: str,
+                 partition: str = "dev_search") -> dict[str, Any]:
+        cache_key = (config.key(), condition, partition)
         if cache_key in self._results:
             return {**self._results[cache_key], "reused": True}
         if condition not in self.conditions:
@@ -93,12 +122,12 @@ class CandidateEvaluator:
         encoder = self._encoder(config)
         bank_config = replace(self.bank_base, max_patches=config.max_patches, k=config.k,
                               augment=config.bank_augment)
-        train = [p for p in self.guard.research_paths(self.category, ("train",))
-                 if p not in self.excluded]
-        bank = build_bank(self.category, train, encoder, self.cache_dir, bank_config)
+        bank = build_bank(self.category, self._train(), encoder, self.cache_dir, bank_config)
 
         labels, scores, defects = [], [], []
-        for path in self.guard.research_paths(self.category, ("dev_search",)):
+        if partition not in ("dev_search", "dev_confirm"):
+            raise ValueError(f"Değerlendirilemeyen bölüm: {partition}")
+        for path in self.guard.research_paths(self.category, (partition,)):
             relative = path.relative_to(self.guard.raw_root).as_posix()
             entry = self.guard.split.by_path[relative]
             variant = None
@@ -114,13 +143,15 @@ class CandidateEvaluator:
             "config": config.to_dict(),
             "encoder_version": encoder.version,
             "evaluator_version": EVALUATOR_VERSION,
-            "partition": "dev_search",
+            "partition": partition,
+            "seed": self.bank_base.seed,
             "auroc": metrics["auroc"],
             "auroc_ci95": bootstrap_auroc_ci(labels, scores, resamples=1000),
             "n": metrics["n"],
             "n_anomalous": metrics["n_anomalous"],
             "cost": {"wall_seconds": round(time.perf_counter() - wall0, 3),
                      "cpu_seconds": round(time.process_time() - cpu0, 3)},
+            "nominal": self.nominal_cost(config, condition),
             "by_defect_type": _by_defect(labels, scores, defects),
             "reused": False,
         }

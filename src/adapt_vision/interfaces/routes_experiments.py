@@ -30,7 +30,7 @@ class SessionStart(BaseModel):
 
 
 class CampaignCreate(BaseModel):
-    policy: str = Field(pattern="^(fixed|random|rule)$")
+    policy: str = Field(max_length=32)  # geçerlilik: campaigns_repo.create_campaign (POLICIES)
     condition: str = Field(max_length=32)
     seed: int = Field(default=0, ge=0, le=10_000)
     category: str = Field(default="capsule", max_length=64)
