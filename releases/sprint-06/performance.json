@@ -1,0 +1,150 @@
+{
+ "measured_at": "2026-11-16T14:06:20",
+ "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+ "gpu": "Intel(R) Arc(TM) Graphics",
+ "ram_gb": 31.4,
+ "viewport": "1280x720, devicePixelRatio 1, headless Edge (Direct3D 11)",
+ "scene": "Ajanlar sekmesi, sentetik demo (30 ajan sürekli hareketli)",
+ "load": "adapt experiment reproduce: 3 kampanya, boş önbellek (bütün özellikler sıfırdan)",
+ "rows": [
+  {
+   "state": "boşta",
+   "view": "3d",
+   "fps": [
+    21,
+    23,
+    23,
+    23,
+    22,
+    22,
+    24,
+    23,
+    24,
+    24
+   ],
+   "fps_mean": 22.9,
+   "edge_cpu_seconds_per_second": 0.877,
+   "compute_cpu_seconds_per_second": 0,
+   "system_cpu_percent_mean": 6.5,
+   "edge_memory_mb": 824,
+   "compute_memory_mb": 0
+  },
+  {
+   "state": "boşta",
+   "view": "low",
+   "fps": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    10,
+    11
+   ],
+   "fps_mean": 10.9,
+   "edge_cpu_seconds_per_second": 0.686,
+   "compute_cpu_seconds_per_second": 0,
+   "system_cpu_percent_mean": 8.4,
+   "edge_memory_mb": 763,
+   "compute_memory_mb": 0
+  },
+  {
+   "state": "boşta",
+   "view": "2d",
+   "fps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fps_mean": 0,
+   "edge_cpu_seconds_per_second": 0.528,
+   "compute_cpu_seconds_per_second": 0,
+   "system_cpu_percent_mean": 12.2,
+   "edge_memory_mb": 749,
+   "compute_memory_mb": 0
+  },
+  {
+   "state": "yük altında",
+   "view": "2d",
+   "fps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fps_mean": 0,
+   "edge_cpu_seconds_per_second": 0.58,
+   "compute_cpu_seconds_per_second": 13.383,
+   "system_cpu_percent_mean": 46.5,
+   "edge_memory_mb": 758,
+   "compute_memory_mb": 515
+  },
+  {
+   "state": "yük altında",
+   "view": "low",
+   "fps": [
+    10,
+    11,
+    11,
+    11,
+    11,
+    11,
+    10,
+    10,
+    11,
+    11
+   ],
+   "fps_mean": 10.7,
+   "edge_cpu_seconds_per_second": 0.897,
+   "compute_cpu_seconds_per_second": null,
+   "system_cpu_percent_mean": 69.1,
+   "edge_memory_mb": 785,
+   "compute_memory_mb": 0,
+   "note": "Geçersiz: ölçüm penceresinde bir yeniden üretim süreci bitip yenisi başladı (süreç kimliği değişti). Bu satırda sistem CPU yüzdesi geçerlidir."
+  },
+  {
+   "state": "yük altında",
+   "view": "3d",
+   "fps": [
+    22,
+    23,
+    22,
+    23,
+    23,
+    22,
+    23,
+    22,
+    22,
+    23
+   ],
+   "fps_mean": 22.5,
+   "edge_cpu_seconds_per_second": 1.253,
+   "compute_cpu_seconds_per_second": 12.211,
+   "system_cpu_percent_mean": 39.2,
+   "edge_memory_mb": 812,
+   "compute_memory_mb": 491
+  }
+ ],
+ "observations": [
+  "Ağır hesaplama (boş önbellekle yeniden üretim) ofisin FPS'ini pratikte değiştirmedi: 3D 22,9 → 22,5; düşük güç 10,9 → 10,7.",
+  "Headless Edge'de 3D ölçümü 30 FPS tavanına ulaşmadı (≈23 FPS). Bu headless ortamın alt sınırıdır; gerçek ekranda ayrıca ölçülmedi.",
+  "Düşük güç modu 12 FPS tavanında kaldı; 2D modunda 3D çizimi tamamen duruyor.",
+  "Hesaplama ~12–13 çekirdek-saniye/saniye ve ~500 MB bellek kullanıyor; tarayıcı ~750–800 MB."
+ ]
+}
