@@ -68,15 +68,25 @@
 | PB-30 | Bekleyen insan kararı ve inceleme kaydı | MUST | 3 | ✅ |
 | PB-49 | Docker imajını torch'suz API + worker olarak bölmek | SHOULD | 2 | ⏳ S6'ya taşındı |
 
-## Sprint 5 — D-BADE araştırma konsolu
+## Sprint 5 — D-BADE araştırma konsolu ✅
 
-| ID | Madde | Öncelik | SP |
-|---|---|---|---|
-| PB-31 | D-BADE skorlayıcı, bütçe vektörü, kabul/durma kuralları | MUST | 8 |
-| PB-32 | E0–E4 ve B0/B1/B5/B6 deney matrisi; ön kayıt ve protokol dondurma | MUST | 5 |
-| PB-33 | Kalite–maliyet grafiği ve karar gerekçesi paneli | MUST | 3 |
-| PB-34 | Kanıt koleksiyonu ve iddia–kaynak doğrulayıcı | MUST | 5 |
-| PB-35 | TPE (B2), tek LLM (B3), statik çok ajan (B4) ikincil koşulları | SHOULD | 5 |
+| ID | Madde | Öncelik | SP | Durum |
+|---|---|---|---|---|
+| PB-31 | D-BADE skorlayıcı, bütçe, kabul/durma kuralları | MUST | 8 | ✅ |
+| PB-32 | E0–E4 ve B0/B1/B5/B6 deney matrisi; ön kayıt ve protokol dondurma | MUST | 5 | ✅ 72/72 |
+| PB-33 | Kalite–maliyet grafiği ve karar gerekçesi paneli | MUST | 3 | ✅ |
+| PB-34 | Kanıt koleksiyonu ve iddia–kaynak doğrulayıcı | MUST | 5 | ✅ |
+| PB-46 | Nominal maliyet | MUST | 3 | ✅ |
+| PB-47 | `dev_confirm` tek seferlik doğrulama | MUST | 2 | ✅ |
+| PB-35 | TPE (B2), tek LLM (B3), statik çok ajan (B4) | SHOULD | 5 | ✕ kapsam dışı (DEC-005, DEC-007) |
+
+**Sprint 5'ten çıkan yeni maddeler:**
+
+| ID | Madde | Öncelik | SP | Hedef |
+|---|---|---|---|---|
+| PB-51 | Worker, veri tabanı bağlantısı koparsa yeniden bağlansın | SHOULD | 2 | S6 |
+| PB-52 | Kayıt oynatmada hız seçeneği | COULD | 1 | S6 |
+| PB-53 | D-BADE iyileştirme hipotezleri: yeni ön kayıt, yeni kategori | COULD | 5 | S6 (kapsam izin verirse) |
 
 ## Sprint 6 — Bütünleşik ürün
 

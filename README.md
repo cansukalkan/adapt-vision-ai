@@ -18,7 +18,7 @@ Bu depo bir bitirme tezi prototipidir.
 
 > **Önemli sınırlar:** Anomali skoru bir arıza olasılığı değildir. Görüntüdeki çatlak benzeri bir iz, parçanın arızalanacağını kanıtlamaz. Sistem bakım emri vermez, yalnız inceleme önerir (needs §2.1).
 
-## Şu an ne çalışıyor? (Sprint 4)
+## Şu an ne çalışıyor? (Sprint 5)
 
 Uygulamanın üç bölümü (sekmesi) var:
 
@@ -31,7 +31,7 @@ Uygulamanın üç bölümü (sekmesi) var:
 | Özellik | Durum |
 |---|---|
 | Vaka açılınca 20'den fazla gerçek ajan adımı çalışır; Yönlendirici duruma göre ek uzman çağırır (standart / kalite / belirsiz / yetersiz kanıt) | ✅ (Sprint 4) |
-| 30 ajanlık ofis: her departmanda 6 ajan, 27'si gerçek işte, 3'ü Sprint 5'te ([DEC-006](docs/decisions/DEC-006-thirty-agent-roster.md)) | ✅ (Sprint 4) |
+| 30 ajanlık ofis: her departmanda 6 ajan, 30'u da gerçek işte ([DEC-006](docs/decisions/DEC-006-thirty-agent-roster.md)) | ✅ (Sprint 5) |
 | Her ajan mesajı şema ve izin kapısından geçer; katalog dışı eylem reddedilir | ✅ (Sprint 4) |
 | İnsan Onay Masası: onayla / reddet / ek kanıt iste; karar notuyla kaydedilir | ✅ (Sprint 4) |
 | Tarayıcı bağlantısı koparsa kaçırılan olaylar tamamlanır (otomatik testli) | ✅ (Sprint 4) |
@@ -47,7 +47,8 @@ Uygulamanın üç bölümü (sekmesi) var:
 | Deney kampanyası: 3 seçici (sabit / rastgele / kural), 6 eylemlik katalog, önceden yazılmış kabul kapısı ve bütçe | ✅ (Sprint 3) |
 | 60 dakikalık çalışma oturumu: 55. dakikadan sonra yeni deney yok, yarım kalan kampanya sonraki oturumda sürer | ✅ (Sprint 3) |
 | Yedek alma ve boş veri tabanına geri yükleme doğrulaması | ✅ (Sprint 3) |
-| D-BADE deney seçimi | ⏳ Sprint 5 |
+| D-BADE deney seçimi, ön kayıtlı 72 kampanyalık matris, karar gerekçesi paneli (sonuç: belirsiz, [bulgular](docs/results/s5_findings.md)) | ✅ (Sprint 5) |
+| Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
 
@@ -133,6 +134,8 @@ uv run adapt data health --category capsule   # veri sağlığı taraması
 uv run adapt session start                    # 60 dakikalık çalışma oturumu aç
 uv run adapt experiment start --policy rule --condition blur_s1 --seed 0
 uv run adapt experiment report                # pilot raporu → docs/results/
+uv run adapt protocol status                  # ön kayıtlı protokol dondurulmuş ve sağlam mı?
+uv run adapt experiment analyze               # ön kayıtlı matris analizi → docs/results/s5_matrix.md
 uv run adapt backup create                    # yedek → backups/<zaman>/ (git dışı)
 uv run adapt backup verify                    # yedeği geçici boş veri tabanına yükleyip karşılaştırır
 ```
@@ -205,7 +208,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | S2 | 30 Kasım–13 Aralık | Ajanlar bölümü + gerçek ajan zinciri + CPU görsel muayene ([DEC-002](docs/decisions/DEC-002-agents-section-departments.md)) | ✅ [sürüm notu](releases/sprint-02/release_notes.md) |
 | S3 | 14–27 Aralık | Veri sağlığı ve deney masası, 60 dakikalık oturum kuralı, yedekleme | ✅ [sürüm notu](releases/sprint-03/release_notes.md) |
 | S4 | 28 Aralık–10 Ocak | Gerçek ajanlarla çalışan 30 ajanlık ofis, koşullu yönlendirme (yalnız kural), insan kararı, yeniden bağlanma testleri | ✅ [sürüm notu](releases/sprint-04/release_notes.md) |
-| S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu | ⏳ |
+| S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu, ön kayıtlı matris, kaynaklı kanıt | ✅ [sürüm notu](releases/sprint-05/release_notes.md) |
 | S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün | ⏳ |
 
 Gereksinimler: [needs.md](needs.md) · Tasarım: [docs/superpowers/specs](docs/superpowers/specs/2026-11-15-adapt-vision-v3-design.md) · Kararlar: [docs/decisions](docs/decisions/) · Scrum: [docs/scrum](docs/scrum/)
