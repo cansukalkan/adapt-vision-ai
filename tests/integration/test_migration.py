@@ -4,7 +4,7 @@ from alembic.runtime.migration import MigrationContext
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from adapt_vision.storage.db import EXPECTED_REVISION, current_revision
+from adapt_vision.storage.db import EXPECTED_REVISION, current_revision, session_scope
 from adapt_vision.storage.models import Base
 
 
@@ -64,3 +64,29 @@ def test_session_time_limit_cannot_exceed_sixty_minutes(session_factory, engine)
         connection.execute(text(
             "INSERT INTO sessions (id, time_limit_seconds) VALUES ('s', 3601)"
         ))
+
+
+def test_schema_can_be_rolled_back_and_reapplied_without_data_loss(database_url, engine,
+                                                                   session_factory):
+    """Sürüm geri dönüşü (AC-09, needs §30.5): 0006 → 0004 → 0006; eski veri korunur."""
+    from alembic import command
+
+    from adapt_vision.storage import repositories as repo
+    from adapt_vision.storage.db import alembic_config
+    from tests.integration.test_repositories import INDEX, SOURCE
+
+    with session_scope(session_factory) as session:
+        repo.seed_fixtures(session, INDEX, SOURCE)
+    config = alembic_config(database_url)
+    command.downgrade(config, "0004")
+    assert current_revision(engine) == "0004"
+    with engine.connect() as connection:
+        tables = set(connection.execute(text(
+            "SELECT tablename FROM pg_tables WHERE schemaname = 'public'")).scalars())
+        assets = connection.execute(text("SELECT count(*) FROM assets")).scalar()
+    assert "confirmations" not in tables and "agent_messages" not in tables
+    assert assets > 0  # geri dönüş eski veriyi silmedi
+    command.upgrade(config, "head")
+    assert current_revision(engine) == EXPECTED_REVISION
+    with engine.connect() as connection:
+        assert connection.execute(text("SELECT count(*) FROM assets")).scalar() == assets

@@ -1,0 +1,66 @@
+{
+ "tolerance": 1e-06,
+ "runs": [
+  {
+   "campaign_id": "camp_11c0857828",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "recorded_auroc": 0.9234567901234567,
+   "reproduced_auroc": 0.9234567901234567,
+   "abs_difference": 0.0,
+   "within_tolerance": true,
+   "cold_cache_features_computed": 154,
+   "wall_seconds": 12.5
+  },
+  {
+   "campaign_id": "camp_0337c5494b",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "recorded_auroc": 0.8765432098765433,
+   "reproduced_auroc": 0.8765432098765433,
+   "abs_difference": 0.0,
+   "within_tolerance": true,
+   "cold_cache_features_computed": 154,
+   "wall_seconds": 26.1
+  },
+  {
+   "campaign_id": "camp_0cd8ee6b85",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 7,
+    "data_transform": null
+   },
+   "recorded_auroc": 0.8987654320987655,
+   "reproduced_auroc": 0.8987654320987655,
+   "abs_difference": 0.0,
+   "within_tolerance": true,
+   "cold_cache_features_computed": 154,
+   "wall_seconds": 10.6
+  }
+ ],
+ "ok": true
+}

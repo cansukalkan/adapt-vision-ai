@@ -342,6 +342,57 @@ def experiment_analyze(out: str = typer.Option("docs/results/s5_matrix", help="�
                f"({report['completed_campaigns']}/{report['expected_campaigns']} kampanya)")
 
 
+@experiment_app.command("reproduce")
+def experiment_reproduce(out: str = typer.Option("releases/sprint-06/reproduce.json",
+                                                 help="Sonuç dosyası")) -> None:
+    """Her koşuldan bir kampanyanın incumbent'ını BOŞ önbellekle yeniden ölçer (AC-10)."""
+    import json as _json
+
+    from adapt_vision.data.split_guard import SplitGuard
+    from adapt_vision.data.split_lock import load_locked_split
+    from adapt_vision.execution.worker import analyzer_paths
+    from adapt_vision.experiments.evaluate import CandidateEvaluator, ModelConfig
+    from adapt_vision.experiments.policies import load_catalog
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.experiments.reproduce import choose_campaigns, reproduce
+    from adapt_vision.files import write_json_atomic
+    from adapt_vision.storage.campaigns_repo import campaign_view, list_campaigns
+    from adapt_vision.storage.db import session_scope
+
+    protocol = require_frozen()
+    settings = get_settings()
+    catalog = load_catalog()
+    paths = analyzer_paths(settings)
+    guard = SplitGuard(load_locked_split(paths.split_file), paths.raw_root)
+    fixtures = _json.loads(paths.fixtures_file.read_text(encoding="utf-8"))
+    excluded = {paths.raw_root / f["source_path"] for f in fixtures["fixtures"]}
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        views = [campaign_view(session, c, True) for c in list_campaigns(session, 1000)
+                 if c.protocol_id == protocol["protocol_id"]]
+    engine.dispose()
+    chosen = choose_campaigns(views, protocol["conditions"])
+
+    def evaluator_for(category, seed, cache):
+        return CandidateEvaluator(guard, category, catalog.conditions, cache, excluded,
+                                  seed=seed or None,
+                                  baseline=ModelConfig.from_dict(catalog.baseline))
+
+    report = reproduce(chosen, evaluator_for)
+    target = settings.project_root / out
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_json_atomic(report, target)
+    for row in report["runs"]:
+        typer.echo(f"  {row['campaign_id']} {row['policy']:12} {row['condition']:16} seed "
+                   f"{row['seed']} · kayıtlı {row['recorded_auroc']:.6f} · yeniden "
+                   f"{row['reproduced_auroc']:.6f} · fark {row['abs_difference']:.1e} · "
+                   f"{row['cold_cache_features_computed']} özellik sıfırdan, "
+                   f"{row['wall_seconds']} sn")
+    typer.echo("YENİDEN ÜRETİM: " + ("GEÇTİ" if report["ok"] else "KALDI") + f" → {target}")
+    if not report["ok"]:
+        raise typer.Exit(code=1)
+
+
 @experiment_app.command("matrix")
 def experiment_matrix(limit: int = typer.Option(0, help="En fazla bu kadar kampanya (0 = hepsi)"),
                       ) -> None:
