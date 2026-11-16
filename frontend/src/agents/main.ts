@@ -128,10 +128,18 @@ async function enterLive(): Promise<void> {
   updateStatusScreen();
 }
 
+// Kayıt oynatma hızı (PB-52). Zaman damgaları her hızda olayın gerçek zamanıdır.
+const REPLAY_SPEEDS: Record<string, { minGapMs: number; maxBacklog: number }> = {
+  "1": { minGapMs: REPLAY_GAP_MS, maxBacklog: 1000 }, // yürüyüşlerle, gerçekçi
+  "4": { minGapMs: REPLAY_GAP_MS / 4, maxBacklog: 0 }, // yürüyüşler anlık
+  anlik: { minGapMs: 0, maxBacklog: 0 }, // bütün kayıt hemen sonuç durumuna gelir
+};
+let replaySpeed = "1";
+
 async function enterReplay(caseItem: Case): Promise<void> {
   mode = "replay";
   replayTitle = caseItem.title;
-  director = new Director({ minGapMs: REPLAY_GAP_MS, maxBacklog: 1000 });
+  director = new Director(REPLAY_SPEEDS[replaySpeed]);
   feed = [];
   world.resetAll();
   renderMode("replay", caseItem.title);
@@ -246,6 +254,16 @@ async function start(): Promise<void> {
   }, 1000);
 
   const params = new URLSearchParams(window.location.hash.slice(1));
+  const speedSelect = byId<HTMLSelectElement>("replay-speed");
+  const wantedSpeed = params.get("hiz");
+  if (wantedSpeed && wantedSpeed in REPLAY_SPEEDS) {
+    replaySpeed = wantedSpeed;
+    speedSelect.value = wantedSpeed;
+  }
+  speedSelect.addEventListener("change", () => {
+    replaySpeed = speedSelect.value;
+    if (mode === "replay") director.setOptions(REPLAY_SPEEDS[replaySpeed]);
+  });
   let savedView: string | null = null;
   try { savedView = localStorage.getItem("adapt.view"); } catch { savedView = null; }
   const wantedView = params.get("gorunum") ?? savedView;

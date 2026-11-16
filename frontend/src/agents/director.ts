@@ -30,7 +30,13 @@ export class Director {
   private nextAt = 0;
   private waitingFor: number | null = null;
 
-  constructor(private readonly options: DirectorOptions = DEFAULT_DIRECTOR_OPTIONS) {}
+  constructor(private options: DirectorOptions = DEFAULT_DIRECTOR_OPTIONS) {}
+
+  /** Oynatma hızını değiştirir (kayıt oynatma: 1× / 4× / anında). Sıra ve olaylar değişmez. */
+  setOptions(options: DirectorOptions): void {
+    this.options = options;
+    this.nextAt = 0;
+  }
 
   /** Olayları kuyruğa ekler. Daha önce görülen (seq ≤ son seq) olaylar atlanır. */
   push(events: OfficeEvent[]): number {
@@ -50,7 +56,7 @@ export class Director {
     const event = this.queue.shift() as OfficeEvent;
     this.nextAt = now + this.options.minGapMs;
     if (event.event_type === "handoff" && event.role_id && event.target_role_id) {
-      const instant = this.queue.length > this.options.maxBacklog;
+      const instant = this.queue.length >= this.options.maxBacklog;
       if (!instant) this.waitingFor = event.seq;
       return { kind: "handoff", from: event.role_id, to: event.target_role_id, instant, event };
     }

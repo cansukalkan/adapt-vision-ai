@@ -64,3 +64,20 @@ describe("Director", () => {
     expect(director.next(0)?.event.seq).toBe(6);
   });
 });
+
+
+describe("oynatma hızı", () => {
+  it("anında modda bütün olaylar beklemeden ve yürüyüşsüz oynatılır, sıra değişmez", () => {
+    const director = new Director({ minGapMs: 650, maxBacklog: 1000 });
+    director.push([
+      ev(1, { event_type: "handoff", role_id: "a", target_role_id: "b" }),
+      ev(2, { event_type: "tool_started", role_id: "b", status: "running" }),
+      ev(3, { event_type: "handoff", role_id: "b", target_role_id: "c" }),
+    ]);
+    director.setOptions({ minGapMs: 0, maxBacklog: 0 });
+    const commands = [director.next(0), director.next(0), director.next(0)];
+    expect(commands.map((c) => c?.event.seq)).toEqual([1, 2, 3]);
+    expect(commands.filter((c) => c?.kind === "handoff").every((c) => c?.kind === "handoff" && c.instant)).toBe(true);
+    expect(director.isWaiting).toBe(false);
+  });
+});
