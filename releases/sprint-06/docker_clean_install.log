@@ -1,0 +1,13 @@
+[14:07:30] Temiz kurulum başladı (proje adapt-clean, hacim adapt_pgdata_clean)
+[14:09:24] up --build bitti: çıkış 0 · 114 sn
+ Container adapt-clean-worker-1 Starting 
+ Container adapt-clean-worker-1 Started 
+ Container adapt-clean-api-1 Started 
+[14:09:59] 1. Sağlık: {"status":"ok","database":"ok","schema_revision":"0006","expected_revision":"0006"}
+[14:09:59] 2. Görüntü sayısı: 6 · vaka sayısı: 0 · ajan: 30
+[14:10:02] 3. Container worker ile vaka: awaiting_review 16.2505 adım 23 kanıt 2 / 2
+[14:10:16] 4. stop → start sonrası vaka: awaiting_review 16.2505
+[14:11:28] 5. down → up sonrası vaka: awaiting_review 16.2505 · ısı haritası HTTP 200
+[14:11:29] 6. Ham veri yazma denemesi: touch: cannot touch '/app/data/raw/x': Read-only file system çıkış=1 
+[14:11:32] 7. İmaj: 3.47GB · bellek: adapt-clean-api-1 148.4MiB / 1GiB;adapt-clean-worker-1 350.8MiB / 4GiB;adapt-clean-db-1 25.72MiB / 1GiB;
+[14:11:58] 8. Test projesi 'down -v' ile silindi (yalnız adapt_pgdata_clean); asıl veri tabanı açıldı, 72 matris kampanyası yerinde.

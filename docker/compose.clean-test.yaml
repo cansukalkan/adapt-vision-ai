@@ -1,0 +1,7 @@
+# Yalnız "temiz kurulum" kabul testi için (AC-32). Asıl veri hacmine (adapt_pgdata) dokunmamak
+# için hacim adını ayırır. Kullanım:
+#   docker compose -p adapt-clean -f compose.yaml -f docker/compose.clean-test.yaml --profile demo up -d --build
+#   docker compose -p adapt-clean -f compose.yaml -f docker/compose.clean-test.yaml down -v   (yalnız test hacmini siler)
+volumes:
+  adapt_pgdata:
+    name: adapt_pgdata_clean

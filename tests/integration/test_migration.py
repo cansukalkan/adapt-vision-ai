@@ -84,7 +84,7 @@ def test_schema_can_be_rolled_back_and_reapplied_without_data_loss(database_url,
         tables = set(connection.execute(text(
             "SELECT tablename FROM pg_tables WHERE schemaname = 'public'")).scalars())
         assets = connection.execute(text("SELECT count(*) FROM assets")).scalar()
-    assert "confirmations" not in tables and "agent_messages" not in tables
+    assert "confirmations" not in tables and "final_runs" not in tables
     assert assets > 0  # geri dönüş eski veriyi silmedi
     command.upgrade(config, "head")
     assert current_revision(engine) == EXPECTED_REVISION

@@ -416,3 +416,20 @@ class Confirmation(Base):
     result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
                                                    server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime] = _created()
+
+
+class FinalRun(Base):
+    """Final test değerlendirmesi: dondurulmuş paket başına en fazla bir kayıt (DEC-008)."""
+
+    __tablename__ = "final_runs"
+    __table_args__ = (CheckConstraint(_in("status", ("running", "completed", "failed")),
+                                      name="ck_final_runs_status"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    package_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    package_sha256: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    results: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                    server_default=text("'{}'::jsonb"))
+    started_at: Mapped[datetime] = _created()
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
