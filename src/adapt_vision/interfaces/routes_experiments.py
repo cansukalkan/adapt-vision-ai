@@ -105,6 +105,37 @@ def build_experiment_router() -> APIRouter:
             raise AppError(ErrorCode.NOT_FOUND, "Açık oturum yok.", 404)
         return {"session": handlers[action](session, current.id).to_dict()}
 
+    @router.get("/experiments/matrix")
+    def experiment_matrix(session: Session = Depends(get_session)) -> dict[str, Any]:
+        """Ön kayıtlı matrisin canlı özeti: ilerleme, seçici özeti, karşılaştırmalar."""
+        from adapt_vision.experiments.analysis import LABELS, analyze
+        from adapt_vision.experiments.confirm import already_confirmed, confirmation_view
+        from adapt_vision.experiments.protocol import PROTOCOL_PATH, load_protocol, verify
+
+        if not PROTOCOL_PATH.is_file():
+            return {"protocol": None}
+        protocol = load_protocol()
+        views = [campaigns_repo.campaign_view(session, c, True)
+                 for c in campaigns_repo.list_campaigns(session, 1000)
+                 if c.protocol_id == protocol["protocol_id"]]
+        statuses = Counter(v["status"] for v in views)
+        frozen = protocol.get("frozen")
+        head = {"protocol_id": protocol["protocol_id"], "status": protocol["status"],
+                "frozen_at": frozen["frozen_at"] if frozen else None,
+                "content_sha256": frozen["content_sha256"] if frozen else None,
+                "integrity": verify(protocol) if frozen else ["Dondurulmamış."],
+                "nominal_budget_seconds": protocol["budget"].get("nominal_budget_seconds"),
+                "policies": protocol["policies"], "conditions": protocol["conditions"],
+                "seeds": protocol["seeds"], "not_run": protocol.get("not_run", {}),
+                "labels": LABELS}
+        if not frozen or not views:
+            return {"protocol": head, "progress": dict(statuses), "report": None}
+        report = analyze(views, protocol)
+        confirmed = already_confirmed(session, protocol["protocol_id"])
+        confirmation = confirmation_view(session, protocol["protocol_id"]) if confirmed else None
+        return {"protocol": head, "progress": dict(statuses), "report": report,
+                "confirmation": confirmation}
+
     @router.get("/campaigns")
     def campaign_list(limit: int = Query(50, ge=1, le=200),
                       session: Session = Depends(get_session)) -> dict[str, Any]:

@@ -12,6 +12,7 @@ import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import type {
   Campaign, CampaignCandidate, ExperimentCatalog, HealthReport, WorkSession,
 } from "../shared/types";
+import { decisionPanel, renderMatrix } from "./console";
 import { bestSoFar, yDomain } from "./curve";
 
 const POLL_MS = 3000;
@@ -33,9 +34,12 @@ const ISSUE_TR: Record<string, string> = {
   near_duplicate: "Yakın tekrar", split_conflict: "Bölümler arası çakışma",
 };
 const STEP_TR: Record<string, string> = {
-  c_intake: "Süpervizör kampanyayı kabul etti", c_quality: "Veri Uzmanı kalite sinyalini ölçtü",
-  c_failure: "Hata Analisti başlangıç modelini ölçtü", c_plan: "Deney Planlayıcı aday sırasını yaptı",
-  c_finalize: "Süpervizör sonucu topladı",
+  c_intake: "Kampanya Yöneticisi kampanyayı kabul etti",
+  c_quality: "Koşul Tasarımcısı kalite sinyalini ölçtürdü",
+  c_lineage: "Lineage Kayıtçısı veri sürümünü kaydetti",
+  c_failure: "Hata Analisti başlangıç modelini ölçtü",
+  c_plan: "Seçici Uzmanı aday havuzunu / sırasını hazırladı",
+  c_finalize: "Raporlayıcı sonucu topladı",
 };
 
 let catalog: ExperimentCatalog | null = null;
@@ -185,18 +189,23 @@ function renderHealth(reports: HealthReport[]): void {
 
 // ── Kampanya listesi ───────────────────────────────────────────────────────────────
 
+let campaignFilter = "all";
+
 function renderCampaigns(): void {
   const table = byId<HTMLTableElement>("campaign-table");
+  const shown = campaigns.filter((c) => campaignFilter === "all"
+    || (campaignFilter === "matrix" ? Boolean(c.protocol_id) : !c.protocol_id));
   if (!campaigns.length) {
     table.replaceChildren(el("caption", { className: "muted", text: "Henüz kampanya yok." }));
     return;
   }
-  const head = el("thead", {}, el("tr", {}, ...["Kampanya", "Seçici", "Koşul", "Durum", "Başlangıç", "En iyi", "Kabul"]
-    .map((h, i) => el("th", { text: h, className: i >= 4 ? "num" : "", attrs: { scope: "col" } }))));
-  const rows = campaigns.map((c) => {
+  const head = el("thead", {}, el("tr", {}, ...["Kampanya", "Seçici", "Koşul", "Seed", "Durum", "Başlangıç", "En iyi", "Kabul"]
+    .map((h, i) => el("th", { text: h, className: i >= 5 || i === 3 ? "num" : "", attrs: { scope: "col" } }))));
+  const rows = shown.map((c) => {
     const row = el("tr", { attrs: { tabindex: "0", "aria-selected": String(c.id === selectedId) } },
       el("td", { text: c.id }), el("td", { text: c.policy_label }),
       el("td", { text: conditionLabel(c.condition) }),
+      el("td", { className: "num", text: String(c.seed) }),
       el("td", {}, el("span", { className: `pill pill-c-${c.status}`, text: STATUS_TR[c.status] ?? c.status })),
       el("td", { className: "num", text: fmt(c.baseline_auroc) }),
       el("td", { className: "num", text: fmt(c.incumbent_auroc ?? c.baseline_auroc) }),
@@ -224,7 +233,8 @@ function curveChart(c: Campaign): Element {
   if (c.baseline_auroc === null || !candidates.length) {
     return el("p", { className: "muted", text: "Eğri, ilk aday değerlendirilince çizilir." });
   }
-  const points = bestSoFar(c.baseline_auroc, candidates);
+  const nominal = candidates.every((k) => typeof k.nominal_seconds === "number");
+  const points = bestSoFar(c.baseline_auroc, candidates, nominal);
   const [lo, hi] = yDomain(points);
   const W = 640, H = 260, L = 52, R = 16, T = 14, B = 40;
   const maxX = Math.max(...points.map((p) => p.x), 1) * 1.05;
@@ -242,7 +252,7 @@ function curveChart(c: Campaign): Element {
     root.append(svg("text", { x: x(v), y: H - B + 16, class: "tick", "text-anchor": "middle" }, `${v}`));
   }
   root.append(svg("text", { x: (L + W - R) / 2, y: H - 6, class: "axis-title", "text-anchor": "middle" },
-    "Harcanan deney süresi (saniye, birikimli)"));
+    nominal ? "Harcanan nominal maliyet (saniye, birikimli; önbellekten bağımsız)" : "Harcanan deney süresi (saniye, birikimli)"));
   root.append(svg("text", { x: 14, y: T + (H - T - B) / 2, class: "axis-title", "text-anchor": "middle",
     transform: `rotate(-90 14 ${T + (H - T - B) / 2})` }, "AUROC"));
   root.append(svg("line", { x1: L, x2: W - R, y1: y(c.baseline_auroc), y2: y(c.baseline_auroc), class: "baseline" }),
@@ -306,7 +316,8 @@ function renderDetail(): void {
     el("div", { className: "stat" }, el("span", { text: "Başlangıç AUROC" }), el("strong", { text: fmt(c.baseline_auroc) })),
     el("div", { className: "stat" }, el("span", { text: "En iyi AUROC" }), el("strong", { text: fmt(c.incumbent_auroc ?? c.baseline_auroc) })),
     el("div", { className: "stat" }, el("span", { text: "Kazanım" }), el("strong", { text: signed(gain) })),
-    el("div", { className: "stat" }, el("span", { text: "Harcanan süre" }), el("strong", { text: `${(c.spent.wall_seconds ?? 0).toFixed(0)} sn` })));
+    el("div", { className: "stat" }, el("span", { text: c.spent.nominal_seconds !== undefined ? "Nominal maliyet" : "Harcanan süre" }),
+      el("strong", { text: c.spent.nominal_seconds !== undefined ? `${c.spent.nominal_seconds.toFixed(1)} sn` : `${(c.spent.wall_seconds ?? 0).toFixed(0)} sn` })));
   const meta = el("p", { className: "muted", text:
     `${c.policy_label} · ${conditionLabel(c.condition)} · ${c.category} · seed ${c.seed} · ${STATUS_TR[c.status] ?? c.status}` +
     (c.stop_reason ? ` · Durma nedeni: ${c.stop_reason}` : "") });
@@ -315,13 +326,18 @@ function renderDetail(): void {
     el("div", {}, el("div", { className: "who", text: STEP_TR[s.step] ?? s.step }),
       el("div", { text: String((s.output as { summary?: string }).summary ?? "") })),
     el("span", { className: "ms", text: s.duration_ms ? `${(s.duration_ms / 1000).toFixed(1)} sn` : "" }))));
+  const adaptive = c.policy.startsWith("dbade");
   const plan = el("p", { className: "muted", text: c.plan?.length
-    ? `Seçicinin aday sırası: ${c.plan.map((p, i) => `${i + 1}. ${p.label}`).join(" · ")}` : "Aday sırası henüz hazır değil." });
+    ? (adaptive ? `Aday havuzu (sıra her adımda skorla belirlenir): ${c.plan.map((p) => p.label).join(" · ")}`
+      : `Seçicinin aday sırası: ${c.plan.map((p, i) => `${i + 1}. ${p.label}`).join(" · ")}`)
+    : "Aday sırası henüz hazır değil." });
   box.replaceChildren(
     el("div", { className: "detail-head" }, el("h3", { text: c.id }),
       el("a", { className: "secondary", text: "Ajanları izle →", attrs: { href: "/ajanlar/" } })),
+    ...(c.protocol_id ? [el("p", { className: "flag ok", text: `Ön kayıtlı matrisin parçası: ${c.protocol_id}` })] : []),
     meta, summary,
     el("h3", { className: "section-title", text: "Kalite–maliyet eğrisi" }), curveChart(c),
+    el("h3", { className: "section-title", text: "Karar gerekçesi: neden bu aday, neden diğerleri değil?" }), decisionPanel(c),
     el("h3", { className: "section-title", text: "Denenen adaylar" }), plan, candidateTable(c),
     el("h3", { className: "section-title", text: "Ajan zinciri" }), chain);
 }
@@ -344,6 +360,14 @@ async function refresh(): Promise<void> {
   renderForm();
   renderCampaigns();
   renderDetail();
+}
+
+async function refreshMatrix(): Promise<void> {
+  try {
+    renderMatrix(byId("matrix-body"), await api.matrix());
+  } catch {
+    /* bağlantı rozeti durumu zaten gösterir */
+  }
 }
 
 async function refreshHealth(): Promise<void> {
@@ -370,7 +394,12 @@ async function start(): Promise<void> {
   byId("session-resume").addEventListener("click", () => void sessionAction(() => api.sessionAction("resume"), "Sürdürülüyor."));
   byId("session-close").addEventListener("click", () => void sessionAction(() => api.sessionAction("close"), "Oturum kapatıldı."));
   watchOfficeState(() => undefined);
-  await Promise.all([refresh(), refreshHealth()]);
+  byId<HTMLSelectElement>("campaign-filter").addEventListener("change", (e) => {
+    campaignFilter = (e.target as HTMLSelectElement).value;
+    renderCampaigns();
+  });
+  await Promise.all([refresh(), refreshHealth(), refreshMatrix()]);
+  window.setInterval(() => void refreshMatrix(), HEALTH_POLL_MS);
   window.setInterval(() => void refresh(), POLL_MS);
   window.setInterval(() => void refreshHealth(), HEALTH_POLL_MS);
 }

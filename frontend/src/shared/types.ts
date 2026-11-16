@@ -273,6 +273,69 @@ export interface CampaignCandidate {
   wall_seconds: number | null;
   cpu_seconds: number | null;
   estimate_seconds: number | null;
+  nominal_seconds?: number | null;
+  decision_trace?: DecisionTrace | null;
+}
+
+export interface DecisionRow {
+  action_id: string;
+  label: string | null;
+  family: string;
+  mu0?: number;
+  family_shift?: number;
+  mu?: number;
+  sigma?: number;
+  nominal_seconds: number;
+  score?: number;
+  verdict?: string;
+}
+
+export interface DecisionTrace {
+  selector: string;
+  chosen: string | null;
+  reason: string;
+  bucket: string | null;
+  table: DecisionRow[];
+}
+
+export interface Comparison {
+  a: string;
+  b: string;
+  role: string;
+  n_cells: number;
+  mean_difference: number;
+  ci95: [number, number];
+  wins: number;
+  ties: number;
+  losses: number;
+  p_sign_flip: number;
+  p_holm?: number;
+}
+
+export interface MatrixResponse {
+  protocol: {
+    protocol_id: string;
+    status: string;
+    frozen_at: string | null;
+    content_sha256: string | null;
+    integrity: string[];
+    nominal_budget_seconds: number | null;
+    policies: string[];
+    conditions: string[];
+    seeds: number[];
+    not_run: Record<string, string>;
+    labels: Record<string, string>;
+  } | null;
+  progress: Record<string, number>;
+  report: {
+    summary: { policy: string; n: number; auc_norm_mean: number; auc_norm_sd: number; gain_mean: number;
+      final_mean: number; nominal_spent_mean: number; candidates_mean: number; accepted_mean: number }[];
+    confirmatory: Comparison[];
+    exploratory: Comparison[];
+    practical_difference: number;
+    cells: { campaign_id: string; policy: string; condition: string; seed: number; gain: number; auc_norm: number }[];
+  } | null;
+  confirmation?: { campaigns: Record<string, { confirm_gain: number | null }> } | null;
 }
 
 export interface Campaign {
@@ -290,7 +353,9 @@ export interface Campaign {
   incumbent_clean_auroc: number | null;
   accepted: number;
   candidate_count: number;
-  spent: { wall_seconds?: number };
+  spent: { wall_seconds?: number; nominal_seconds?: number };
+  protocol_id?: string | null;
+  final_decision?: DecisionTrace | null;
   stop_reason: string | null;
   created_at: string;
   updated_at: string;

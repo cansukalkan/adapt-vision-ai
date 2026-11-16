@@ -7,6 +7,7 @@ export interface CurveCandidate {
   decision: string;
   auroc: number | null;
   wall_seconds: number | null;
+  nominal_seconds?: number | null;
 }
 
 export interface CurvePoint {
@@ -15,12 +16,13 @@ export interface CurvePoint {
   candidate: CurveCandidate | null; // null: başlangıç noktası
 }
 
-export function bestSoFar(baseline: number, candidates: CurveCandidate[]): CurvePoint[] {
+/** ``nominal``: x ekseni nominal maliyet (Sprint 5, önbellekten bağımsız); yoksa gerçek süre. */
+export function bestSoFar(baseline: number, candidates: CurveCandidate[], nominal = false): CurvePoint[] {
   const points: CurvePoint[] = [{ x: 0, best: baseline, candidate: null }];
   let spent = 0;
   let best = baseline;
   for (const c of [...candidates].sort((a, b) => a.step_index - b.step_index)) {
-    spent += c.wall_seconds ?? 0;
+    spent += (nominal ? c.nominal_seconds : c.wall_seconds) ?? 0;
     if (c.decision === "accepted" && c.auroc !== null) best = c.auroc;
     points.push({ x: Math.round(spent * 100) / 100, best, candidate: c });
   }

@@ -92,3 +92,10 @@ def test_campaign_is_refused_without_session_then_runs_and_shows_candidates(
 def test_invalid_policy_is_rejected(client):
     response = client.post("/api/campaigns", json={"policy": "llm", "condition": "clean"})
     assert response.status_code == 422
+
+
+def test_matrix_endpoint_reports_the_protocol_and_progress(client):
+    body = client.get("/api/experiments/matrix").json()
+    assert body["protocol"]["protocol_id"] == "protocol_v1"
+    assert "dbade" in body["protocol"]["policies"]
+    assert body["progress"] == {}  # test veri tabanında protokol kampanyası yok

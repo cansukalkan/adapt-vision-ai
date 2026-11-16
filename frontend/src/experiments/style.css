@@ -96,3 +96,19 @@ dl.kv dd { margin: 0; word-break: break-word; }
 .trail .ms { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .trail .icon-completed::before { content: "✓"; color: #2b8a3e; font-weight: 700; }
 .trail .icon-failed::before { content: "✕"; color: #c92a2a; font-weight: 700; }
+
+.matrix-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.data-table tr.best td { font-weight: 700; }
+.forest { width: 100%; max-width: 760px; height: auto; display: block; margin: 4px 0 8px; }
+.forest .zero { stroke: #495057; stroke-width: 1.5; }
+.forest .practical { stroke: #adb5bd; stroke-width: 1; stroke-dasharray: 4 4; }
+.forest .ci { stroke: #3b5bdb; stroke-width: 2.5; }
+.forest .mean { fill: #3b5bdb; stroke: #fff; stroke-width: 2; }
+.forest .row-label { font-size: 12px; font-weight: 600; fill: #1d2430; }
+.forest .tick { font-size: 11px; fill: #5f6b7a; }
+.inline-select { margin-left: auto; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+#campaign-table { display: block; max-height: 360px; overflow-y: auto; }
+.decision-panel { display: grid; gap: 6px; }
+details.decision { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fbfcfd; font-size: 13px; }
+details.decision summary { cursor: pointer; }
+details.decision tr.chosen td { background: #edf2ff; font-weight: 600; }

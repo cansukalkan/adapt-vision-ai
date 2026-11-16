@@ -2,7 +2,7 @@
 
 import type {
   Asset, Campaign, Case, EventPage, ExperimentCatalog, HealthReport, Layout, ModelQuality,
-  OfficeState, WorkSession,
+  MatrixResponse, OfficeState, WorkSession,
 } from "./types";
 
 export class ApiError extends Error {
@@ -63,7 +63,8 @@ export const api = {
     request<{ session: WorkSession }>("/api/sessions", { method: "POST", body: JSON.stringify({ note }) }),
   sessionAction: (action: "pause" | "resume" | "close") =>
     request<{ session: WorkSession }>(`/api/sessions/current/${action}`, { method: "POST" }),
-  campaigns: () => request<{ campaigns: Campaign[] }>("/api/campaigns"),
+  campaigns: () => request<{ campaigns: Campaign[] }>("/api/campaigns?limit=200"),
+  matrix: () => request<MatrixResponse>("/api/experiments/matrix"),
   campaign: (id: string) => request<{ campaign: Campaign }>(`/api/campaigns/${encodeURIComponent(id)}`),
   createCampaign: (body: { policy: string; condition: string; seed: number; category: string }) =>
     request<{ campaign: Campaign }>("/api/campaigns", { method: "POST", body: JSON.stringify(body) }),
