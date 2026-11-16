@@ -1,0 +1,1840 @@
+{
+ "protocol_id": "protocol_v1",
+ "nominal_budget_seconds": 22.1,
+ "expected_campaigns": 72,
+ "completed_campaigns": 72,
+ "complete": true,
+ "cells": [
+  {
+   "campaign_id": "camp_43990c12bd",
+   "policy": "dbade_nocost",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.8938271604938272,
+   "gain": 0.00987654320987641,
+   "auc_norm": 0.893758784425451,
+   "nominal_spent": 8.442,
+   "wall_spent": 2.29,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0181 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_5cd2f01903",
+   "policy": "dbade_noq",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.8938271604938272,
+   "gain": 0.00987654320987641,
+   "auc_norm": 0.893758784425451,
+   "nominal_spent": 8.442,
+   "wall_spent": 2.29,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0093 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_5281107d7a",
+   "policy": "dbade",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.8938271604938272,
+   "gain": 0.00987654320987641,
+   "auc_norm": 0.893758784425451,
+   "nominal_spent": 8.442,
+   "wall_spent": 2.29,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0181 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_e50d0460a5",
+   "policy": "rule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.8938271604938272,
+   "gain": 0.00987654320987641,
+   "auc_norm": 0.8859795542148484,
+   "nominal_spent": 17.705,
+   "wall_spent": 7.04,
+   "candidates": 4,
+   "accepted": 1,
+   "stop_reason": "Aday sınırına ulaşıldı (4)."
+  },
+  {
+   "campaign_id": "camp_82e5179a79",
+   "policy": "random",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.9086419753086419,
+   "gain": 0.024691358024691135,
+   "auc_norm": 0.895094128819619,
+   "nominal_spent": 20.108,
+   "wall_spent": 2.03,
+   "candidates": 2,
+   "accepted": 2,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.0 sn)."
+  },
+  {
+   "campaign_id": "camp_8ece8e1738",
+   "policy": "fixed",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.9135802469135803,
+   "gain": 0.02962962962962956,
+   "auc_norm": 0.8869149209541367,
+   "nominal_spent": 19.889,
+   "wall_spent": 2.57,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_fd580a1a02",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.8938271604938272,
+   "gain": 0.00987654320987641,
+   "auc_norm": 0.893758784425451,
+   "nominal_spent": 9.853,
+   "wall_spent": 2.81,
+   "candidates": 3,
+   "accepted": 1,
+   "stop_reason": "Denenecek aday kalmadı."
+  },
+  {
+   "campaign_id": "camp_3544f9602d",
+   "policy": "fixed_data",
+   "condition": "blur_s1",
+   "seed": 13,
+   "baseline_auroc": 0.8839506172839507,
+   "final_auroc": 0.9135802469135803,
+   "gain": 0.02962962962962956,
+   "auc_norm": 0.8869149209541367,
+   "nominal_spent": 19.889,
+   "wall_spent": 2.57,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_622d38ba5c",
+   "policy": "dbade_nocost",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.8765432098765433,
+   "gain": 0.1703703703703705,
+   "auc_norm": 0.7232175856097425,
+   "nominal_spent": 19.889,
+   "wall_spent": 2.58,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_505246978e",
+   "policy": "dbade_noq",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.7061728395061728,
+   "gain": 0.0,
+   "auc_norm": 0.7061728395061728,
+   "nominal_spent": 8.376,
+   "wall_spent": 4.28,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0093 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_8cb075abb6",
+   "policy": "dbade",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.7061728395061728,
+   "gain": 0.0,
+   "auc_norm": 0.7061728395061728,
+   "nominal_spent": 17.865,
+   "wall_spent": 5.72,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_2126c5bb91",
+   "policy": "rule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.8765432098765433,
+   "gain": 0.1703703703703705,
+   "auc_norm": 0.7232175856097425,
+   "nominal_spent": 19.889,
+   "wall_spent": 2.58,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_e1e4f0ca64",
+   "policy": "random",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.8765432098765433,
+   "gain": 0.1703703703703705,
+   "auc_norm": 0.7220380984302553,
+   "nominal_spent": 20.042,
+   "wall_spent": 3.62,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.1 sn)."
+  },
+  {
+   "campaign_id": "camp_0337c5494b",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.8765432098765433,
+   "gain": 0.1703703703703705,
+   "auc_norm": 0.7232175856097425,
+   "nominal_spent": 19.889,
+   "wall_spent": 2.58,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_ecdb7b5f3b",
+   "policy": "fixed_model",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.7061728395061728,
+   "gain": 0.0,
+   "auc_norm": 0.7061728395061728,
+   "nominal_spent": 9.724,
+   "wall_spent": 3.23,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_be149461c0",
+   "policy": "fixed_data",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "baseline_auroc": 0.7061728395061728,
+   "final_auroc": 0.8765432098765433,
+   "gain": 0.1703703703703705,
+   "auc_norm": 0.7232175856097425,
+   "nominal_spent": 19.889,
+   "wall_spent": 2.58,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_65f58cec89",
+   "policy": "dbade_nocost",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 8.255,
+   "wall_spent": 3.46,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0177 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_ed9242b1ce",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 8.255,
+   "wall_spent": 3.46,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0142 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_7bf13322f7",
+   "policy": "dbade",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 8.255,
+   "wall_spent": 3.46,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0177 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_3368f70f34",
+   "policy": "rule",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 7.121,
+   "wall_spent": 2.04,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_43d7edac86",
+   "policy": "random",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 14.821,
+   "wall_spent": 3.18,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_72d6a237b7",
+   "policy": "fixed",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382717,
+   "nominal_spent": 21.537,
+   "wall_spent": 4.29,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_002579fd46",
+   "policy": "fixed_model",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 7.121,
+   "wall_spent": 2.04,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_913081629a",
+   "policy": "fixed_data",
+   "condition": "clean",
+   "seed": 13,
+   "baseline_auroc": 0.9382716049382716,
+   "final_auroc": 0.9382716049382716,
+   "gain": 0.0,
+   "auc_norm": 0.9382716049382716,
+   "nominal_spent": 21.461,
+   "wall_spent": 3.67,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 0.6 sn)."
+  },
+  {
+   "campaign_id": "camp_4dd460ee16",
+   "policy": "dbade_nocost",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.891358024691358,
+   "gain": 0.02716049382716046,
+   "auc_norm": 0.8911699905033239,
+   "nominal_spent": 8.442,
+   "wall_spent": 6.29,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0095 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_b2a35fc638",
+   "policy": "dbade_noq",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.891358024691358,
+   "gain": 0.02716049382716046,
+   "auc_norm": 0.8911699905033239,
+   "nominal_spent": 8.442,
+   "wall_spent": 6.29,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0006 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_8398316ceb",
+   "policy": "dbade",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.891358024691358,
+   "gain": 0.02716049382716046,
+   "auc_norm": 0.8911699905033239,
+   "nominal_spent": 8.442,
+   "wall_spent": 6.29,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0095 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_b0716d4621",
+   "policy": "rule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.891358024691358,
+   "gain": 0.02716049382716046,
+   "auc_norm": 0.8697771074241663,
+   "nominal_spent": 17.705,
+   "wall_spent": 5.8,
+   "candidates": 4,
+   "accepted": 1,
+   "stop_reason": "Aday sınırına ulaşıldı (4)."
+  },
+  {
+   "campaign_id": "camp_fa1b23c54f",
+   "policy": "random",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.8641975308641976,
+   "gain": 0.0,
+   "auc_norm": 0.8641975308641977,
+   "nominal_spent": 18.755,
+   "wall_spent": 4.31,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_cfa8718af2",
+   "policy": "fixed",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.8740740740740741,
+   "gain": 0.00987654320987652,
+   "auc_norm": 0.8651856320875929,
+   "nominal_spent": 19.889,
+   "wall_spent": 4.32,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_0cd8ee6b85",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.8987654320987655,
+   "gain": 0.03456790123456788,
+   "auc_norm": 0.8952749008435285,
+   "nominal_spent": 9.853,
+   "wall_spent": 4.25,
+   "candidates": 3,
+   "accepted": 2,
+   "stop_reason": "Denenecek aday kalmadı."
+  },
+  {
+   "campaign_id": "camp_cfa5db2100",
+   "policy": "fixed_data",
+   "condition": "blur_s1",
+   "seed": 12,
+   "baseline_auroc": 0.8641975308641976,
+   "final_auroc": 0.8740740740740741,
+   "gain": 0.00987654320987652,
+   "auc_norm": 0.8651856320875929,
+   "nominal_spent": 19.889,
+   "wall_spent": 4.32,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_4434cfad61",
+   "policy": "dbade_nocost",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.854320987654321,
+   "gain": 0.15802469135802466,
+   "auc_norm": 0.7121059158706218,
+   "nominal_spent": 19.889,
+   "wall_spent": 4.34,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_3038153e0c",
+   "policy": "dbade_noq",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.7530864197530864,
+   "gain": 0.05679012345679013,
+   "auc_norm": 0.737875761130663,
+   "nominal_spent": 8.442,
+   "wall_spent": 6.32,
+   "candidates": 2,
+   "accepted": 2,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0140 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_f757337ef3",
+   "policy": "dbade",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.7530864197530864,
+   "gain": 0.05679012345679013,
+   "auc_norm": 0.737875761130663,
+   "nominal_spent": 8.442,
+   "wall_spent": 6.32,
+   "candidates": 2,
+   "accepted": 2,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0233 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_b64f1d9b23",
+   "policy": "rule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.854320987654321,
+   "gain": 0.15802469135802466,
+   "auc_norm": 0.7121059158706218,
+   "nominal_spent": 19.889,
+   "wall_spent": 4.34,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_f9ddfe1c03",
+   "policy": "random",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.7135802469135804,
+   "gain": 0.01728395061728405,
+   "auc_norm": 0.7061590972571364,
+   "nominal_spent": 18.673,
+   "wall_spent": 16.43,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 3.4 sn)."
+  },
+  {
+   "campaign_id": "camp_191dfb03ab",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.854320987654321,
+   "gain": 0.15802469135802466,
+   "auc_norm": 0.7121059158706218,
+   "nominal_spent": 19.889,
+   "wall_spent": 4.34,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_67dc0e9586",
+   "policy": "fixed_model",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.7679012345679012,
+   "gain": 0.07160493827160486,
+   "auc_norm": 0.743563264622088,
+   "nominal_spent": 9.853,
+   "wall_spent": 4.22,
+   "candidates": 3,
+   "accepted": 2,
+   "stop_reason": "Denenecek aday kalmadı."
+  },
+  {
+   "campaign_id": "camp_5469ce6c6d",
+   "policy": "fixed_data",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "baseline_auroc": 0.6962962962962963,
+   "final_auroc": 0.854320987654321,
+   "gain": 0.15802469135802466,
+   "auc_norm": 0.7121059158706218,
+   "nominal_spent": 19.889,
+   "wall_spent": 4.34,
+   "candidates": 1,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_36d77e2921",
+   "policy": "dbade_nocost",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.9234567901234567,
+   "gain": 0.03950617283950608,
+   "auc_norm": 0.9087000726216411,
+   "nominal_spent": 8.255,
+   "wall_spent": 1.57,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım +0.0021 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_11c0857828",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.9234567901234567,
+   "gain": 0.03950617283950608,
+   "auc_norm": 0.9233209317915199,
+   "nominal_spent": 15.325,
+   "wall_spent": 7.42,
+   "candidates": 3,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım +0.0013 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_96a2a71b1b",
+   "policy": "dbade",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.9234567901234567,
+   "gain": 0.03950617283950608,
+   "auc_norm": 0.9233209317915199,
+   "nominal_spent": 8.288,
+   "wall_spent": 5.46,
+   "candidates": 2,
+   "accepted": 1,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım +0.0021 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_3d2526f343",
+   "policy": "rule",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.9234567901234567,
+   "gain": 0.03950617283950608,
+   "auc_norm": 0.9233209317915198,
+   "nominal_spent": 21.923,
+   "wall_spent": 3.65,
+   "candidates": 4,
+   "accepted": 1,
+   "stop_reason": "Aday sınırına ulaşıldı (4)."
+  },
+  {
+   "campaign_id": "camp_e41c8d2c0b",
+   "policy": "random",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.891358024691358,
+   "gain": 0.007407407407407418,
+   "auc_norm": 0.8890104463437797,
+   "nominal_spent": 20.763,
+   "wall_spent": 9.42,
+   "candidates": 3,
+   "accepted": 1,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 1.3 sn)."
+  },
+  {
+   "campaign_id": "camp_61f5871ca0",
+   "policy": "fixed",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.9234567901234567,
+   "gain": 0.03950617283950608,
+   "auc_norm": 0.884957041506061,
+   "nominal_spent": 21.61,
+   "wall_spent": 7.19,
+   "candidates": 4,
+   "accepted": 1,
+   "stop_reason": "Aday sınırına ulaşıldı (4)."
+  },
+  {
+   "campaign_id": "camp_3819cf091e",
+   "policy": "fixed_model",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.9234567901234567,
+   "gain": 0.03950617283950608,
+   "auc_norm": 0.9233209317915199,
+   "nominal_spent": 7.186,
+   "wall_spent": 3.02,
+   "candidates": 3,
+   "accepted": 1,
+   "stop_reason": "Denenecek aday kalmadı."
+  },
+  {
+   "campaign_id": "camp_858c193c29",
+   "policy": "fixed_data",
+   "condition": "clean",
+   "seed": 12,
+   "baseline_auroc": 0.8839506172839506,
+   "final_auroc": 0.8839506172839506,
+   "gain": 0.0,
+   "auc_norm": 0.8839506172839505,
+   "nominal_spent": 21.461,
+   "wall_spent": 6.12,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 0.6 sn)."
+  },
+  {
+   "campaign_id": "camp_6752381b9e",
+   "policy": "dbade_nocost",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333333,
+   "nominal_spent": 8.376,
+   "wall_spent": 7.46,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0379 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_aaf1add8c2",
+   "policy": "dbade_noq",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333333,
+   "nominal_spent": 8.376,
+   "wall_spent": 7.46,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0290 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_f8619adf86",
+   "policy": "dbade",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333333,
+   "nominal_spent": 8.376,
+   "wall_spent": 7.46,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0379 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_afa64afc64",
+   "policy": "rule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333332,
+   "nominal_spent": 17.56,
+   "wall_spent": 11.19,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_fb01ec0b3b",
+   "policy": "random",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333332,
+   "nominal_spent": 17.489,
+   "wall_spent": 10.9,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_8683649b05",
+   "policy": "fixed",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333333,
+   "nominal_spent": 20.124,
+   "wall_spent": 8.28,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_6fc8d0bbdb",
+   "policy": "fixed_model",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333333,
+   "nominal_spent": 9.724,
+   "wall_spent": 4.95,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_07d49d8785",
+   "policy": "fixed_data",
+   "condition": "blur_s1",
+   "seed": 11,
+   "baseline_auroc": 0.9333333333333333,
+   "final_auroc": 0.9333333333333333,
+   "gain": 0.0,
+   "auc_norm": 0.9333333333333333,
+   "nominal_spent": 19.889,
+   "wall_spent": 6.48,
+   "candidates": 1,
+   "accepted": 0,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_35d1305c2b",
+   "policy": "dbade_nocost",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135802,
+   "nominal_spent": 20.042,
+   "wall_spent": 7.56,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0752 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_3c843ac3c5",
+   "policy": "dbade_noq",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135802,
+   "nominal_spent": 8.376,
+   "wall_spent": 7.5,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0328 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_7e1a4c3d57",
+   "policy": "dbade",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135802,
+   "nominal_spent": 8.376,
+   "wall_spent": 7.5,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım +0.0045 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_1f0fb3cd16",
+   "policy": "rule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135804,
+   "nominal_spent": 20.124,
+   "wall_spent": 8.3,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_178601d932",
+   "policy": "random",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135802,
+   "nominal_spent": 17.489,
+   "wall_spent": 10.9,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_1e05e944db",
+   "policy": "fixed",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135804,
+   "nominal_spent": 20.124,
+   "wall_spent": 8.3,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_204c939ecf",
+   "policy": "fixed_model",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135802,
+   "nominal_spent": 9.724,
+   "wall_spent": 10.96,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_232a69f920",
+   "policy": "fixed_data",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "baseline_auroc": 0.7135802469135802,
+   "final_auroc": 0.7135802469135802,
+   "gain": 0.0,
+   "auc_norm": 0.7135802469135802,
+   "nominal_spent": 19.889,
+   "wall_spent": 6.5,
+   "candidates": 1,
+   "accepted": 0,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 2.2 sn)."
+  },
+  {
+   "campaign_id": "camp_aea8205f64",
+   "policy": "dbade_nocost",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 8.255,
+   "wall_spent": 6.71,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0300 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_9975a51618",
+   "policy": "dbade_noq",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 8.255,
+   "wall_spent": 6.71,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0265 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_cc64aecf8b",
+   "policy": "dbade",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 8.255,
+   "wall_spent": 6.71,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Dur: umut veren aday yok (en yüksek iyimser kazanım -0.0300 < 0.005). Bütçe tüketilmedi."
+  },
+  {
+   "campaign_id": "camp_7f7e9d4143",
+   "policy": "rule",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 7.121,
+   "wall_spent": 3.77,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_2c7f05f8c9",
+   "policy": "random",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.94320987654321,
+   "nominal_spent": 21.94,
+   "wall_spent": 12.02,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_a7b133b2dd",
+   "policy": "fixed",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 21.537,
+   "wall_spent": 9.92,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_ebe21ec39a",
+   "policy": "fixed_model",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 7.121,
+   "wall_spent": 3.77,
+   "candidates": 3,
+   "accepted": 0,
+   "stop_reason": "Art arda 3 aday kabul edilmedi."
+  },
+  {
+   "campaign_id": "camp_a0074d02a2",
+   "policy": "fixed_data",
+   "condition": "clean",
+   "seed": 11,
+   "baseline_auroc": 0.9432098765432099,
+   "final_auroc": 0.9432098765432099,
+   "gain": 0.0,
+   "auc_norm": 0.9432098765432099,
+   "nominal_spent": 21.461,
+   "wall_spent": 9.27,
+   "candidates": 2,
+   "accepted": 0,
+   "stop_reason": "Bütçeye sığan aday kalmadı (kalan 0.6 sn)."
+  }
+ ],
+ "summary": [
+  {
+   "policy": "fixed_data",
+   "n": 9,
+   "auc_norm_mean": 0.8444188592816044,
+   "auc_norm_sd": 0.09974274840566749,
+   "gain_mean": 0.04087791495198903,
+   "final_mean": 0.8812071330589849,
+   "nominal_spent_mean": 20.413,
+   "candidates_mean": 1.3333333333333333,
+   "accepted_mean": 0.4444444444444444
+  },
+  {
+   "policy": "fixed_model",
+   "n": 9,
+   "auc_norm_mean": 0.8544984203241284,
+   "auc_norm_sd": 0.10198545629442467,
+   "gain_mean": 0.017283950617283914,
+   "final_mean": 0.8576131687242798,
+   "nominal_spent_mean": 8.906555555555556,
+   "candidates_mean": 3,
+   "accepted_mean": 0.6666666666666666
+  },
+  {
+   "policy": "fixed",
+   "n": 9,
+   "auc_norm_mean": 0.8445306841951722,
+   "auc_norm_sd": 0.09979316024917227,
+   "gain_mean": 0.045267489711934145,
+   "final_mean": 0.8855967078189301,
+   "nominal_spent_mean": 20.498666666666665,
+   "candidates_mean": 2.2222222222222223,
+   "accepted_mean": 0.5555555555555556
+  },
+  {
+   "policy": "random",
+   "n": 9,
+   "auc_norm_mean": 0.8449882626048204,
+   "auc_norm_sd": 0.10163046541916382,
+   "gain_mean": 0.02441700960219479,
+   "final_mean": 0.8647462277091907,
+   "nominal_spent_mean": 18.89777777777778,
+   "candidates_mean": 2.6666666666666665,
+   "accepted_mean": 0.5555555555555556
+  },
+  {
+   "policy": "rule",
+   "n": 9,
+   "auc_norm_mean": 0.8491995729599215,
+   "auc_norm_sd": 0.10257872892564665,
+   "gain_mean": 0.04499314128943757,
+   "final_mean": 0.8853223593964334,
+   "nominal_spent_mean": 16.559666666666665,
+   "candidates_mean": 2.888888888888889,
+   "accepted_mean": 0.5555555555555556
+  },
+  {
+   "policy": "dbade",
+   "n": 9,
+   "auc_norm_mean": 0.8534103743428362,
+   "auc_norm_sd": 0.10257553943967176,
+   "gain_mean": 0.014814814814814788,
+   "final_mean": 0.8551440329218107,
+   "nominal_spent_mean": 9.415666666666667,
+   "candidates_mean": 2.111111111111111,
+   "accepted_mean": 0.5555555555555556
+  },
+  {
+   "policy": "dbade_noq",
+   "n": 9,
+   "auc_norm_mean": 0.8534103743428362,
+   "auc_norm_sd": 0.10257553943967176,
+   "gain_mean": 0.014814814814814788,
+   "final_mean": 0.8551440329218107,
+   "nominal_spent_mean": 9.143222222222223,
+   "candidates_mean": 2.111111111111111,
+   "accepted_mean": 0.5555555555555556
+  },
+  {
+   "policy": "dbade_nocost",
+   "n": 9,
+   "auc_norm_mean": 0.8508163789732417,
+   "auc_norm_sd": 0.10257485646057296,
+   "gain_mean": 0.04499314128943757,
+   "final_mean": 0.8853223593964334,
+   "nominal_spent_mean": 12.205,
+   "candidates_mean": 1.7777777777777777,
+   "accepted_mean": 0.5555555555555556
+  }
+ ],
+ "confirmatory": [
+  {
+   "a": "dbade",
+   "b": "fixed",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.00887969014766394,
+   "sd": 0.017459888486617062,
+   "ci95": [
+    -0.0014189275583611494,
+    0.02005007789757242
+   ],
+   "p_sign_flip": 0.1875,
+   "wins": 4,
+   "ties": 4,
+   "losses": 1,
+   "p_holm": 0.5625,
+   "role": "ana"
+  },
+  {
+   "a": "dbade",
+   "b": "random",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.008422111738015818,
+   "sd": 0.01776855244575634,
+   "ci95": [
+    -0.0019127174769876859,
+    0.0199418033753545
+   ],
+   "p_sign_flip": 0.25,
+   "wins": 3,
+   "ties": 4,
+   "losses": 2,
+   "p_holm": 0.5625,
+   "role": "ikincil"
+  },
+  {
+   "a": "dbade",
+   "b": "rule",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.004210801382914655,
+   "sd": 0.012812115989330566,
+   "ci95": [
+    -0.003304595025727935,
+    0.01231762347230752
+   ],
+   "p_sign_flip": 0.375,
+   "wins": 3,
+   "ties": 5,
+   "losses": 1,
+   "p_holm": 0.5625,
+   "role": "ikincil"
+  }
+ ],
+ "exploratory": [
+  {
+   "a": "dbade",
+   "b": "dbade_noq",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.0,
+   "sd": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_sign_flip": 1.0,
+   "wins": 0,
+   "ties": 9,
+   "losses": 0,
+   "role": "keşifsel"
+  },
+  {
+   "a": "dbade",
+   "b": "dbade_nocost",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.0025939953695944817,
+   "sd": 0.01176763840756585,
+   "ci95": [
+    -0.00405704212675891,
+    0.010214488327778048
+   ],
+   "p_sign_flip": 0.75,
+   "wins": 2,
+   "ties": 6,
+   "losses": 1,
+   "role": "keşifsel"
+  },
+  {
+   "a": "dbade",
+   "b": "fixed_data",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.008991515061231796,
+   "sd": 0.01767423697260536,
+   "ci95": [
+    -0.0013071026447932911,
+    0.020297562519784738
+   ],
+   "p_sign_flip": 0.1875,
+   "wins": 4,
+   "ties": 4,
+   "losses": 1,
+   "role": "keşifsel"
+  },
+  {
+   "a": "dbade",
+   "b": "fixed_model",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": -0.0010880459812921714,
+   "sd": 0.0021949768890991575,
+   "ci95": [
+    -0.0026321931114959593,
+    0.0
+   ],
+   "p_sign_flip": 0.5,
+   "wins": 0,
+   "ties": 7,
+   "losses": 2,
+   "role": "keşifsel"
+  },
+  {
+   "a": "fixed",
+   "b": "random",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": -0.0004575784096481196,
+   "sd": 0.0038596845034984594,
+   "ci95": [
+    -0.0029664016287109796,
+    0.0017819364529603938
+   ],
+   "p_sign_flip": 0.75,
+   "wins": 3,
+   "ties": 4,
+   "losses": 2,
+   "role": "keşifsel"
+  },
+  {
+   "a": "rule",
+   "b": "fixed",
+   "metric": "auc_norm",
+   "n_cells": 9,
+   "mean_difference": 0.004668888764749283,
+   "sd": 0.012735569941406349,
+   "ci95": [
+    -0.00020785927539742252,
+    0.013298127354772156
+   ],
+   "p_sign_flip": 0.5,
+   "wins": 2,
+   "ties": 6,
+   "losses": 1,
+   "role": "keşifsel"
+  }
+ ],
+ "gain_comparisons": [
+  {
+   "a": "dbade",
+   "b": "fixed",
+   "metric": "gain",
+   "n_cells": 9,
+   "mean_difference": -0.03045267489711936,
+   "sd": 0.06286605953814331,
+   "ci95": [
+    -0.07379972565157752,
+    0.0019204389574759932
+   ],
+   "p_sign_flip": 0.25,
+   "wins": 1,
+   "ties": 5,
+   "losses": 3,
+   "role": "keşifsel (son kazanç)"
+  },
+  {
+   "a": "dbade",
+   "b": "random",
+   "metric": "gain",
+   "n_cells": 9,
+   "mean_difference": -0.009602194787380003,
+   "sd": 0.06299254260937007,
+   "ci95": [
+    -0.05404663923182445,
+    0.019478737997256475
+   ],
+   "p_sign_flip": 0.9375,
+   "wins": 3,
+   "ties": 4,
+   "losses": 2,
+   "role": "keşifsel (son kazanç)"
+  },
+  {
+   "a": "dbade",
+   "b": "rule",
+   "metric": "gain",
+   "n_cells": 9,
+   "mean_difference": -0.03017832647462278,
+   "sd": 0.062327680787719254,
+   "ci95": [
+    -0.07160493827160495,
+    0.0
+   ],
+   "p_sign_flip": 0.5,
+   "wins": 0,
+   "ties": 7,
+   "losses": 2,
+   "role": "keşifsel (son kazanç)"
+  }
+ ],
+ "practical_difference": 0.005,
+ "confirmation": {
+  "baseline": {
+   "clean:11": 0.6666666666666666,
+   "illumination_s1:11": 0.47619047619047616,
+   "blur_s1:11": 0.638095238095238,
+   "clean:12": 0.580952380952381,
+   "illumination_s1:12": 0.3142857142857143,
+   "blur_s1:12": 0.6,
+   "clean:13": 0.819047619047619,
+   "illumination_s1:13": 0.5809523809523809,
+   "blur_s1:13": 0.8285714285714285
+  },
+  "campaigns": {
+   "camp_a0074d02a2": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_ebe21ec39a": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_a7b133b2dd": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_2c7f05f8c9": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_7f7e9d4143": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_cc64aecf8b": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_9975a51618": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_aea8205f64": {
+    "confirm_auroc": 0.6666666666666666,
+    "confirm_baseline_auroc": 0.6666666666666666,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_232a69f920": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_204c939ecf": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_1e05e944db": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_178601d932": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_1f0fb3cd16": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_7e1a4c3d57": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_3c843ac3c5": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_35d1305c2b": {
+    "confirm_auroc": 0.47619047619047616,
+    "confirm_baseline_auroc": 0.47619047619047616,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_07d49d8785": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_6fc8d0bbdb": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_8683649b05": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_fb01ec0b3b": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_afa64afc64": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_f8619adf86": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_aaf1add8c2": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_6752381b9e": {
+    "confirm_auroc": 0.638095238095238,
+    "confirm_baseline_auroc": 0.638095238095238,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_858c193c29": {
+    "confirm_auroc": 0.580952380952381,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_3819cf091e": {
+    "confirm_auroc": 0.6285714285714286,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.04761904761904756,
+    "n": 26
+   },
+   "camp_61f5871ca0": {
+    "confirm_auroc": 0.6285714285714286,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.04761904761904756,
+    "n": 26
+   },
+   "camp_e41c8d2c0b": {
+    "confirm_auroc": 0.6761904761904762,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.09523809523809523,
+    "n": 26
+   },
+   "camp_3d2526f343": {
+    "confirm_auroc": 0.6285714285714286,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.04761904761904756,
+    "n": 26
+   },
+   "camp_96a2a71b1b": {
+    "confirm_auroc": 0.6285714285714286,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.04761904761904756,
+    "n": 26
+   },
+   "camp_11c0857828": {
+    "confirm_auroc": 0.6285714285714286,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.04761904761904756,
+    "n": 26
+   },
+   "camp_36d77e2921": {
+    "confirm_auroc": 0.6285714285714286,
+    "confirm_baseline_auroc": 0.580952380952381,
+    "confirm_gain": 0.04761904761904756,
+    "n": 26
+   },
+   "camp_5469ce6c6d": {
+    "confirm_auroc": 0.6,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.2857142857142857,
+    "n": 26
+   },
+   "camp_67dc0e9586": {
+    "confirm_auroc": 0.7619047619047619,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.4476190476190476,
+    "n": 26
+   },
+   "camp_191dfb03ab": {
+    "confirm_auroc": 0.6,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.2857142857142857,
+    "n": 26
+   },
+   "camp_f9ddfe1c03": {
+    "confirm_auroc": 0.6190476190476191,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.3047619047619048,
+    "n": 26
+   },
+   "camp_b64f1d9b23": {
+    "confirm_auroc": 0.6,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.2857142857142857,
+    "n": 26
+   },
+   "camp_f757337ef3": {
+    "confirm_auroc": 0.5714285714285714,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.2571428571428571,
+    "n": 26
+   },
+   "camp_3038153e0c": {
+    "confirm_auroc": 0.5714285714285714,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.2571428571428571,
+    "n": 26
+   },
+   "camp_4434cfad61": {
+    "confirm_auroc": 0.6,
+    "confirm_baseline_auroc": 0.3142857142857143,
+    "confirm_gain": 0.2857142857142857,
+    "n": 26
+   },
+   "camp_cfa5db2100": {
+    "confirm_auroc": 0.6095238095238096,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.009523809523809601,
+    "n": 26
+   },
+   "camp_0cd8ee6b85": {
+    "confirm_auroc": 0.7809523809523808,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.18095238095238086,
+    "n": 26
+   },
+   "camp_cfa8718af2": {
+    "confirm_auroc": 0.6095238095238096,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.009523809523809601,
+    "n": 26
+   },
+   "camp_fa1b23c54f": {
+    "confirm_auroc": 0.6,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_b0716d4621": {
+    "confirm_auroc": 0.6380952380952382,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.03809523809523818,
+    "n": 26
+   },
+   "camp_8398316ceb": {
+    "confirm_auroc": 0.6380952380952382,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.03809523809523818,
+    "n": 26
+   },
+   "camp_b2a35fc638": {
+    "confirm_auroc": 0.6380952380952382,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.03809523809523818,
+    "n": 26
+   },
+   "camp_4dd460ee16": {
+    "confirm_auroc": 0.6380952380952382,
+    "confirm_baseline_auroc": 0.6,
+    "confirm_gain": 0.03809523809523818,
+    "n": 26
+   },
+   "camp_913081629a": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_002579fd46": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_72d6a237b7": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_43d7edac86": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_3368f70f34": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_7bf13322f7": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_ed9242b1ce": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_65f58cec89": {
+    "confirm_auroc": 0.819047619047619,
+    "confirm_baseline_auroc": 0.819047619047619,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_be149461c0": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.20000000000000007,
+    "n": 26
+   },
+   "camp_ecdb7b5f3b": {
+    "confirm_auroc": 0.5809523809523809,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_0337c5494b": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.20000000000000007,
+    "n": 26
+   },
+   "camp_e1e4f0ca64": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.20000000000000007,
+    "n": 26
+   },
+   "camp_2126c5bb91": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.20000000000000007,
+    "n": 26
+   },
+   "camp_8cb075abb6": {
+    "confirm_auroc": 0.5809523809523809,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_505246978e": {
+    "confirm_auroc": 0.5809523809523809,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_622d38ba5c": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.5809523809523809,
+    "confirm_gain": 0.20000000000000007,
+    "n": 26
+   },
+   "camp_3544f9602d": {
+    "confirm_auroc": 0.8571428571428572,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": 0.028571428571428692,
+    "n": 26
+   },
+   "camp_fd580a1a02": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": -0.04761904761904756,
+    "n": 26
+   },
+   "camp_8ece8e1738": {
+    "confirm_auroc": 0.8571428571428572,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": 0.028571428571428692,
+    "n": 26
+   },
+   "camp_82e5179a79": {
+    "confirm_auroc": 0.8285714285714285,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": 0.0,
+    "n": 26
+   },
+   "camp_e50d0460a5": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": -0.04761904761904756,
+    "n": 26
+   },
+   "camp_5281107d7a": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": -0.04761904761904756,
+    "n": 26
+   },
+   "camp_5cd2f01903": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": -0.04761904761904756,
+    "n": 26
+   },
+   "camp_43990c12bd": {
+    "confirm_auroc": 0.780952380952381,
+    "confirm_baseline_auroc": 0.8285714285714285,
+    "confirm_gain": -0.04761904761904756,
+    "n": 26
+   }
+  }
+ }
+}
