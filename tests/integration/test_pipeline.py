@@ -335,3 +335,34 @@ def test_a_claim_without_evidence_is_marked_unsupported_not_invented(session_fac
         check = session.scalars(select(AgentResult).where(
             AgentResult.step == "claim_check")).one().output
     assert check["unsupported"] == ["c_method"] and check["supported"] == 1
+
+
+def test_worker_survives_a_lost_database_connection_and_resumes(setup, database_url,
+                                                                monkeypatch):
+    """PB-51: bağlantı kopunca süreç kapanmaz; yeniden bağlanıp vakayı bitirir."""
+    import psycopg
+
+    from adapt_vision.config import Settings
+    from adapt_vision.execution import worker as worker_module
+
+    factory, case, tools, _ = setup
+    monkeypatch.setattr(worker_module, "make_case_tools", lambda settings: tools)
+    settings = Settings(_env_file=None, database_url=database_url)
+    logs = []
+    worker = worker_module.Worker(settings, worker_id="test:w3", log=logs.append)
+    worker._sleep = lambda seconds: None
+    real_serve = worker._serve
+    calls = {"n": 0}
+
+    def flaky(once):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise psycopg.OperationalError("server closed the connection unexpectedly")
+        real_serve(True)  # üçüncü denemede bağlanır ve bir iş işler
+
+    worker._serve = flaky
+    worker.run()
+    assert worker.reconnects == 2
+    assert sum("bağlantısı koptu" in m for m in logs) == 2
+    with session_scope(factory) as session:
+        assert session.get(Case, case.id).status == "awaiting_review"

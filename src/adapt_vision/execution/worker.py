@@ -13,11 +13,13 @@ from __future__ import annotations
 import os
 import signal
 import socket
+import time
 from collections.abc import Callable
 
 import psycopg
 from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import OperationalError
 
 from adapt_vision.agents.campaign_pipeline import CampaignPipeline
 from adapt_vision.agents.case_tools import RealCaseTools
@@ -40,6 +42,7 @@ from adapt_vision.storage.sessions_repo import get_status
 from adapt_vision.vision.analyzer import AnalyzerPaths
 
 POLL_SECONDS = 3.0
+MAX_RECONNECT_DELAY = 30.0
 
 
 def default_worker_id() -> str:
@@ -114,6 +117,8 @@ class Worker:
         self.pipeline = CasePipeline(self.factory, settings.project_root,
                                      make_case_tools(settings), self.worker_id)
         self.stopping = False
+        self.reconnects = 0
+        self._sleep = time.sleep
 
     def _beat(self, status: str, job_id: str | None = None) -> None:
         values = {"id": self.worker_id, "status": status, "pid": os.getpid(),
@@ -146,8 +151,36 @@ class Worker:
         self.stopping = True
 
     def run(self, once: bool = False) -> None:
+        """Ana döngü. Veri tabanı bağlantısı koparsa süreç kapanmaz (PB-51): artan aralıklarla
+        (1, 2, 4 … en fazla 30 sn) yeniden bağlanmayı dener. Bağlanınca yarım kalan kendi işini
+        kuyruğa geri alır; tamamlanmış adımlar tekrar yapılmaz."""
         signal.signal(signal.SIGINT, self._request_stop)
         signal.signal(signal.SIGTERM, self._request_stop)  # docker stop
+        delay = 1.0
+        while not self.stopping:
+            try:
+                self._serve(once)
+                break
+            except (psycopg.OperationalError, OperationalError) as exc:
+                if once:
+                    raise
+                self.reconnects += 1
+                self.log(f"Veri tabanı bağlantısı koptu ({type(exc).__name__}); {delay:.0f} sn "
+                         "sonra yeniden denenecek…")
+                self.engine.dispose()  # bozuk bağlantılar havuzdan atılsın
+                waited = 0.0
+                while waited < delay and not self.stopping:
+                    self._sleep(0.5)
+                    waited += 0.5
+                delay = min(delay * 2, MAX_RECONNECT_DELAY)
+        try:
+            self._beat("stopped")
+        except (psycopg.OperationalError, OperationalError):
+            self.log("Kapanış kaydı yazılamadı: veri tabanına ulaşılamıyor.")
+        self.engine.dispose()
+        self.log("Ajan süreci kapandı.")
+
+    def _serve(self, once: bool) -> None:
         with session_scope(self.factory) as session:
             requeued = jobs.reconcile_orphaned(session, self.worker_id)
         if requeued:
@@ -176,6 +209,3 @@ class Worker:
                 # Yeni iş bildirimi gelene kadar (en fazla POLL_SECONDS) bekle.
                 for _ in listener.notifies(timeout=POLL_SECONDS, stop_after=1):
                     pass
-        self._beat("stopped")
-        self.engine.dispose()
-        self.log("Ajan süreci kapandı.")
