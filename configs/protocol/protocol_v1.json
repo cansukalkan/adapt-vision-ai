@@ -1,30 +1,103 @@
 {
  "protocol_id": "protocol_v1",
- "status": "draft",
+ "status": "frozen",
  "decision": "DEC-007",
  "note": "Ön kayıt. 'draft' iken matris çalışmaz. Kalibrasyon ve prior ölçümünden sonra 'adapt protocol freeze' ile dondurulur; dondurulduktan sonra değiştirilemez (özet kontrolü).",
  "category": "capsule",
- "prior_categories": ["tile", "zipper"],
- "conditions": ["clean", "illumination_s1", "blur_s1"],
- "seeds": [11, 12, 13],
- "policies": ["fixed_data", "fixed_model", "fixed", "random", "rule", "dbade", "dbade_noq", "dbade_nocost"],
- "not_run": {"B2_tpe": "kapsam dışı", "B3_single_llm": "LLM kullanılmıyor (DEC-005)", "B4_static_multi_llm": "LLM kullanılmıyor (DEC-005)"},
+ "prior_categories": [
+  "tile",
+  "zipper"
+ ],
+ "conditions": [
+  "clean",
+  "illumination_s1",
+  "blur_s1"
+ ],
+ "seeds": [
+  11,
+  12,
+  13
+ ],
+ "policies": [
+  "fixed_data",
+  "fixed_model",
+  "fixed",
+  "random",
+  "rule",
+  "dbade",
+  "dbade_noq",
+  "dbade_nocost"
+ ],
+ "not_run": {
+  "B2_tpe": "kapsam dışı",
+  "B3_single_llm": "LLM kullanılmıyor (DEC-005)",
+  "B4_static_multi_llm": "LLM kullanılmıyor (DEC-005)"
+ },
  "catalog_id": "catalog_v1",
  "split_id": "split_v1",
  "search_partition": "dev_search",
  "confirm_partition": "dev_confirm",
  "final_test": "kapalı",
- "budget": {"max_candidates": 4, "patience": 3, "nominal_budget_fraction": 0.6, "nominal_budget_seconds": null},
- "guardrails": {"min_gain": 0.005, "max_clean_drop": 0.01},
- "dbade": {"beta": 0.5, "epsilon": 0.05, "family_update_weight": 0.5, "sigma_floor": 0.005,
-           "stop_optimistic_gain_below": 0.005,
-           "buckets": {"dark_brightness_ratio_below": 0.7, "blurry_sharpness_ratio_below": 0.5}},
- "metrics": {"primary": "auc_norm", "practical_difference": 0.005,
-             "primary_comparison": ["dbade", "fixed"],
-             "secondary_comparisons": [["dbade", "random"], ["dbade", "rule"]],
-             "multiple_comparison": "holm", "ci": "paired bootstrap over (condition, seed) cells, 95%",
-             "everything_else": "exploratory"},
+ "budget": {
+  "max_candidates": 4,
+  "patience": 3,
+  "nominal_budget_fraction": 0.6,
+  "nominal_budget_seconds": 22.1,
+  "single_action_nominal_seconds": {
+   "d_illum_norm": 14.704,
+   "d_resolution_320": 6.757,
+   "d_bank_brightness_aug": 8.179,
+   "m_bank_10k": 0.076,
+   "m_knn_3": 0.041,
+   "m_layer_7": 7.004
+  }
+ },
+ "guardrails": {
+  "min_gain": 0.005,
+  "max_clean_drop": 0.01
+ },
+ "dbade": {
+  "beta": 0.5,
+  "epsilon": 0.05,
+  "family_update_weight": 0.5,
+  "sigma_floor": 0.005,
+  "stop_optimistic_gain_below": 0.005,
+  "buckets": {
+   "dark_brightness_ratio_below": 0.7,
+   "blurry_sharpness_ratio_below": 0.5
+  }
+ },
+ "metrics": {
+  "primary": "auc_norm",
+  "practical_difference": 0.005,
+  "primary_comparison": [
+   "dbade",
+   "fixed"
+  ],
+  "secondary_comparisons": [
+   [
+    "dbade",
+    "random"
+   ],
+   [
+    "dbade",
+    "rule"
+   ]
+  ],
+  "multiple_comparison": "holm",
+  "ci": "paired bootstrap over (condition, seed) cells, 95%",
+  "everything_else": "exploratory"
+ },
  "cost_calibration_file": "configs/protocol/cost_calibration.json",
  "priors_file": "configs/protocol/priors_v1.json",
- "frozen": null
+ "frozen": {
+  "frozen_at": "2026-11-16T05:24:46+00:00",
+  "content_sha256": "6f148b6143226a38aeccb73d99a719b547bca8f9e8fbef582cfc638a434586c8",
+  "files_sha256": {
+   "cost_calibration": "dded162703e6ef57ef9e6ed6161b4fa26fdc6397a00d047cacbaea1fb0e3545b",
+   "priors": "8310153ba614006f3b1dd22cc4d358b429bd2b5f09cc3f242a6ea2ca677e011c",
+   "catalog": "6d45c0fcf4c7c17d9ca8982449fd1ab13a3c1630ca7065253c596491134f26b4"
+  },
+  "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5"
+ }
 }

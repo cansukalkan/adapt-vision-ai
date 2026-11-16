@@ -1,0 +1,18 @@
+{
+ "cost_model": "nominal-cost-v1",
+ "images": 30,
+ "seconds_per_pass": {
+  "224|": 0.0452,
+  "320|": 0.0433,
+  "224|illum_norm": 0.0952,
+  "320|illum_norm": 0.0973
+ },
+ "search_seconds": {
+  "5000|1": 0.0435,
+  "5000|3": 0.041,
+  "10000|1": 0.0765,
+  "10000|3": 0.0727
+ },
+ "pass_includes": "dosya okuma + PNG çözme + (varsa) dönüşüm + encoder ileri geçişi",
+ "note": "Katman 7 için katman 9'un süresi kullanılır (üst tahmin). Arama süresi 224 girdide tek ölçüm içindir; girdi büyüdükçe (boyut/224)² ile ölçeklenir."
+}

@@ -80,7 +80,7 @@ class CostModel:
                 "measurements": measurements, "nominal_seconds": round(seconds, 3)}
 
 
-def calibrate(image_paths: list[Path], passes: int = 12, warmup: int = 2,
+def calibrate(image_paths: list[Path], passes: int = 30, warmup: int = 3,
               feature_dim: int = 48, query_patches: int = 54 * 196) -> dict[str, Any]:
     """Soğuk ölçüm: önbellek kullanılmaz; her yapılandırma için ortanca süre."""
     from PIL import Image
@@ -89,17 +89,16 @@ def calibrate(image_paths: list[Path], passes: int = 12, warmup: int = 2,
     from adapt_vision.vision.encoder import Encoder
 
     chosen = image_paths[: passes + warmup]
-    images = []
-    for path in chosen:
-        with Image.open(path) as image:
-            images.append(image.convert("RGB").copy())
+    for path in chosen:  # disk okuma gürültüsü ilk yapılandırmaya yazılmasın
+        path.read_bytes()
     per_pass = {}
     for size, transform in PASS_CONFIGS:
         encoder = Encoder(input_size=size, transform=transform)
         times = []
-        for index, image in enumerate(images):
+        for index, path in enumerate(chosen):
             start = time.perf_counter()
-            encoder.extract(image)
+            with Image.open(path) as image:  # bir geçiş = dosyayı oku + çöz + dönüştür + ağ
+                encoder.extract(image.convert("RGB"))
             if index >= warmup:
                 times.append(time.perf_counter() - start)
         per_pass[f"{size}|{transform or ''}"] = round(median(times), 4)
@@ -116,5 +115,6 @@ def calibrate(image_paths: list[Path], passes: int = 12, warmup: int = 2,
         search[f"{patches}|{k}"] = round(median(times), 4)
     return {"cost_model": COST_MODEL_VERSION, "images": len(chosen) - warmup,
             "seconds_per_pass": per_pass, "search_seconds": search,
+            "pass_includes": "dosya okuma + PNG çözme + (varsa) dönüşüm + encoder ileri geçişi",
             "note": "Katman 7 için katman 9'un süresi kullanılır (üst tahmin). Arama süresi "
                     "224 girdide tek ölçüm içindir; girdi büyüdükçe (boyut/224)² ile ölçeklenir."}

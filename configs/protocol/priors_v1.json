@@ -1,0 +1,469 @@
+{
+ "priors_id": "priors_v1",
+ "table": {
+  "karanlık": {
+   "d_bank_brightness_aug": {
+    "mu": 0.17441,
+    "sigma": 0.22179,
+    "n": 2
+   },
+   "d_illum_norm": {
+    "mu": 0.23501,
+    "sigma": 0.236,
+    "n": 2
+   },
+   "d_resolution_320": {
+    "mu": 0.04489,
+    "sigma": 0.05417,
+    "n": 2
+   },
+   "m_bank_10k": {
+    "mu": 0.02072,
+    "sigma": 0.05151,
+    "n": 2
+   },
+   "m_knn_3": {
+    "mu": -0.02449,
+    "sigma": 0.00577,
+    "n": 2
+   },
+   "m_layer_7": {
+    "mu": 0.00487,
+    "sigma": 0.10634,
+    "n": 2
+   }
+  },
+  "bulanık": {
+   "d_bank_brightness_aug": {
+    "mu": 0.00282,
+    "sigma": 0.03952,
+    "n": 2
+   },
+   "d_illum_norm": {
+    "mu": -0.0069,
+    "sigma": 0.01199,
+    "n": 2
+   },
+   "d_resolution_320": {
+    "mu": -0.06687,
+    "sigma": 0.00754,
+    "n": 2
+   },
+   "m_bank_10k": {
+    "mu": 0.03406,
+    "sigma": 0.01709,
+    "n": 2
+   },
+   "m_knn_3": {
+    "mu": -0.01005,
+    "sigma": 0.00799,
+    "n": 2
+   },
+   "m_layer_7": {
+    "mu": -0.0606,
+    "sigma": 0.04796,
+    "n": 2
+   }
+  },
+  "normal": {
+   "d_bank_brightness_aug": {
+    "mu": 0.0135,
+    "sigma": 0.03685,
+    "n": 2
+   },
+   "d_illum_norm": {
+    "mu": 0.00377,
+    "sigma": 0.01465,
+    "n": 2
+   },
+   "d_resolution_320": {
+    "mu": -0.04804,
+    "sigma": 0.05861,
+    "n": 2
+   },
+   "m_bank_10k": {
+    "mu": 0.0259,
+    "sigma": 0.00999,
+    "n": 2
+   },
+   "m_knn_3": {
+    "mu": -0.00722,
+    "sigma": 0.005,
+    "n": 2
+   },
+   "m_layer_7": {
+    "mu": -0.04003,
+    "sigma": 0.03663,
+    "n": 2
+   }
+  },
+  "hepsi": {
+   "d_bank_brightness_aug": {
+    "mu": 0.06358,
+    "sigma": 0.13347,
+    "n": 6
+   },
+   "d_illum_norm": {
+    "mu": 0.07729,
+    "sigma": 0.16173,
+    "n": 6
+   },
+   "d_resolution_320": {
+    "mu": -0.02334,
+    "sigma": 0.06442,
+    "n": 6
+   },
+   "m_bank_10k": {
+    "mu": 0.0269,
+    "sigma": 0.0254,
+    "n": 6
+   },
+   "m_knn_3": {
+    "mu": -0.01392,
+    "sigma": 0.00939,
+    "n": 6
+   },
+   "m_layer_7": {
+    "mu": -0.03192,
+    "sigma": 0.06234,
+    "n": 6
+   }
+  }
+ },
+ "observations": [
+  {
+   "category": "tile",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "d_illum_norm",
+   "baseline_auroc": 0.95604,
+   "auroc": 0.94945,
+   "delta": -0.00659
+  },
+  {
+   "category": "tile",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "d_resolution_320",
+   "baseline_auroc": 0.95604,
+   "auroc": 0.94945,
+   "delta": -0.00659
+  },
+  {
+   "category": "tile",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "d_bank_brightness_aug",
+   "baseline_auroc": 0.95604,
+   "auroc": 0.9956,
+   "delta": 0.03956
+  },
+  {
+   "category": "tile",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "m_bank_10k",
+   "baseline_auroc": 0.95604,
+   "auroc": 0.98901,
+   "delta": 0.03297
+  },
+  {
+   "category": "tile",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "m_knn_3",
+   "baseline_auroc": 0.95604,
+   "auroc": 0.94945,
+   "delta": -0.00659
+  },
+  {
+   "category": "tile",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "m_layer_7",
+   "baseline_auroc": 0.95604,
+   "auroc": 0.89011,
+   "delta": -0.06593
+  },
+  {
+   "category": "tile",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "d_illum_norm",
+   "baseline_auroc": 0.85714,
+   "auroc": 0.92527,
+   "delta": 0.06813
+  },
+  {
+   "category": "tile",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "d_resolution_320",
+   "baseline_auroc": 0.85714,
+   "auroc": 0.86374,
+   "delta": 0.00659
+  },
+  {
+   "category": "tile",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "d_bank_brightness_aug",
+   "baseline_auroc": 0.85714,
+   "auroc": 0.87473,
+   "delta": 0.01758
+  },
+  {
+   "category": "tile",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "m_bank_10k",
+   "baseline_auroc": 0.85714,
+   "auroc": 0.91429,
+   "delta": 0.05714
+  },
+  {
+   "category": "tile",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "m_knn_3",
+   "baseline_auroc": 0.85714,
+   "auroc": 0.82857,
+   "delta": -0.02857
+  },
+  {
+   "category": "tile",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "m_layer_7",
+   "baseline_auroc": 0.85714,
+   "auroc": 0.78681,
+   "delta": -0.07033
+  },
+  {
+   "category": "tile",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "d_illum_norm",
+   "baseline_auroc": 0.92527,
+   "auroc": 0.90989,
+   "delta": -0.01538
+  },
+  {
+   "category": "tile",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "d_resolution_320",
+   "baseline_auroc": 0.92527,
+   "auroc": 0.86374,
+   "delta": -0.06154
+  },
+  {
+   "category": "tile",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "d_bank_brightness_aug",
+   "baseline_auroc": 0.92527,
+   "auroc": 0.95604,
+   "delta": 0.03077
+  },
+  {
+   "category": "tile",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "m_bank_10k",
+   "baseline_auroc": 0.92527,
+   "auroc": 0.97143,
+   "delta": 0.04615
+  },
+  {
+   "category": "tile",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "m_knn_3",
+   "baseline_auroc": 0.92527,
+   "auroc": 0.92088,
+   "delta": -0.0044
+  },
+  {
+   "category": "tile",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "m_layer_7",
+   "baseline_auroc": 0.92527,
+   "auroc": 0.83077,
+   "delta": -0.09451
+  },
+  {
+   "category": "zipper",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "d_illum_norm",
+   "baseline_auroc": 0.94662,
+   "auroc": 0.96075,
+   "delta": 0.01413
+  },
+  {
+   "category": "zipper",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "d_resolution_320",
+   "baseline_auroc": 0.94662,
+   "auroc": 0.85714,
+   "delta": -0.08948
+  },
+  {
+   "category": "zipper",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "d_bank_brightness_aug",
+   "baseline_auroc": 0.94662,
+   "auroc": 0.93407,
+   "delta": -0.01256
+  },
+  {
+   "category": "zipper",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "m_bank_10k",
+   "baseline_auroc": 0.94662,
+   "auroc": 0.96546,
+   "delta": 0.01884
+  },
+  {
+   "category": "zipper",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "m_knn_3",
+   "baseline_auroc": 0.94662,
+   "auroc": 0.93878,
+   "delta": -0.00785
+  },
+  {
+   "category": "zipper",
+   "condition": "clean",
+   "bucket": "normal",
+   "action_id": "m_layer_7",
+   "baseline_auroc": 0.94662,
+   "auroc": 0.9325,
+   "delta": -0.01413
+  },
+  {
+   "category": "zipper",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "d_illum_norm",
+   "baseline_auroc": 0.54631,
+   "auroc": 0.94819,
+   "delta": 0.40188
+  },
+  {
+   "category": "zipper",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "d_resolution_320",
+   "baseline_auroc": 0.54631,
+   "auroc": 0.62951,
+   "delta": 0.0832
+  },
+  {
+   "category": "zipper",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "d_bank_brightness_aug",
+   "baseline_auroc": 0.54631,
+   "auroc": 0.87755,
+   "delta": 0.33124
+  },
+  {
+   "category": "zipper",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "m_bank_10k",
+   "baseline_auroc": 0.54631,
+   "auroc": 0.53061,
+   "delta": -0.0157
+  },
+  {
+   "category": "zipper",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "m_knn_3",
+   "baseline_auroc": 0.54631,
+   "auroc": 0.5259,
+   "delta": -0.02041
+  },
+  {
+   "category": "zipper",
+   "condition": "illumination_s1",
+   "bucket": "karanlık",
+   "action_id": "m_layer_7",
+   "baseline_auroc": 0.54631,
+   "auroc": 0.62637,
+   "delta": 0.08006
+  },
+  {
+   "category": "zipper",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "d_illum_norm",
+   "baseline_auroc": 0.95133,
+   "auroc": 0.9529,
+   "delta": 0.00157
+  },
+  {
+   "category": "zipper",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "d_resolution_320",
+   "baseline_auroc": 0.95133,
+   "auroc": 0.87912,
+   "delta": -0.07221
+  },
+  {
+   "category": "zipper",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "d_bank_brightness_aug",
+   "baseline_auroc": 0.95133,
+   "auroc": 0.92622,
+   "delta": -0.02512
+  },
+  {
+   "category": "zipper",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "m_bank_10k",
+   "baseline_auroc": 0.95133,
+   "auroc": 0.97331,
+   "delta": 0.02198
+  },
+  {
+   "category": "zipper",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "m_knn_3",
+   "baseline_auroc": 0.95133,
+   "auroc": 0.93564,
+   "delta": -0.0157
+  },
+  {
+   "category": "zipper",
+   "condition": "blur_s1",
+   "bucket": "bulanık",
+   "action_id": "m_layer_7",
+   "baseline_auroc": 0.95133,
+   "auroc": 0.92465,
+   "delta": -0.02669
+  }
+ ],
+ "source": {
+  "categories": [
+   "tile",
+   "zipper"
+  ],
+  "excluded_category": "capsule",
+  "partition": "dev_search",
+  "bank_seed": "varsayılan",
+  "note": "Başlangıç yapılandırmasından tek eylem; DEC-007."
+ }
+}
