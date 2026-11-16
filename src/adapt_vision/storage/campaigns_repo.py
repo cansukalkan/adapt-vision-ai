@@ -27,8 +27,16 @@ CAMPAIGN_JOB = "experiment_campaign"
 STEP_ORDER = ("c_intake", "c_quality", "c_failure", "c_plan", "c_finalize")
 
 
+def find_protocol_campaign(session: Session, protocol_id: str, policy: str, condition: str,
+                           seed: int) -> Campaign | None:
+    return session.scalars(select(Campaign).where(
+        Campaign.protocol_id == protocol_id, Campaign.policy == policy,
+        Campaign.condition == condition, Campaign.seed == seed)
+        .order_by(Campaign.created_at.desc()).limit(1)).first()
+
+
 def create_campaign(session: Session, *, policy: str, category: str, condition: str,
-                    seed: int, catalog: Catalog) -> Campaign:
+                    seed: int, catalog: Catalog, protocol_id: str | None = None) -> Campaign:
     if policy not in POLICIES:
         raise AppError(ErrorCode.INVALID_SCHEMA, f"Bilinmeyen seçici: {policy}", 422)
     if condition not in catalog.conditions:
@@ -48,6 +56,7 @@ def create_campaign(session: Session, *, policy: str, category: str, condition: 
     campaign = Campaign(id=f"camp_{uuid.uuid4().hex[:10]}", policy=policy, category=category,
                         condition=condition, seed=seed, catalog_id=catalog.catalog_id,
                         session_id=status.session_id, status="queued",
+                        protocol_id=protocol_id,
                         baseline=catalog.baseline)
     session.add(campaign)
     session.flush()
@@ -117,6 +126,7 @@ def campaign_view(session: Session, campaign: Campaign, detailed: bool) -> dict[
         "policy_label": POLICIES.get(campaign.policy, campaign.policy),
         "category": campaign.category, "condition": campaign.condition, "seed": campaign.seed,
         "status": campaign.status, "session_id": campaign.session_id,
+        "protocol_id": campaign.protocol_id,
         "baseline_auroc": baseline.get("target_auroc"),
         "baseline_clean_auroc": baseline.get("clean_auroc"),
         "incumbent_auroc": campaign.incumbent.get("auroc"),

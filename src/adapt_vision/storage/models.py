@@ -302,7 +302,8 @@ class Campaign(Base):
 
     __tablename__ = "campaigns"
     __table_args__ = (CheckConstraint(_in("status", CAMPAIGN_STATUSES),
-                                      name="ck_campaigns_status"),)
+                                      name="ck_campaigns_status"),
+                      Index("ix_campaigns_protocol", "protocol_id"))
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     policy: Mapped[str] = mapped_column(String(32), nullable=False)
@@ -313,6 +314,7 @@ class Campaign(Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="queued")
     job_id: Mapped[str | None] = mapped_column(ForeignKey("jobs.id"))
     session_id: Mapped[str | None] = mapped_column(ForeignKey("sessions.id"))
+    protocol_id: Mapped[str | None] = mapped_column(String(64))  # ön kayıtlı matrisin parçası
     baseline: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
                                                      server_default=text("'{}'::jsonb"))
     incumbent: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
@@ -391,4 +393,26 @@ class HumanReview(Base):
     note: Mapped[str | None] = mapped_column(Text)
     reviewer: Mapped[str] = mapped_column(String(64), nullable=False,
                                           server_default="ürün sahibi")
+    created_at: Mapped[datetime] = _created()
+
+
+class Confirmation(Base):
+    """``dev_confirm`` üzerinde tek seferlik doğrulama (DEC-007 Karar 5)."""
+
+    __tablename__ = "confirmations"
+    __table_args__ = (CheckConstraint(_in("kind", ("baseline", "campaign")),
+                                      name="ck_confirmations_kind"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    confirm_key: Mapped[str] = mapped_column(String(160), nullable=False, unique=True)
+    protocol_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    campaign_id: Mapped[str | None] = mapped_column(ForeignKey("campaigns.id"))
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    condition: Mapped[str] = mapped_column(String(32), nullable=False)
+    seed: Mapped[int] = mapped_column(Integer, nullable=False)
+    config: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                   server_default=text("'{}'::jsonb"))
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                   server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime] = _created()

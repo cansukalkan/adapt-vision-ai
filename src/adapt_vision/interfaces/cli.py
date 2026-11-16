@@ -172,6 +172,162 @@ def experiment_report(
     typer.echo(f"Yazıldı: {target}")
 
 
+protocol_app = typer.Typer(help="Ön kayıt protokolü (DEC-007)", no_args_is_help=True)
+app.add_typer(protocol_app, name="protocol")
+
+
+@experiment_app.command("calibrate-cost")
+def experiment_calibrate_cost() -> None:
+    """Nominal maliyet sabitlerini soğuk ölçümle belirler ve nominal bütçeyi protokole yazar."""
+    from adapt_vision.execution.worker import analyzer_paths, make_campaign_tools
+    from adapt_vision.experiments.cost import CostModel, calibrate
+    from adapt_vision.experiments.evaluate import ModelConfig
+    from adapt_vision.experiments.protocol import PROTOCOL_PATH, load_protocol
+    from adapt_vision.files import write_json_atomic
+
+    settings = get_settings()
+    protocol = load_protocol()
+    if protocol.get("frozen"):
+        typer.echo("Protokol dondurulmuş; kalibrasyon değiştirilemez.")
+        raise typer.Exit(code=1)
+    engine, factory = _db()
+    catalog, evaluator_for, _, _ = make_campaign_tools(settings, factory)
+    paths = analyzer_paths(settings)
+    probe = evaluator_for(protocol["category"], protocol["seeds"][0])
+    images = probe.guard.research_paths(protocol["category"], ("train",))
+    result = calibrate(images)
+    target = settings.project_root / protocol["cost_calibration_file"]
+    write_json_atomic(result, target)
+    typer.echo(f"Yazıldı: {target}")
+    for key, value in result["seconds_per_pass"].items():
+        typer.echo(f"  geçiş başına {key:18} {value:.4f} sn")
+    for key, value in result["search_seconds"].items():
+        typer.echo(f"  arama        {key:18} {value:.4f} sn")
+    probe.cost_model = CostModel.load(target)
+    base = ModelConfig.from_dict(catalog.baseline)
+    singles = {a.action_id: probe.nominal_cost(base.with_changes(a.changes), "clean")
+               for a in catalog.actions}
+    total = sum(c["nominal_seconds"] for c in singles.values())
+    budget = round(total * protocol["budget"]["nominal_budget_fraction"], 1)
+    protocol["budget"]["nominal_budget_seconds"] = budget
+    protocol["budget"]["single_action_nominal_seconds"] = {
+        k: v["nominal_seconds"] for k, v in singles.items()}
+    write_json_atomic(protocol, PROTOCOL_PATH)
+    for key, value in singles.items():
+        typer.echo(f"  {key:24} {value['nominal_seconds']:7.1f} sn ({value['new_passes']} geçiş)")
+    typer.echo(f"Altı eylemin toplamı {total:.1f} sn → nominal bütçe {budget} sn (protokole "
+               "yazıldı).")
+    engine.dispose()
+    del paths
+
+
+@experiment_app.command("priors")
+def experiment_priors() -> None:
+    """D-BADE ön bilgisi: pilot kategorilerde (ana kategori hariç) tek eylemli ölçümler."""
+    from adapt_vision.execution.worker import make_campaign_tools
+    from adapt_vision.experiments.dbade import DbadeParams, bucket_of, build_priors
+    from adapt_vision.experiments.evaluate import ModelConfig
+    from adapt_vision.experiments.protocol import load_protocol
+    from adapt_vision.files import write_json_atomic
+
+    settings = get_settings()
+    protocol = load_protocol()
+    if protocol.get("frozen"):
+        typer.echo("Protokol dondurulmuş; prior tablosu değiştirilemez.")
+        raise typer.Exit(code=1)
+    params = DbadeParams.from_protocol(protocol["dbade"])
+    engine, factory = _db()
+    catalog, evaluator_for, quality_for, _ = make_campaign_tools(settings, factory)
+    base = ModelConfig.from_dict(catalog.baseline)
+    observations = []
+    for category in protocol["prior_categories"]:
+        if category == protocol["category"]:
+            raise typer.BadParameter("Ana kategori prior kaynağı olamaz (DEC-007).")
+        evaluator = evaluator_for(category, 0)
+        for condition in protocol["conditions"]:
+            signal = quality_for(category, catalog.conditions[condition]["transform"], 0)
+            bucket = bucket_of(signal, params)
+            start = evaluator.evaluate(base, condition)["auroc"]
+            for action in catalog.actions:
+                auroc = evaluator.evaluate(base.with_changes(action.changes), condition)["auroc"]
+                observations.append({"category": category, "condition": condition,
+                                     "bucket": bucket, "action_id": action.action_id,
+                                     "baseline_auroc": round(start, 5),
+                                     "auroc": round(auroc, 5), "delta": round(auroc - start, 5)})
+                typer.echo(f"  {category:7} {condition:16} {bucket:9} {action.action_id:24} "
+                           f"{auroc - start:+.4f}")
+    table = build_priors(observations, params.sigma_floor)
+    target = settings.project_root / protocol["priors_file"]
+    write_json_atomic({"priors_id": "priors_v1", "table": table, "observations": observations,
+                       "source": {"categories": protocol["prior_categories"],
+                                  "excluded_category": protocol["category"],
+                                  "partition": "dev_search", "bank_seed": "varsayılan",
+                                  "note": "Başlangıç yapılandırmasından tek eylem; DEC-007."}},
+                      target)
+    typer.echo(f"Yazıldı: {target}")
+    engine.dispose()
+
+
+@protocol_app.command("status")
+def protocol_status() -> None:
+    """Protokolün durumunu ve dondurulmuşsa bütünlüğünü gösterir."""
+    from adapt_vision.experiments.protocol import load_protocol, verify
+
+    protocol = load_protocol()
+    typer.echo(f"{protocol['protocol_id']} · durum {protocol['status']} · nominal bütçe "
+               f"{protocol['budget'].get('nominal_budget_seconds')} sn")
+    if protocol.get("frozen"):
+        problems = verify(protocol)
+        typer.echo(f"Donduruldu: {protocol['frozen']['frozen_at']} · özet "
+                   f"{protocol['frozen']['content_sha256'][:16]}…")
+        typer.echo("Bütünlük: sağlam" if not problems else "BOZUK: " + " ".join(problems))
+        if problems:
+            raise typer.Exit(code=1)
+
+
+@protocol_app.command("freeze")
+def protocol_freeze() -> None:
+    """Protokolü dondurur. Bundan sonra protokol, kalibrasyon, prior ve katalog değiştirilemez."""
+    from adapt_vision.data.split_lock import load_locked_split
+    from adapt_vision.experiments.protocol import freeze
+
+    split = load_locked_split(get_settings().locked_split_file)
+    protocol = freeze(split_sha256=split.assignments_hash)
+    typer.echo(f"Donduruldu: {protocol['frozen']['content_sha256']}")
+
+
+@experiment_app.command("matrix")
+def experiment_matrix(limit: int = typer.Option(0, help="En fazla bu kadar kampanya (0 = hepsi)"),
+                      ) -> None:
+    """Ön kayıtlı matristeki eksik kampanyaları sıraya alır (dondurulmuş protokol şart)."""
+    from adapt_vision.experiments.policies import load_catalog
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.storage.campaigns_repo import create_campaign, find_protocol_campaign
+    from adapt_vision.storage.db import session_scope
+
+    protocol = require_frozen()
+    catalog = load_catalog()
+    engine, factory = _db()
+    queued = skipped = 0
+    with session_scope(factory) as session:
+        for seed in protocol["seeds"]:
+            for condition in protocol["conditions"]:
+                for policy in protocol["policies"]:
+                    if find_protocol_campaign(session, protocol["protocol_id"], policy,
+                                              condition, seed) is not None:
+                        skipped += 1
+                        continue
+                    if limit and queued >= limit:
+                        continue
+                    create_campaign(session, policy=policy, category=protocol["category"],
+                                    condition=condition, seed=seed, catalog=catalog,
+                                    protocol_id=protocol["protocol_id"])
+                    queued += 1
+    cells = len(protocol["seeds"]) * len(protocol["conditions"]) * len(protocol["policies"])
+    typer.echo(f"Sıraya alındı: {queued} · zaten var: {skipped} · toplam hücre: {cells}")
+    engine.dispose()
+
+
 @db_app.command("dark-copy")
 def db_dark_copy(asset_id: str = typer.Argument(..., help="Ebeveyn görüntü kimliği"),
                  factor: float = typer.Option(0.12, help="Parlaklık çarpanı")) -> None:
