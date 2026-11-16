@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import typer
 
@@ -514,6 +515,148 @@ def model_rollback() -> None:
     rebuilt = f"; yeniden kurulan: {', '.join(result['rebuilt'])}" if result["rebuilt"] else ""
     typer.echo(f"Geri dönüldü: {result['from']} → {result['to']} · özetler doğrulandı"
                f"{rebuilt}. Worker'ı yeniden başlatın.")
+
+
+final_app = typer.Typer(help="Final değerlendirme: dondur ve BİR KEZ çalıştır (DEC-008)",
+                        no_args_is_help=True)
+app.add_typer(final_app, name="final")
+
+
+def _final_root() -> Path:
+    settings = get_settings()
+    if settings.final_root is None:
+        raise typer.BadParameter("ADAPT_FINAL_ROOT ayarı yok (final test alanı).")
+    return Path(settings.final_root)
+
+
+@final_app.command("freeze")
+def final_freeze() -> None:
+    """Final paketini (değerlendirilecek bütün maddeler) final açılmadan dondurur."""
+    from adapt_vision.evaluation.final import PACKAGE_PATH, build_package, freeze_package
+    from adapt_vision.experiments.policies import load_catalog
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.files import sha256_file
+    from adapt_vision.storage.campaigns_repo import campaign_view, list_campaigns
+    from adapt_vision.storage.db import session_scope
+
+    protocol = require_frozen()
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        views = [campaign_view(session, c, False) | {"incumbent_config": c.incumbent.get("config")}
+                 for c in list_campaigns(session, 1000)]
+    engine.dispose()
+    manifest_sha = sha256_file(_final_root() / "final_manifest.json")
+    package = freeze_package(build_package(protocol, views, load_catalog().baseline,
+                                           manifest_sha))
+    kinds = {}
+    for item in package["items"]:
+        kinds[item["kind"]] = kinds.get(item["kind"], 0) + 1
+    typer.echo(f"Donduruldu: {PACKAGE_PATH} · {len(package['items'])} madde {kinds} · özet "
+               f"{package['frozen']['content_sha256'][:16]}… — commit etmeden çalıştırmayın.")
+
+
+@final_app.command("run")
+def final_run(once: bool = typer.Option(False, "--once",
+                                        help="Bunun tek seferlik olduğunu onaylıyorum")) -> None:
+    """Dondurulmuş paketi final test üzerinde BİR KEZ ölçer. İkinci çalıştırma reddedilir."""
+    import json as _json
+    import subprocess
+
+    from adapt_vision.data.split_guard import SplitGuard
+    from adapt_vision.data.split_lock import load_locked_split
+    from adapt_vision.evaluation.final import (
+        FinalScorer,
+        load_frozen_package,
+        run_once,
+        verify_final_files,
+    )
+    from adapt_vision.execution.worker import analyzer_paths
+    from adapt_vision.experiments.policies import load_catalog
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.files import sha256_file, write_json_atomic
+    from adapt_vision.vision import registry
+    from adapt_vision.vision.classic import ClassicEncoder
+
+    if not once:
+        typer.echo("Final test yalnız bir kez açılır. Onaylıyorsanız: adapt final run --once")
+        raise typer.Exit(code=2)
+    settings = get_settings()
+    protocol = require_frozen()
+    package = load_frozen_package()
+    if package["protocol_sha256"] != protocol["frozen"]["content_sha256"]:
+        raise typer.BadParameter("Final paketi başka bir protokole ait.")
+    dirty = subprocess.run(["git", "status", "--porcelain", "configs/protocol"],
+                           cwd=settings.project_root, capture_output=True, text=True).stdout
+    if dirty.strip():
+        typer.echo("configs/protocol altında commit edilmemiş değişiklik var; önce commit edin.")
+        raise typer.Exit(code=1)
+    final_root = _final_root()
+    if sha256_file(final_root / "final_manifest.json") != package["final_manifest_sha256"]:
+        raise typer.BadParameter("final_manifest.json paket dondurulduktan sonra değişmiş.")
+    manifest = _json.loads((final_root / "final_manifest.json").read_text(encoding="utf-8"))
+    categories = {i["category"] for i in package["items"]}
+    checked = verify_final_files(final_root, manifest, categories)
+    typer.echo(f"Final dosyaları doğrulandı: {checked} dosya ({', '.join(sorted(categories))}).")
+    paths = analyzer_paths(settings)
+    split = load_locked_split(paths.split_file)
+    if split.assignments_hash != package["split_sha256"]:
+        raise typer.BadParameter("Kilitli split paketle uyuşmuyor.")
+    guard = SplitGuard(split, paths.raw_root)
+    fixtures = _json.loads(paths.fixtures_file.read_text(encoding="utf-8"))
+    excluded = {paths.raw_root / f["source_path"] for f in fixtures["fixtures"]}
+
+    def entries_for(category):
+        return sorted((rel, entry) for rel, entry in split.by_path.items()
+                      if entry["split"] == "final_test" and rel.startswith(f"{category}/test/"))
+
+    def train_for(category):
+        return [p for p in guard.research_paths(category, ("train",)) if p not in excluded]
+
+    def encoder_for(model, config):
+        return ClassicEncoder() if model == "classic" else registry.encoder_for(config)
+
+    scorer = FinalScorer(final_root, entries_for, train_for, load_catalog().conditions,
+                         paths.cache_dir, encoder_for)
+    engine, factory = _db()
+    report = run_once(factory, package, scorer, progress=typer.echo)
+    engine.dispose()
+    out = settings.project_root / "docs" / "results" / "final_v1_raw.json"
+    write_json_atomic(report, out)
+    typer.echo(f"Final değerlendirme bitti: {report['run_id']} → {out}")
+
+
+@final_app.command("report")
+def final_report() -> None:
+    """Final sonuçlarının ön kayıtlı analizini yazar (docs/results/final_v1.md/.json)."""
+    from adapt_vision.evaluation.final import analyze_final, load_frozen_package
+    from adapt_vision.evaluation.final_report import render_final
+    from adapt_vision.experiments.analysis import analyze
+    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.files import write_json_atomic
+    from adapt_vision.storage.campaigns_repo import campaign_view, list_campaigns
+    from adapt_vision.storage.db import session_scope
+    from adapt_vision.storage.models import FinalRun
+
+    protocol = require_frozen()
+    package = load_frozen_package()
+    engine, factory = _db()
+    with session_scope(factory) as session:
+        row = session.query(FinalRun).filter_by(
+            package_sha256=package["frozen"]["content_sha256"]).one()
+        status, results = row.status, row.results
+        views = [campaign_view(session, c, True) for c in list_campaigns(session, 1000)
+                 if c.protocol_id == protocol["protocol_id"]]
+    engine.dispose()
+    if status != "completed":
+        typer.echo(f"Final çalışması tamamlanmamış: {status}")
+        raise typer.Exit(code=1)
+    dev = {c["campaign_id"]: c for c in analyze(views, protocol)["cells"]}
+    analysis = analyze_final(package, results["items"], dev)
+    root = get_settings().project_root / "docs" / "results"
+    write_json_atomic(analysis, root / "final_v1.json")
+    (root / "final_v1.md").write_text(render_final(analysis, package, protocol),
+                                      encoding="utf-8")
+    typer.echo(f"Yazıldı: {root / 'final_v1.md'}")
 
 
 backup_app = typer.Typer(help="Yedek alma ve geri yükleme doğrulaması", no_args_is_help=True)

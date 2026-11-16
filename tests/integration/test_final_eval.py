@@ -140,3 +140,14 @@ def test_run_once_records_results_and_refuses_a_second_run(synthetic, session_fa
     assert analysis["confirmatory"][0]["role"] == "ana"
     assert {c["policy"] for c in analysis["cells"]} == {"fixed", "dbade"}
     assert len(analysis["inspection"]) == 2
+
+
+def test_final_report_renders_all_sections(synthetic, session_factory):
+    from adapt_vision.evaluation.final_report import render_final
+
+    package = _package(synthetic["tmp"])
+    report = fe.run_once(session_factory, package, synthetic["scorer"])
+    analysis = fe.analyze_final(package, report["items"], {})
+    protocol = {**PROTOCOL, "frozen": {**PROTOCOL["frozen"]}}
+    text = render_final(analysis, package, protocol)
+    assert "## 1. Muayene modeli" in text and "| ana |" in text and "Sınırlar" in text
