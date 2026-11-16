@@ -1,0 +1,1661 @@
+{
+ "package_id": "final_v1",
+ "decision": "DEC-008",
+ "status": "frozen",
+ "protocol_id": "protocol_v1",
+ "protocol_sha256": "6f148b6143226a38aeccb73d99a719b547bca8f9e8fbef582cfc638a434586c8",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "final_manifest_sha256": "c3961a96e0391136e5437b6986d14018b37209f3a4f2332c71cba98d09a1e138",
+ "metrics": {
+  "image": "AUROC + katmanlı bootstrap %95 GA (1.000 tekrar)",
+  "pixel": "pixel-AUROC, 256×256, yalnız muayene modelleri",
+  "final_gain": "AUROC(incumbent) − AUROC(E0)"
+ },
+ "comparisons": {
+  "primary": [
+   "dbade",
+   "fixed"
+  ],
+  "secondary": [
+   [
+    "dbade",
+    "random"
+   ],
+   [
+    "dbade",
+    "rule"
+   ]
+  ],
+  "multiple_comparison": "holm",
+  "practical_difference": 0.005
+ },
+ "items": [
+  {
+   "item_id": "baseline|clean|11",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|illumination_s1|11",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|blur_s1|11",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|clean|12",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|illumination_s1|12",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|blur_s1|12",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|clean|13",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|illumination_s1|13",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "baseline|blur_s1|13",
+   "kind": "baseline",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_f8619adf86",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_f8619adf86",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_6752381b9e",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_6752381b9e",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_aaf1add8c2",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_aaf1add8c2",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_8683649b05",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_8683649b05",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_07d49d8785",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_07d49d8785",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_6fc8d0bbdb",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_6fc8d0bbdb",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_fb01ec0b3b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_fb01ec0b3b",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_afa64afc64",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_afa64afc64",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_cc64aecf8b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_cc64aecf8b",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_aea8205f64",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_aea8205f64",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_9975a51618",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_9975a51618",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_a7b133b2dd",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_a7b133b2dd",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_a0074d02a2",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_a0074d02a2",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_ebe21ec39a",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_ebe21ec39a",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_2c7f05f8c9",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_2c7f05f8c9",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_7f7e9d4143",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_7f7e9d4143",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_7e1a4c3d57",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_7e1a4c3d57",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_35d1305c2b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_35d1305c2b",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_3c843ac3c5",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_3c843ac3c5",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_1e05e944db",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_1e05e944db",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_232a69f920",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_232a69f920",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_204c939ecf",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_204c939ecf",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_178601d932",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_178601d932",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_1f0fb3cd16",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_1f0fb3cd16",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 11,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_8398316ceb",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_8398316ceb",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_4dd460ee16",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_4dd460ee16",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_b2a35fc638",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_b2a35fc638",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_cfa8718af2",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_cfa8718af2",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_cfa5db2100",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_cfa5db2100",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_0cd8ee6b85",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_0cd8ee6b85",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 7,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_fa1b23c54f",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_fa1b23c54f",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_b0716d4621",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_b0716d4621",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_96a2a71b1b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_96a2a71b1b",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_36d77e2921",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_36d77e2921",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_11c0857828",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_11c0857828",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_61f5871ca0",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_61f5871ca0",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_858c193c29",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_858c193c29",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_3819cf091e",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_3819cf091e",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_e41c8d2c0b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_e41c8d2c0b",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 7,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_3d2526f343",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_3d2526f343",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_f757337ef3",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_f757337ef3",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": "brightness",
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_4434cfad61",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_4434cfad61",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_3038153e0c",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_3038153e0c",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": "brightness",
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_191dfb03ab",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_191dfb03ab",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_5469ce6c6d",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_5469ce6c6d",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_67dc0e9586",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_67dc0e9586",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 7,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_f9ddfe1c03",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_f9ddfe1c03",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 7,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_b64f1d9b23",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_b64f1d9b23",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 12,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_5281107d7a",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_5281107d7a",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_43990c12bd",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_43990c12bd",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_5cd2f01903",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_5cd2f01903",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_8ece8e1738",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_8ece8e1738",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_3544f9602d",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_3544f9602d",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_fd580a1a02",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_fd580a1a02",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_82e5179a79",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_82e5179a79",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_e50d0460a5",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_e50d0460a5",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "blur_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 10000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_7bf13322f7",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_7bf13322f7",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_65f58cec89",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_65f58cec89",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_ed9242b1ce",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_ed9242b1ce",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_72d6a237b7",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_72d6a237b7",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_913081629a",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_913081629a",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_002579fd46",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_002579fd46",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_43d7edac86",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_43d7edac86",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_3368f70f34",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_3368f70f34",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_8cb075abb6",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_8cb075abb6",
+   "policy": "dbade",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_622d38ba5c",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_622d38ba5c",
+   "policy": "dbade_nocost",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_505246978e",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_505246978e",
+   "policy": "dbade_noq",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_0337c5494b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_0337c5494b",
+   "policy": "fixed",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_be149461c0",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_be149461c0",
+   "policy": "fixed_data",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_ecdb7b5f3b",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_ecdb7b5f3b",
+   "policy": "fixed_model",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": null
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_e1e4f0ca64",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_e1e4f0ca64",
+   "policy": "random",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "campaign|camp_2126c5bb91",
+   "kind": "campaign",
+   "model": "mobilenet",
+   "campaign_id": "camp_2126c5bb91",
+   "policy": "rule",
+   "category": "capsule",
+   "condition": "illumination_s1",
+   "seed": 13,
+   "config": {
+    "k": 1,
+    "input_size": 224,
+    "max_patches": 5000,
+    "bank_augment": null,
+    "feature_layer": 9,
+    "data_transform": "illum_norm"
+   },
+   "pixel": false
+  },
+  {
+   "item_id": "inspection|mobilenet|capsule",
+   "kind": "inspection",
+   "model": "mobilenet",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 0,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": true
+  },
+  {
+   "item_id": "inspection|classic|capsule",
+   "kind": "inspection",
+   "model": "classic",
+   "category": "capsule",
+   "condition": "clean",
+   "seed": 0,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": true
+  },
+  {
+   "item_id": "inspection|mobilenet|tile",
+   "kind": "inspection",
+   "model": "mobilenet",
+   "category": "tile",
+   "condition": "clean",
+   "seed": 0,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": true
+  },
+  {
+   "item_id": "inspection|classic|tile",
+   "kind": "inspection",
+   "model": "classic",
+   "category": "tile",
+   "condition": "clean",
+   "seed": 0,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": true
+  },
+  {
+   "item_id": "inspection|mobilenet|zipper",
+   "kind": "inspection",
+   "model": "mobilenet",
+   "category": "zipper",
+   "condition": "clean",
+   "seed": 0,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": true
+  },
+  {
+   "item_id": "inspection|classic|zipper",
+   "kind": "inspection",
+   "model": "classic",
+   "category": "zipper",
+   "condition": "clean",
+   "seed": 0,
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "pixel": true
+  }
+ ],
+ "frozen": {
+  "frozen_at": "2026-11-16T11:14:57+00:00",
+  "content_sha256": "f880d9cb0f8e73a05749465c8a1c2ee130a90f62e7f93666cf382632968bc020"
+ }
+}
