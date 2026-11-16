@@ -56,9 +56,13 @@ class CaseTools(Protocol):
 
 
 class RealCaseTools:
-    def __init__(self, paths: AnalyzerPaths):
+    def __init__(self, paths: AnalyzerPaths, config=None):
+        from adapt_vision.vision import registry
+
         self.paths = paths
-        self.analyzer = Analyzer(paths)
+        self.model_config = config or registry.active_config()
+        self.analyzer = Analyzer(paths, registry.bank_config(self.model_config),
+                                 registry.encoder_for(self.model_config))
         self._classic: Analyzer | None = None
         self._train_vectors: dict[str, list[tuple[str, Any]]] = {}
 

@@ -388,6 +388,83 @@ def db_dark_copy(asset_id: str = typer.Argument(..., help="Ebeveyn görüntü ki
     engine.dispose()
 
 
+model_app = typer.Typer(help="Muayene modeli sürümleri ve geri dönüş (AC-09)",
+                        no_args_is_help=True)
+app.add_typer(model_app, name="model")
+
+
+def _analyzer_factory():
+    from adapt_vision.execution.worker import analyzer_paths
+    from adapt_vision.vision import registry
+    from adapt_vision.vision.analyzer import Analyzer
+
+    paths = analyzer_paths(get_settings())
+    return lambda config: Analyzer(paths, registry.bank_config(config),
+                                   registry.encoder_for(config))
+
+
+@model_app.command("list")
+def model_list() -> None:
+    """Kayıtlı sürümler, etkin sürüm ve geçiş geçmişi."""
+    from adapt_vision.vision import registry
+
+    data = registry.load()
+    for name, entry in data["versions"].items():
+        mark = "●" if name == data["active"] else " "
+        typer.echo(f"{mark} {name:6} {entry['note']} · {entry['config']}")
+    for item in data["history"]:
+        typer.echo(f"  {item['at']} {item['action']:9} {item['version']}"
+                   + (f" (önceki {item['from']})" if item.get("from") else ""))
+
+
+@model_app.command("register")
+def model_register(version: str = typer.Argument(..., help="Sürüm adı, ör. v2"),
+                   campaign: str = typer.Option("", help="Yapılandırması alınacak kampanya"),
+                   note: str = typer.Option("", help="Açıklama")) -> None:
+    """Sürüm kaydeder (bankaları kurar, özetlerini yazar). Kampanya yoksa varsayılan model."""
+    from adapt_vision.experiments.evaluate import ModelConfig
+    from adapt_vision.storage.db import session_scope
+    from adapt_vision.storage.models import Campaign
+    from adapt_vision.vision import registry
+
+    config = ModelConfig()
+    if campaign:
+        engine, factory = _db()
+        with session_scope(factory) as session:
+            row = session.get(Campaign, campaign)
+            if row is None:
+                raise typer.BadParameter(f"Kampanya yok: {campaign}")
+            config = ModelConfig.from_dict(row.incumbent.get("config") or {})
+            note = note or f"{row.policy} · {row.condition} · seed {row.seed} incumbent'ı"
+        engine.dispose()
+    entry = registry.register(version, config, note or "Sprint 2 dondurulmuş muayene modeli",
+                              _analyzer_factory())
+    for category, bank in entry["banks"].items():
+        typer.echo(f"  {category:8} banka {bank['bank_key']} · sha256 {bank['sha256'][:16]}…")
+    typer.echo(f"Kaydedildi: {version}")
+
+
+@model_app.command("promote")
+def model_promote(version: str = typer.Argument(...)) -> None:
+    """Sürümü etkin yapar (banka özetleri doğrulanınca). Worker yeniden başlatılmalıdır."""
+    from adapt_vision.vision import registry
+
+    result = registry.promote(version, _analyzer_factory())
+    typer.echo(f"Etkin sürüm: {result['from']} → {result['to']} · özetler doğrulandı "
+               f"({', '.join(result['checked'])}). Worker'ı yeniden başlatın.")
+
+
+@model_app.command("rollback")
+def model_rollback() -> None:
+    """Önceki etkin sürüme hash doğrulamasıyla döner. Worker yeniden başlatılmalıdır."""
+    from adapt_vision.vision import registry
+
+    result = registry.rollback(_analyzer_factory())
+    rebuilt = f"; yeniden kurulan: {', '.join(result['rebuilt'])}" if result["rebuilt"] else ""
+    typer.echo(f"Geri dönüldü: {result['from']} → {result['to']} · özetler doğrulandı"
+               f"{rebuilt}. Worker'ı yeniden başlatın.")
+
+
 backup_app = typer.Typer(help="Yedek alma ve geri yükleme doğrulaması", no_args_is_help=True)
 app.add_typer(backup_app, name="backup")
 

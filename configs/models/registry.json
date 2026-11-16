@@ -1,0 +1,98 @@
+{
+ "registry_id": "inspection_models",
+ "active": "v1",
+ "versions": {
+  "v1": {
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 5000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "note": "Sprint 2 dondurulmuş muayene modeli",
+   "registered_at": "2026-11-16T10:51:13+00:00",
+   "banks": {
+    "capsule": {
+     "bank_key": "5aeed7dca601820c",
+     "sha256": "a60308e237b3e0ac798eb4f25e2d69b3d41b0c01027bce348394d616ab99763b",
+     "file": "cache/banks/capsule_5aeed7dca601820c.npz"
+    },
+    "tile": {
+     "bank_key": "a46f5e1d94d499ee",
+     "sha256": "0f1bd84379685280db9b97cc934784cb894e8d4ff543d278906b84d2fc9e7c37",
+     "file": "cache/banks/tile_a46f5e1d94d499ee.npz"
+    },
+    "zipper": {
+     "bank_key": "78b8ec0476ff826c",
+     "sha256": "254787aa81c16fab0cd204f3b7bec309116b91680d70ffc49195ed1a65b60fa6",
+     "file": "cache/banks/zipper_78b8ec0476ff826c.npz"
+    }
+   }
+  },
+  "v2": {
+   "config": {
+    "feature_layer": 9,
+    "input_size": 224,
+    "max_patches": 10000,
+    "k": 1,
+    "data_transform": null,
+    "bank_augment": null
+   },
+   "note": "fixed · clean · seed 12 incumbent'ı",
+   "registered_at": "2026-11-16T10:51:19+00:00",
+   "banks": {
+    "capsule": {
+     "bank_key": "acea645022a24b62",
+     "sha256": "b96b5672bd121a6ccc79b419016699f58cac5ecd5d3531589ca9c38252024ba9",
+     "file": "cache/banks/capsule_acea645022a24b62.npz"
+    },
+    "tile": {
+     "bank_key": "d7b294f26267f587",
+     "sha256": "5e6cb3e86ae164a3e365daad66698c499b9f00075326cabb5b4a9d88127e35bd",
+     "file": "cache/banks/tile_d7b294f26267f587.npz"
+    },
+    "zipper": {
+     "bank_key": "b3cdc0b2f622ead3",
+     "sha256": "09d7bcba9a5f7ec6a11623fc858a4ea601c88a62dbfabaf968f36d553ab78ff0",
+     "file": "cache/banks/zipper_b3cdc0b2f622ead3.npz"
+    }
+   }
+  }
+ },
+ "history": [
+  {
+   "at": "2026-11-16T10:51:13+00:00",
+   "action": "register",
+   "version": "v1"
+  },
+  {
+   "at": "2026-11-16T10:51:13+00:00",
+   "action": "promote",
+   "version": "v1",
+   "verified": true
+  },
+  {
+   "at": "2026-11-16T10:51:19+00:00",
+   "action": "register",
+   "version": "v2"
+  },
+  {
+   "at": "2026-11-16T10:51:46+00:00",
+   "action": "promote",
+   "version": "v2",
+   "from": "v1",
+   "verified": true,
+   "rebuilt": []
+  },
+  {
+   "at": "2026-11-16T10:52:12+00:00",
+   "action": "rollback",
+   "version": "v1",
+   "from": "v2",
+   "verified": true,
+   "rebuilt": []
+  }
+ ]
+}
