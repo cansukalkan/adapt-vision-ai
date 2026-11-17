@@ -1,0 +1,178 @@
+[12:14:39] v1/capsule: dev_search AUROC 0.852 · dev_confirm AUROC 0.695 · dengeli doğruluk 0.676 · 64.3 ms/görüntü · kurulum 3.2 sn
+[12:14:44] v1/tile: dev_search AUROC 0.956 · dev_confirm AUROC 0.992 · dengeli doğruluk 0.971 · 56.5 ms/görüntü · kurulum 0.0 sn
+[12:14:48] v1/zipper: dev_search AUROC 0.947 · dev_confirm AUROC 0.978 · dengeli doğruluk 0.891 · 47.0 ms/görüntü · kurulum 0.0 sn
+[12:14:57] v1/screw: dev_search AUROC 0.662 · dev_confirm AUROC 0.730 · dengeli doğruluk 0.593 · 46.3 ms/görüntü · kurulum 3.5 sn
+[12:15:06] v1/pill: dev_search AUROC 0.771 · dev_confirm AUROC 0.807 · dengeli doğruluk 0.729 · 47.3 ms/görüntü · kurulum 3.9 sn
+[12:15:15] v1/wood: dev_search AUROC 0.971 · dev_confirm AUROC 0.958 · dengeli doğruluk 0.708 · 69.6 ms/görüntü · kurulum 5.8 sn
+[12:15:19]   pc224/capsule banka 25/196
+[12:15:23]   pc224/capsule banka 50/196
+[12:15:26]   pc224/capsule banka 75/196
+[12:15:30]   pc224/capsule banka 100/196
+[12:15:33]   pc224/capsule banka 125/196
+[12:15:37]   pc224/capsule banka 150/196
+[12:15:41]   pc224/capsule banka 175/196
+[12:16:44] pc224/capsule: dev_search AUROC 0.998 · dev_confirm AUROC 0.962 · dengeli doğruluk 0.800 · 195.5 ms/görüntü · kurulum 72.4 sn
+[12:16:47]   pc224/tile banka 25/206
+[12:16:51]   pc224/tile banka 50/206
+[12:16:54]   pc224/tile banka 75/206
+[12:16:57]   pc224/tile banka 100/206
+[12:17:00]   pc224/tile banka 125/206
+[12:17:03]   pc224/tile banka 150/206
+[12:17:06]   pc224/tile banka 175/206
+[12:17:10]   pc224/tile banka 200/206
+[12:18:14] pc224/tile: dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 187.6 ms/görüntü · kurulum 75.7 sn
+[12:18:17]   pc224/zipper banka 25/216
+[12:18:19]   pc224/zipper banka 50/216
+[12:18:22]   pc224/zipper banka 75/216
+[12:18:25]   pc224/zipper banka 100/216
+[12:18:28]   pc224/zipper banka 125/216
+[12:18:31]   pc224/zipper banka 150/216
+[12:18:34]   pc224/zipper banka 175/216
+[12:18:37]   pc224/zipper banka 200/216
+[12:19:48] pc224/zipper: dev_search AUROC 0.995 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 178.4 ms/görüntü · kurulum 78.0 sn
+[12:19:51]   pc224/screw banka 25/288
+[12:19:54]   pc224/screw banka 50/288
+[12:19:57]   pc224/screw banka 75/288
+[12:20:00]   pc224/screw banka 100/288
+[12:20:03]   pc224/screw banka 125/288
+[12:20:06]   pc224/screw banka 150/288
+[12:20:08]   pc224/screw banka 175/288
+[12:20:11]   pc224/screw banka 200/288
+[12:20:14]   pc224/screw banka 225/288
+[12:20:17]   pc224/screw banka 250/288
+[12:20:20]   pc224/screw banka 275/288
+[12:22:05] pc224/screw: dev_search AUROC 0.863 · dev_confirm AUROC 0.950 · dengeli doğruluk 0.877 · 198.3 ms/görüntü · kurulum 117.9 sn
+[12:22:08]   pc224/pill banka 25/240
+[12:22:11]   pc224/pill banka 50/240
+[12:22:15]   pc224/pill banka 75/240
+[12:22:18]   pc224/pill banka 100/240
+[12:22:21]   pc224/pill banka 125/240
+[12:22:24]   pc224/pill banka 150/240
+[12:22:27]   pc224/pill banka 175/240
+[12:22:30]   pc224/pill banka 200/240
+[12:22:33]   pc224/pill banka 225/240
+[12:24:00] pc224/pill: dev_search AUROC 0.956 · dev_confirm AUROC 0.907 · dengeli doğruluk 0.846 · 191.3 ms/görüntü · kurulum 95.3 sn
+[12:24:04]   pc224/wood banka 25/222
+[12:24:07]   pc224/wood banka 50/222
+[12:24:11]   pc224/wood banka 75/222
+[12:24:14]   pc224/wood banka 100/222
+[12:24:18]   pc224/wood banka 125/222
+[12:24:21]   pc224/wood banka 150/222
+[12:24:25]   pc224/wood banka 175/222
+[12:24:29]   pc224/wood banka 200/222
+[12:25:40] pc224/wood: dev_search AUROC 0.989 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 210.5 ms/görüntü · kurulum 89.3 sn
+[12:25:44]   pc256/capsule banka 25/196
+[12:25:48]   pc256/capsule banka 50/196
+[12:25:52]   pc256/capsule banka 75/196
+[12:25:56]   pc256/capsule banka 100/196
+[12:26:00]   pc256/capsule banka 125/196
+[12:26:05]   pc256/capsule banka 150/196
+[12:26:09]   pc256/capsule banka 175/196
+[12:27:50] pc256/capsule: dev_search AUROC 0.998 · dev_confirm AUROC 0.971 · dengeli doğruluk 0.900 · 272.9 ms/görüntü · kurulum 108.1 sn
+[12:27:54]   pc256/tile banka 25/206
+[12:27:58]   pc256/tile banka 50/206
+[12:28:01]   pc256/tile banka 75/206
+[12:28:05]   pc256/tile banka 100/206
+[12:28:09]   pc256/tile banka 125/206
+[12:28:13]   pc256/tile banka 150/206
+[12:28:16]   pc256/tile banka 175/206
+[12:28:20]   pc256/tile banka 200/206
+[12:29:57] pc256/tile: dev_search AUROC 0.996 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 252.6 ms/görüntü · kurulum 108.2 sn
+[12:30:00]   pc256/zipper banka 25/216
+[12:30:04]   pc256/zipper banka 50/216
+[12:30:07]   pc256/zipper banka 75/216
+[12:30:11]   pc256/zipper banka 100/216
+[12:30:14]   pc256/zipper banka 125/216
+[12:30:18]   pc256/zipper banka 150/216
+[12:30:21]   pc256/zipper banka 175/216
+[12:30:25]   pc256/zipper banka 200/216
+[12:32:10] pc256/zipper: dev_search AUROC 0.994 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 234.1 ms/görüntü · kurulum 111.2 sn
+[12:32:13]   pc256/screw banka 25/288
+[12:32:16]   pc256/screw banka 50/288
+[12:32:20]   pc256/screw banka 75/288
+[12:32:23]   pc256/screw banka 100/288
+[12:32:27]   pc256/screw banka 125/288
+[12:32:30]   pc256/screw banka 150/288
+[12:32:33]   pc256/screw banka 175/288
+[12:32:37]   pc256/screw banka 200/288
+[12:32:40]   pc256/screw banka 225/288
+[12:32:44]   pc256/screw banka 250/288
+[12:32:47]   pc256/screw banka 275/288
+[12:35:01] pc256/screw: dev_search AUROC 0.949 · dev_confirm AUROC 0.985 · dengeli doğruluk 0.917 · 236.2 ms/görüntü · kurulum 148.1 sn
+[12:35:04]   pc256/pill banka 25/240
+[12:35:08]   pc256/pill banka 50/240
+[12:35:11]   pc256/pill banka 75/240
+[12:35:15]   pc256/pill banka 100/240
+[12:35:18]   pc256/pill banka 125/240
+[12:35:22]   pc256/pill banka 150/240
+[12:35:25]   pc256/pill banka 175/240
+[12:35:29]   pc256/pill banka 200/240
+[12:35:33]   pc256/pill banka 225/240
+[12:37:29] pc256/pill: dev_search AUROC 0.969 · dev_confirm AUROC 0.914 · dengeli doğruluk 0.846 · 243.8 ms/görüntü · kurulum 123.6 sn
+[12:37:33]   pc256/wood banka 25/222
+[12:37:37]   pc256/wood banka 50/222
+[12:37:41]   pc256/wood banka 75/222
+[12:37:46]   pc256/wood banka 100/222
+[12:37:50]   pc256/wood banka 125/222
+[12:37:54]   pc256/wood banka 150/222
+[12:37:58]   pc256/wood banka 175/222
+[12:38:02]   pc256/wood banka 200/222
+[12:39:42] pc256/wood: dev_search AUROC 0.989 · dev_confirm AUROC 0.979 · dengeli doğruluk 0.958 · 261.2 ms/görüntü · kurulum 120.4 sn
+[12:39:48]   pc320/capsule banka 25/196
+[12:39:53]   pc320/capsule banka 50/196
+[12:39:58]   pc320/capsule banka 75/196
+[12:40:04]   pc320/capsule banka 100/196
+[12:40:09]   pc320/capsule banka 125/196
+[12:40:15]   pc320/capsule banka 150/196
+[12:40:20]   pc320/capsule banka 175/196
+[12:42:43] pc320/capsule: dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 0.900 · 294.3 ms/görüntü · kurulum 157.2 sn
+[12:42:48]   pc320/tile banka 25/206
+[12:42:53]   pc320/tile banka 50/206
+[12:42:58]   pc320/tile banka 75/206
+[12:43:04]   pc320/tile banka 100/206
+[12:43:09]   pc320/tile banka 125/206
+[12:43:15]   pc320/tile banka 150/206
+[12:43:20]   pc320/tile banka 175/206
+[12:43:25]   pc320/tile banka 200/206
+[12:46:05] pc320/tile: dev_search AUROC 0.998 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 365.3 ms/görüntü · kurulum 174.7 sn
+[12:46:10]   pc320/zipper banka 25/216
+[12:46:15]   pc320/zipper banka 50/216
+[12:46:20]   pc320/zipper banka 75/216
+[12:46:25]   pc320/zipper banka 100/216
+[12:46:31]   pc320/zipper banka 125/216
+[12:46:36]   pc320/zipper banka 150/216
+[12:46:41]   pc320/zipper banka 175/216
+[12:46:47]   pc320/zipper banka 200/216
+[12:49:36] pc320/zipper: dev_search AUROC 0.998 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 348.1 ms/görüntü · kurulum 179.9 sn
+[12:49:41]   pc320/screw banka 25/288
+[12:49:47]   pc320/screw banka 50/288
+[12:49:52]   pc320/screw banka 75/288
+[12:49:57]   pc320/screw banka 100/288
+[12:50:02]   pc320/screw banka 125/288
+[12:50:07]   pc320/screw banka 150/288
+[12:50:12]   pc320/screw banka 175/288
+[12:50:17]   pc320/screw banka 200/288
+[12:50:23]   pc320/screw banka 225/288
+[12:50:28]   pc320/screw banka 250/288
+[12:50:33]   pc320/screw banka 275/288
+[12:53:50] pc320/screw: dev_search AUROC 0.982 · dev_confirm AUROC 0.995 · dengeli doğruluk 0.938 · 353.0 ms/görüntü · kurulum 219.0 sn
+[12:53:55]   pc320/pill banka 25/240
+[12:54:01]   pc320/pill banka 50/240
+[12:54:06]   pc320/pill banka 75/240
+[12:54:11]   pc320/pill banka 100/240
+[12:54:16]   pc320/pill banka 125/240
+[12:54:22]   pc320/pill banka 150/240
+[12:54:27]   pc320/pill banka 175/240
+[12:54:32]   pc320/pill banka 200/240
+[12:54:38]   pc320/pill banka 225/240
+[12:57:44] pc320/pill: dev_search AUROC 0.948 · dev_confirm AUROC 0.979 · dengeli doğruluk 0.846 · 360.3 ms/görüntü · kurulum 198.0 sn
+[12:57:50]   pc320/wood banka 25/222
+[12:57:56]   pc320/wood banka 50/222
+[12:58:02]   pc320/wood banka 75/222
+[12:58:08]   pc320/wood banka 100/222
+[12:58:14]   pc320/wood banka 125/222
+[12:58:20]   pc320/wood banka 150/222
+[12:58:26]   pc320/wood banka 175/222
+[12:58:31]   pc320/wood banka 200/222
+[13:00:57] pc320/wood: dev_search AUROC 0.983 · dev_confirm AUROC 0.979 · dengeli doğruluk 0.833 · 294.3 ms/görüntü · kurulum 179.1 sn
+[13:00:57] Seçim: {'summary': [{'candidate': 'v1', 'categories': 6, 'mean_dev_search_auroc': 0.8599095285445912, 'mean_ms_per_image': 55.166666666666664}, {'candidate': 'pc224', 'categories': 6, 'mean_dev_search_auroc': 0.966788817216394, 'mean_ms_per_image': 193.6}, {'candidate': 'pc256', 'categories': 6, 'mean_dev_search_auroc': 0.9822387004229451, 'mean_ms_per_image': 250.13333333333333}, {'candidate': 'pc320', 'categories': 6, 'mean_dev_search_auroc': 0.9848731027832233, 'mean_ms_per_image': 335.8833333333333}], 'chosen': 'pc256', 'reason': 'en yüksek ortalama dev_search AUROC 0.9849; 0.005 içindeki adaylardan en hızlısı (küçük girdi)'}

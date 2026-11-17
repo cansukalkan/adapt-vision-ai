@@ -1,0 +1,233 @@
+"""PatchCore tarzı muayene modeli (v3 adayları, DEC-010 §2).
+
+Roth vd., "Towards Total Recall in Industrial Anomaly Detection" (CVPR 2022) yönteminin
+sade bir uygulaması:
+
+1. Dondurulmuş WideResNet-50-2 (ImageNet) ``layer2`` ve ``layer3`` haritaları alınır.
+2. Her harita 3×3 yerel ortalamadan geçer (komşuluk bilgisi), ``layer3`` ``layer2`` ızgarasına
+   büyütülür, ikisi birleştirilir ve kanal ortalamasıyla ``embed_dim`` boyuta indirilir.
+3. Eğitim (sağlam) patch'lerinden greedy k-center çekirdek kümesi seçilir (128 boyutlu
+   rastgele izdüşümde), böylece banka küçük ama kapsayıcı olur.
+4. Görüntü skoru = en uzak patch'in bankadaki en yakın komşusuna mesafesi.
+
+Mevcut v1 (MobileNetV3, ``vision/bank.py``) değişmez; bu modül ayrı önbellek kullanır.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import random
+import tempfile
+from dataclasses import asdict, dataclass
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from adapt_vision.files import sha256_file
+
+WEIGHTS_SHA256_PREFIX = "95faca4d"  # torchvision wide_resnet50_2 IMAGENET1K_V1
+PATCHCORE_VERSION = "patchcore-v1"
+
+
+@dataclass(frozen=True)
+class PatchCoreConfig:
+    input_size: int = 224
+    embed_dim: int = 512
+    coreset_ratio: float = 0.10
+    coreset_max: int = 20_000
+    projection_dim: int = 128
+    reference_fraction: float = 0.10
+    seed: int = 20261117
+
+    @property
+    def encoder_version(self) -> str:
+        return f"wrn50_2-IMAGENET1K_V1-l2l3-avg3-d{self.embed_dim}-{self.input_size}-v1"
+
+    def key(self) -> str:
+        return hashlib.sha256(json.dumps({"v": PATCHCORE_VERSION, **asdict(self)},
+                                         sort_keys=True).encode()).hexdigest()[:16]
+
+
+CANDIDATES = {
+    "pc224": PatchCoreConfig(input_size=224),
+    "pc256": PatchCoreConfig(input_size=256),
+    "pc320": PatchCoreConfig(input_size=320),
+}
+
+
+@lru_cache(maxsize=1)
+def _backbone():
+    import torch
+    from torchvision.models import Wide_ResNet50_2_Weights, wide_resnet50_2
+
+    weights = Wide_ResNet50_2_Weights.IMAGENET1K_V1
+    model = wide_resnet50_2(weights=weights).eval()
+    transforms = weights.transforms()
+    mean = torch.tensor(transforms.mean).view(1, 3, 1, 1)
+    std = torch.tensor(transforms.std).view(1, 3, 1, 1)
+    return model, mean, std
+
+
+class PatchCoreEncoder:
+    def __init__(self, config: PatchCoreConfig, threads: int = 8):
+        import torch
+
+        torch.set_num_threads(threads)
+        self.torch = torch
+        self.config = config
+        self.model, self.mean, self.std = _backbone()
+        self.calls = 0
+
+    @property
+    def version(self) -> str:
+        return self.config.encoder_version
+
+    def extract(self, image: Image.Image) -> np.ndarray:
+        """Dönüş: [H*W, embed_dim] float32 patch özellikleri (H = W = girdi / 8)."""
+        torch = self.torch
+        F = torch.nn.functional
+        size = self.config.input_size
+        rgb = image.convert("RGB").resize((size, size), Image.BILINEAR)
+        x = torch.from_numpy(np.asarray(rgb, dtype=np.float32) / 255.0).permute(2, 0, 1)[None]
+        x = (x - self.mean) / self.std
+        m = self.model
+        with torch.inference_mode():
+            x = m.maxpool(m.relu(m.bn1(m.conv1(x))))
+            l2 = m.layer2(m.layer1(x))
+            l3 = m.layer3(l2)
+            l2 = F.avg_pool2d(l2, 3, stride=1, padding=1)
+            l3 = F.avg_pool2d(l3, 3, stride=1, padding=1)
+            l3 = F.interpolate(l3, size=l2.shape[-2:], mode="bilinear", align_corners=False)
+            feats = torch.cat([l2, l3], dim=1)[0]                # [C, H, W]
+            c, h, w = feats.shape
+            flat = feats.permute(1, 2, 0).reshape(h * w, 1, c)  # [HW, 1, C]
+            flat = F.adaptive_avg_pool1d(flat, self.config.embed_dim)[:, 0, :]
+        self.calls += 1
+        return flat.numpy().astype(np.float32)
+
+
+def _atomic_save(path: Path, **arrays) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=path.suffix)
+    os.close(fd)
+    try:
+        if path.suffix == ".npy":
+            with open(tmp, "wb") as handle:
+                np.save(handle, next(iter(arrays.values())))
+        else:
+            np.savez(tmp, **arrays)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def features_for(encoder: PatchCoreEncoder, path: Path, cache_dir: Path) -> np.ndarray:
+    target = cache_dir / "features" / encoder.version / f"{sha256_file(path)}.npy"
+    if target.is_file():
+        try:
+            return np.load(target).astype(np.float32)
+        except (OSError, ValueError):
+            target.unlink(missing_ok=True)
+    with Image.open(path) as image:
+        feats = encoder.extract(image)
+    _atomic_save(target, data=feats.astype(np.float16))
+    return feats.astype(np.float16).astype(np.float32)  # önbellekten okunanla birebir aynı
+
+
+def greedy_coreset(features: np.ndarray, size: int, projection_dim: int, seed: int) -> np.ndarray:
+    """Greedy k-center: her adımda mevcut merkezlere en uzak patch eklenir. Dönüş: indeksler."""
+    import torch
+
+    n = len(features)
+    if size >= n:
+        return np.arange(n)
+    generator = torch.Generator().manual_seed(seed)
+    x = torch.from_numpy(features)
+    scale = projection_dim ** 0.5
+    projection = torch.randn(x.shape[1], projection_dim, generator=generator) / scale
+    z = (x @ projection).contiguous()
+    z_sq = (z * z).sum(dim=1)
+    start = int(torch.randint(n, (1,), generator=generator))
+    chosen = [start]
+
+    def sq_dist_to(i: int) -> torch.Tensor:
+        # |z - c|² = |z|² - 2 z·c + |c|²  (matris-vektör çarpımı; cdist'ten çok daha hızlı)
+        return (z_sq - 2 * (z @ z[i]) + z_sq[i]).clamp_min_(0)
+
+    min_dist = sq_dist_to(start)
+    for _ in range(size - 1):
+        nxt = int(torch.argmax(min_dist))
+        chosen.append(nxt)
+        torch.minimum(min_dist, sq_dist_to(nxt), out=min_dist)
+    return np.sort(np.array(chosen))
+
+
+class PatchCoreModel:
+    def __init__(self, memory: np.ndarray, reference_scores: list[float], meta: dict):
+        import torch
+
+        self.torch = torch
+        self.memory = torch.from_numpy(memory.astype(np.float32))
+        self.reference_scores = reference_scores
+        self.meta = meta
+
+    def patch_distances(self, features: np.ndarray) -> np.ndarray:
+        torch = self.torch
+        query = torch.from_numpy(features.astype(np.float32))
+        best = torch.full((len(query),), float("inf"))
+        for start in range(0, len(self.memory), 8192):
+            chunk = self.memory[start:start + 8192]
+            best = torch.minimum(best, torch.cdist(query, chunk).min(dim=1).values)
+        return best.numpy()
+
+    def score(self, features: np.ndarray) -> tuple[float, np.ndarray]:
+        distances = self.patch_distances(features)
+        side = int(round(len(distances) ** 0.5))
+        return float(distances.max()), distances.reshape(side, side).astype(np.float32)
+
+
+def split_train(paths: list[Path], config: PatchCoreConfig) -> tuple[list[Path], list[Path]]:
+    ordered = sorted(paths, key=lambda p: p.as_posix())
+    random.Random(config.seed).shuffle(ordered)
+    n_ref = max(1, round(len(ordered) * config.reference_fraction))
+    return ordered[n_ref:], ordered[:n_ref]
+
+
+def fit(name: str, train_paths: list[Path], encoder: PatchCoreEncoder, cache_dir: Path,
+        progress=None) -> PatchCoreModel:
+    config = encoder.config
+    bank_paths, ref_paths = split_train(train_paths, config)
+    payload = json.dumps({"config": config.key(), "bank": [p.as_posix() for p in bank_paths],
+                          "reference": [p.as_posix() for p in ref_paths]}, sort_keys=True)
+    key = hashlib.sha256(payload.encode()).hexdigest()[:16]
+    bank_file = cache_dir / "patchcore" / f"{name}_{key}.npz"
+    if bank_file.is_file():
+        with np.load(bank_file, allow_pickle=False) as data:
+            return PatchCoreModel(data["memory"].astype(np.float32),
+                                  [float(v) for v in data["reference_scores"]],
+                                  json.loads(str(data["meta"])))
+    stacked = []
+    for i, path in enumerate(bank_paths):
+        stacked.append(features_for(encoder, path, cache_dir))
+        if progress and (i + 1) % 25 == 0:
+            progress(i + 1, len(bank_paths))
+    all_patches = np.concatenate(stacked)
+    size = min(config.coreset_max, max(1, int(len(all_patches) * config.coreset_ratio)))
+    index = greedy_coreset(all_patches, size, config.projection_dim, config.seed)
+    # Diskteki (float16) bellekle birebir aynı olsun diye skorlamadan ÖNCE yuvarlanır:
+    # ilk kurulum ile önbellekten yükleme aynı skorları verir (yeniden üretim).
+    memory = all_patches[index].astype(np.float16).astype(np.float32)
+    model = PatchCoreModel(memory, [], {})
+    reference_scores = [model.score(features_for(encoder, p, cache_dir))[0] for p in ref_paths]
+    meta = {"version": PATCHCORE_VERSION, "encoder": encoder.version, "key": key, "name": name,
+            "config": asdict(config), "n_bank_images": len(bank_paths),
+            "n_reference_images": len(ref_paths), "patches_total": int(len(all_patches)),
+            "memory_patches": int(len(memory))}
+    _atomic_save(bank_file, memory=memory.astype(np.float16),
+                 reference_scores=np.array(reference_scores), meta=np.array(json.dumps(meta)))
+    return PatchCoreModel(memory, reference_scores, meta)
