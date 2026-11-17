@@ -14,7 +14,7 @@ DEMO_CASES = {
     "case_d3903c624f5d": "Hakem demosu (metal somun · ters)",
     "case_e46bb920b55c": "v3 doğru kusurlu kararı (fermuar · ayrık diş)",
     "case_b00f00162ea2": "kalite rotası (karanlık fayans)",
-    "case_4d4ba2e1c389": "sınıra yakın / yetersiz kanıt (metal somun · çizik)",
+    "case_93d868002d20": "sınıra yakın / yetersiz kanıt (metal somun · çizik)",
 }
 
 

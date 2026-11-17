@@ -26,6 +26,7 @@
    - http://127.0.0.1:8000/#vaka=case_d3903c624f5d
 3. Bir terminali proje klasöründe hazır tut (sahne 5 için).
 4. Tarayıcı yakınlaştırmasını %110–125 yap; jüri ekranı uzaktan görür.
+5. **Kendin bir kez dene:** http://127.0.0.1:8000/ajanlar/#kayit=case_e46bb920b55c&hiz=1 — kayıt oynatma gerçek ekranda akıcı mı? (Provada ekransız tarayıcı 3D sahneyi saniyede 1 kare çizdiği için bunu ben ölçemedim.)
 
 ---
 
@@ -37,32 +38,37 @@
 
 ## Sahne 2 · Canlı vaka (3 dk) · Muayene + Ajanlar
 
+> **Provada ölçüldü:** Vaka yaklaşık **4 saniyede** biter (24 adım, 98 olay). Bu yüzden Ajanlar sekmesine sonradan geçince her şey "Tamamlandı" görünür. Canlı ekran da ~100 olayı birkaç saniyede alınca devir animasyonlarını atlar. Akışı jüriye göstermenin güvenilir yolu, vaka bittikten sonra **kaydını 1× hızda oynatmak**: yürüyüşlü, yaklaşık 1 dakika.
+
 1. **Muayene** sekmesinde (Fermuar + Kusurlu filtresi açık) **"Fermuar · kusurlu: kırık diş"** görüntüsünü seç.
    - Başlık: "Canlı demo"
    - "Vaka oluştur ve analiz et"
-2. Hemen **Ajanlar** sekmesine geç.
-   - **Göster:** Görev departmandan departmana taşınıyor: Kuyruk Sorumlusu → Koordinatör → Veri Güvenilirliği → Görsel Analiz → Kanıt & Doğrulama → Kabul Hakemi → İnsan Onay Masası. Sağ üstteki rozet "anlık akış · WebSocket" yazmalı.
-   - **Söyle:** "Her adımı, o adımın istediği yeteneğe sahip tek ajan alıyor; buna görev dağıtım grafı diyoruz. Her ajan mesajını kendi dijital imzasıyla gönderiyor."
-3. Yaklaşık 30–60 sn sonra **Muayene**'ye dön. Beklenen sonuç:
+2. Birkaç saniye içinde sonuç gelir. Beklenen:
    - **Model kararı: KUSURLU** · veri seti etiketi: kusurlu → doğru karar ✓;
-   - skor karar eşiğinin yaklaşık 1,3 katı;
+   - skor 0,659, karar eşiğinin 1,32 katı;
    - ısı haritasında kırmızı bölge dişin bozuk yerinde.
+
+   **Söyle:** "Bu 4 saniyede 24 ajan adımı çalıştı. Şimdi kaydını yavaşlatıp izleyelim."
+3. **"Ajanlar'da bu vakanın kaydını izle"** düğmesine bas; hız **1×**.
+   - **Göster:** Görev departmandan departmana taşınıyor (sarı dosya = görev devri): Kuyruk Sorumlusu → Koordinatör → Veri Güvenilirliği → Görsel Analiz → Kanıt & Doğrulama → Kabul Hakemi → İnsan Onay Masası.
+   - **Söyle:** "Her adımı, o adımın istediği yeteneğe sahip tek ajan alıyor; buna görev dağıtım grafı diyoruz. Her ajan mesajını kendi dijital imzasıyla gönderiyor."
+   - Kayıt bitince ya da yeterince gösterildiğinde **Muayene**'ye dön.
 4. Aşağı kaydır ve sırayla göster:
    - **Ölçülmüş başarı tablosu:** "Bu karar tek başına bir şey kanıtlamaz; bu tablo modelin bu üründe, ayarlamada hiç kullanılmamış görüntülerde ne kadar başarılı olduğunu gösteriyor."
    - **Kanıt ve öneri:** her iddianın dayanağı. "Kaynağı bulunamayan iddia için kaynak uydurulmuyor, 'kanıt yok' yazılıyor."
    - **Hakem: DoD karşılandı (9/9).** "Hakem başka ajanların özetine güvenmiyor: imzaları yeniden doğruluyor, dosya özetlerini yeniden hesaplıyor."
    - **İnsan Onay Masası:** "Onayla"ya bas. "Sistem kendisi 'onaylandı' demiyor; kararı insan veriyor ve kayda geçiyor."
 
-> **Yedek plan:** Vaka bir dakikada bitmezse ya da worker kapalıysa, hazır vakayı aç: http://127.0.0.1:8000/#vaka=case_e46bb920b55c (fermuar · ayrık diş, KUSURLU, doğru). O vakanın ekranındaki **"Ajanlar'da bu vakanın kaydını izle"** düğmesi, ajan akışını hız seçeneğiyle (1× / 4× / anında) oynatır: http://127.0.0.1:8000/ajanlar/#kayit=case_e46bb920b55c
+> **Yedek plan:** Vaka 30 saniyede bitmezse ya da worker kapalıysa, hazır vakayı aç: http://127.0.0.1:8000/#vaka=case_e46bb920b55c (fermuar · ayrık diş, KUSURLU, doğru). O vakanın ekranındaki **"Ajanlar'da bu vakanın kaydını izle"** düğmesi, ajan akışını hız seçeneğiyle (1× / 4× / anında) oynatır: http://127.0.0.1:8000/ajanlar/#kayit=case_e46bb920b55c
 
 ## Sahne 3 · Zor vakalar: sistem emin değilse ne yapar? (2 dk) · Muayene
 
 1. **Karanlık fayans:** http://127.0.0.1:8000/#vaka=case_b00f00162ea2
    - **Göster:** Rota **"Kalite"**. Veri Uzmanı görüntünün çok karanlık olduğunu buldu ve ışık normalizasyonuyla yeniden analiz istedi; iki analiz karşılaştırıldı (28 adım).
    - **Dürüst sınır:** Bu karanlık görüntüye "bulanık" uyarısı da verildi; bu yanlış bir uyarı. Bulanıklık kuralı karanlık görüntüyü ayıramıyor. Kuralı şimdi değiştirmek dondurulmuş deneyleri bozacağı için ertelendi (DEC-009 §4).
-2. **Sınıra yakın metal somun:** http://127.0.0.1:8000/#vaka=case_4d4ba2e1c389
-   - **Göster:** Skor eşiğin 1,14 katı, yani sınıra yakın. Yönlendirici klasik modelden ikinci görüş istedi; klasik model aynı fikirde değil. Denetçi **"yetersiz kanıt"** dedi.
-   - **Söyle:** "Sistem emin olmadığında kesin karar uydurmuyor, ek fotoğraf veya uzman incelemesi istiyor."
+2. **Sınıra yakın metal somun:** http://127.0.0.1:8000/#vaka=case_93d868002d20
+   - **Göster:** Skor eşiğin 1,14 katı, yani sınıra yakın. Yönlendirici klasik modelden ikinci görüş istedi; klasik model aynı fikirde değil. Üstteki turuncu kutu: **"Yetersiz kanıt: kesin karar üretilmedi."**
+   - **Dikkat:** Aynı ekranda "Model kararı: KUSURLU · doğru karar ✓" da görünür. **Söyle:** "Ana model kusurlu diyor ve haklı. Ama sınıra çok yakın ve ikinci görüş aynı fikirde değil. Bu yüzden sistem kendi kararını kesinleştirmiyor; ek fotoğraf veya uzman incelemesi istiyor ve kararı insana bırakıyor."
 
 ## Sahne 4 · Doğruluk: model ne kadar başarılı? (2 dk) · Proje sekmesi
 
@@ -89,7 +95,8 @@
    - **4)** işlem geri alındı, veri tabanı değişmedi.
 
    **Söyle:** "Biri veri tabanında bir ajanın mesajını sonradan değiştirse, imza tutmaz ve Hakem bunu adıyla yakalar."
-3. *(Zaman varsa)* **MCP:** `uv run python scripts/mcp_smoke.py`. Claude Desktop gibi başka bir program sistemi standart protokolle kullanıp vaka açıyor ve sonucunu okuyor (yaklaşık 1 dk). Zaman yoksa `releases/sprint-06/mcp_smoke.log` dosyasını göster.
+   - Provada süre: yaklaşık 2 saniye. İki kez çalıştırılsa ikisinde de önce 9/9 çıkar; değişiklik kalıcı değildir.
+3. *(Zaman varsa)* **MCP:** `uv run python scripts/mcp_smoke.py`. Claude Desktop gibi başka bir program sistemi standart protokolle kullanıp vaka açıyor ve sonucunu okuyor. Provada süre: yaklaşık 4 saniye. Her çalıştırma vaka listesine yeni bir "MCP üzerinden açılan vaka" ekler.
 
 ## Sahne 6 · Bilimsel dürüstlük: D-BADE (1,5 dk) · Proje sekmesi
 
@@ -117,6 +124,17 @@ Sınırlar:
 - sağlam örnek sayısı az, güven aralıkları geniş."
 
 ---
+
+## Prova sonuçları (17 Kasım 2026)
+
+| Sahne | Ölçülen | Not |
+|---|---|---|
+| Hazırlık kontrolü | 1 sn, "Hazır." | `scripts/demo_check.py` |
+| 2 · Canlı vaka | 4 sn, KUSURLU (doğru), Hakem 9/9, 24 adım | Akış kayıt oynatmayla gösterilir (1×, yaklaşık 1 dk) |
+| 3 · Zor vakalar | Ekranlar doğru | Kalite rotası 28 adım; sınıra yakın vaka "yetersiz kanıt" |
+| 5 · Kurcalama | 2 sn, 9/9 → 8/9 → geri alındı | Kalıcı değişiklik yok |
+| 5 · MCP | 4 sn, vaka açıldı, Hakem 9/9 | Vaka listesine bir vaka ekler |
+| Provada düzeltilenler | — | "referansa göre" → "karar sınırına göre"; metal somun başarı kutusundaki tekrar eden not |
 
 ## Olası jüri soruları
 

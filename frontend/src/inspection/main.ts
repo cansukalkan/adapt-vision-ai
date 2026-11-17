@@ -241,7 +241,7 @@ function metricsBox(item: Case, metrics: Record<string, any>): HTMLElement {
     el("td", { text: numText(m!.f1) }), el("td", { text: String(m!.n ?? "—") })));
   const notes: string[] = [];
   if (metrics.final_note) notes.push(metrics.final_note);
-  if (!metrics.preregistered) notes.push("Bu ürünün eşiği ön kayıt dışıdır (işletim eşiği).");
+  if (!metrics.preregistered && !String(metrics.final_note ?? "").includes("ön kayıt")) notes.push("Bu ürünün eşiği ön kayıt dışıdır (işletim eşiği).");
   return el("div", { className: "metrics-box" },
     el("h4", { text: `Bu modelin ${categoryName(item.asset.category)} için ölçülmüş başarısı (aynı eşikle)` }),
     el("table", { className: "metrics" }, el("thead", {}, header), el("tbody", {}, ...body)),

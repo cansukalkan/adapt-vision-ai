@@ -139,7 +139,7 @@ def verdict(primary: dict[str, Any], reanalysis: dict[str, Any] | None,
         sides["klasik model"] = bool(classic["above_reference"])
     uncertainties = []
     if len(set(sides.values())) > 1:
-        uncertainties.append("Analizler referansa göre farklı tarafta: "
+        uncertainties.append("Analizler karar sınırına göre farklı tarafta: "
                              + ", ".join(f"{k} {'üstünde' if v else 'içinde'}"
                                          for k, v in sides.items()))
     if "blur_warning" in flags:
