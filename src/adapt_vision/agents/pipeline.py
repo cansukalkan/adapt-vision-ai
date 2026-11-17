@@ -49,6 +49,7 @@ from adapt_vision.agents.case_tools import CaseTools, artifact_lineage
 from adapt_vision.agents.data_checks import FLAG_LABELS, check_integrity, check_quality
 from adapt_vision.agents.tools import ToolResult
 from adapt_vision.agents.validator import validate_result
+from adapt_vision.domain import tags
 from adapt_vision.domain.errors import AppError
 from adapt_vision.domain.messages import (
     MESSAGE_SCHEMA_VERSION,
@@ -79,18 +80,15 @@ from adapt_vision.storage.models import (
     Prediction,
 )
 
-BEFORE_GATES = [
-    ("claim", "queue_manager"), ("intake", "supervisor"), ("route", "router"),
-    ("integrity", "integrity_checker"), ("split", "split_guardian"),
-    ("quality", "quality_inspector"), ("duplicates", "duplicate_detector"),
-    ("data", "data_reliability"), ("bank", "bank_keeper"), ("features", "feature_extractor"),
-    ("match", "patch_matcher"), ("heatmap", "heatmap_artist"), ("lineage", "lineage_keeper"),
-    ("vision", "vision_analyst"), ("route_review", "router"),
-    ("schema", "schema_gatekeeper"), ("permission", "permission_gatekeeper"),
-]
-AFTER = [("validate", "validator"), ("evidence", "evidence_researcher"),
-         ("claim_check", "validator"), ("maintenance", "maintenance_advisor"),
-         ("report", "reporter"), ("finalize", "supervisor")]
+# Rol ataması görev dağıtım grafından gelir (TAG, DEC-011 §8): adımın istediği yetenek
+# etiketini taşıyan tek rol adımı alır. Elle yazılmış rol eşlemesi yoktur.
+ROLE_OF = tags.allocation("case")
+BEFORE_GATES = [(s, ROLE_OF[s]) for s in (
+    "claim", "intake", "route", "integrity", "split", "quality", "duplicates", "data", "bank",
+    "features", "match", "heatmap", "lineage", "vision", "route_review", "schema",
+    "permission")]
+AFTER = [(s, ROLE_OF[s]) for s in (
+    "validate", "evidence", "claim_check", "maintenance", "report", "finalize")]
 STEPS = tuple(s for s, _ in BEFORE_GATES + AFTER)  # standart rota
 STEP_TITLES = {
     "claim": "İş kuyruktan sahipleniliyor",
@@ -599,7 +597,7 @@ class CasePipeline:
         if "permission" in done:
             plan = self._approved_plan(done)
             if plan.optional_steps:
-                steps.append(("budget", "budget_keeper"))
+                steps.append(("budget", ROLE_OF["budget"]))
                 if done.get("budget", {}).get("approved", True):
                     steps += plan.optional_steps
         return steps + AFTER

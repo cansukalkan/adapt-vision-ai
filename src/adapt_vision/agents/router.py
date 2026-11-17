@@ -18,16 +18,18 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from adapt_vision.domain import tags
+
 ROUTER_VERSION = "rule_router_v2"
 AMBIGUOUS_BAND = (0.85, 1.15)
 FIXABLE_FLAGS = ("underexposed", "overexposed", "low_contrast")
 MAX_OPTIONAL_ACTIVATIONS = 6
 MAX_REANALYSES = 2
 
-REANALYSIS_STEPS = [("reanalysis_features", "feature_extractor"),
-                    ("reanalysis_match", "patch_matcher"),
-                    ("reanalysis", "vision_analyst")]
-SECOND_OPINION_STEPS = [("second_opinion", "failure_analyst")]
+_ROLE = tags.allocation("case")  # görev dağıtım grafı (DEC-011 §8)
+REANALYSIS_STEPS = [(s, _ROLE[s]) for s in ("reanalysis_features", "reanalysis_match",
+                                             "reanalysis")]
+SECOND_OPINION_STEPS = [("second_opinion", _ROLE["second_opinion"])]
 LATER_ROLES = [
     {"role_id": "dbade_decision",
      "reason": "Muayene vakasında deney seçimi yok; D-BADE çağrılmadı."},
