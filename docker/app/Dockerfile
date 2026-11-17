@@ -34,6 +34,7 @@ FROM base AS api
 RUN uv sync --frozen --no-default-groups --no-install-project
 COPY src/ src/
 COPY configs/ configs/
+COPY contracts/ contracts/
 COPY migrations/ migrations/
 COPY alembic.ini ./
 RUN uv sync --frozen --no-default-groups \
@@ -53,6 +54,7 @@ RUN python -c "from torchvision.models import wide_resnet50_2, Wide_ResNet50_2_W
  && echo "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8  /opt/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth" | sha256sum -c -
 COPY src/ src/
 COPY configs/ configs/
+COPY contracts/ contracts/
 COPY migrations/ migrations/
 COPY alembic.ini ./
 RUN uv sync --frozen --no-default-groups --group vision

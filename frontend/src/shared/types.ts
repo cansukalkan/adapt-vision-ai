@@ -412,3 +412,9 @@ export interface V3Cell { auroc: number; balanced_accuracy: number; accuracy: nu
   specificity: number; f1: number; n: number; always_defect: number }
 
 export interface AurocCell { auroc: number | null; low: number | null; high: number | null; n: number | null }
+
+export interface Architecture {
+  components: { id: string; name: string; ok: boolean | null; detail: string }[];
+  case_graph: { chain: string; nodes: { step: string; requires: string; role: string; optional: boolean }[];
+    edges: { from: string; to: string }[] };
+}

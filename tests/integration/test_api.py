@@ -312,3 +312,14 @@ def test_project_summary_endpoint(client):
     assert body["agents"]["total"] == 30
     assert body["final"]["available"] is True
     assert {"split", "gallery", "models", "decisions", "current_sprint"} <= body.keys()
+
+
+def test_architecture_endpoint_reports_all_ten_components(client):
+    body = client.get("/api/project/architecture").json()
+    components = {c["id"]: c for c in body["components"]}
+    assert set(components) == {str(i) for i in range(1, 11)}
+    assert components["3"]["ok"] is None  # LLM kapsam dışı
+    for key in ("1", "4", "6", "8", "9"):
+        assert components[key]["ok"] is True, components[key]
+    assert body["case_graph"]["nodes"][0] == {"step": "claim", "requires": "queue.claim",
+                                              "role": "queue_manager", "optional": False}

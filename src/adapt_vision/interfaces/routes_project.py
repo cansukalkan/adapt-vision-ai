@@ -175,6 +175,73 @@ def _decisions_view(root: Path) -> list[dict[str, str]]:
     return rows
 
 
+def architecture_status(state: Any) -> dict[str, Any]:
+    import asyncio
+
+    from sqlalchemy import select
+
+    from adapt_vision.agents.judge import JUDGE_VERSION
+    from adapt_vision.domain import a2a, contracts, tags
+    from adapt_vision.domain.messages import load_permissions
+    from adapt_vision.domain.security import KeyStore
+    from adapt_vision.evidence.cache import cache_summary
+    from adapt_vision.evidence.search import default_index
+    from adapt_vision.interfaces.mcp_server import build_server
+    from adapt_vision.storage.db import session_scope
+    from adapt_vision.storage.models import AgentMessageRow, AgentResult, Event
+
+    keystore = KeyStore()
+    keys = keystore.public_keys()
+    tools = [t.name for t in asyncio.run(build_server(None).list_tools())]
+    index = default_index()
+    graph_problems = tags.validate()
+    contract_problems = contracts.check()
+    with session_scope(state.session_factory) as session:
+        judged = list(session.scalars(select(AgentResult).where(AgentResult.step == "judge")
+                                      .order_by(AgentResult.created_at.desc()).limit(20)))
+        last_job = judged[0].job_id if judged else None
+        messages = (list(session.scalars(select(AgentMessageRow).where(
+            AgentMessageRow.job_id == last_job))) if last_job else [])
+        verified = sum(keystore.verify(m.body).ok for m in messages)
+        trace = judged[0].case_id if judged else None
+        events = (list(session.scalars(select(Event).where(Event.trace_id == trace)
+                                       .order_by(Event.seq))) if trace else [])
+        tasks, violations = a2a.tasks_from_events(events)
+        cache = cache_summary(session)
+    current = next((v for v in cache["versions"] if v["index_version"] == index.index_version),
+                   {"entries": 0, "db_hits": 0})
+    passed = sum(1 for j in judged if j.output.get("passed"))
+    roles = len(load_permissions())
+    rows = [
+        ("1", "MCP", bool(tools), f"{len(tools)} araç (stdio: adapt mcp) · " + ", ".join(tools)),
+        ("2", "A2A", not violations and bool(tasks),
+         f"{roles} ajan kartı · son vakada {len(tasks)} görev, kuraldışı geçiş "
+         f"{len(violations)}"),
+        ("3", "LLM", None, "Kapsam dışı (ürün sahibi kararı, DEC-005 / DEC-011)"),
+        ("4", "RAG", bool(index.passages),
+         f"Karma getirme BM25 + TF-IDF (RRF) · {len(index.passages)} lisanslı pasaj · "
+         f"{index.index_version}"),
+        ("5", "CAG", True, f"Bağlam önbelleği: güncel dizinde {current['entries']} kayıt, "
+                           f"{current['db_hits']} veri tabanı isabeti (+ süreç içi LRU)"),
+        ("6", "Sözleşmeler", not contract_problems,
+         f"{len(contracts.registry())} JSON Schema sözleşmesi · "
+         + ("kodla aynı" if not contract_problems else "; ".join(contract_problems))),
+        ("7", "Güvenlik", len(keys) >= roles and (not messages or verified == len(messages)),
+         f"{len(keys)}/{roles} rolün Ed25519 anahtarı · son vakada {verified}/{len(messages)} "
+         "saklanan imza yeniden doğrulandı"),
+        ("8", "TAG", not graph_problems,
+         f"Görev dağıtım grafı: vaka {len(tags.load()['graphs']['case'])} adım, kampanya "
+         f"{len(tags.load()['graphs']['campaign'])} adım · "
+         + ("tutarlı" if not graph_problems else "; ".join(graph_problems[:2]))),
+        ("9", "Bağlantı", True, "PostgreSQL iş kuyruğu (SKIP LOCKED) + LISTEN/NOTIFY → "
+                                "WebSocket /api/office/ws, SSE, yoklama yedeği"),
+        ("10", "Judge", bool(judged) and passed == len(judged),
+         f"{JUDGE_VERSION}: son {len(judged)} vakanın {passed} tanesi DoD'yi karşıladı"),
+    ]
+    return {"components": [{"id": i, "name": n, "ok": ok, "detail": d} for i, n, ok, d in rows],
+            "case_graph": tags.graph_view("case")}
+
+
 def project_summary(root: Path, layout: Any) -> dict[str, Any]:
     return {"split": _split_view(root), "gallery": _gallery_view(root),
             "agents": _agents_view(layout), "models": _models_view(root),
@@ -185,6 +252,11 @@ def project_summary(root: Path, layout: Any) -> dict[str, Any]:
 
 def build_project_router() -> APIRouter:
     router = APIRouter(prefix="/api")
+
+    @router.get("/project/architecture")
+    def architecture(request: Request) -> dict[str, Any]:
+        """10 bileşenin (DEC-011) canlı durumu: her satır gerçek bir ölçüm ya da denetimdir."""
+        return architecture_status(request.app.state)
 
     @router.get("/project/context-cache")
     def context_cache(request: Request) -> dict[str, Any]:

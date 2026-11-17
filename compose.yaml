@@ -69,7 +69,12 @@ services:
   migrate:
     <<: *app
     profiles: ["demo"]
-    command: ["sh", "-c", "adapt db upgrade && adapt db seed"]
+    command: ["sh", "-c", "adapt db upgrade && adapt keys init && adapt db seed"]
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./demo:/app/demo:ro
+      - ./manifests:/app/manifests:ro
+      - ./secrets:/app/secrets       # ajan anahtarları burada üretilir (git dışında, DEC-011 §7)
     restart: "no"
 
   api:
@@ -83,6 +88,15 @@ services:
       TZ: UTC
     ports:
       - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./demo:/app/demo:ro
+      - ./manifests:/app/manifests:ro
+      - ./reports:/app/reports:ro
+      - ./docs:/app/docs:ro
+      - ./cache:/app/cache
+      - ./artifacts:/app/artifacts
+      - ./secrets:/app/secrets:ro    # A2A kartları açık anahtar parmak izini buradan okur
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -107,6 +121,15 @@ services:
     command: ["adapt", "worker"]
     restart: unless-stopped
     hostname: adapt-worker          # sabit ajan süreci kimliği: yeniden başlayınca kendi işini tanır
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./demo:/app/demo:ro
+      - ./manifests:/app/manifests:ro
+      - ./reports:/app/reports:ro
+      - ./docs:/app/docs:ro
+      - ./cache:/app/cache
+      - ./artifacts:/app/artifacts
+      - ./secrets:/app/secrets       # ajanlar mesajlarını kendi anahtarlarıyla imzalar
     stop_grace_period: 60s          # çalışan adım bitsin, iş kuyruğa düzgün bırakılsın
     depends_on:
       migrate:

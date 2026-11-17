@@ -87,7 +87,10 @@ def test_project_summary_survives_missing_files(tmp_path):
 def test_api_import_does_not_load_torch():
     """API imajı torch'suz kurulur; API tarafı torch'u hiç yüklememeli (PB-49)."""
     code = ("import sys; from adapt_vision.interfaces.api import create_app; "
-            "import adapt_vision.interfaces.routes_project; "
+            "import adapt_vision.interfaces.routes_project, adapt_vision.interfaces.mcp_server, "
+            "adapt_vision.agents.judge, adapt_vision.domain.contracts, "
+            "adapt_vision.evidence.cache, adapt_vision.interfaces.routes_a2a; "
+            "adapt_vision.domain.contracts.generate(); "
             "print('torch' in sys.modules or 'torchvision' in sys.modules)")
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                             check=True, cwd=ROOT)

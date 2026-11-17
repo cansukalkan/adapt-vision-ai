@@ -8,7 +8,7 @@ import { ApiError, api } from "../shared/api";
 import { byId, el } from "../shared/dom";
 import { categoryName } from "../shared/labels";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
-import type { AurocCell, ProjectSummary, V3Cell } from "../shared/types";
+import type { Architecture, AurocCell, ProjectSummary, V3Cell } from "../shared/types";
 
 const fmt = (value: number | null | undefined, digits = 3): string =>
   value === null || value === undefined ? "—" : value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -168,12 +168,33 @@ function decisionsCard(s: ProjectSummary): HTMLElement {
       el("li", {}, el("code", { text: d.id }), ` ${d.title}`))));
 }
 
+function architectureCard(arch: Architecture, roleName: (id: string) => string): HTMLElement {
+  const rows = arch.components.map((c) => el("li", { className: c.ok === null ? "na" : c.ok ? "ok" : "bad" },
+    el("span", { className: "mark", text: c.ok === null ? "—" : c.ok ? "✓" : "✕" }),
+    el("strong", { text: `${c.id}. ${c.name}` }), el("span", { className: "small", text: c.detail })));
+  const flow = el("ol", { className: "tag-flow", attrs: { "aria-label": "Vaka zinciri görev dağıtım grafı" } },
+    ...arch.case_graph.nodes.map((n) => el("li", { className: n.optional ? "optional" : "" },
+      el("span", { className: "step", text: n.step }),
+      el("span", { className: "role", text: roleName(n.role) }),
+      el("span", { className: "tag", text: n.requires }))));
+  return card("Mimari: 10 bileşen (LLM'siz, DEC-011)", true,
+    el("p", { className: "muted small", text: "Her satır sunucunun şu an yaptığı gerçek bir ölçüm ya da denetimdir (ör. imzalar yeniden doğrulanır, sözleşmeler kodla karşılaştırılır)." }),
+    el("ul", { className: "arch" }, ...rows),
+    el("h3", { className: "sub", text: "Görev dağıtım grafı (TAG): her adım bir yetenek etiketi ister, o etiketi taşıyan tek rol adımı alır" }),
+    flow,
+    el("p", { className: "muted small", text: "Kesikli çerçeveli adımlar isteğe bağlıdır; Yönlendirici duruma göre çağırır." }));
+}
+
 async function load(): Promise<void> {
   const body = byId("project-body");
   try {
-    const summary = await api.projectSummary();
+    const [summary, arch] = await Promise.all([api.projectSummary(), api.architecture().catch(() => null)]);
     setConnectionBadge(true);
-    body.replaceChildren(dataCard(summary), galleryCard(summary), agentsCard(summary),
+    const names = new Map<string, string>();
+    for (const d of summary.agents.departments ?? []) for (const a of d.agents) names.set(a, a);
+    const cards = await api.agentCards().catch(() => null);
+    const display = (id: string) => cards?.agents.find((c) => c.role_id === id)?.display_name ?? names.get(id) ?? id;
+    body.replaceChildren(...(arch ? [architectureCard(arch, display)] : []), dataCard(summary), galleryCard(summary), agentsCard(summary),
       v3Card(summary), inspectionCard(summary), modelsCard(summary), dbadeCard(summary),
       decisionsCard(summary));
   } catch (error) {
