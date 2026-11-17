@@ -33,6 +33,8 @@ class AnalyzerPaths:
     fixtures_file: Path
     cache_dir: Path
     artifacts_dir: Path
+    # Vaka galerisi (isteğe bağlı): yalnız köken eşlemesi için; banka/deney hariç tutmasına girmez.
+    gallery_file: Path | None = None
 
 
 class Analyzer:

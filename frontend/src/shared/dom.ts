@@ -1,6 +1,8 @@
 // Küçük DOM yardımcıları. Kullanıcıdan/sunucudan gelen her metin textContent ile yazılır
 // (HTML olarak yorumlanmaz), böylece sayfaya istenmeyen kod sızamaz.
 
+import { categoryName, defectName } from "./labels";
+
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   props: { className?: string; text?: string; attrs?: Record<string, string> } = {},
@@ -27,7 +29,7 @@ export function formatTime(iso: string): string {
 }
 
 export function describeAsset(asset: { category: string | null; is_anomaly: boolean | null; defect_type: string | null }): string {
-  const category = asset.category ?? "bilinmiyor";
-  if (asset.is_anomaly === false) return `${category} · normal`;
-  return `${category} · kusurlu (${asset.defect_type ?? "?"})`;
+  const category = categoryName(asset.category);
+  if (asset.is_anomaly === false) return `${category} · sağlam`;
+  return `${category} · kusurlu: ${defectName(asset.defect_type)}`;
 }

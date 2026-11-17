@@ -380,3 +380,25 @@ export interface Campaign {
   steps?: { step: string; role_id: string; status: string; output: Record<string, unknown>; duration_ms: number | null }[];
   candidates?: CampaignCandidate[];
 }
+
+// ---- Proje özeti (/api/project/summary) --------------------------------------------------------
+
+export interface ProjectSummary {
+  current_sprint: number | null;
+  split: { available: boolean; total_images?: number; categories?: number; thesis_categories?: string[];
+    partitions?: { id: string; label: string; count: number }[]; locked_sha256?: string };
+  gallery: { available: boolean; total: number; anomalous: number;
+    categories: { category: string; images: number; defects: string[] }[] };
+  agents: { available: boolean; total?: number; routing?: string;
+    departments?: { name: string; description: string; accent: string; agents: string[] }[] };
+  models: { available: boolean; active?: string; encoder?: string;
+    versions?: { id: string; note: string; max_patches: number | null; categories: string[]; active: boolean }[] };
+  final: { available: boolean; cells?: number; sign_kept?: { kept: number; total: number };
+    inspection?: { category: string; mobilenet?: AurocCell; classic?: AurocCell }[];
+    policies?: { policy: string; label: string; final_gain_mean: number; n: number }[];
+    comparisons?: { a: string; b: string; role: string; mean_difference: number; ci95: [number, number] | null;
+      p_holm: number | null; wins: number; ties: number; losses: number }[] };
+  decisions: { id: string; title: string; status: string }[];
+}
+
+export interface AurocCell { auroc: number | null; low: number | null; high: number | null; n: number | null }

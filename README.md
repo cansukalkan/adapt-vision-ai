@@ -20,13 +20,14 @@ Bu depo bir bitirme tezi prototipidir.
 
 ## Şu an ne çalışıyor? (Sprint 6 — proje tamamlandı)
 
-Uygulamanın üç bölümü (sekmesi) var:
+Uygulamanın dört bölümü (sekmesi) var:
 
 | Bölüm | Adres | Ne yapılır? |
 |---|---|---|
-| **Muayene** | http://127.0.0.1:8000 | Görüntü seç, vaka aç. Sonuç gelince ısı haritasını, skoru, kalite kontrollerini ve ajan izini gör |
+| **Muayene** | http://127.0.0.1:8000 | 35 görüntülük galeriden (4 ürün, her kusur türü; ürün/durum filtresiyle) görüntü seç, vaka aç. Sonuç gelince ısı haritasını, skoru, kalite kontrollerini ve ajan izini gör |
 | **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departman × 6 ajanlık 3D ofiste hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle (3D / düşük güç / 2D liste) |
 | **Deneyler** | http://127.0.0.1:8000/deneyler/ | Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
+| **Proje** | http://127.0.0.1:8000/proje/ | Bütün çalışma tek sayfada: veri bölümleri, 30 ajan, final sonuçları, D-BADE cevabı, model sürümleri, kararlar |
 
 | Özellik | Durum |
 |---|---|
@@ -62,7 +63,7 @@ Yalnız [Docker Desktop](https://www.docker.com/products/docker-desktop/) gereki
 docker compose --profile demo up -d --build
 ```
 
-İlk derleme birkaç dakika sürer (bu bilgisayarda 5,5 dk; imaj 3,5 GB). Sonra **http://127.0.0.1:8000** adresini aç. Veri tabanı, sunucu ve ajan süreci container'larda çalışır; ham veri container'a salt-okunur bağlanır.
+İlk derleme birkaç dakika sürer (bu bilgisayarda 5,5 dk). İki imaj oluşur: torch'suz API imajı (1,1 GB) ve ajan süreci imajı (3,5 GB). Sonra **http://127.0.0.1:8000** adresini aç. Veri tabanı, sunucu ve ajan süreci container'larda çalışır; ham veri container'a salt-okunur bağlanır.
 
 - Kapatmak: `docker compose --profile demo stop` (veriler korunur)
 - Yeniden açmak: `docker compose --profile demo start`
@@ -88,7 +89,7 @@ docker compose up -d db
 
 # 4) Tabloları oluştur ve demo görüntülerini kaydet
 uv run adapt db upgrade
-uv run adapt db seed
+uv run adapt db seed          # 6 demo görüntüsü + 29 galeri görüntüsü
 
 # 5) Arayüzü derle
 cd frontend; npm install; npm run build; cd ..
@@ -167,7 +168,7 @@ src/adapt_vision/
 ├── experiments/     # bozulma koşulları, aday değerlendirici, seçiciler, kampanya, rapor
 ├── execution/       # ajan süreci (worker)
 └── interfaces/      # komut satırı (adapt) ve HTTP API (FastAPI)
-frontend/            # arayüz: Muayene + Ajanlar + Deneyler (TypeScript + Three.js)
+frontend/            # arayüz: Muayene + Ajanlar + Deneyler + Proje (TypeScript + Three.js)
 migrations/          # veri tabanı şema sürümleri (Alembic)
 configs/             # roller, veri eşlemeleri
 manifests/           # veri parmak izleri ve split taslağı

@@ -22,6 +22,7 @@
 | Yeniden üretim | ✅ | reproduce.json: 3/3 kampanya boş önbellekle, fark 0 |
 | Paket demo | ✅ | Docker temiz kurulum 7/7 (docker_clean_install.log) |
 | Performans raporu | ✅ | performance.json (boşta / ağır yük) |
+| İmaj bölme (PB-49) | ✅ | split_images.log: torch'suz API imajı 1,14 GB + worker 3,46 GB; temiz kurulumda galeri vakası uçtan uca |
 
 ## Proje kabul tablosu (needs §24)
 
@@ -74,7 +75,7 @@
 | AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ⚠️ | Headless Edge'de ~23 FPS: 30 hedefi tutmadı. Ağır yük FPS'i değiştirmedi. Kurala uygun olarak düşük güç (12 FPS) ve 2D fallback çalışıyor; temel 3D sahne korunuyor |
 | AC-29 Kayıtlı akış yeniden açılışta oynatılıyor, yeni hesaplama yok | ✅ | Kayıtlar veri tabanında; oynatma yalnız olay okur |
 | AC-30 S1–S6 demo, senaryo, sürüm notu, kabul | ✅ | releases/sprint-0{1…6}, demo/sprint-0{1…6}.md |
-| AC-31 Gerçek PostgreSQL: migration, job/event, tekrar önleme, kalıcılık | ✅ | 232 entegrasyon ve birim testi gerçek PostgreSQL'de |
+| AC-31 Gerçek PostgreSQL: migration, job/event, tekrar önleme, kalıcılık | ✅ | 240 entegrasyon ve birim testi gerçek PostgreSQL'de |
 | AC-32 Compose: S6'da temiz kurulum / durdur / devam | ✅ | docker_clean_install.log 7/7 (ayrı test hacmiyle; asıl veri korunarak) |
 | AC-33 Boş veri tabanına restore | ✅ | S3 |
 | AC-34 Supabase | — | Seçilmedi; iddia yok |
@@ -87,12 +88,23 @@
 
 ## Yapılmayanlar
 
-- **PB-49:** API imajını torch'suz ayırma yapılmadı; imaj 3,47 GB.
 - **PB-53:** D-BADE iyileştirmesi yeni ön kayıtla yapılmadı. Final, iyileştirilmemiş D-BADE ile yapıldı.
-- **PB-48:** bulanıklık kuralının karanlık görüntüyü ayırması yapılmadı.
+- **PB-48:** bulanıklık kuralı değiştirilmedi. Kural deney politikalarının kalite sinyalinde de kullanılıyor; şimdi değiştirmek dondurulmuş protokolü ve finali yeniden üretilemez kılar ([DEC-009](../../docs/decisions/DEC-009-case-gallery-and-image-split.md) §4).
 - **FPS ölçümü:** gerçek (headless olmayan) ekranda ayrıca ölçülmedi.
 
 ## Testler
 
-- Python: **232 geçti** (unit + gerçek PostgreSQL), `ruff` temiz
-- Arayüz: **27 geçti**, `tsc` temiz
+- Python: **240 geçti** (unit + gerçek PostgreSQL), `ruff` temiz
+- Arayüz: **29 geçti**, `tsc` temiz
+
+## Kapanış rötuşu (17 Kasım 2026, ürün sahibi isteği)
+
+Ürün sahibi: "vakaları incele derken sadece 6 fotoğraf çıkmamalı; projeye dair daha fazla şey arayüzde görünmeli." Kural: [DEC-009](../../docs/decisions/DEC-009-case-gallery-and-image-split.md).
+
+| Ne | Kanıt |
+|---|---|
+| Vaka galerisi: 6 → 35 görüntü, 4 ürün, 21 kusur türünün hepsi; yalnız dev_search test görüntüleri | `demo/gallery/gallery.json`; ekran 02, 03 |
+| Görüntü seçiminde ürün / durum filtresi, Türkçe kusur adları, sayaçlar, bağlantıyla filtre (`#urun=zipper&durum=kusurlu`) | ekran 03 |
+| Yeni **Proje** sekmesi: veri bölümleri, galeri, 30 ajan, final AUROC, D-BADE sonucu, model sürümleri, kararlar (yalnız kayıtlı dosyalardan) | ekran 04 |
+| Galeri vakası gerçek zincirde: fermuar · ayrık diş, skor 4,4111, 25 adım, rota "belirsiz", Split Bekçisi "dev_search (demo kopyası, kaynağı denetlendi)"; Docker'da aynı skor | split_images.log adım 6 |
+| Deneyler etkilenmedi: `fixtures.json` (deney hariç tutma listesi) değişmedi; kilit dosyasında paket sürümü değişmedi | git diff |

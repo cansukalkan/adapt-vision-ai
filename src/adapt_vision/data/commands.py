@@ -14,10 +14,13 @@ from adapt_vision.config import Settings
 from adapt_vision.data.coverage import coverage_matrix, load_mapping, render_coverage_markdown
 from adapt_vision.data.fixtures import (
     FIXTURE_CATEGORIES,
+    GALLERY_CATEGORIES,
+    GALLERY_SEED,
     FIXTURE_SEED,
     PREFERRED_DEFECTS,
     copy_fixtures,
     select_fixtures,
+    select_gallery,
 )
 from adapt_vision.data.manifest import build_manifest, verify_manifest, write_manifest
 from adapt_vision.data.mvtec import scan_mvtec
@@ -50,6 +53,8 @@ class Paths:
         self.coverage_doc = root / "docs" / "data_coverage.md"
         self.fixtures_root = root / "demo" / "fixtures" / "mvtec_ad"
         self.fixtures_index = root / "demo" / "fixtures" / "fixtures.json"
+        self.gallery_root = root / "demo" / "gallery" / "mvtec_ad"
+        self.gallery_index = root / "demo" / "gallery" / "gallery.json"
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -93,6 +98,38 @@ def make_fixtures(settings: Settings) -> list[dict[str, Any]]:
             "fixtures": entries,
         },
         paths.fixtures_index,
+    )
+    return entries
+
+
+def make_gallery(settings: Settings) -> list[dict[str, Any]]:
+    """Arayüz için vaka galerisi (yalnız dev_search test görüntüleri; deneyleri etkilemez)."""
+    from adapt_vision.data.split_lock import load_locked_split
+
+    paths = Paths(settings)
+    split = load_locked_split(settings.locked_split_file)
+    fixture_sources = {f["source_path"] for f in _load_json(paths.fixtures_index)["fixtures"]}
+    chosen = select_gallery(scan_mvtec(paths.mvtec_raw), split.by_path, GALLERY_CATEGORIES,
+                            GALLERY_SEED, exclude=fixture_sources)
+    leaked = [r.image_path for r in chosen if split.by_path[r.image_path]["split"] != "dev_search"]
+    if leaked:
+        raise RuntimeError(f"Galeriye dev_search dışı görüntü girdi: {leaked[:3]}")
+    entries = copy_fixtures(chosen, paths.mvtec_raw, paths.gallery_root)
+    write_json_atomic(
+        {
+            "schema_version": "1.0",
+            "source_id": MVTEC_SOURCE_ID,
+            "attribution": ATTRIBUTION,
+            "license": "CC BY-NC-SA 4.0",
+            "seed": GALLERY_SEED,
+            "root": "demo/gallery/mvtec_ad",
+            "split_sha256": split.assignments_hash,
+            "note": "Vaka galerisi: kilitli split'te dev_search olan resmî test görüntüleri. "
+                    "Eğitim bankasında ve final testte yoktur; deney hariç tutma listesini "
+                    "(fixtures.json) değiştirmez.",
+            "fixtures": entries,
+        },
+        paths.gallery_index,
     )
     return entries
 

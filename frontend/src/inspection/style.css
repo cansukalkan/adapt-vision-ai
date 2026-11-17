@@ -4,7 +4,12 @@
 @media (max-width: 1000px) { .inspection-layout { grid-template-columns: 1fr; } }
 .column { display: flex; flex-direction: column; gap: 16px; }
 
-.asset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.asset-filters { display: grid; gap: 6px; margin-bottom: 6px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.asset-summary { font-size: 12px; color: var(--muted); margin: 2px 0 8px; min-height: 1.2em; }
+.asset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; max-height: 560px; overflow-y: auto; padding-right: 2px; }
 .asset-grid .empty { grid-column: 1 / -1; margin: 0; }
 .asset-option { border: 2px solid transparent; border-radius: 8px; padding: 0; background: #f8f9fa; overflow: hidden; text-align: left; }
 .asset-option[aria-checked="true"] { border-color: var(--accent); }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proje · ADAPT-Vision AI</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div><h1>ADAPT-Vision AI</h1><p>Endüstriyel görsel muayene</p></div>
+      </div>
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="/">Muayene</a>
+        <a href="/ajanlar/">Ajanlar</a>
+        <a href="/deneyler/">Deneyler</a>
+        <a href="/proje/" aria-current="page">Proje</a>
+      </nav>
+      <div id="connection-badge" class="badge badge-neutral" role="status" aria-live="polite">Bağlanıyor…</div>
+    </header>
+    <div id="worker-banner" class="worker-banner" role="alert" hidden></div>
+
+    <main class="project-layout">
+      <section class="card intro">
+        <h2>Bu proje ne yapıyor?</h2>
+        <p>Bir ürün fotoğrafında kusur olup olmadığını, yalnız <strong>sağlam örneklerden öğrenerek</strong> bulur. Her fotoğraf bir <strong>vaka</strong> olur ve 30 ajandan oluşan bir ekip vakayı adım adım işler: dosyayı ve kaliteyi denetler, normal referansla karşılaştırıp skor ve ısı haritası üretir, her iddiaya kaynak arar, son kararı insana bırakır. Ayrıca bozulmuş görüntülerde hangi düzeltmenin önce denenmesi gerektiğini seçen <strong>D-BADE</strong> yöntemi önceden kaydedilmiş bir protokolle test edildi.</p>
+        <ol class="flow" aria-label="Bir vakanın yolu">
+          <li><span>1</span>Fotoğraf seçilir, vaka açılır</li>
+          <li><span>2</span>Veri ekibi dosya, kalite ve split'i denetler</li>
+          <li><span>3</span>Görsel analiz skor ve ısı haritası üretir</li>
+          <li><span>4</span>Kanıt ekibi her iddiaya kaynak bulur</li>
+          <li><span>5</span>Son kararı insan verir</li>
+        </ol>
+      </section>
+      <div id="project-body" class="project-grid"><p class="muted">Yükleniyor…</p></div>
+    </main>
+    <script type="module" src="/src/project/main.ts"></script>
+  </body>
+</html>

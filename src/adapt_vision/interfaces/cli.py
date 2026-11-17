@@ -45,12 +45,17 @@ def db_seed() -> None:
 
     settings = get_settings()
     paths = data_commands.Paths(settings)
-    index = json.loads(paths.fixtures_index.read_text(encoding="utf-8"))
+    indexes = [paths.fixtures_index] + ([paths.gallery_index] if paths.gallery_index.is_file()
+                                        else [])
     engine = make_engine(settings.database_url)
+    inserted = skipped = 0
     with session_scope(make_session_factory(engine)) as session:
-        report = seed_fixtures(session, index, data_commands.MVTEC_SOURCE)
+        for index_file in indexes:
+            index = json.loads(index_file.read_text(encoding="utf-8"))
+            report = seed_fixtures(session, index, data_commands.MVTEC_SOURCE)
+            inserted, skipped = inserted + report.inserted, skipped + report.skipped
     engine.dispose()
-    typer.echo(f"Eklenen: {report.inserted}, zaten vardı: {report.skipped}")
+    typer.echo(f"Eklenen: {inserted}, zaten vardı: {skipped}")
 
 
 session_app = typer.Typer(help="60 dakikalık çalışma oturumu", no_args_is_help=True)
@@ -803,6 +808,16 @@ def data_fixtures() -> None:
     """Demo için küçük örnek görüntü kümesini demo/fixtures altına kopyalar."""
     entries = data_commands.make_fixtures(get_settings())
     typer.echo(f"{len(entries)} demo görüntüsü hazırlandı.")
+
+
+@data_app.command("gallery")
+def data_gallery() -> None:
+    """Vaka galerisini (dev_search test görüntüleri) demo/gallery altına kopyalar."""
+    entries = data_commands.make_gallery(get_settings())
+    by_cat: dict[str, int] = {}
+    for entry in entries:
+        by_cat[entry["category"]] = by_cat.get(entry["category"], 0) + 1
+    typer.echo(f"{len(entries)} galeri görüntüsü hazırlandı: {by_cat}")
 
 
 @data_app.command("lock-split")

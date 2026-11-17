@@ -22,6 +22,7 @@ from adapt_vision.domain.schemas import Health
 from adapt_vision.interfaces.routes_cases import build_case_router
 from adapt_vision.interfaces.routes_experiments import build_experiment_router
 from adapt_vision.interfaces.routes_office import build_office_router
+from adapt_vision.interfaces.routes_project import build_project_router
 from adapt_vision.office.layout import load_layout
 from adapt_vision.storage.db import (
     EXPECTED_REVISION,
@@ -88,6 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(build_case_router())
     app.include_router(build_office_router())
     app.include_router(build_experiment_router())
+    app.include_router(build_project_router())
 
     if settings.frontend_dist.is_dir():
         app.mount("/", StaticFiles(directory=settings.frontend_dist, html=True), name="ui")

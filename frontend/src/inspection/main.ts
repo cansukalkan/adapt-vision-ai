@@ -8,6 +8,7 @@ import "./style.css";
 
 import { ApiError, api } from "../shared/api";
 import { byId, describeAsset, el, formatTime } from "../shared/dom";
+import { categoryName } from "../shared/labels";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import { LiveFeed } from "../shared/stream";
 import type { Asset, Case, Layout, OfficeEvent } from "../shared/types";
@@ -70,15 +71,54 @@ function roleName(roleId: string): string {
 
 // ---- görüntü seçimi ve vaka oluşturma ------------------------------------------------------
 
+type StateFilter = "all" | "good" | "defect";
+let categoryFilter = "all";
+let stateFilter: StateFilter = "all";
+
+function chip(label: string, active: boolean, onClick: () => void): HTMLButtonElement {
+  const button = el("button", { className: "chip", text: label, attrs: { type: "button", "aria-pressed": String(active) } });
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function renderFilters(): void {
+  const counts = new Map<string, number>();
+  for (const asset of assets) counts.set(asset.category ?? "?", (counts.get(asset.category ?? "?") ?? 0) + 1);
+  const categories = [...counts.keys()].sort();
+  const setCategory = (value: string) => () => { categoryFilter = value; renderAssets(); };
+  const setState = (value: StateFilter) => () => { stateFilter = value; renderAssets(); };
+  byId("asset-filters").replaceChildren(
+    el("div", { className: "chip-row", attrs: { role: "group", "aria-label": "Ürün" } },
+      chip(`Tümü (${assets.length})`, categoryFilter === "all", setCategory("all")),
+      ...categories.map((c) => chip(`${categoryName(c)} (${counts.get(c)})`, categoryFilter === c, setCategory(c)))),
+    el("div", { className: "chip-row", attrs: { role: "group", "aria-label": "Durum" } },
+      chip("Hepsi", stateFilter === "all", setState("all")),
+      chip("Sağlam", stateFilter === "good", setState("good")),
+      chip("Kusurlu", stateFilter === "defect", setState("defect"))));
+}
+
+function visibleAssets(): Asset[] {
+  return assets.filter((a) => (categoryFilter === "all" || a.category === categoryFilter)
+    && (stateFilter === "all" || (stateFilter === "good" ? a.is_anomaly === false : a.is_anomaly === true)));
+}
+
 function renderAssets(): void {
   const grid = byId("asset-grid");
   const button = byId<HTMLButtonElement>("create-case");
   if (assets.length === 0) {
+    byId("asset-filters").replaceChildren();
+    byId("asset-summary").textContent = "";
     grid.replaceChildren(el("p", { className: "empty", text: "Görüntü listesi yok. Sunucu kapalı olabilir ya da demo görüntüleri kaydedilmemiş ('uv run adapt db seed')." }));
     button.disabled = true;
     return;
   }
-  grid.replaceChildren(...assets.map((asset) => {
+  renderFilters();
+  const shown = visibleAssets();
+  const defects = new Set(shown.filter((a) => a.is_anomaly).map((a) => `${a.category}/${a.defect_type}`));
+  byId("asset-summary").textContent = `${shown.length} görüntü gösteriliyor · ${shown.filter((a) => a.is_anomaly).length} kusurlu (${defects.size} farklı kusur türü) · ${shown.filter((a) => a.is_anomaly === false).length} sağlam`;
+  if (shown.length === 0) {
+    grid.replaceChildren(el("p", { className: "empty", text: "Bu filtreye uyan görüntü yok." }));
+  } else grid.replaceChildren(...shown.map((asset) => {
     const label = describeAsset(asset);
     const option = el("button", { className: "asset-option", attrs: { type: "button", role: "radio", "aria-checked": String(asset.id === selectedAsset), "aria-label": label } },
       el("img", { attrs: { src: asset.image_url, alt: "", loading: "lazy" } }),
@@ -379,8 +419,15 @@ async function start(): Promise<void> {
   } catch {
     setConnectionBadge(false);
   }
+  // Bağlantıdan filtre: #urun=zipper&durum=kusurlu (sunumda doğrudan açmak için).
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const product = params.get("urun");
+  if (product && assets.some((a) => a.category === product)) categoryFilter = product;
+  const condition = params.get("durum");
+  if (condition === "saglam") stateFilter = "good";
+  else if (condition === "kusurlu") stateFilter = "defect";
   renderAssets();
-  const wanted = new URLSearchParams(window.location.hash.slice(1)).get("vaka") ?? cases[0]?.id ?? null;
+  const wanted = params.get("vaka") ?? cases[0]?.id ?? null;
   if (wanted) {
     selectedCase = wanted;
     await refreshCases().catch(() => undefined);

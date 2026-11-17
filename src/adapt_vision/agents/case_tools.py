@@ -85,9 +85,16 @@ class RealCaseTools:
             return path.as_posix()
 
     def _fixture_sources(self) -> dict[str, str]:
-        data = json.loads(self.paths.fixtures_file.read_text(encoding="utf-8"))
-        root = data["root"].rstrip("/")
-        return {f"{root}/{f['path']}": f["source_path"] for f in data["fixtures"]}
+        """Demo kopyasının yolu → ham veri yolu (fixtures + varsa vaka galerisi)."""
+        mapping: dict[str, str] = {}
+        gallery = getattr(self.paths, "gallery_file", None)
+        for index in (self.paths.fixtures_file, gallery):
+            if index is None or not Path(index).is_file():
+                continue
+            data = json.loads(Path(index).read_text(encoding="utf-8"))
+            root = data["root"].rstrip("/")
+            mapping.update({f"{root}/{f['path']}": f["source_path"] for f in data["fixtures"]})
+        return mapping
 
     def duplicates(self, path: Path, category: str,
                    calibration: dict[str, Any] | None) -> dict[str, Any]:

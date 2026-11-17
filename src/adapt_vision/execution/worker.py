@@ -58,6 +58,7 @@ def analyzer_paths(settings: Settings) -> AnalyzerPaths:
         fixtures_file=root / "demo" / "fixtures" / "fixtures.json",
         cache_dir=root / "cache",
         artifacts_dir=root / "artifacts",
+        gallery_file=root / "demo" / "gallery" / "gallery.json",
     )
 
 

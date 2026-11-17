@@ -17,11 +17,13 @@
 
 name: adapt-vision
 
+# İki imaj (PB-49): API/şema kurulumu torch'suz "api" hedefinden, ajan süreci "worker" hedefinden.
 x-app: &app
   build:
     context: .
     dockerfile: docker/app/Dockerfile
-  image: adapt-vision-app:dev
+    target: api
+  image: adapt-vision-api:dev
   environment:
     ADAPT_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-adapt}:${POSTGRES_PASSWORD:-adapt_local_dev}@db:5432/${POSTGRES_DB:-adapt}
     TZ: UTC
@@ -31,6 +33,7 @@ x-app: &app
     - ./demo:/app/demo:ro
     - ./manifests:/app/manifests:ro
     - ./reports:/app/reports:ro
+    - ./docs:/app/docs:ro          # Proje sekmesi: final sonuçları ve karar kayıtları
     # Üretilen dosyalar dışarıda kalır; container silinince kaybolmaz.
     - ./cache:/app/cache
     - ./artifacts:/app/artifacts
@@ -95,6 +98,11 @@ services:
 
   worker:
     <<: *app
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: worker
+    image: adapt-vision-worker:dev
     profiles: ["demo"]
     command: ["adapt", "worker"]
     restart: unless-stopped

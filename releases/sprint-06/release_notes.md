@@ -22,6 +22,9 @@
 - **Kayıt oynatma hızı:** 1× / 4× / anında.
 - **Temiz kurulum:** Boş bir veri tabanıyla tek komutluk Docker kurulumu, durdur/başlat ve `down`/`up` testleri geçti.
 - **Performans:** Ağır hesaplama sürerken ofisin FPS'i değişmiyor; düşük güç ve 2D modları çalışıyor.
+- **Vaka galerisi (kapanış rötuşu):** Muayene'de 6 yerine 35 görüntü: kapsül, metal somun, fayans, fermuar ve her kusur türünden örnek. Ürün/durum filtresi ve Türkçe kusur adları var. Galeri yalnız geliştirme bölümündeki test görüntülerinden seçildi; deneyler ve final etkilenmedi (DEC-009).
+- **Proje sekmesi:** Bütün çalışma tek sayfada: veri, 30 ajan, final sonuçları, D-BADE cevabı, model sürümleri, kararlar.
+- **İki imaj (PB-49):** API imajı torch'suz, 3,47 GB'tan 1,14 GB'a indi; ajan süreci kendi imajında.
 
 ## Ekran görüntüleri ve kayıtlar
 
@@ -33,6 +36,10 @@
 | [reproduce.json](reproduce.json) | Boş önbellekle yeniden üretim (3/3) |
 | [performance.json](performance.json) | FPS / CPU / bellek: boşta ve ağır yük altında |
 | [docker_clean_install.log](docker_clean_install.log) | Temiz kurulum kabulü (7/7) |
+| [screenshots/02-muayene-galeri-35.png](screenshots/02-muayene-galeri-35.png) | Muayene: 35 görüntülük galeri, filtreler |
+| [screenshots/03-muayene-fermuar-kusurlu.png](screenshots/03-muayene-fermuar-kusurlu.png) | Fermuar + kusurlu filtresi; galeri vakasının ısı haritası |
+| [screenshots/04-proje-sekmesi.png](screenshots/04-proje-sekmesi.png) | Yeni Proje sekmesi |
+| [split_images.log](split_images.log) | İki imajla temiz kurulum ve galeri vakası (PB-49) |
 
 ## Yenilikler (Sprint 5'e göre)
 
@@ -43,7 +50,9 @@
 | Deney | `experiments/reproduce.py`; `adapt experiment reproduce` |
 | Worker | Veri tabanı bağlantısı koparsa yeniden bağlanma (1–30 sn artan bekleme) |
 | Ofis | Kayıt oynatma hızı |
-| Paket | `docker/compose.clean-test.yaml` (temiz kurulum testi için ayrı hacim) |
+| Paket | `docker/compose.clean-test.yaml` (temiz kurulum testi için ayrı hacim); Dockerfile `api` / `worker` hedefleri |
+| Arayüz | Proje sekmesi (`/proje/`, `/api/project/summary`); görüntü filtreleri; Türkçe etiketler |
+| Veri | `adapt data gallery` → `demo/gallery/gallery.json` (DEC-009) |
 | Betikler | `scripts/rollback_demo.sh`, `scripts/performance_report.ps1` |
 | Belgeler | `docs/results/final_findings.md`, `docs/literature_matrix.md`, `docs/delivery_package.md` |
 
@@ -59,6 +68,7 @@
 
 ## Bilinen sınırlar
 
-- Docker imajı 3,47 GB (PB-49 yapılmadı).
+- Worker imajı hâlâ 3,46 GB (CPU torch). API imajı 1,14 GB.
+- Bulanıklık kuralı (PB-48) değiştirilmedi: deney protokolünü bozar (DEC-009 §4).
 - 3D ofis headless ölçümde yaklaşık 23 FPS; 30 FPS hedefi tutmadı. Düşük güç ve 2D modları çalışıyor.
 - Tek kategori, tek veri seti; LLM yok.

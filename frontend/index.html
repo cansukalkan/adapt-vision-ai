@@ -15,6 +15,7 @@
         <a href="/" aria-current="page">Muayene</a>
         <a href="/ajanlar/">Ajanlar</a>
         <a href="/deneyler/">Deneyler</a>
+        <a href="/proje/">Proje</a>
       </nav>
       <div id="connection-badge" class="badge badge-neutral" role="status" aria-live="polite">Bağlanıyor…</div>
     </header>
@@ -26,6 +27,8 @@
           <h2 id="new-case-title">Yeni vaka</h2>
           <p class="muted">İncelenecek görüntüyü seç. Vaka açılınca ajanlar otomatik çalışmaya başlar; bunu <a href="/ajanlar/">Ajanlar</a> sekmesinde canlı izleyebilirsin.</p>
           <form id="new-case-form">
+            <div id="asset-filters" class="asset-filters" aria-label="Görüntü filtreleri"></div>
+            <p id="asset-summary" class="asset-summary" role="status" aria-live="polite"></p>
             <div id="asset-grid" class="asset-grid" role="radiogroup" aria-label="Görüntü seçimi"></div>
             <label class="field">
               <span>Başlık (isteğe bağlı)</span>

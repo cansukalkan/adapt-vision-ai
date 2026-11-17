@@ -100,8 +100,10 @@
 | PB-57 | Docker temiz kurulum / durdur / devam | MUST | 2 | ✅ |
 | PB-58 | Final değerlendirme (dondurulmuş paket, bir kez) | MUST | 5 | ✅ |
 | PB-59 | Teslim paketi, literatür matrisi, AC tablosu | MUST | 3 | ✅ |
-| PB-49 | Docker imajını torch'suz API + worker olarak bölmek | SHOULD | 2 | ⏳ yapılmadı |
-| PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ⏳ yapılmadı |
+| PB-49 | Docker imajını torch'suz API + worker olarak bölmek | SHOULD | 2 | ✅ API 1,14 GB |
+| PB-60 | Vaka galerisi (35 görüntü, her kusur türü) ve görüntü filtreleri | MUST | 2 | ✅ (ürün sahibi isteği, DEC-009) |
+| PB-61 | Proje sekmesi: bütün çalışma tek sayfada | MUST | 2 | ✅ |
+| PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ⏳ ertelendi: deney protokolünü bozar (DEC-009 §4) |
 | PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
 
 ## Sonraya kalanlar (COULD)

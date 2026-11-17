@@ -86,3 +86,37 @@ def copy_fixtures(records: list[MvtecRecord], raw_root: Path, out_root: Path) ->
             }
         )
     return entries
+
+
+# ------------------------------------------------------------------ Vaka galerisi
+# Arayüzde "vakaları incele" için daha geniş bir örnek küme. fixtures.json'dan AYRIDIR:
+# deneylerin hariç tutma listesi (fixtures.json) değişmez, dondurulmuş sonuçlar etkilenmez.
+# Yalnız kilitli split'te dev_search olan RESMÎ TEST görüntüleri seçilir:
+#   * train değildir → normal banka içinde yoktur (sızıntı yok);
+#   * final_test değildir → final değerlendirmeye dokunulmaz.
+GALLERY_CATEGORIES = ("capsule", "metal_nut", "tile", "zipper")
+GALLERY_GOOD_PER_CATEGORY = 2
+GALLERY_SEED = 20261117
+
+
+def select_gallery(
+    records: list[MvtecRecord],
+    split_by_path: dict[str, dict[str, Any]],
+    categories: tuple[str, ...] | list[str],
+    seed: int,
+    exclude: set[str] | frozenset[str] = frozenset(),
+    good_per_category: int = GALLERY_GOOD_PER_CATEGORY,
+) -> list[MvtecRecord]:
+    """Her kategoriden birkaç sağlam ve HER kusur türünden bir görüntü (deterministik)."""
+    rng = random.Random(seed)
+    chosen: list[MvtecRecord] = []
+    for category in categories:
+        pool = [r for r in records if r.category == category and r.official_split == "test"
+                and split_by_path.get(r.image_path, {}).get("split") == "dev_search"
+                and r.image_path not in exclude]
+        goods = sorted(r for r in pool if not r.is_anomaly)
+        chosen += rng.sample(goods, min(good_per_category, len(goods)))
+        for defect in sorted({r.defect_type for r in pool if r.is_anomaly}):
+            candidates = sorted(r for r in pool if r.defect_type == defect)
+            chosen.append(rng.choice(candidates))
+    return chosen

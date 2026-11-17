@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "compose.yaml": {
-    "mtime": 1794745159.7342443,
-    "seen": 1794746036.5271337,
-    "ast_hash": "eeb78512fdace571a5128bd1b492981e",
+    "mtime": 1794904647.8679123,
+    "seen": 1794905741.5655723,
+    "ast_hash": "8b96dd6b7b3aa8d4e199039e8718126f",
     "semantic_hash": ""
   },
   "configs/datasets/mvtec_target_mapping.json": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "frontend/vite.config.ts": {
-    "mtime": 1794748633.0370972,
-    "seen": 1794749540.7660985,
-    "ast_hash": "adbec58c94d1956b19368307f4d46b58",
+    "mtime": 1794904711.210627,
+    "seen": 1794905741.5723855,
+    "ast_hash": "71cef4ca8be401efc999927e0b0e2f37",
     "semantic_hash": ""
   },
   "manifests/mvtec_ad_raw.json": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1794739059.2581458,
-    "seen": 1794746036.5271337,
-    "ast_hash": "1acea998ac2dce1f378f5e05adca00e9",
+    "mtime": 1794904421.5749128,
+    "seen": 1794905741.5743918,
+    "ast_hash": "95f8a00208fbd81373315dcdb06bbb80",
     "semantic_hash": ""
   },
   "scripts/cpu_pilot.py": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "src/adapt_vision/data/commands.py": {
-    "mtime": 1794725959.0947726,
-    "seen": 1794727150.670981,
-    "ast_hash": "6aa0487272a9f8f8cece611d59f5f0db",
+    "mtime": 1794904507.500067,
+    "seen": 1794905741.5769138,
+    "ast_hash": "b68359f304d3a2d225feee586dc8072a",
     "semantic_hash": ""
   },
   "src/adapt_vision/data/coverage.py": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/adapt_vision/data/fixtures.py": {
-    "mtime": 1794725505.901405,
-    "seen": 1794727150.670981,
-    "ast_hash": "064903c990cd38d00780e8d480701c74",
+    "mtime": 1794904507.4414432,
+    "seen": 1794905741.5795178,
+    "ast_hash": "2d776c0f7226a81dc88bca9c7cec1a66",
     "semantic_hash": ""
   },
   "src/adapt_vision/data/manifest.py": {
@@ -174,15 +174,15 @@
     "semantic_hash": ""
   },
   "src/adapt_vision/interfaces/api.py": {
-    "mtime": 1794748554.471053,
-    "seen": 1794749540.7703161,
-    "ast_hash": "beee023829cd657ab48d2c6e77896bd9",
+    "mtime": 1794904647.8679123,
+    "seen": 1794905741.5825877,
+    "ast_hash": "c2e40f0c651b069bb4928620256205bf",
     "semantic_hash": ""
   },
   "src/adapt_vision/interfaces/cli.py": {
-    "mtime": 1794827642.6865406,
-    "seen": 1794828542.0554438,
-    "ast_hash": "9305d49c6f804656f59e1676884ab75f",
+    "mtime": 1794904526.9101033,
+    "seen": 1794905741.5825877,
+    "ast_hash": "b9ed032eb53d1658552e1cfcb7e9ccc3",
     "semantic_hash": ""
   },
   "src/adapt_vision/office/__init__.py": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "tests/integration/test_api.py": {
-    "mtime": 1794764029.1796334,
-    "seen": 1794767183.0234456,
-    "ast_hash": "213bacf014c72f6db08078b321878802",
+    "mtime": 1794904926.3211775,
+    "seen": 1794905741.5860977,
+    "ast_hash": "f4e83a07b0b0591d0b19e6c4547e3643",
     "semantic_hash": ""
   },
   "tests/integration/test_migration.py": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1794828518.043637,
-    "seen": 1794828542.0554438,
-    "ast_hash": "7759baf6a5f7c87818087258fb2f17c0",
+    "mtime": 1794905722.6928363,
+    "seen": 1794905741.5954068,
+    "ast_hash": "32100bc2ca4f0a265137abaef6f622e2",
     "semantic_hash": ""
   },
   "data/LICENSE-mvtec_ad.txt": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "docs/scrum/product_backlog.md": {
-    "mtime": 1794828518.043637,
-    "seen": 1794828542.070335,
-    "ast_hash": "dc5480bd97d5a9d57862e633915fae25",
+    "mtime": 1794905722.6855674,
+    "seen": 1794905741.5986612,
+    "ast_hash": "c6dd8838ff7d8910387c186eaede1221",
     "semantic_hash": ""
   },
   "docs/scrum/sprint-01/planning.md": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "frontend/index.html": {
-    "mtime": 1794748642.826406,
-    "seen": 1794749540.7788317,
-    "ast_hash": "c2c2ba526047e26130e21f4c800d4505",
+    "mtime": 1794904695.715822,
+    "seen": 1794905741.6026175,
+    "ast_hash": "fcb37ba73893786c08cb545fc7b9e27b",
     "semantic_hash": ""
   },
   "needs.md": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "configs/office/layout.json": {
-    "mtime": 1794824611.379177,
-    "seen": 1794825282.8125312,
-    "ast_hash": "8ac7edef2f9d6009e3b2d3c4a61f569f",
+    "mtime": 1794904647.980965,
+    "seen": 1794905741.5655723,
+    "ast_hash": "399d8bb0a8e6f3a762b71db0a940475c",
     "semantic_hash": ""
   },
   "frontend/src/agents/avatar.ts": {
@@ -540,21 +540,21 @@
     "semantic_hash": ""
   },
   "frontend/src/inspection/main.ts": {
-    "mtime": 1794824763.921355,
-    "seen": 1794825282.815754,
-    "ast_hash": "97426244ac1c48d37a16d4b595a1395b",
+    "mtime": 1794905621.3449259,
+    "seen": 1794905741.5693252,
+    "ast_hash": "627bca339516269246c00482ff6a11cb",
     "semantic_hash": ""
   },
   "frontend/src/shared/api.ts": {
-    "mtime": 1794824388.7829857,
-    "seen": 1794825282.815754,
-    "ast_hash": "500491588264211efdcc52acb09f58c0",
+    "mtime": 1794904724.6696668,
+    "seen": 1794905741.5693252,
+    "ast_hash": "9003791a07d83fbd02d6cc2c15337d0a",
     "semantic_hash": ""
   },
   "frontend/src/shared/dom.ts": {
-    "mtime": 1794726306.7939146,
-    "seen": 1794730873.925006,
-    "ast_hash": "931fd289c304742cf94066e0d0290d22",
+    "mtime": 1794904674.567764,
+    "seen": 1794905741.5693252,
+    "ast_hash": "83f8b4e957e89c1bc4d43d359169be1f",
     "semantic_hash": ""
   },
   "frontend/src/shared/shell.ts": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "frontend/src/shared/types.ts": {
-    "mtime": 1794824763.9193497,
-    "seen": 1794825282.815754,
-    "ast_hash": "7efe7db082cbfbf8f22e1951c1cba1e9",
+    "mtime": 1794904724.6696668,
+    "seen": 1794905741.5723855,
+    "ast_hash": "f9b887657827ff5083d2f790c70a6aa8",
     "semantic_hash": ""
   },
   "migrations/versions/0002_agents.py": {
@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "src/adapt_vision/execution/worker.py": {
-    "mtime": 1794825956.2627323,
-    "seen": 1794828542.0527682,
-    "ast_hash": "45edca4ee7eaa2cc3c4ef79005bd4999",
+    "mtime": 1794904526.9101033,
+    "seen": 1794905741.5825877,
+    "ast_hash": "7566ac064f685cd6ff591b87bb5189e0",
     "semantic_hash": ""
   },
   "src/adapt_vision/interfaces/deps.py": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "src/adapt_vision/vision/analyzer.py": {
-    "mtime": 1794744641.802692,
-    "seen": 1794746036.5271337,
-    "ast_hash": "f652ef77dd922ea5573696f861b54754",
+    "mtime": 1794904526.9101033,
+    "seen": 1794905741.5860977,
+    "ast_hash": "f17f9560d5b53becfc02e395cf25ce36",
     "semantic_hash": ""
   },
   "src/adapt_vision/vision/bank.py": {
@@ -798,9 +798,9 @@
     "semantic_hash": ""
   },
   "frontend/ajanlar/index.html": {
-    "mtime": 1794826070.1300478,
-    "seen": 1794828542.070335,
-    "ast_hash": "87a667518b09167cf6ac38632d701f20",
+    "mtime": 1794904695.715822,
+    "seen": 1794905741.6026175,
+    "ast_hash": "6222b75dd3fe2bcbe1ff70086c0f029f",
     "semantic_hash": ""
   },
   "releases/sprint-02/progress.md": {
@@ -1272,9 +1272,9 @@
     "semantic_hash": ""
   },
   "frontend/deneyler/index.html": {
-    "mtime": 1794824388.7913215,
-    "seen": 1794825282.8639,
-    "ast_hash": "a28218f0aa1fb1daac8ab3a6883ef0f4",
+    "mtime": 1794904695.721241,
+    "seen": 1794905741.6026175,
+    "ast_hash": "4b0cc4d54a18a373a778f5cc27b33636",
     "semantic_hash": ""
   },
   "data/derived/health_fixture/capsule/000_blurred.png": {
@@ -2148,15 +2148,15 @@
     "semantic_hash": ""
   },
   "scripts/build_office_layout.py": {
-    "mtime": 1794824611.2727923,
-    "seen": 1794825282.8210638,
-    "ast_hash": "52d83822efc040c00e705a90d17f3234",
+    "mtime": 1794904647.8679123,
+    "seen": 1794905741.5753987,
+    "ast_hash": "a579f5f77e0049fbda55a4faedda19db",
     "semantic_hash": ""
   },
   "src/adapt_vision/agents/case_tools.py": {
-    "mtime": 1794826176.6161695,
-    "seen": 1794828542.0370803,
-    "ast_hash": "3d6b8656c1e18234531cbf07af0437f3",
+    "mtime": 1794904526.9101033,
+    "seen": 1794905741.5769138,
+    "ast_hash": "f4755550a64e9985fbdda9c7594a2f35",
     "semantic_hash": ""
   },
   "src/adapt_vision/agents/router.py": {
@@ -2682,15 +2682,15 @@
     "semantic_hash": ""
   },
   "docs/scrum/sprint-06/retro.md": {
-    "mtime": 1794828467.090183,
-    "seen": 1794828542.070335,
-    "ast_hash": "7862784fd4a3b6050d4063ae326d81c0",
+    "mtime": 1794905722.6855674,
+    "seen": 1794905741.6026175,
+    "ast_hash": "70b846ffec50c45d26d17e7f4b5b69d7",
     "semantic_hash": ""
   },
   "docs/scrum/sprint-06/review.md": {
-    "mtime": 1794828523.3312533,
-    "seen": 1794828542.070335,
-    "ast_hash": "65e5a5cc6fd01a162e1d28e0037143e7",
+    "mtime": 1794905722.6855674,
+    "seen": 1794905741.6026175,
+    "ast_hash": "84c244192b0638022f3e9b61e75f1411",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-11-16-sprint-06-integrated-product.md": {
@@ -2700,21 +2700,387 @@
     "semantic_hash": ""
   },
   "releases/sprint-06/acceptance.md": {
-    "mtime": 1794828463.9244516,
-    "seen": 1794828542.070335,
-    "ast_hash": "9e39a8f48bd9abdb56edc281361fb6d8",
+    "mtime": 1794905732.1756272,
+    "seen": 1794905741.6057098,
+    "ast_hash": "4cc07433faa3d642f042326f2e44b451",
     "semantic_hash": ""
   },
   "releases/sprint-06/release_notes.md": {
-    "mtime": 1794828464.7195957,
-    "seen": 1794828542.070335,
-    "ast_hash": "8a662df96b4b0f493f41e99357cf8468",
+    "mtime": 1794905722.6855674,
+    "seen": 1794905741.6057098,
+    "ast_hash": "79de29ddf969647d36588a75066623f0",
     "semantic_hash": ""
   },
   "releases/sprint-06/screenshots/01-kayit-aninda-08s.png": {
     "mtime": 1794826100.2628598,
     "seen": 1794828542.1081693,
     "ast_hash": "8400131efaaa411df82c7913798f88ed",
+    "semantic_hash": ""
+  },
+  "demo/gallery/gallery.json": {
+    "mtime": 1794904534.9023316,
+    "seen": 1794905741.5684075,
+    "ast_hash": "bde420b5c646ff2716212a704aedabf9",
+    "semantic_hash": ""
+  },
+  "frontend/src/project/main.ts": {
+    "mtime": 1794904819.8690207,
+    "seen": 1794905741.5693252,
+    "ast_hash": "6cf112c76c774a89141af281df933350",
+    "semantic_hash": ""
+  },
+  "frontend/src/shared/labels.test.ts": {
+    "mtime": 1794904674.5139558,
+    "seen": 1794905741.5693252,
+    "ast_hash": "71e6be41cdb984df2404970ce116a8ed",
+    "semantic_hash": ""
+  },
+  "frontend/src/shared/labels.ts": {
+    "mtime": 1794904674.4857852,
+    "seen": 1794905741.5693252,
+    "ast_hash": "adbaef385ec9f264aff3dc07dd537e85",
+    "semantic_hash": ""
+  },
+  "src/adapt_vision/interfaces/routes_project.py": {
+    "mtime": 1794905010.3373096,
+    "seen": 1794905741.5845945,
+    "ast_hash": "dc16d9823fd857001b10402b2c005645",
+    "semantic_hash": ""
+  },
+  "tests/unit/test_gallery_and_project.py": {
+    "mtime": 1794905010.3373096,
+    "seen": 1794905741.592893,
+    "ast_hash": "7817f244b58a6d5588fa6c9025dfd240",
+    "semantic_hash": ""
+  },
+  "docs/decisions/DEC-009-case-gallery-and-image-split.md": {
+    "mtime": 1794905720.737745,
+    "seen": 1794905741.5969234,
+    "ast_hash": "12834579d118c893e22ba0f74bf04f2c",
+    "semantic_hash": ""
+  },
+  "frontend/proje/index.html": {
+    "mtime": 1794904711.1580296,
+    "seen": 1794905741.6026175,
+    "ast_hash": "7b303e041c786501342dd697e22751e9",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_crack_013.png": {
+    "mtime": 1794904534.7444308,
+    "seen": 1794905741.6294894,
+    "ast_hash": "df95ba3e8c9729e978443808460eaa20",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_crack_013_mask.png": {
+    "mtime": 1794904534.7462292,
+    "seen": 1794905741.6294894,
+    "ast_hash": "588ea6405687e220396bb5f509fd3bfd",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_faulty_imprint_010.png": {
+    "mtime": 1794904534.753071,
+    "seen": 1794905741.6294894,
+    "ast_hash": "ea523ee7c32e2dd7667b4a9d91812f97",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_faulty_imprint_010_mask.png": {
+    "mtime": 1794904534.7559106,
+    "seen": 1794905741.6294894,
+    "ast_hash": "d74835f7278b680347f9e06e92a3d689",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_good_001.png": {
+    "mtime": 1794904534.7358398,
+    "seen": 1794905741.6294894,
+    "ast_hash": "c17d5d27bfae3802fe973a4b242252d8",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_good_005.png": {
+    "mtime": 1794904534.7194712,
+    "seen": 1794905741.6294894,
+    "ast_hash": "ee242003c0aef97d4d8e114c278c480d",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_poke_008.png": {
+    "mtime": 1794904534.7618392,
+    "seen": 1794905741.6294894,
+    "ast_hash": "b4b297634e387abd252914c5cbb99ebb",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_poke_008_mask.png": {
+    "mtime": 1794904534.7646115,
+    "seen": 1794905741.6294894,
+    "ast_hash": "14b4a69488467cd58558f9216e89c312",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_scratch_008.png": {
+    "mtime": 1794904534.769838,
+    "seen": 1794905741.6294894,
+    "ast_hash": "e7bb81881e7fbabb5d4c1a2408b2c789",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_scratch_008_mask.png": {
+    "mtime": 1794904534.7727349,
+    "seen": 1794905741.6294894,
+    "ast_hash": "b3a4a86fa05e86c8d24412193b1e9e5e",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_squeeze_007.png": {
+    "mtime": 1794904534.7792723,
+    "seen": 1794905741.6294894,
+    "ast_hash": "3811f06c84cffe06c39c4f73aa36e1f0",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/capsule/capsule_test_squeeze_007_mask.png": {
+    "mtime": 1794904534.7792723,
+    "seen": 1794905741.6294894,
+    "ast_hash": "ff949e2e6af2b0803e17ea690f5d7b0e",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_bent_023.png": {
+    "mtime": 1794904534.7961302,
+    "seen": 1794905741.6294894,
+    "ast_hash": "7071b389c394a75804f23f3495ef775e",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_bent_023_mask.png": {
+    "mtime": 1794904534.7961302,
+    "seen": 1794905741.6294894,
+    "ast_hash": "2d2c8cb02ed70403e47f663a4577d26d",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_color_001.png": {
+    "mtime": 1794904534.7961302,
+    "seen": 1794905741.6294894,
+    "ast_hash": "a03c284286d49e4bd5e78c89ceecbcab",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_color_001_mask.png": {
+    "mtime": 1794904534.8028116,
+    "seen": 1794905741.6294894,
+    "ast_hash": "9e672d2639992d01008cf04cbcf1d491",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_flip_000.png": {
+    "mtime": 1794904534.805889,
+    "seen": 1794905741.6294894,
+    "ast_hash": "8341fffd03104116fdce9f2b6086a60a",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_flip_000_mask.png": {
+    "mtime": 1794904534.805889,
+    "seen": 1794905741.6294894,
+    "ast_hash": "1e3c74608aaec69031165eeba680efa4",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_good_011.png": {
+    "mtime": 1794904534.7861314,
+    "seen": 1794905741.6294894,
+    "ast_hash": "ed01c7a81ce3c1f4f74e31ea8c8bc1d1",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_good_014.png": {
+    "mtime": 1794904534.790936,
+    "seen": 1794905741.6294894,
+    "ast_hash": "5e9f471fe175b2a669ed4ad1996b5da3",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_scratch_009.png": {
+    "mtime": 1794904534.8125467,
+    "seen": 1794905741.6294894,
+    "ast_hash": "360f22f7b1c8a361e9a829b1cda6cda6",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/metal_nut/metal_nut_test_scratch_009_mask.png": {
+    "mtime": 1794904534.815683,
+    "seen": 1794905741.6294894,
+    "ast_hash": "1553ea87e107f6d9e784e4791617188a",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_crack_004.png": {
+    "mtime": 1794904534.8301692,
+    "seen": 1794905741.6294894,
+    "ast_hash": "75c95f055a806f9bb0427ee517da72f8",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_crack_004_mask.png": {
+    "mtime": 1794904534.8301692,
+    "seen": 1794905741.6294894,
+    "ast_hash": "d4546f702b54a3f47c3598ec6e2bffee",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_glue_strip_010.png": {
+    "mtime": 1794904534.8301692,
+    "seen": 1794905741.6294894,
+    "ast_hash": "b55cd1fb1693c22145ee354a32c84c00",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_glue_strip_010_mask.png": {
+    "mtime": 1794904534.8301692,
+    "seen": 1794905741.6294894,
+    "ast_hash": "a3c3ff695163a2188aef341f54706043",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_good_017.png": {
+    "mtime": 1794904534.8197987,
+    "seen": 1794905741.6294894,
+    "ast_hash": "9ca1146d1a4d5444dbf2daa43861b46f",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_good_030.png": {
+    "mtime": 1794904534.8207867,
+    "seen": 1794905741.6294894,
+    "ast_hash": "b12e9daf53ae75a10ee448a59dbe8931",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_gray_stroke_000.png": {
+    "mtime": 1794904534.8424354,
+    "seen": 1794905741.6294894,
+    "ast_hash": "9509d15b74987b98197e9ef574bb1fe1",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_gray_stroke_000_mask.png": {
+    "mtime": 1794904534.8424354,
+    "seen": 1794905741.6294894,
+    "ast_hash": "4a18b8fedc027bdffcfa20a33ce9d804",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_oil_010.png": {
+    "mtime": 1794904534.8494751,
+    "seen": 1794905741.6294894,
+    "ast_hash": "a09f2b56d1e10cd60975475389765bfe",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_oil_010_mask.png": {
+    "mtime": 1794904534.8494751,
+    "seen": 1794905741.6294894,
+    "ast_hash": "6866bc21800f963f3432b4041b0bb0d7",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_rough_011.png": {
+    "mtime": 1794904534.8535316,
+    "seen": 1794905741.6294894,
+    "ast_hash": "425a7b9fa853af467610c3a6b2789f6e",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/tile/tile_test_rough_011_mask.png": {
+    "mtime": 1794904534.856483,
+    "seen": 1794905741.6294894,
+    "ast_hash": "cf8610c425e814049f938e788fe67e7d",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_broken_teeth_004.png": {
+    "mtime": 1794904534.8697236,
+    "seen": 1794905741.6294894,
+    "ast_hash": "ada8b5fefba0d29b1053e2dcb708ba74",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_broken_teeth_004_mask.png": {
+    "mtime": 1794904534.8697236,
+    "seen": 1794905741.6294894,
+    "ast_hash": "b7dbcbf7b0fdabbf12c3da64597f8855",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_combined_001.png": {
+    "mtime": 1794904534.8697236,
+    "seen": 1794905741.6294894,
+    "ast_hash": "a4d8dd3431427e40ecbf1a9809073643",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_combined_001_mask.png": {
+    "mtime": 1794904534.874656,
+    "seen": 1794905741.6294894,
+    "ast_hash": "4457bd15c51c05959361306792d0768b",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_fabric_border_008.png": {
+    "mtime": 1794904534.8765895,
+    "seen": 1794905741.6294894,
+    "ast_hash": "5cb075841cb63993425a3ee9da7fca47",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_fabric_border_008_mask.png": {
+    "mtime": 1794904534.8765895,
+    "seen": 1794905741.6294894,
+    "ast_hash": "85f3f2d72e738f72adba7848fbfbae7f",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_fabric_interior_010.png": {
+    "mtime": 1794904534.8765895,
+    "seen": 1794905741.6294894,
+    "ast_hash": "bdd6b80acf1d18371226efa30c97d167",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_fabric_interior_010_mask.png": {
+    "mtime": 1794904534.8765895,
+    "seen": 1794905741.6294894,
+    "ast_hash": "567b9356b6f85d2f64716300223ac7f6",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_good_012.png": {
+    "mtime": 1794904534.8574572,
+    "seen": 1794905741.6294894,
+    "ast_hash": "48b66a029f49277a97ac5985592a93d6",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_good_014.png": {
+    "mtime": 1794904534.8574572,
+    "seen": 1794905741.6294894,
+    "ast_hash": "9f5767cebf4b423cae2f387fd11971c9",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_rough_013.png": {
+    "mtime": 1794904534.887467,
+    "seen": 1794905741.6294894,
+    "ast_hash": "99bfe7af1fe3bd188f790f400ab04b95",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_rough_013_mask.png": {
+    "mtime": 1794904534.888366,
+    "seen": 1794905741.6294894,
+    "ast_hash": "541812844a42f7fccde971520ce6b38a",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_split_teeth_014.png": {
+    "mtime": 1794904534.8920085,
+    "seen": 1794905741.6294894,
+    "ast_hash": "fb8efb15084ce3e0e5df227cfbe38666",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_split_teeth_014_mask.png": {
+    "mtime": 1794904534.8930876,
+    "seen": 1794905741.6294894,
+    "ast_hash": "31cb21e96c9182ef7363f0e06bc1f7ee",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_squeezed_teeth_010.png": {
+    "mtime": 1794904534.8977215,
+    "seen": 1794905741.6294894,
+    "ast_hash": "2b2caa68429c143a2fe6e6ef82efd6e9",
+    "semantic_hash": ""
+  },
+  "demo/gallery/mvtec_ad/zipper/zipper_test_squeezed_teeth_010_mask.png": {
+    "mtime": 1794904534.8986888,
+    "seen": 1794905741.6294894,
+    "ast_hash": "b5e7fba1310ecb2c3853cddb14e1cba3",
+    "semantic_hash": ""
+  },
+  "releases/sprint-06/screenshots/02-muayene-galeri-35.png": {
+    "mtime": 1794905642.931664,
+    "seen": 1794905741.6359167,
+    "ast_hash": "54aadd1c7191d824a50f20dec66df6ef",
+    "semantic_hash": ""
+  },
+  "releases/sprint-06/screenshots/03-muayene-fermuar-kusurlu.png": {
+    "mtime": 1794905646.31431,
+    "seen": 1794905741.6359167,
+    "ast_hash": "2eecdda8542684433e8b7c156e8ed07e",
+    "semantic_hash": ""
+  },
+  "releases/sprint-06/screenshots/04-proje-sekmesi.png": {
+    "mtime": 1794905648.9265432,
+    "seen": 1794905741.6359167,
+    "ast_hash": "a20b2ff4648e946acb81fe67c4e8ced2",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {

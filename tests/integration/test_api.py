@@ -290,3 +290,25 @@ def test_human_review_is_recorded_and_changes_the_case_status(client, session_fa
                                                        "limit": 500}).json()["events"]
     assert events[-1]["event_type"] == "review_completed"
     assert events[-1]["role_id"] == "human_review"
+
+
+GALLERY = json.loads((PROJECT_ROOT / "demo/gallery/gallery.json").read_text(encoding="utf-8"))
+
+
+def test_gallery_images_are_served_and_seeded_without_duplicates(client, session_factory):
+    with session_scope(session_factory) as session:
+        first = repo.seed_fixtures(session, GALLERY, MVTEC_SOURCE)
+    with session_scope(session_factory) as session:
+        again = repo.seed_fixtures(session, GALLERY, MVTEC_SOURCE)
+    assert first.inserted == len(GALLERY["fixtures"]) and again.inserted == 0
+    assets = client.get("/api/assets").json()
+    assert len(assets) == len(FIXTURES["fixtures"]) + len(GALLERY["fixtures"])
+    gallery_asset = next(a for a in assets if a["category"] == "zipper")
+    assert client.get(gallery_asset["image_url"]).status_code == 200
+
+
+def test_project_summary_endpoint(client):
+    body = client.get("/api/project/summary").json()
+    assert body["agents"]["total"] == 30
+    assert body["final"]["available"] is True
+    assert {"split", "gallery", "models", "decisions", "current_sprint"} <= body.keys()

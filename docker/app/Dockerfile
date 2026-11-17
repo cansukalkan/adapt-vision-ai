@@ -1,8 +1,11 @@
-# ADAPT-Vision AI uygulama imajı (API ve ajan süreci aynı imajı kullanır).
+# ADAPT-Vision AI imajları (PB-49): API ve ajan süreci artık AYRI imajlardır.
 #
-# 1. aşama: arayüz (Muayene + Ajanlar) Node ile derlenir.
-# 2. aşama: Python 3.12 + uv; bağımlılıklar uv.lock'tan birebir kurulur (CPU torch).
-#           MobileNetV3-Small ağırlıkları derleme sırasında indirilir ve SHA-256 ile doğrulanır.
+#   --target api     → adapt-vision-api     : FastAPI + arayüz + şema kurulumu. torch YOK (küçük).
+#   --target worker  → adapt-vision-worker  : ajan süreci; MobileNetV3 için CPU torch + ağırlıklar.
+#
+# 1. aşama: arayüz (Muayene + Ajanlar + Deneyler) Node ile derlenir (yalnız API imajına girer).
+# 2. aşama: Python 3.12 + uv; bağımlılıklar uv.lock'tan birebir kurulur.
+#           torch "vision" bağımlılık grubundadır; API imajı bu grubu kurmaz.
 #
 # Veri seti imaja GİRMEZ; çalışma anında salt-okunur bağlanır (compose.yaml).
 
@@ -14,7 +17,7 @@ COPY frontend/ ./
 COPY configs/office/layout.json /configs/office/layout.json
 RUN npm run build
 
-FROM python:3.12.7-slim-bookworm AS app
+FROM python:3.12.7-slim-bookworm AS base
 COPY --from=ghcr.io/astral-sh/uv:0.11.8 /uv /usr/local/bin/uv
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_LINK_MODE=copy \
@@ -24,21 +27,30 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     PYTHONIOENCODING=utf-8 \
     TORCH_HOME=/opt/torch
 WORKDIR /app
-
-# Önce yalnız bağımlılıklar (kod değişince bu katman yeniden kurulmaz).
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-dev --no-install-project
 
-# Model ağırlıkları: imaja gömülür ve parmak izi doğrulanır (CPU pilot raporundaki değer).
-RUN python -c "from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights as W; mobilenet_v3_small(weights=W.IMAGENET1K_V1)" \
- && echo "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f  /opt/torch/hub/checkpoints/mobilenet_v3_small-047dcff4.pth" | sha256sum -c -
-
+# ---------------------------------------------------------------- API (torch'suz)
+FROM base AS api
+RUN uv sync --frozen --no-default-groups --no-install-project
 COPY src/ src/
 COPY configs/ configs/
 COPY migrations/ migrations/
 COPY alembic.ini ./
-RUN uv sync --frozen --no-dev
+RUN uv sync --frozen --no-default-groups \
+ && python -c "import importlib.util as u, sys; sys.exit(1 if u.find_spec('torch') else 0)"
 COPY --from=ui /ui/dist frontend/dist
-
 EXPOSE 8000
 CMD ["adapt", "serve"]
+
+# ---------------------------------------------------------------- Worker (torch'lu)
+FROM base AS worker
+RUN uv sync --frozen --no-default-groups --group vision --no-install-project
+# Model ağırlıkları: imaja gömülür ve parmak izi doğrulanır (CPU pilot raporundaki değer).
+RUN python -c "from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights as W; mobilenet_v3_small(weights=W.IMAGENET1K_V1)" \
+ && echo "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f  /opt/torch/hub/checkpoints/mobilenet_v3_small-047dcff4.pth" | sha256sum -c -
+COPY src/ src/
+COPY configs/ configs/
+COPY migrations/ migrations/
+COPY alembic.ini ./
+RUN uv sync --frozen --no-default-groups --group vision
+CMD ["adapt", "worker"]

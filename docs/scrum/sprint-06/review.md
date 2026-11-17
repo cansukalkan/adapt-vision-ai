@@ -5,7 +5,9 @@
 
 ## Tamamlananlar
 
-PB-51, PB-52, PB-54 … PB-59 tamamlandı. PB-49 yapılmadı.
+PB-49, PB-51, PB-52, PB-54 … PB-61 tamamlandı. PB-48 ve PB-53 gerekçeyle ertelendi (DEC-009 §4).
+
+**Kapanış rötuşu (17 Kasım):** ürün sahibinin isteğiyle vaka galerisi 6 → 35 görüntüye çıktı; Proje sekmesi eklendi; API imajı torch'suz ayrıldı (1,14 GB).
 
 | Ne | Kanıt |
 |---|---|

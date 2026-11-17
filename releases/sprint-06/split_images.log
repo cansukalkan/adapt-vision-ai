@@ -1,0 +1,13 @@
+[11:52:33] İmaj bölme kabulü başladı (PB-49) · proje adapt-clean, hacim adapt_pgdata_clean
+[11:52:34] Asıl veri tabanı geçici olarak durduruldu (port çakışmasın diye; hacmi silinmez)
+[11:52:44] up --build: çıkış 0 · 10 sn
+[11:52:46] 1. Sağlık: {"status":"ok","database":"ok","schema_revision":"0007","expected_revision":"0007"}
+[11:52:47] 2. Servis imajları: adapt-clean-api-1=adapt-vision-api:dev adapt-clean-db-1=postgres:16.6-alpine adapt-clean-worker-1=adapt-vision-worker:dev 
+[11:52:47] 3. API container'ında torch: YOK
+[11:52:49]    Worker container'ında torch: 2.15.0+cpu
+[11:52:49] 4. Görüntüler (fixtures + galeri): 35 görüntü · ['capsule', 'metal_nut', 'tile', 'zipper']
+[11:52:49] 5. Proje özeti: ajan 30 · galeri 35 · final True · D-BADE−sabit -0.039 · karar 8
+[11:52:54] 6. Galeri görüntüsüyle vaka (worker imajında): zipper split_teeth · awaiting_review · skor 4.4111 · adım 25 · rota belirsiz · split: Araştırmaya açık bölüm: dev_search (demo kopyası, kaynağı denetlendi)
+[11:52:56] 7. Bellek: adapt-clean-api-1 153.7MiB / 1GiB;adapt-clean-worker-1 379.3MiB / 4GiB;adapt-clean-db-1 42.05MiB / 1GiB;
+[11:53:01] 8. Test projesi 'down -v' ile silindi (yalnız adapt_pgdata_clean); asıl veri tabanı yeniden açıldı
+[11:53:11] 9. İmaj boyutları: adapt-vision-api:dev 1.14GB;adapt-vision-worker:dev 3.46GB; · önceki tek imaj adapt-vision-app:dev 3.47GB

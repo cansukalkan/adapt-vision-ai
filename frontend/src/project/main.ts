@@ -1,0 +1,158 @@
+// Proje sayfası: bütün çalışmayı tek bakışta gösterir. Her sayı sunucudaki kayıtlı dosyalardan gelir
+// (/api/project/summary): kilitli split, galeri, 30 ajan, model kaydı, final sonuçları, kararlar.
+
+import "../shared/shell.css";
+import "./style.css";
+
+import { ApiError, api } from "../shared/api";
+import { byId, el } from "../shared/dom";
+import { categoryName } from "../shared/labels";
+import { setConnectionBadge, watchOfficeState } from "../shared/shell";
+import type { AurocCell, ProjectSummary } from "../shared/types";
+
+const fmt = (value: number | null | undefined, digits = 3): string =>
+  value === null || value === undefined ? "—" : value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const signed = (value: number): string => `${value >= 0 ? "+" : "−"}${fmt(Math.abs(value))}`;
+
+function card(title: string, wide: boolean, ...children: (Node | string)[]): HTMLElement {
+  return el("section", { className: `card${wide ? " wide" : ""}` }, el("h2", { text: title }), ...children);
+}
+
+function missing(text: string): HTMLElement {
+  return el("p", { className: "muted", text });
+}
+
+function stat(value: string, label: string): HTMLElement {
+  return el("div", { className: "stat" }, el("strong", { text: value }), el("span", { text: label }));
+}
+
+function dataCard(s: ProjectSummary): HTMLElement {
+  if (!s.split.available) return card("Veri", false, missing("Kilitli split dosyası bulunamadı."));
+  const total = s.split.total_images ?? 0;
+  const bar = el("div", { className: "split-bar", attrs: { role: "img", "aria-label": "Veri bölümleri" } },
+    ...(s.split.partitions ?? []).map((p) => {
+      const part = el("span", { className: `part part-${p.id}`, attrs: { title: `${p.label}: ${p.count}` } });
+      part.style.flexGrow = String(p.count);
+      return part;
+    }));
+  return card("Veri: MVTec AD", false,
+    el("div", { className: "stats" },
+      stat(total.toLocaleString("tr-TR"), "görüntü"),
+      stat(String(s.split.categories ?? "—"), "ürün kategorisi"),
+      stat((s.split.thesis_categories ?? []).map(categoryName).join(", "), "tezdeki ana kategoriler")),
+    bar,
+    el("ul", { className: "legend" }, ...(s.split.partitions ?? []).map((p) =>
+      el("li", {}, el("i", { className: `part-${p.id}` }), `${p.label}: ${p.count.toLocaleString("tr-TR")}`))),
+    el("p", { className: "muted small", text: `Split kilitli (özet ${s.split.locked_sha256}…). Final test görüntülerine yalnız bir kez, en sonda, ayrı bir alandan bakıldı.` }));
+}
+
+function galleryCard(s: ProjectSummary): HTMLElement {
+  if (!s.gallery.available) return card("Vaka galerisi", false, missing("Galeri dosyası yok."));
+  return card("Vaka galerisi (Muayene sekmesi)", false,
+    el("div", { className: "stats" },
+      stat(String(s.gallery.total), "görüntü"),
+      stat(String(s.gallery.anomalous), "kusurlu"),
+      stat(String(s.gallery.total - s.gallery.anomalous), "sağlam")),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, el("th", { text: "Ürün" }), el("th", { text: "Görüntü" }), el("th", { text: "Kusur türleri" }))),
+      el("tbody", {}, ...s.gallery.categories.map((c) => el("tr", {},
+        el("td", { text: categoryName(c.category) }), el("td", { text: String(c.images) }),
+        el("td", { className: "small", text: c.defects.join(", ") }))))),
+    el("p", { className: "muted small", text: "Galeri yalnız geliştirme bölümündeki test görüntülerinden seçildi: normal referans bankasında ve final testte yoklar." }));
+}
+
+function agentsCard(s: ProjectSummary): HTMLElement {
+  if (!s.agents.available) return card("Ajanlar", true, missing("Ofis yerleşimi okunamadı."));
+  return card(`${s.agents.total} ajan, 5 departman`, true,
+    el("p", { className: "muted", text: `${s.agents.routing}. Her ajan gerçek bir iş adımı yapar; ofiste canlı izlenebilir.` }),
+    el("div", { className: "departments" }, ...(s.agents.departments ?? []).map((d) => {
+      const box = el("div", { className: "department" },
+        el("h3", { text: d.name }), el("p", { className: "small muted", text: d.description }),
+        el("ul", {}, ...d.agents.map((a) => el("li", { text: a }))));
+      box.style.borderTopColor = d.accent;
+      return box;
+    })),
+    el("p", { className: "small" }, el("a", { text: "Ajanlar sekmesinde 3D ofisi aç →", attrs: { href: "/ajanlar/" } })));
+}
+
+function aurocText(cell: AurocCell | undefined): string {
+  if (!cell || cell.auroc === null) return "—";
+  return `${fmt(cell.auroc)}  [${fmt(cell.low, 2)}–${fmt(cell.high, 2)}]`;
+}
+
+function inspectionCard(s: ProjectSummary): HTMLElement {
+  if (!s.final.available) return card("Final sonuçları", false, missing("Final değerlendirme henüz yapılmadı."));
+  return card("Muayene başarısı (final test, AUROC)", false,
+    el("p", { className: "muted small", text: "AUROC 1'e ne kadar yakınsa model kusurluyu sağlamdan o kadar iyi ayırır; 0,5 yazı-tura demektir. Köşeli parantez %95 güven aralığı." }),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, el("th", { text: "Ürün" }), el("th", { text: "Bizim model" }), el("th", { text: "Klasik referans" }))),
+      el("tbody", {}, ...(s.final.inspection ?? []).map((row) => {
+        const ours = row.mobilenet?.auroc ?? 0;
+        const classic = row.classic?.auroc ?? 0;
+        return el("tr", {},
+          el("td", { text: categoryName(row.category) }),
+          el("td", { className: ours >= classic ? "win" : "", text: aurocText(row.mobilenet) }),
+          el("td", { className: classic > ours ? "win" : "", text: aurocText(row.classic) }));
+      }))),
+    el("p", { className: "muted small", text: "Yeşil olan, o üründe daha iyi olandır. Fayansta klasik yöntem bizim modelden iyi çıktı; bunu saklamadık." }));
+}
+
+function dbadeCard(s: ProjectSummary): HTMLElement {
+  if (!s.final.available) return card("D-BADE", true, missing("Final değerlendirme henüz yapılmadı."));
+  const main = (s.final.comparisons ?? []).find((c) => c.role === "ana");
+  const policies = s.final.policies ?? [];
+  const max = Math.max(...policies.map((p) => Math.abs(p.final_gain_mean)), 0.001);
+  const kept = s.final.sign_kept;
+  const answer = main
+    ? `Cevap: Hayır. Final testte fark ${signed(main.mean_difference)} (güven aralığı ${main.ci95 ? `${signed(main.ci95[0])} … ${signed(main.ci95[1])}` : "—"}, düzeltilmiş p = ${fmt(main.p_holm, 2)}); ${main.wins} kazanç, ${main.ties} eşitlik, ${main.losses} kayıp. Anlamlı bir fark yok; sonuç olduğu gibi raporlandı.`
+    : "Ana karşılaştırma bulunamadı.";
+  return card("D-BADE sonucu (önceden kaydedilmiş soru)", true,
+    el("div", { className: "verdict" },
+      el("strong", { text: "Soru: D-BADE, bozulmuş görüntülerde sabit sıradan daha iyi düzeltme bulur mu?" }),
+      el("p", { text: answer }),
+      el("p", { className: "small muted", text: `Kaybın kaynağı maliyet terimi: pahalı ama işe yarayan aydınlatma düzeltmesini erteledi. Geliştirmede bulunan ${kept?.total ?? 0} kazançtan ${kept?.kept ?? 0} tanesi finalde de aynı yönde çıktı.` })),
+    el("h3", { className: "sub", text: "Politika başına ortalama final kazanç (AUROC artışı)" }),
+    el("div", { className: "bars" }, ...policies.map((p) => {
+      const bar = el("span", { className: `bar ${p.policy.startsWith("dbade") ? "bar-dbade" : ""}` });
+      bar.style.width = `${(Math.abs(p.final_gain_mean) / max) * 100}%`;
+      return el("div", { className: "bar-row" },
+        el("span", { className: "bar-label", text: p.label }),
+        el("span", { className: "bar-track" }, bar),
+        el("span", { className: "bar-value", text: signed(p.final_gain_mean) }));
+    })),
+    el("p", { className: "small" }, el("a", { text: "Deneyler sekmesinde kampanyaları incele →", attrs: { href: "/deneyler/" } })));
+}
+
+function modelsCard(s: ProjectSummary): HTMLElement {
+  if (!s.models.available) return card("Model sürümleri", false, missing("Model kaydı yok."));
+  return card("Model sürümleri", false,
+    el("p", { className: "muted small", text: s.models.encoder ?? "" }),
+    el("ul", { className: "versions" }, ...(s.models.versions ?? []).map((v) =>
+      el("li", {}, el("strong", { text: v.id }), v.active ? el("span", { className: "pill pill-approved", text: "etkin" }) : "",
+        el("span", { className: "small", text: ` ${v.note} · ${v.max_patches?.toLocaleString("tr-TR") ?? "—"} patch · ${v.categories.map(categoryName).join(", ")}` })))),
+    el("p", { className: "muted small", text: "Sürüm geçişleri hash doğrulamalıdır; v1 → v2 → v1 geri dönüşü denendi, skorlar birebir aynı çıktı." }));
+}
+
+function decisionsCard(s: ProjectSummary): HTMLElement {
+  return card("Karar kayıtları", false,
+    el("p", { className: "muted small", text: "Kurallar sonuçlardan önce yazıldı; böylece olumsuz sonuç da savunulabilir." }),
+    el("ul", { className: "decisions" }, ...s.decisions.map((d) =>
+      el("li", {}, el("code", { text: d.id }), ` ${d.title}`))));
+}
+
+async function load(): Promise<void> {
+  const body = byId("project-body");
+  try {
+    const summary = await api.projectSummary();
+    setConnectionBadge(true);
+    body.replaceChildren(dataCard(summary), galleryCard(summary), agentsCard(summary),
+      inspectionCard(summary), modelsCard(summary), dbadeCard(summary), decisionsCard(summary));
+  } catch (error) {
+    setConnectionBadge(false);
+    body.replaceChildren(missing(error instanceof ApiError ? error.message : "Proje özeti yüklenemedi."));
+  }
+}
+
+setConnectionBadge(null);
+void load();
+watchOfficeState(() => undefined);

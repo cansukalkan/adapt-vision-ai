@@ -23,5 +23,6 @@
 
 ## Açık kalanlar
 
-- PB-49 imaj bölme, PB-48 bulanıklık kuralı, PB-53 D-BADE iyileştirmesi (yeni ön kayıtla, yeni veride).
+- PB-48 bulanıklık kuralı ve PB-53 D-BADE iyileştirmesi (yeni ön kayıtla, yeni veride). PB-49 kapanışta yapıldı.
+- Not: demo görüntü listesi deneylerin hariç tutma listesiyle aynı dosyaydı. Galeriyi büyütürken bu bağ fark edildi ve galeri ayrı dosyaya alındı. Ders: "gösterim" verisi ile "deney" verisi baştan ayrı tutulmalı.
 - Gerçek ekranda FPS ölçümü.
