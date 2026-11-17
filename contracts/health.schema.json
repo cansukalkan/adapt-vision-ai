@@ -1,0 +1,39 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/health/1.0",
+ "x-version": "1.0",
+ "description": "API: sağlık durumu",
+ "properties": {
+  "status": {
+   "title": "Status",
+   "type": "string"
+  },
+  "database": {
+   "title": "Database",
+   "type": "string"
+  },
+  "schema_revision": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Schema Revision"
+  },
+  "expected_revision": {
+   "title": "Expected Revision",
+   "type": "string"
+  }
+ },
+ "required": [
+  "status",
+  "database",
+  "schema_revision",
+  "expected_revision"
+ ],
+ "title": "Health",
+ "type": "object"
+}

@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/judge_report/1.0",
+ "x-version": "1.0",
+ "description": "Hakem DoD raporu (DEC-011 §10)",
+ "$defs": {
+  "JudgeCheck": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "ok": {
+     "title": "Ok",
+     "type": "boolean"
+    },
+    "critical": {
+     "title": "Critical",
+     "type": "boolean"
+    },
+    "detail": {
+     "title": "Detail",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "ok",
+    "critical",
+    "detail"
+   ],
+   "title": "JudgeCheck",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "version": {
+   "title": "Version",
+   "type": "string"
+  },
+  "passed": {
+   "title": "Passed",
+   "type": "boolean"
+  },
+  "score": {
+   "maximum": 1,
+   "minimum": 0,
+   "title": "Score",
+   "type": "number"
+  },
+  "checks": {
+   "items": {
+    "$ref": "#/$defs/JudgeCheck"
+   },
+   "title": "Checks",
+   "type": "array"
+  },
+  "critical_failed": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Critical Failed",
+   "type": "array"
+  }
+ },
+ "required": [
+  "version",
+  "passed",
+  "score",
+  "checks",
+  "critical_failed"
+ ],
+ "title": "JudgeReport",
+ "type": "object"
+}

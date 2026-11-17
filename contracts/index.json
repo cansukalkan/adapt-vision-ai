@@ -1,0 +1,45 @@
+{
+ "schema_version": "1.0",
+ "contracts": {
+  "agent_message": {
+   "version": "1.1",
+   "sha256": "a882c9d92354a397459814165817e6c9e118910c558511a9e58bf0c2638703b4",
+   "file": "agent_message.schema.json"
+  },
+  "agent_card": {
+   "version": "1.0",
+   "sha256": "eb3deb140f37c8d5de5f152876d83cba889f4c4128b0c9e21aa87c48fb57a538",
+   "file": "agent_card.schema.json"
+  },
+  "a2a_task": {
+   "version": "1.0",
+   "sha256": "28fa4201f8be1a48189a4a5dffc8f329c15be346929e3c1b7d80f3993354f188",
+   "file": "a2a_task.schema.json"
+  },
+  "judge_report": {
+   "version": "1.0",
+   "sha256": "978b04c4d46c09226ba9c6dfac25c989e9765fccc87331512af296d172c3ea71",
+   "file": "judge_report.schema.json"
+  },
+  "case": {
+   "version": "1.1",
+   "sha256": "1b7e0763b9d34920df609b7e7f4c4728d58d66fa8cfc3013ff8703dea90bd0ea",
+   "file": "case.schema.json"
+  },
+  "analysis": {
+   "version": "1.1",
+   "sha256": "429fa816628f9243840e1bc9d2b4f5e6ba8078cd8630ae2eb016ee07fb5c8d0e",
+   "file": "analysis.schema.json"
+  },
+  "event": {
+   "version": "1.0",
+   "sha256": "361e5bf6d0ae3763b8123b275995888a5fa06868fa126dbe21abd6bcb955cd12",
+   "file": "event.schema.json"
+  },
+  "health": {
+   "version": "1.0",
+   "sha256": "3e8b7d77703928b668c7e520272ccd7484333aaa8ceceaaa6fa972eaa6d4a3fe",
+   "file": "health.schema.json"
+  }
+ }
+}

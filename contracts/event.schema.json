@@ -1,0 +1,169 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/event/1.0",
+ "x-version": "1.0",
+ "description": "API: ofis olayı (SSE / WebSocket)",
+ "properties": {
+  "seq": {
+   "title": "Seq",
+   "type": "integer"
+  },
+  "event_id": {
+   "title": "Event Id",
+   "type": "string"
+  },
+  "schema_version": {
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "trace_id": {
+   "title": "Trace Id",
+   "type": "string"
+  },
+  "session_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Session Id"
+  },
+  "run_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Run Id"
+  },
+  "task_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Task Id"
+  },
+  "role_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Role Id"
+  },
+  "event_type": {
+   "title": "Event Type",
+   "type": "string"
+  },
+  "status": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Status"
+  },
+  "occurred_at": {
+   "format": "date-time",
+   "title": "Occurred At",
+   "type": "string"
+  },
+  "summary": {
+   "title": "Summary",
+   "type": "string"
+  },
+  "progress": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Progress"
+  },
+  "artifact_refs": {
+   "items": {},
+   "title": "Artifact Refs",
+   "type": "array"
+  },
+  "cost_delta": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Cost Delta"
+  },
+  "error_code": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Error Code"
+  },
+  "target_role_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Target Role Id"
+  },
+  "mode": {
+   "title": "Mode",
+   "type": "string"
+  }
+ },
+ "required": [
+  "seq",
+  "event_id",
+  "schema_version",
+  "trace_id",
+  "session_id",
+  "run_id",
+  "task_id",
+  "role_id",
+  "event_type",
+  "status",
+  "occurred_at",
+  "summary",
+  "progress",
+  "artifact_refs",
+  "cost_delta",
+  "error_code",
+  "target_role_id",
+  "mode"
+ ],
+ "title": "EventOut",
+ "type": "object"
+}

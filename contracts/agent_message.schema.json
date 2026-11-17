@@ -1,0 +1,131 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/agent_message/1.1",
+ "x-version": "1.1",
+ "description": "Ajanlar arası mesaj (imzalı, DEC-005 / DEC-011 §7)",
+ "additionalProperties": false,
+ "properties": {
+  "message_id": {
+   "maxLength": 64,
+   "minLength": 8,
+   "title": "Message Id",
+   "type": "string"
+  },
+  "trace_id": {
+   "maxLength": 64,
+   "minLength": 1,
+   "title": "Trace Id",
+   "type": "string"
+  },
+  "case_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Case Id"
+  },
+  "experiment_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Experiment Id"
+  },
+  "role": {
+   "maxLength": 64,
+   "minLength": 1,
+   "title": "Role",
+   "type": "string"
+  },
+  "schema_version": {
+   "default": "1.1",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "evidence_ids": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Evidence Ids",
+   "type": "array"
+  },
+  "tool_result_ids": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Tool Result Ids",
+   "type": "array"
+  },
+  "hypotheses": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Hypotheses",
+   "type": "array"
+  },
+  "proposed_action": {
+   "default": "none",
+   "title": "Proposed Action",
+   "type": "string"
+  },
+  "uncertainties": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Uncertainties",
+   "type": "array"
+  },
+  "cost_estimate": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Cost Estimate",
+   "type": "object"
+  },
+  "note": {
+   "anyOf": [
+    {
+     "maxLength": 2000,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Note"
+  },
+  "signature": {
+   "anyOf": [
+    {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Signature"
+  }
+ },
+ "required": [
+  "message_id",
+  "trace_id",
+  "role"
+ ],
+ "title": "AgentMessage",
+ "type": "object"
+}

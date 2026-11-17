@@ -1,0 +1,523 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/case/1.1",
+ "x-version": "1.1",
+ "description": "API: vaka ayrıntısı (Hakem alanı ile)",
+ "$defs": {
+  "AnalysisOut": {
+   "description": "Görsel modelin sonucu. Skor bir olasılık değildir.\n\nv1'de karar sınırı normal referans üst sınırıdır (kalibre edilmemiş). v3'te (DEC-010)\nsınır, dev_search'te kalibre edilmiş eşiktir ve ``model_metrics`` o eşikle ölçülmüş\nbaşarıyı (dev_confirm, varsa final) taşır.",
+   "properties": {
+    "prediction_id": {
+     "title": "Prediction Id",
+     "type": "string"
+    },
+    "score": {
+     "title": "Score",
+     "type": "number"
+    },
+    "normal_reference_max": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Normal Reference Max"
+    },
+    "ratio_to_reference": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Ratio To Reference"
+    },
+    "reference_position": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reference Position"
+    },
+    "decision_threshold": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Decision Threshold"
+    },
+    "threshold_source": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Threshold Source"
+    },
+    "predicted_defect": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Predicted Defect"
+    },
+    "model_metrics": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Model Metrics"
+    },
+    "heatmap_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Heatmap Url"
+    },
+    "overlay_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Overlay Url"
+    },
+    "model_version": {
+     "title": "Model Version",
+     "type": "string"
+    },
+    "notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    },
+    "created_at": {
+     "format": "date-time",
+     "title": "Created At",
+     "type": "string"
+    }
+   },
+   "required": [
+    "prediction_id",
+    "score",
+    "normal_reference_max",
+    "ratio_to_reference",
+    "reference_position",
+    "heatmap_url",
+    "overlay_url",
+    "model_version",
+    "notes",
+    "created_at"
+   ],
+   "title": "AnalysisOut",
+   "type": "object"
+  },
+  "AssetOut": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "category": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Category"
+    },
+    "defect_type": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Defect Type"
+    },
+    "is_anomaly": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Is Anomaly"
+    },
+    "official_split": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Official Split"
+    },
+    "width": {
+     "title": "Width",
+     "type": "integer"
+    },
+    "height": {
+     "title": "Height",
+     "type": "integer"
+    },
+    "sha256": {
+     "title": "Sha256",
+     "type": "string"
+    },
+    "source_id": {
+     "title": "Source Id",
+     "type": "string"
+    },
+    "image_url": {
+     "title": "Image Url",
+     "type": "string"
+    },
+    "mask_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Mask Url"
+    }
+   },
+   "required": [
+    "id",
+    "category",
+    "defect_type",
+    "is_anomaly",
+    "official_split",
+    "width",
+    "height",
+    "sha256",
+    "source_id",
+    "image_url",
+    "mask_url"
+   ],
+   "title": "AssetOut",
+   "type": "object"
+  },
+  "ReviewOut": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "decision": {
+     "title": "Decision",
+     "type": "string"
+    },
+    "decision_label": {
+     "title": "Decision Label",
+     "type": "string"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Note"
+    },
+    "reviewer": {
+     "title": "Reviewer",
+     "type": "string"
+    },
+    "prediction_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Prediction Id"
+    },
+    "created_at": {
+     "format": "date-time",
+     "title": "Created At",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "decision",
+    "decision_label",
+    "note",
+    "reviewer",
+    "prediction_id",
+    "created_at"
+   ],
+   "title": "ReviewOut",
+   "type": "object"
+  },
+  "TrailStep": {
+   "properties": {
+    "step": {
+     "title": "Step",
+     "type": "string"
+    },
+    "role_id": {
+     "title": "Role Id",
+     "type": "string"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "flags": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Flags",
+     "type": "array"
+    },
+    "duration_ms": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Duration Ms"
+    },
+    "created_at": {
+     "format": "date-time",
+     "title": "Created At",
+     "type": "string"
+    }
+   },
+   "required": [
+    "step",
+    "role_id",
+    "status",
+    "summary",
+    "duration_ms",
+    "created_at"
+   ],
+   "title": "TrailStep",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "id": {
+   "title": "Id",
+   "type": "string"
+  },
+  "asset_id": {
+   "title": "Asset Id",
+   "type": "string"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "note": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Note"
+  },
+  "status": {
+   "title": "Status",
+   "type": "string"
+  },
+  "status_label": {
+   "title": "Status Label",
+   "type": "string"
+  },
+  "analysis": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/AnalysisOut"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "quality": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Quality"
+  },
+  "trail": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/TrailStep"
+   },
+   "title": "Trail",
+   "type": "array"
+  },
+  "route": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Route"
+  },
+  "verdict": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Verdict"
+  },
+  "evidence": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Evidence"
+  },
+  "advice": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Advice"
+  },
+  "judge": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Judge"
+  },
+  "reviews": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ReviewOut"
+   },
+   "title": "Reviews",
+   "type": "array"
+  },
+  "created_at": {
+   "format": "date-time",
+   "title": "Created At",
+   "type": "string"
+  },
+  "asset": {
+   "$ref": "#/$defs/AssetOut"
+  }
+ },
+ "required": [
+  "id",
+  "asset_id",
+  "title",
+  "note",
+  "status",
+  "status_label",
+  "created_at",
+  "asset"
+ ],
+ "title": "CaseOut",
+ "type": "object"
+}

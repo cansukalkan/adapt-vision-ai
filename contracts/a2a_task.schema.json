@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/a2a_task/1.0",
+ "x-version": "1.0",
+ "description": "A2A görevi ve yaşam döngüsü (DEC-011 §2)",
+ "$defs": {
+  "TaskTransition": {
+   "properties": {
+    "state": {
+     "enum": [
+      "submitted",
+      "working",
+      "completed",
+      "failed",
+      "rejected"
+     ],
+     "title": "State",
+     "type": "string"
+    },
+    "at": {
+     "title": "At",
+     "type": "string"
+    },
+    "seq": {
+     "title": "Seq",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "state",
+    "at",
+    "seq"
+   ],
+   "title": "TaskTransition",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "protocol": {
+   "default": "a2a-lite-1.0",
+   "title": "Protocol",
+   "type": "string"
+  },
+  "task_id": {
+   "title": "Task Id",
+   "type": "string"
+  },
+  "trace_id": {
+   "title": "Trace Id",
+   "type": "string"
+  },
+  "step": {
+   "title": "Step",
+   "type": "string"
+  },
+  "from_role": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "From Role"
+  },
+  "to_role": {
+   "title": "To Role",
+   "type": "string"
+  },
+  "state": {
+   "enum": [
+    "submitted",
+    "working",
+    "completed",
+    "failed",
+    "rejected"
+   ],
+   "title": "State",
+   "type": "string"
+  },
+  "history": {
+   "items": {
+    "$ref": "#/$defs/TaskTransition"
+   },
+   "title": "History",
+   "type": "array"
+  }
+ },
+ "required": [
+  "task_id",
+  "trace_id",
+  "step",
+  "from_role",
+  "to_role",
+  "state",
+  "history"
+ ],
+ "title": "A2ATask",
+ "type": "object"
+}

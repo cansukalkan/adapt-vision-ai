@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "adapt-vision/agent_card/1.0",
+ "x-version": "1.0",
+ "description": "A2A ajan kartı (DEC-011 §2)",
+ "properties": {
+  "protocol": {
+   "default": "a2a-lite-1.0",
+   "title": "Protocol",
+   "type": "string"
+  },
+  "role_id": {
+   "title": "Role Id",
+   "type": "string"
+  },
+  "display_name": {
+   "title": "Display Name",
+   "type": "string"
+  },
+  "department": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Department"
+  },
+  "capabilities": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Capabilities",
+   "type": "array"
+  },
+  "allowed_actions": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Allowed Actions",
+   "type": "array"
+  },
+  "key_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Ed25519 açık anahtar parmak izi (DEC-011 §7)",
+   "title": "Key Id"
+  },
+  "transport": {
+   "default": "PostgreSQL iş kuyruğu + olay akışı (SSE / WebSocket)",
+   "title": "Transport",
+   "type": "string"
+  }
+ },
+ "required": [
+  "role_id",
+  "display_name",
+  "department",
+  "capabilities",
+  "allowed_actions",
+  "key_id"
+ ],
+ "title": "AgentCard",
+ "type": "object"
+}

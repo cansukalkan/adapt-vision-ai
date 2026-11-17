@@ -905,6 +905,33 @@ def serve() -> None:
                 port=settings.api_port, log_level="info")
 
 
+contracts_app = typer.Typer(help="Veri sözleşmeleri (JSON Schema, DEC-011 §6)",
+                            no_args_is_help=True)
+app.add_typer(contracts_app, name="contracts")
+
+
+@contracts_app.command("export")
+def contracts_export() -> None:
+    """Ajan ve API şemalarını contracts/ altına JSON Schema olarak yazar."""
+    from adapt_vision.domain.contracts import CONTRACTS_DIR, export
+
+    index = export()
+    typer.echo(f"{len(index['contracts'])} sözleşme → {CONTRACTS_DIR}")
+
+
+@contracts_app.command("check")
+def contracts_check() -> None:
+    """Koddaki şemalar dışa aktarılmış sözleşmelerle aynı mı?"""
+    from adapt_vision.domain.contracts import check
+
+    problems = check()
+    for problem in problems:
+        typer.echo(f"✕ {problem}")
+    if problems:
+        raise typer.Exit(code=1)
+    typer.echo("Sözleşmeler kodla aynı.")
+
+
 @app.command("mcp")
 def mcp_serve(api: str = typer.Option("http://127.0.0.1:8000", help="ADAPT API adresi")) -> None:
     """MCP sunucusu (stdio): araçları MCP istemcilerine açar (DEC-011 §1)."""

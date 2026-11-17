@@ -12,6 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -23,6 +24,24 @@ from adapt_vision.files import sha256_file
 from adapt_vision.storage.models import AgentMessageRow, AgentResult, Event
 
 JUDGE_VERSION = "judge_dod_v1"
+
+
+class JudgeCheck(BaseModel):
+    id: str
+    title: str
+    ok: bool
+    critical: bool
+    detail: str
+
+
+class JudgeReport(BaseModel):
+    """Hakem raporu sözleşmesi (contracts/judge_report.schema.json)."""
+
+    version: str
+    passed: bool
+    score: float = Field(ge=0, le=1)
+    checks: list[JudgeCheck]
+    critical_failed: list[str]
 
 
 def _check(checks: list[dict[str, Any]], check_id: str, title: str, ok: bool, detail: str,
@@ -103,6 +122,7 @@ def judge_case(session: Session, job_id: str, trace_id: str, planned: list[str],
 
     critical_failed = [c["id"] for c in checks if c["critical"] and not c["ok"]]
     passed = sum(c["ok"] for c in checks)
-    return {"version": JUDGE_VERSION, "passed": not critical_failed,
-            "score": round(passed / len(checks), 3), "checks": checks,
-            "critical_failed": critical_failed}
+    report = JudgeReport(version=JUDGE_VERSION, passed=not critical_failed,
+                         score=round(passed / len(checks), 3), checks=checks,
+                         critical_failed=critical_failed)
+    return report.model_dump()  # sözleşmeye uymayan rapor burada hata verir
