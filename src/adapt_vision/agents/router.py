@@ -100,7 +100,7 @@ def plan_after_vision(flags: list[str], ratio: float | None) -> Plan:
         plan.route = "belirsiz" if plan.route == "standart" else plan.route + "+belirsiz"
         plan.optional_steps += SECOND_OPINION_STEPS
         plan.proposed.append("second_opinion_classic")
-        plan.reasons.append(f"Skor/referans oranı {ratio:.2f}, sınıra yakın "
+        plan.reasons.append(f"Skor/karar sınırı oranı {ratio:.2f}, sınıra yakın "
                             f"({AMBIGUOUS_BAND[0]}–{AMBIGUOUS_BAND[1]}): Hata Analisti "
                             "klasik modelle ikinci görüş alacak.")
     elif not plan.optional_steps:

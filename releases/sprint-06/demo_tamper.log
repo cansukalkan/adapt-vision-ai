@@ -1,0 +1,26 @@
+
+1) Olduğu gibi: GEÇTİ (9/9)
+  ✓ Planlanan bütün adımlar tamamlandı — 22/22 adım
+  ✓ Bütün ajan mesajları şema ve izin kapısından geçti — 22 mesaj
+  ✓ Saklanan mesaj imzaları yeniden doğrulandı (Ed25519) — 22/22 imza geçerli
+  ✓ Eser dosyaları kayıttaki özetle birebir aynı — 2 dosya
+  ✓ Skor, karar sınırı ve Denetçi kararı tutarlı — skor 1.0922 · karar eşiği 0.7479 → above; Denetçi above
+  ✓ Ölçülen skor iddiası araç sonucuna dayanıyor — 2/2 iddia dayanaklı
+  ✓ Literatür iddialarının kaynağı var — hepsi kaynaklı
+  ✓ Sınırlılık notları eşik kaynağına uygun — 3 not; eşik kaynağı dev_search_youden_operational
+  ✓ Görev devirleri yaşam döngüsü kurallarına uyuyor — 24 görev
+
+2) Saklanan mesaj değiştiriliyor: adım 'match', rol 'patch_matcher', önerilen eylem 'score_patches' → 'block_case' (imza aynı kalıyor)
+
+3) Değişiklikten sonra: GEÇMEDİ (8/9)
+  ✓ Planlanan bütün adımlar tamamlandı — 22/22 adım
+  ✓ Bütün ajan mesajları şema ve izin kapısından geçti — 22 mesaj
+  ✕ Saklanan mesaj imzaları yeniden doğrulandı (Ed25519) — 21/22 imza geçerli; geçersiz: match
+  ✓ Eser dosyaları kayıttaki özetle birebir aynı — 2 dosya
+  ✓ Skor, karar sınırı ve Denetçi kararı tutarlı — skor 1.0922 · karar eşiği 0.7479 → above; Denetçi above
+  ✓ Ölçülen skor iddiası araç sonucuna dayanıyor — 2/2 iddia dayanaklı
+  ✓ Literatür iddialarının kaynağı var — hepsi kaynaklı
+  ✓ Sınırlılık notları eşik kaynağına uygun — 3 not; eşik kaynağı dev_search_youden_operational
+  ✓ Görev devirleri yaşam döngüsü kurallarına uyuyor — 24 görev
+
+4) İşlem geri alındı: veri tabanında hiçbir şey değişmedi.
