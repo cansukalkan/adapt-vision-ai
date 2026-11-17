@@ -63,6 +63,7 @@ from adapt_vision.domain.messages import (
     signed_schema_gate,
 )
 from adapt_vision.domain.security import KeyStore
+from adapt_vision.evidence.cache import ContextCache
 from adapt_vision.evidence.claims import (
     attach_evidence,
     build_claims,
@@ -153,7 +154,15 @@ class CasePipeline:
                  evidence_search: Callable[[str], list[dict[str, Any]]] | None = None,
                  keystore: KeyStore | None = None):
         self.factory = session_factory
-        self.evidence_search = evidence_search or default_index().search
+        if evidence_search is None:
+            # RAG + CAG (DEC-011 §4–5): karma dizin, iki katmanlı bağlam önbelleğiyle
+            index = default_index()
+            self.context_cache = ContextCache(index.search, index.index_version,
+                                              session_factory)
+            evidence_search = self.context_cache.search
+        else:
+            self.context_cache = None
+        self.evidence_search = evidence_search
         self.root = project_root
         self.tools = tools
         self.worker_id = worker_id
@@ -597,6 +606,10 @@ class CasePipeline:
                           "onaylı koleksiyonda pasaj bulundu; bulunamayana kaynak uydurulmadı.",
                           {"claims": claims, "collection": "evidence_v1",
                            "search": SEARCH_VERSION,
+                           "index_version": (self.context_cache.index_version
+                                             if self.context_cache else None),
+                           "context_cache": (dict(self.context_cache.stats)
+                                             if self.context_cache else None),
                            "evidence_ids": sorted({e["passage_id"] for c in literature
                                                    for e in c["evidence"]})})
 

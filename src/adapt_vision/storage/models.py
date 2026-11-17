@@ -433,3 +433,19 @@ class FinalRun(Base):
                                                     server_default=text("'{}'::jsonb"))
     started_at: Mapped[datetime] = _created()
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ContextCacheRow(Base):
+    """Bağlam önbelleği (CAG, DEC-011 §5): dizin sürümü + sorgu → getirilen pasajlar."""
+
+    __tablename__ = "context_cache"
+    __table_args__ = (Index("ix_context_cache_version", "index_version"),)
+
+    cache_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    index_version: Mapped[str] = mapped_column(String(96), nullable=False)
+    query: Mapped[str] = mapped_column(Text, nullable=False)
+    results: Mapped[list[Any]] = mapped_column(JSONB, nullable=False,
+                                               server_default=text("'[]'::jsonb"))
+    hits: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    created_at: Mapped[datetime] = _created()
+    last_hit_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

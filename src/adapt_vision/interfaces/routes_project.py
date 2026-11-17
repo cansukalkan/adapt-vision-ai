@@ -186,6 +186,17 @@ def project_summary(root: Path, layout: Any) -> dict[str, Any]:
 def build_project_router() -> APIRouter:
     router = APIRouter(prefix="/api")
 
+    @router.get("/project/context-cache")
+    def context_cache(request: Request) -> dict[str, Any]:
+        """Bağlam önbelleği (CAG): dizin sürümü başına kayıt ve isabet sayısı."""
+        from adapt_vision.evidence.cache import cache_summary
+        from adapt_vision.evidence.search import default_index
+        from adapt_vision.storage.db import session_scope
+
+        with session_scope(request.app.state.session_factory) as session:
+            summary = cache_summary(session)
+        return {"current_index_version": default_index().index_version, **summary}
+
     @router.get("/project/summary")
     def summary(request: Request) -> dict[str, Any]:
         state = request.app.state
