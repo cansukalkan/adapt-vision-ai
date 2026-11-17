@@ -117,6 +117,7 @@ class CaseOut(BaseModel):
     verdict: dict[str, Any] | None = None  # Denetçi: açık / yetersiz kanıt
     evidence: dict[str, Any] | None = None  # iddialar, dayanakları ve pasajlar (Sprint 5)
     advice: dict[str, Any] | None = None  # Bakım Danışmanı'nın inceleme önceliği önerisi
+    judge: dict[str, Any] | None = None  # Hakem: tamamlanma kriterleri (DoD) denetimi (DEC-011)
     reviews: list[ReviewOut] = []  # İnsan Onay Masası kararları (en yeni önce)
     created_at: datetime
     asset: AssetOut

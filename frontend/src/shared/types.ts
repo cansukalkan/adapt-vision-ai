@@ -81,6 +81,8 @@ export interface Case {
     unsupported: string[];
   } | null;
   advice: { priority: string; advice: string; limits: string } | null;
+  judge?: { version: string; passed: boolean; score: number; critical_failed: string[];
+    checks: { id: string; title: string; ok: boolean; critical: boolean; detail: string }[] } | null;
   created_at: string;
   asset: Asset;
 }

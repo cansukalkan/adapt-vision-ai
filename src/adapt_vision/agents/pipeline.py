@@ -41,18 +41,21 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from adapt_vision.agents import router
 from adapt_vision.agents.case_tools import CaseTools, artifact_lineage
 from adapt_vision.agents.data_checks import FLAG_LABELS, check_integrity, check_quality
+from adapt_vision.agents.judge import judge_case
 from adapt_vision.agents.tools import ToolResult
 from adapt_vision.agents.validator import validate_result
 from adapt_vision.domain import tags
 from adapt_vision.domain.errors import AppError
 from adapt_vision.domain.messages import (
     MESSAGE_SCHEMA_VERSION,
+    AgentMessage,
     load_permissions,
     new_message_id,
     permission_gate,
@@ -88,7 +91,7 @@ BEFORE_GATES = [(s, ROLE_OF[s]) for s in (
     "features", "match", "heatmap", "lineage", "vision", "route_review", "schema",
     "permission")]
 AFTER = [(s, ROLE_OF[s]) for s in (
-    "validate", "evidence", "claim_check", "maintenance", "report", "finalize")]
+    "validate", "evidence", "claim_check", "maintenance", "report", "judge", "finalize")]
 STEPS = tuple(s for s, _ in BEFORE_GATES + AFTER)  # standart rota
 STEP_TITLES = {
     "claim": "İş kuyruktan sahipleniliyor",
@@ -118,6 +121,7 @@ STEP_TITLES = {
     "claim_check": "Her iddianın dayanağı (araç sonucu veya pasaj) denetleniyor",
     "maintenance": "İnceleme önceliği önerisi hazırlanıyor",
     "report": "Vaka özeti yazılıyor",
+    "judge": "Hakem tamamlanma kriterlerini (DoD) bağımsız denetliyor",
     "finalize": "Sonuç İnsan Onay Masası'na gönderiliyor",
 }
 STEP_ACTIONS = {  # adımın mesajındaki eylem (izin kapısı bunlara bakar)
@@ -130,7 +134,8 @@ STEP_ACTIONS = {  # adımın mesajındaki eylem (izin kapısı bunlara bakar)
     "reanalysis_features": "extract_features", "reanalysis_match": "score_patches",
     "reanalysis": "report_finding", "second_opinion": "second_opinion_classic",
     "validate": "accept_result", "evidence": "search_evidence", "claim_check": "check_claims",
-    "maintenance": "recommend_inspection", "report": "write_report", "finalize": "close_case",
+    "maintenance": "recommend_inspection", "report": "write_report", "judge": "judge_case",
+    "finalize": "close_case",
 }
 ACTION_OWNERS = {"request_reanalysis_illum_norm": "data_reliability",
                  "second_opinion_classic": "failure_analyst"}
@@ -229,6 +234,12 @@ class CasePipeline:
     def _store_message(self, session: Session, job: Job, step: str,
                        raw: dict[str, Any]) -> tuple[str, list[str]]:
         role = raw.get("role") or "?"
+        # Gönderici mesajı şemanın tam biçimine getirir (varsayılan alanlar dahil) ve öyle
+        # imzalar; şemaya uymayan ham mesaj olduğu gibi imzalanır (kapı onu yakalar).
+        try:
+            raw = AgentMessage.model_validate(raw).model_dump()
+        except ValidationError:
+            pass
         sent = self.keystore.sign(role, raw) if role in self.keystore.public_keys() else raw
         gate, _ = signed_schema_gate(sent, self.keystore)
         notes = list(gate.notes)
@@ -247,7 +258,8 @@ class CasePipeline:
             message_id=(gate.message.message_id if gate.message else new_message_id()),
             trace_id=job.case_id, job_id=job.id, case_id=job.case_id, step=step,
             role=raw.get("role") or "?", schema_version=MESSAGE_SCHEMA_VERSION,
-            body=(gate.message.model_dump() if gate.message else sent), gate=verdict,
+            # Gönderilen imzalı mesaj olduğu gibi saklanır; Hakem imzayı sonradan yeniden doğrular.
+            body=sent, gate=verdict,
             gate_notes=notes))
         return verdict, notes
 
@@ -416,21 +428,39 @@ class CasePipeline:
                               advice), None
         if step == "report":
             return self._report(done), None
+        if step == "judge":
+            planned = [s for s, _ in self._plan(done) if s not in ("judge", "finalize")]
+            with session_scope(self.factory) as session:
+                report = judge_case(session, job.id, job.case_id, planned, done,
+                                    self.keystore, self.root)
+            failed = [c["title"] for c in report["checks"] if c["critical"] and not c["ok"]]
+            ok_count = sum(c["ok"] for c in report["checks"])
+            summary = (f"DoD karşılandı: {ok_count}/{len(report['checks'])} kriter geçti."
+                       if report["passed"] else
+                       f"DoD KARŞILANMADI ({ok_count}/{len(report['checks'])}): "
+                       + "; ".join(failed))
+            return ToolResult(True, summary, {**report, "proposed_action": "judge_case"}), None
         if step == "finalize":
             verdict = done["validate"].get("verdict", {})
             insufficient = verdict.get("status") == "insufficient_evidence"
+            judged = done.get("judge", {})
+            dod_failed = judged.get("passed") is False
 
             def to_review(session: Session) -> None:
-                self._set_case(session, job.case_id, "awaiting_review")
+                self._set_case(session, job.case_id,
+                               "needs_evidence" if dod_failed else "awaiting_review")
                 self._event(session, job, event_type="review_requested", role_id="human_review",
                             status="waiting_human",
-                            summary=("Yetersiz kanıt: ek fotoğraf veya uzman incelemesi gerekli; "
+                            summary=("Hakem: tamamlanma kriterleri karşılanmadı; ek kanıt "
+                                     "gerekli, kararı sen ver" if dod_failed else
+                                     "Yetersiz kanıt: ek fotoğraf veya uzman incelemesi gerekli; "
                                      "kararı sen ver" if insufficient
                                      else "Vaka insan incelemesine hazır: kararı sen ver"))
                 jobs.finish(session, job.id, self.worker_id, "completed")
 
             return ToolResult(True, "Sonuç toplandı; vaka İnsan Onay Masası'na gönderildi."
-                              + (" (yetersiz kanıt notuyla)" if insufficient else "")), to_review
+                              + (" (Hakem: DoD karşılanmadı)" if dod_failed else
+                                 " (yetersiz kanıt notuyla)" if insufficient else "")), to_review
         raise ValueError(f"Bilinmeyen adım: {step}")
 
     def _calibration(self, category: str) -> dict[str, Any] | None:

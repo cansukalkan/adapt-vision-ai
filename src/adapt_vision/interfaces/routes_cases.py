@@ -111,6 +111,9 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
                   if latest.get("claim_check") else None),
         advice=({k: latest["maintenance"].output.get(k) for k in ("priority", "advice", "limits")}
                 if latest.get("maintenance") else None),
+        judge=({k: latest["judge"].output.get(k) for k in
+                ("version", "passed", "score", "checks", "critical_failed")}
+               if latest.get("judge") else None),
         reviews=reviews,
         created_at=case.created_at, asset=asset_out(asset),
     )

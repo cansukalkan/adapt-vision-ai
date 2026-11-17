@@ -127,7 +127,8 @@ def test_standard_chain_hands_off_through_every_sub_role_in_order(setup):
         "quality_inspector", "duplicate_detector", "data_reliability", "bank_keeper",
         "feature_extractor", "patch_matcher", "heatmap_artist", "lineage_keeper",
         "vision_analyst", "router", "schema_gatekeeper", "permission_gatekeeper", "validator",
-        "evidence_researcher", "validator", "maintenance_advisor", "reporter", "supervisor"]
+        "evidence_researcher", "validator", "maintenance_advisor", "reporter",
+            "acceptance_judge", "supervisor"]
     events = _live_events(factory)
     assert events[-1] == ("review_requested", "human_review", None, "waiting_human")
     assert any(t == "tool_progress" and r == "bank_keeper" for t, r, _, _ in events)

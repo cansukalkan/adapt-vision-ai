@@ -47,6 +47,7 @@ const STEP_TEXT: Record<string, string> = {
   claim_check: "İddia–kaynak denetimi",
   maintenance: "İnceleme önceliği önerisi",
   report: "Vaka raporu",
+  judge: "Hakem: tamamlanma kriterleri (DoD)",
   finalize: "İnsan Onay Masası'na gönderim",
 };
 const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed", "approved", "rejected", "needs_evidence"]);
@@ -286,6 +287,25 @@ function routeSection(item: Case): HTMLElement {
   return box;
 }
 
+function judgeSection(item: Case): HTMLElement {
+  const box = el("div", { className: "judge-box" }, el("h3", { text: "Hakem: bu vaka tamamlanma kriterlerini karşılıyor mu?" }));
+  const judge = item.judge;
+  if (!judge) {
+    box.append(el("p", { className: "muted", text: "Hakem, rapor yazıldıktan sonra vakayı kaynak kayıtlardan bağımsız denetler." }));
+    return box;
+  }
+  const ok = judge.checks.filter((c) => c.ok).length;
+  box.append(el("p", { className: judge.passed ? "judge-pass" : "judge-fail" },
+    el("strong", { text: judge.passed ? `DoD karşılandı (${ok}/${judge.checks.length})` : `DoD KARŞILANMADI (${ok}/${judge.checks.length})` }),
+    judge.passed ? " · vaka insan onayına hazır" : " · vaka ek kanıt gerekli durumuna alındı"));
+  box.append(el("ul", { className: "judge-checks" }, ...judge.checks.map((c) =>
+    el("li", { className: c.ok ? "ok" : c.critical ? "bad" : "warn" },
+      el("span", { className: "mark", text: c.ok ? "✓" : c.critical ? "✕" : "!" }),
+      el("div", {}, el("div", { text: c.title }), el("div", { className: "muted small", text: c.detail }))))));
+  box.append(el("p", { className: "muted small", text: "Hakem başka ajanların özetine güvenmez: mesaj imzalarını yeniden doğrular, dosya özetlerini yeniden hesaplar, olay akışındaki görev geçişlerini denetler (LLM yok, kurallar kodda)." }));
+  return box;
+}
+
 function evidenceSection(item: Case): HTMLElement {
   const box = el("div", { className: "evidence-box" }, el("h3", { text: "Kanıt ve öneri: her iddianın dayanağı" }));
   if (!item.evidence) {
@@ -430,6 +450,7 @@ async function showCase(caseId: string): Promise<void> {
     scoreSection(item),
     reviewSection(item),
     evidenceSection(item),
+    judgeSection(item),
     routeSection(item),
     quality,
     el("div", { className: "sections" }, qualitySection(item), trailSection(item)),
