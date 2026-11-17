@@ -494,7 +494,7 @@ async function start(): Promise<void> {
   const state = await api.officeState().catch(() => null);
   new LiveFeed(state?.last_seq ?? 0, {
     onEvents,
-    onConnection: (connected) => setConnectionBadge(connected, connected ? "anlık akış" : ""),
+    onConnection: (connected, transport) => setConnectionBadge(connected, connected ? (transport === "ws" ? "anlık akış · WebSocket" : transport === "sse" ? "anlık akış · SSE" : "yoklama") : ""),
   }).start();
   watchOfficeState(() => undefined);
 }

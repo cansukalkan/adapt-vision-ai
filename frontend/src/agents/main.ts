@@ -271,7 +271,7 @@ async function start(): Promise<void> {
   await enterLive();
   liveFeed = new LiveFeed(liveLastSeq, {
     onEvents: onLiveEvents,
-    onConnection: (connected, transport) => setConnectionBadge(connected, transport === "sse" ? "anlık akış" : "yoklama"),
+    onConnection: (connected, transport) => setConnectionBadge(connected, transport === "ws" ? "anlık akış · WebSocket" : transport === "sse" ? "anlık akış · SSE" : "yoklama"),
   });
   liveFeed.start();
   watchOfficeState((state) => {

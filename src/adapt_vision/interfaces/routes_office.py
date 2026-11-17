@@ -13,7 +13,7 @@ from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 
 import psycopg
-from fastapi import APIRouter, Depends, Header, Query, Request
+from fastapi import APIRouter, Depends, Header, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -139,5 +139,51 @@ def build_office_router() -> APIRouter:
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @router.websocket("/ws")
+    async def office_ws(websocket: WebSocket, after_seq: int = Query(0, ge=0)) -> None:
+        """WebSocket kanalı (DEC-011 §9): SSE ile aynı olaylar, aynı sıra numarasıyla.
+
+        İstemci ``after_seq`` ile bağlanır; koparsa son aldığı sıra numarasıyla yeniden bağlanır
+        ve kaldığı yerden devam eder. Sunucu her ``HEARTBEAT_SECONDS``'ta ``ping`` gönderir.
+        """
+        app = websocket.app
+        factory = app.state.session_factory
+        url = app.state.settings.database_url.replace("postgresql+psycopg://", "postgresql://")
+        cursor = after_seq
+
+        def fetch(after: int):
+            with session_scope(factory) as session:
+                return [(e.seq, _event_json(e)) for e in
+                        repo.list_events_after(session, after, STREAM_BATCH)]
+
+        def wait_for_notify(listener: psycopg.Connection) -> bool:
+            return bool(list(listener.notifies(timeout=WAIT_SLICE_SECONDS, stop_after=1)))
+
+        await websocket.accept()
+        listener = await run_in_threadpool(psycopg.connect, url, autocommit=True)
+        try:
+            await run_in_threadpool(listener.execute, "LISTEN adapt_events")
+            await websocket.send_json({"type": "hello", "after_seq": cursor,
+                                       "transport": "websocket"})
+            idle = 0.0
+            while True:
+                batch = await run_in_threadpool(fetch, cursor)
+                for seq, data in batch:
+                    cursor = seq
+                    await websocket.send_text(f'{{"type":"office","seq":{seq},"event":{data}}}')
+                if batch:
+                    idle = 0.0
+                if len(batch) == STREAM_BATCH:
+                    continue
+                if not await run_in_threadpool(wait_for_notify, listener):
+                    idle += WAIT_SLICE_SECONDS
+                    if idle >= HEARTBEAT_SECONDS:
+                        idle = 0.0
+                        await websocket.send_json({"type": "ping", "last_seq": cursor})
+        except (WebSocketDisconnect, RuntimeError):
+            pass  # istemci ayrıldı; yeniden bağlanınca after_seq ile devam eder
+        finally:
+            await run_in_threadpool(listener.close)
 
     return router

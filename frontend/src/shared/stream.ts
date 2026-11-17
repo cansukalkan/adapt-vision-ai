@@ -1,6 +1,8 @@
 // Canlı olay akışı istemcisi.
 //
-// Önce Server-Sent Events (/api/office/stream) kullanılır: olay veri tabanına yazıldığı anda gelir.
+// Önce WebSocket (/api/office/ws, DEC-011 §9) denenir; kopunca son sıra numarasıyla yeniden
+// bağlanır. Üst üste iki kez açılamazsa Server-Sent Events'e geçilir. "?akis=sse" WebSocket'i atlar.
+// Server-Sent Events (/api/office/stream): olay veri tabanına yazıldığı anda gelir.
 // Bağlantı koparsa tarayıcı 2 saniyede bir yeniden bağlanır ve "Last-Event-ID" ile son olaydan
 // devam eder. SSE uzun süre açılamazsa 2 saniyelik yoklamaya (/api/office/events) geçilir.
 
@@ -12,11 +14,13 @@ const POLL_MS = 2000;
 
 export interface FeedHandlers {
   onEvents: (events: OfficeEvent[]) => void;
-  onConnection: (connected: boolean, transport: "sse" | "poll") => void;
+  onConnection: (connected: boolean, transport: "ws" | "sse" | "poll") => void;
 }
 
 export class LiveFeed {
   private source: EventSource | null = null;
+  private socket: WebSocket | null = null;
+  private wsFailures = 0;
   private lastSeq: number;
   private pollTimer = 0;
   private fallbackTimer = 0;
@@ -28,15 +32,47 @@ export class LiveFeed {
 
   start(): void {
     this.stopped = false;
+    const params = new URLSearchParams(window.location.search);
+    if (typeof WebSocket !== "undefined" && !params.has("yoklama") && params.get("akis") !== "sse") {
+      this.openWs();
+      return;
+    }
     this.openSse();
   }
 
   stop(): void {
     this.stopped = true;
+    this.socket?.close();
+    this.socket = null;
     this.source?.close();
     this.source = null;
     window.clearTimeout(this.pollTimer);
     window.clearTimeout(this.fallbackTimer);
+  }
+
+  private openWs(): void {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const socket = new WebSocket(`${protocol}//${window.location.host}/api/office/ws?after_seq=${this.lastSeq}`);
+    this.socket = socket;
+    let opened = false;
+    socket.onmessage = (message) => {
+      const data = JSON.parse(String(message.data)) as { type: string; seq?: number; event?: OfficeEvent };
+      if (data.type === "hello") {
+        opened = true;
+        this.wsFailures = 0;
+        this.handlers.onConnection(true, "ws");
+      } else if (data.type === "office" && data.event) {
+        this.lastSeq = Math.max(this.lastSeq, data.event.seq);
+        this.handlers.onEvents([data.event]);
+      }
+    };
+    socket.onclose = () => {
+      if (this.stopped) return;
+      this.handlers.onConnection(false, "ws");
+      if (!opened) this.wsFailures += 1;
+      // İki kez açılamazsa SSE'ye geç; açılmış bir bağlantı koptuysa WebSocket'le yeniden dene.
+      window.setTimeout(() => (this.wsFailures >= 2 ? this.openSse() : this.openWs()), 2000);
+    };
   }
 
   private openSse(): void {
