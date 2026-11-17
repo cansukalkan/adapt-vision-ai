@@ -630,6 +630,105 @@ def final_run(once: bool = typer.Option(False, "--once",
     typer.echo(f"Final değerlendirme bitti: {report['run_id']} → {out}")
 
 
+def _v3_context():
+    """v3 finali için ortak parçalar: analizci ve kodlayıcı (banka yalnız train)."""
+    from adapt_vision.execution.worker import analyzer_paths
+    from adapt_vision.vision.analyzer import Analyzer
+    from adapt_vision.vision.patchcore import CANDIDATES, PatchCoreEncoder
+
+    settings = get_settings()
+    analyzer = Analyzer(analyzer_paths(settings))
+    return settings, analyzer, PatchCoreEncoder(CANDIDATES["pc256"])
+
+
+@final_app.command("v3-freeze")
+def final_v3_freeze() -> None:
+    """DEC-010 v3 final paketini (vida, hap, ahşap) final açılmadan dondurur."""
+    import json as _json
+    import subprocess
+
+    from adapt_vision.evaluation.final import freeze_package
+    from adapt_vision.evaluation.final_v3 import CATEGORIES_V3, PACKAGE_V3_PATH, build_package_v3
+    from adapt_vision.files import sha256_file
+    from adapt_vision.vision.patchcore import fit
+
+    settings, analyzer, encoder = _v3_context()
+    search = _json.loads((settings.project_root / "reports" / "model_search" /
+                          "v3_search.json").read_text(encoding="utf-8"))
+    keys = {}
+    for category in CATEGORIES_V3:
+        train = analyzer.train_paths(category)
+        keys[("pc256", category)] = fit(category, train, encoder, analyzer.paths.cache_dir
+                                        ).meta["key"]
+        keys[("v1", category)] = analyzer.bank_for(category).meta["key"]
+    commit = subprocess.run(["git", "log", "-1", "--format=%h", "--",
+                             "docs/decisions/DEC-010-inspection-model-v3-preregistration.md"],
+                            cwd=settings.project_root, capture_output=True, text=True
+                            ).stdout.strip()
+    package = build_package_v3(search, keys, analyzer.guard.split.assignments_hash,
+                               sha256_file(_final_root() / "final_manifest.json"), commit)
+    package = freeze_package(package, PACKAGE_V3_PATH)
+    typer.echo(f"Donduruldu: {PACKAGE_V3_PATH} · {len(package['items'])} madde · özet "
+               f"{package['frozen']['content_sha256'][:16]}… — commit etmeden çalıştırmayın.")
+
+
+@final_app.command("v3-run")
+def final_v3_run(once: bool = typer.Option(False, "--once",
+                                           help="Bunun tek seferlik olduğunu onaylıyorum")) -> None:
+    """v3 paketini vida/hap/ahşap final testinde BİR KEZ ölçer (DEC-010)."""
+    import json as _json
+    import subprocess
+
+    from adapt_vision.evaluation.final import load_frozen_package, run_once, verify_final_files
+    from adapt_vision.evaluation.final_v3 import PACKAGE_V3_PATH, V3FinalScorer
+    from adapt_vision.files import sha256_file, write_json_atomic
+    from adapt_vision.vision.bank import cached_features
+    from adapt_vision.vision.patchcore import features_for, fit
+
+    if not once:
+        typer.echo("Final test yalnız bir kez açılır. Onaylıyorsanız: adapt final v3-run --once")
+        raise typer.Exit(code=2)
+    settings, analyzer, encoder = _v3_context()
+    package = load_frozen_package(PACKAGE_V3_PATH)
+    dirty = subprocess.run(["git", "status", "--porcelain", "configs/protocol"],
+                           cwd=settings.project_root, capture_output=True, text=True).stdout
+    if dirty.strip():
+        typer.echo("configs/protocol altında commit edilmemiş değişiklik var; önce commit edin.")
+        raise typer.Exit(code=1)
+    final_root = _final_root()
+    if sha256_file(final_root / "final_manifest.json") != package["final_manifest_sha256"]:
+        raise typer.BadParameter("final_manifest.json paket dondurulduktan sonra değişmiş.")
+    manifest = _json.loads((final_root / "final_manifest.json").read_text(encoding="utf-8"))
+    categories = {i["category"] for i in package["items"]}
+    checked = verify_final_files(final_root, manifest, categories)
+    typer.echo(f"Final dosyaları doğrulandı: {checked} dosya ({', '.join(sorted(categories))}).")
+    split = analyzer.guard.split
+    if split.assignments_hash != package["split_sha256"]:
+        raise typer.BadParameter("Kilitli split paketle uyuşmuyor.")
+    final_cache = final_root / "cache"  # final özellikleri proje dışında kalır
+
+    def entries_for(category):
+        return sorted((rel, entry) for rel, entry in split.by_path.items()
+                      if entry["split"] == "final_test" and rel.startswith(f"{category}/test/"))
+
+    def model_for(model, category):
+        if model == "pc256":
+            pc = fit(category, analyzer.train_paths(category), encoder, analyzer.paths.cache_dir)
+            return (lambda path: pc.score(features_for(encoder, path, final_cache))[0],
+                    pc.meta["key"])
+        bank = analyzer.bank_for(category)
+        return (lambda path: bank.score(cached_features(analyzer.encoder, path, final_cache))[0],
+                bank.meta["key"])
+
+    scorer = V3FinalScorer(final_root, entries_for, model_for)
+    engine, factory = _db()
+    report = run_once(factory, package, scorer, progress=typer.echo)
+    engine.dispose()
+    out = settings.project_root / "docs" / "results" / "final_v3_raw.json"
+    write_json_atomic(report, out)
+    typer.echo(f"v3 final değerlendirmesi bitti: {report['run_id']} → {out}")
+
+
 @final_app.command("report")
 def final_report() -> None:
     """Final sonuçlarının ön kayıtlı analizini yazar (docs/results/final_v1.md/.json)."""

@@ -1,0 +1,113 @@
+{
+ "package_id": "final_v3",
+ "decision": "DEC-010",
+ "decision_commit": "50bfe58",
+ "status": "frozen",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "final_manifest_sha256": "c3961a96e0391136e5437b6986d14018b37209f3a4f2332c71cba98d09a1e138",
+ "model": {
+  "id": "pc256",
+  "selection": "en yüksek ortalama dev_search AUROC 0.9849; 0.005 içindeki adaylardan en hızlısı (küçük girdi)"
+ },
+ "metrics": {
+  "image": "AUROC + AUPRC, katmanlı bootstrap %95 GA (2.000 tekrar)",
+  "threshold_primary": "dev_search Youden eşiği: doğruluk, dengeli doğruluk (+%95 GA), kesinlik, duyarlılık, özgüllük, F1, karışıklık matrisi",
+  "threshold_secondary": "normal-referans eşiği (kusur görmeden)"
+ },
+ "items": [
+  {
+   "item_id": "pc256|screw",
+   "model": "pc256",
+   "category": "screw",
+   "role": "ana",
+   "bank_key": "529225d1cfba9728",
+   "thresholds": {
+    "youden_dev_search": 0.5461372435092926,
+    "normal_max": 0.5673719048500061
+   },
+   "dev_confirm": {
+    "auroc": 0.985,
+    "balanced_accuracy": 0.9175
+   }
+  },
+  {
+   "item_id": "v1|screw",
+   "model": "v1",
+   "category": "screw",
+   "role": "karşılaştırma",
+   "bank_key": "c4ef6e27cc0f771f",
+   "thresholds": {
+    "youden_dev_search": 6.803909540176392,
+    "normal_max": 10.141233444213867
+   },
+   "dev_confirm": {
+    "auroc": 0.73,
+    "balanced_accuracy": 0.5925
+   }
+  },
+  {
+   "item_id": "pc256|pill",
+   "model": "pc256",
+   "category": "pill",
+   "role": "ana",
+   "bank_key": "dec563d9f8305c4d",
+   "thresholds": {
+    "youden_dev_search": 0.6307316720485687,
+    "normal_max": 0.7230830192565918
+   },
+   "dev_confirm": {
+    "auroc": 0.9142857142857144,
+    "balanced_accuracy": 0.8464285714285715
+   }
+  },
+  {
+   "item_id": "v1|pill",
+   "model": "v1",
+   "category": "pill",
+   "role": "karşılaştırma",
+   "bank_key": "8b136f0d84987cbe",
+   "thresholds": {
+    "youden_dev_search": 6.51340126991272,
+    "normal_max": 7.963016033172607
+   },
+   "dev_confirm": {
+    "auroc": 0.8071428571428572,
+    "balanced_accuracy": 0.7285714285714285
+   }
+  },
+  {
+   "item_id": "pc256|wood",
+   "model": "pc256",
+   "category": "wood",
+   "role": "ana",
+   "bank_key": "85c9b565fa6af7fc",
+   "thresholds": {
+    "youden_dev_search": 0.7432223260402679,
+    "normal_max": 0.605839192867279
+   },
+   "dev_confirm": {
+    "auroc": 0.9791666666666666,
+    "balanced_accuracy": 0.9583333333333333
+   }
+  },
+  {
+   "item_id": "v1|wood",
+   "model": "v1",
+   "category": "wood",
+   "role": "karşılaştırma",
+   "bank_key": "6d1b3df40e052fe9",
+   "thresholds": {
+    "youden_dev_search": 6.573319673538208,
+    "normal_max": 6.57565450668335
+   },
+   "dev_confirm": {
+    "auroc": 0.9583333333333333,
+    "balanced_accuracy": 0.7083333333333333
+   }
+  }
+ ],
+ "frozen": {
+  "frozen_at": "2026-11-17T10:10:07+00:00",
+  "content_sha256": "61c1453e2bfad62c01e672716cd23e7f15b139b0ee03d26341e5ddbbeb8cdde2"
+ }
+}
