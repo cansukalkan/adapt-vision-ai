@@ -108,3 +108,18 @@
 | Yeni **Proje** sekmesi: veri bölümleri, galeri, 30 ajan, final AUROC, D-BADE sonucu, model sürümleri, kararlar (yalnız kayıtlı dosyalardan) | ekran 04 |
 | Galeri vakası gerçek zincirde: fermuar · ayrık diş, skor 4,4111, 25 adım, rota "belirsiz", Split Bekçisi "dev_search (demo kopyası, kaynağı denetlendi)"; Docker'da aynı skor | split_images.log adım 6 |
 | Deneyler etkilenmedi: `fixtures.json` (deney hariç tutma listesi) değişmedi; kilit dosyasında paket sürümü değişmedi | git diff |
+
+## Muayene modeli v3 ve doğruluk metrikleri (17 Kasım 2026, ürün sahibi isteği)
+
+Ürün sahibi: "doğruluğun kaç olduğu metriklere dikkat etmemiz ve bunları yüksek tutmamız gerekiyor." Kural: [DEC-010](../../docs/decisions/DEC-010-inspection-model-v3-preregistration.md).
+
+| Ne | Kanıt |
+|---|---|
+| Sıra: ön kayıt → geliştirme araması → paket donduruldu → final bir kez | git `50bfe58` → `56b475b` → `d76a1dd` → `10f6716` |
+| Aday seçimi (dev_search, 6 ürün): PatchCore 256 seçildi; ortalama AUROC 0,982 (v1 0,860) | [model_v3_dev.md](../../docs/results/model_v3_dev.md) |
+| Vida / hap / ahşap final (bir kez, `final_3460bce710`): v3 AUROC 0,973 / 0,949 / 0,995, dengeli doğruluk %91,7 / %90,6 / %97,8. v1 ile karşılaştırma: ahşapta v1 1,000 | [final_v3.md](../../docs/results/final_v3.md), final_v3_run.log |
+| Eşikli metrikler: doğruluk, dengeli doğruluk, kesinlik, duyarlılık, özgüllük, F1, karışıklık matrisi, "hep kusurlu" taban değeri, bootstrap güven aralığı | `evaluation/thresholds.py` |
+| Boş önbellekle yeniden kurulum birebir aynı skorlar | model_v3_dev.md §5 |
+| v3 etkin (kayıt `v3`, içerik özeti doğrulandı); vaka ekranında model kararı, karar eşiği ve ölçülmüş metrikler; v1'e geri dönüş: `adapt model rollback` | ekran 05, 06, 07 |
+| Metal somun: işletim eşiği (ön kayıt dışı, final yok), arayüzde ve notlarda öyle etiketli | `reports/model_search/v3_operational.json` |
+| Testler: Python 259, arayüz 29 | — |

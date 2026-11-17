@@ -1,6 +1,6 @@
 {
  "registry_id": "inspection_models",
- "active": "v1",
+ "active": "v3",
  "versions": {
   "v1": {
    "config": {
@@ -59,6 +59,245 @@
      "file": "cache/banks/zipper_b3cdc0b2f622ead3.npz"
     }
    }
+  },
+  "v3": {
+   "type": "patchcore",
+   "candidate": "pc256",
+   "note": "PatchCore 256 (WideResNet-50, DEC-010); eşik dev_search'te kalibre",
+   "registered_at": "2026-11-17T10:20:43+00:00",
+   "thresholds": {
+    "capsule": {
+     "value": 0.44448500871658325,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.9714285714285715,
+      "n": 26,
+      "n_anomalous": 21,
+      "n_normal": 5,
+      "balanced_accuracy": 0.9,
+      "accuracy": 0.9615384615384616,
+      "precision": 0.9545454545454546,
+      "recall": 1.0,
+      "specificity": 0.8,
+      "f1": 0.9767441860465117,
+      "always_defect_accuracy": 0.8076923076923077,
+      "auroc_ci95": [
+       0.8857142857142857,
+       1.0
+      ]
+     },
+     "final_note": "Bu kategorinin final testi DEC-008'de v1 ile bir kez açıldı; v3 için final sonucu yoktur."
+    },
+    "tile": {
+     "value": 0.7367668747901917,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 24,
+      "n_anomalous": 17,
+      "n_normal": 7,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.7083333333333334,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final_note": "Bu kategorinin final testi DEC-008'de v1 ile bir kez açıldı; v3 için final sonucu yoktur."
+    },
+    "zipper": {
+     "value": 0.49811984598636627,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 29,
+      "n_anomalous": 23,
+      "n_normal": 6,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.7931034482758621,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final_note": "Bu kategorinin final testi DEC-008'de v1 ile bir kez açıldı; v3 için final sonucu yoktur."
+    },
+    "screw": {
+     "value": 0.5461372435092926,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.985,
+      "n": 33,
+      "n_anomalous": 25,
+      "n_normal": 8,
+      "balanced_accuracy": 0.9175,
+      "accuracy": 0.9393939393939394,
+      "precision": 0.96,
+      "recall": 0.96,
+      "specificity": 0.875,
+      "f1": 0.96,
+      "always_defect_accuracy": 0.7575757575757576,
+      "auroc_ci95": [
+       0.94,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_3460bce710",
+      "auroc": 0.97265625,
+      "n": 64,
+      "balanced_accuracy": 0.9166666666666667,
+      "accuracy": 0.90625,
+      "precision": 0.9772727272727273,
+      "recall": 0.8958333333333334,
+      "specificity": 0.9375,
+      "f1": 0.9347826086956522,
+      "always_defect_accuracy": 0.75
+     }
+    },
+    "pill": {
+     "value": 0.6307316720485687,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.9142857142857144,
+      "n": 33,
+      "n_anomalous": 28,
+      "n_normal": 5,
+      "balanced_accuracy": 0.8464285714285715,
+      "accuracy": 0.8787878787878788,
+      "precision": 0.9615384615384616,
+      "recall": 0.8928571428571429,
+      "specificity": 0.8,
+      "f1": 0.9259259259259259,
+      "always_defect_accuracy": 0.8484848484848485,
+      "auroc_ci95": [
+       0.7214285714285714,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_3460bce710",
+      "auroc": 0.9491228070175439,
+      "n": 67,
+      "balanced_accuracy": 0.906140350877193,
+      "accuracy": 0.9104477611940298,
+      "precision": 0.9811320754716981,
+      "recall": 0.9122807017543859,
+      "specificity": 0.9,
+      "f1": 0.9454545454545454,
+      "always_defect_accuracy": 0.8507462686567164
+     }
+    },
+    "wood": {
+     "value": 0.7432223260402679,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.9791666666666666,
+      "n": 16,
+      "n_anomalous": 12,
+      "n_normal": 4,
+      "balanced_accuracy": 0.9583333333333333,
+      "accuracy": 0.9375,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "specificity": 1.0,
+      "f1": 0.9565217391304348,
+      "always_defect_accuracy": 0.75,
+      "auroc_ci95": [
+       0.875,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_3460bce710",
+      "auroc": 0.9945652173913043,
+      "n": 31,
+      "balanced_accuracy": 0.9782608695652174,
+      "accuracy": 0.967741935483871,
+      "precision": 1.0,
+      "recall": 0.9565217391304348,
+      "specificity": 1.0,
+      "f1": 0.9777777777777777,
+      "always_defect_accuracy": 0.7419354838709677
+     }
+    },
+    "metal_nut": {
+     "value": 0.7479054927825928,
+     "source": "dev_search_youden_operational",
+     "preregistered": null,
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 23,
+      "n_anomalous": 19,
+      "n_normal": 4,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.8260869565217391,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final_note": "İşletim eşiği: ön kayıt dışı, final ölçümü yok."
+    }
+   },
+   "banks": {
+    "capsule": {
+     "bank_key": "e924591af59cc329",
+     "content_sha256": "ad6d45d26bbaeba2507d732cd180cbc142e8a43c22992f9277145b535bb6d091",
+     "file": "cache/patchcore/capsule_e924591af59cc329.npz"
+    },
+    "tile": {
+     "bank_key": "5413968cd55ffa98",
+     "content_sha256": "08223af2e172b5d801dd618e127807d85dfe63b01d6ef3794c0d03a5c40fed79",
+     "file": "cache/patchcore/tile_5413968cd55ffa98.npz"
+    },
+    "zipper": {
+     "bank_key": "6051e2b3e3847d37",
+     "content_sha256": "2e0573b3d31b39345470fb54776038b3ab8bc3e83d7ff127d25e3d8205e3c05f",
+     "file": "cache/patchcore/zipper_6051e2b3e3847d37.npz"
+    },
+    "screw": {
+     "bank_key": "529225d1cfba9728",
+     "content_sha256": "be14b227eca5f197ab5fd986f60ca953c55387ec2d01c96c44b21a1f04921900",
+     "file": "cache/patchcore/screw_529225d1cfba9728.npz"
+    },
+    "pill": {
+     "bank_key": "dec563d9f8305c4d",
+     "content_sha256": "622313cb533b91f10338eec3b96a30cb2a99de24396e9465f66cb182942ca257",
+     "file": "cache/patchcore/pill_dec563d9f8305c4d.npz"
+    },
+    "wood": {
+     "bank_key": "85c9b565fa6af7fc",
+     "content_sha256": "972edf8c29a0dabdad2ccd947d239f789d97231352a76dbf9963b58f894bd0bb",
+     "file": "cache/patchcore/wood_85c9b565fa6af7fc.npz"
+    },
+    "metal_nut": {
+     "bank_key": "c481f7c509765b97",
+     "content_sha256": "e36fd84c7912dd1cea7ba4515158ccf6cd241aedf7a2672af0ffac08939c6af3",
+     "file": "cache/patchcore/metal_nut_c481f7c509765b97.npz"
+    }
+   }
   }
  },
  "history": [
@@ -91,6 +330,19 @@
    "action": "rollback",
    "version": "v1",
    "from": "v2",
+   "verified": true,
+   "rebuilt": []
+  },
+  {
+   "at": "2026-11-17T10:20:43+00:00",
+   "action": "register",
+   "version": "v3"
+  },
+  {
+   "at": "2026-11-17T10:20:44+00:00",
+   "action": "promote",
+   "version": "v3",
+   "from": "v1",
    "verified": true,
    "rebuilt": []
   }

@@ -60,14 +60,36 @@ class RealCaseTools:
         from adapt_vision.vision import registry
 
         self.paths = paths
-        self.model_config = config or registry.active_config()
-        self.analyzer = Analyzer(paths, registry.bank_config(self.model_config),
-                                 registry.encoder_for(self.model_config))
+        entry = {"type": "patchnn"} if config is not None else registry.active_entry()
+        self.model_entry = entry
+        self.patchcore = entry["type"] == "patchcore"
+        if self.patchcore:  # v3 (DEC-010): PatchCore + dev_search'te kalibre edilmiş eşik
+            from adapt_vision.vision.patchcore_case import PatchCoreAnalyzer
+
+            self.model_config = None
+            self.analyzer = PatchCoreAnalyzer(paths, entry["candidate"], entry["thresholds"])
+        else:
+            self.model_config = config or registry.active_config()
+            self.analyzer = Analyzer(paths, registry.bank_config(self.model_config),
+                                     registry.encoder_for(self.model_config))
         self._classic: Analyzer | None = None
         self._train_vectors: dict[str, list[tuple[str, Any]]] = {}
 
     def _variant(self, name: str | None):
         return (name, VARIANTS[name]) if name else None
+
+    def _features(self, path: Path, variant: str | None = None):
+        if self.patchcore:
+            return self.analyzer.features(path, self._variant(variant))
+        return cached_features(self.analyzer.encoder, path, self.paths.cache_dir,
+                               self._variant(variant))
+
+    def _boundary(self, category: str, bank) -> tuple[float, str, dict[str, Any] | None]:
+        """Karar sınırı: v3'te kalibre edilmiş eşik; v1'de normal referans üst sınırı."""
+        calibrated = (self.analyzer.decision_threshold(category) if self.patchcore else None)
+        if calibrated:
+            return float(calibrated["value"]), calibrated["source"], calibrated
+        return float(bank.normal_reference_max), "normal_reference_max", None
 
     def split_check(self, path: Path, source_path: str | None = None) -> dict[str, Any]:
         """Görüntünün (demo veya türetilmiş kopyaysa kaynağının) araştırmaya açık bölümde
@@ -121,30 +143,41 @@ class RealCaseTools:
 
     def features(self, path: Path, category: str, variant: str | None) -> dict[str, Any]:
         self.analyzer.guard.assert_research_access(path)
-        features = cached_features(self.analyzer.encoder, path, self.paths.cache_dir,
-                                   self._variant(variant))
+        features = self._features(path, variant)
         return {"shape": list(features.shape), "variant": variant,
                 "encoder": self.analyzer.encoder.version}
 
     def match(self, path: Path, category: str, variant: str | None) -> dict[str, Any]:
-        features = cached_features(self.analyzer.encoder, path, self.paths.cache_dir,
-                                   self._variant(variant))
+        features = self._features(path, variant)
         bank = self.analyzer.bank_for(category)
         score, grid = bank.score(features)
         reference = bank.normal_reference_max
-        return {"score": round(score, 4), "normal_reference_max": round(reference, 4),
-                "ratio_to_reference": round(score / max(reference, 1e-9), 4),
-                "variant": variant,
-                "grid_max_position": [int(i) for i in divmod(int(grid.argmax()), grid.shape[1])]}
+        boundary, source, calibrated = self._boundary(category, bank)
+        result = {"score": round(score, 4), "normal_reference_max": round(reference, 4),
+                  "decision_threshold": round(boundary, 4), "threshold_source": source,
+                  # oran karar sınırına göredir (v1'de sınır = normal referans üst sınırı)
+                  "ratio_to_reference": round(score / max(boundary, 1e-9), 4),
+                  "predicted_defect": score > boundary, "variant": variant,
+                  "model_name": "PatchCore (v3)" if self.patchcore else "MobileNetV3",
+                  "grid_max_position": [int(i) for i in divmod(int(grid.argmax()),
+                                                               grid.shape[1])]}
+        if calibrated:
+            result["model_metrics"] = {k: v for k, v in calibrated.items()
+                                       if k not in ("value", "source")}
+        return result
 
     def heatmap(self, path: Path, category: str) -> dict[str, Any]:
-        features = cached_features(self.analyzer.encoder, path, self.paths.cache_dir)
+        features = self._features(path)
         bank = self.analyzer.bank_for(category)
         _, grid = bank.score(features)
         with Image.open(path) as image:
             original = image.convert("RGB")
-        _, box = letterbox(original)
-        heat, overlay = render(original, grid, box, bank.normal_reference_max * REFERENCE_SCALE)
+        boundary, _, _ = self._boundary(category, bank)
+        if self.patchcore:
+            heat, overlay = self.analyzer.render(original, grid, boundary * REFERENCE_SCALE)
+        else:
+            _, box = letterbox(original)
+            heat, overlay = render(original, grid, box, boundary * REFERENCE_SCALE)
         out_dir = self.paths.artifacts_dir / "heatmaps"
         out_dir.mkdir(parents=True, exist_ok=True)
         stem = uuid.uuid4().hex[:12]
@@ -165,7 +198,25 @@ class RealCaseTools:
                 "above_reference": score > reference,
                 "ratio_to_reference": round(score / max(reference, 1e-9), 4)}
 
+    def _patchcore_error_profile(self, category: str) -> dict[str, Any]:
+        """Hata Analisti için v3'ün dev_search'teki en zayıf kusur türleri (DEC-010 araması)."""
+        report = self.paths.project_root / "reports" / "model_search" / "v3_search.json"
+        if not report.is_file():
+            return {"available": False}
+        cells = json.loads(report.read_text(encoding="utf-8"))["cells"]
+        cell = next((c for c in cells if c["candidate"] == self.model_entry["candidate"]
+                     and c["category"] == category), None)
+        if cell is None:
+            return {"available": False}
+        by_type = _defect_aurocs(cell["scores"]["dev_search"])
+        weakest = sorted(by_type, key=by_type.get)[:2]
+        return {"available": True, "partition": "dev_search",
+                "image_auroc": cell["dev_search"]["auroc"],
+                "weakest_defect_types": {k: round(by_type[k], 3) for k in weakest}}
+
     def error_profile(self, category: str) -> dict[str, Any]:
+        if self.patchcore:
+            return self._patchcore_error_profile(category)
         name = f"{category}_mobilenet_dev_search.json"
         report = self.paths.project_root / "reports" / "dev" / name
         if not report.is_file():
@@ -177,6 +228,19 @@ class RealCaseTools:
         return {"available": True, "partition": data.get("partition"),
                 "image_auroc": data.get("image", {}).get("auroc"),
                 "weakest_defect_types": {k: round(by_type[k], 3) for k in weakest}}
+
+
+def _defect_aurocs(rows: list[dict[str, Any]]) -> dict[str, float]:
+    from adapt_vision.evaluation.metrics import image_metrics
+
+    normals = [r for r in rows if r["defect"] == "good"]
+    result = {}
+    for defect in sorted({r["defect"] for r in rows} - {"good"}):
+        chosen = normals + [r for r in rows if r["defect"] == defect]
+        auroc = image_metrics([r["y"] for r in chosen], [r["s"] for r in chosen])["auroc"]
+        if auroc is not None:
+            result[defect] = auroc
+    return result
 
 
 def artifact_lineage(project_root: Path, source: Path, uris: list[str],

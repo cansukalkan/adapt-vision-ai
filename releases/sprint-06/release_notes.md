@@ -26,6 +26,10 @@
 - **Proje sekmesi:** Bütün çalışma tek sayfada: veri, 30 ajan, final sonuçları, D-BADE cevabı, model sürümleri, kararlar.
 - **İki imaj (PB-49):** API imajı torch'suz, 3,47 GB'tan 1,14 GB'a indi; ajan süreci kendi imajında.
 
+- **Muayene modeli v3 (DEC-010):**
+  - Model: PatchCore 256 (WideResNet-50). Eşik geliştirme verisinde kalibre edildi; vaka ekranında artık "Model kararı: KUSURLU / SAĞLAM" ve ölçülmüş başarı görünüyor.
+  - Vida, hap ve ahşap final testinde bir kez ölçüldü. Dengeli doğruluk v3'te %91,7 / %90,6 / %97,8; v1'de %59,4 / %71,0 / %100.
+
 ## Ekran görüntüleri ve kayıtlar
 
 | Dosya | Ne gösteriyor? |
@@ -40,6 +44,10 @@
 | [screenshots/03-muayene-fermuar-kusurlu.png](screenshots/03-muayene-fermuar-kusurlu.png) | Fermuar + kusurlu filtresi; galeri vakasının ısı haritası |
 | [screenshots/04-proje-sekmesi.png](screenshots/04-proje-sekmesi.png) | Yeni Proje sekmesi |
 | [split_images.log](split_images.log) | İki imajla temiz kurulum ve galeri vakası (PB-49) |
+| [screenshots/05-v3-fermuar-kusurlu-karar.png](screenshots/05-v3-fermuar-kusurlu-karar.png) | v3: model kararı KUSURLU, doğru; ölçülmüş başarı tablosu |
+| [screenshots/06-v3-fayans-saglam-karar.png](screenshots/06-v3-fayans-saglam-karar.png) | v3: sağlam fayansa "sağlam" kararı |
+| [screenshots/07-proje-v3.png](screenshots/07-proje-v3.png) | Proje sekmesi: v3 final sonuçları ve v1 karşılaştırması |
+| [final_v3_run.log](final_v3_run.log) | v3 final değerlendirmesi (vida/hap/ahşap, bir kez, 48 sn) |
 
 ## Yenilikler (Sprint 5'e göre)
 
@@ -64,7 +72,8 @@
 | Şema | Alembic `0007` |
 | Protokol | `protocol_v1` (`6f148b61…`) |
 | Final paketi | `final_v1` (`f880d9cb…`), çalışma `final_9483e5e964` |
-| Etkin muayene modeli | `v1` (Sprint 2 dondurulmuş modeli) |
+| Etkin muayene modeli | `v3` (PatchCore 256, DEC-010); `v1` kayıtta, geri dönülebilir |
+| v3 final | `final_v3` (`61c1453e…`), çalışma `final_3460bce710` |
 
 ## Bilinen sınırlar
 

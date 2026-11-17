@@ -194,21 +194,58 @@ function scoreSection(item: Case): HTMLElement {
       : "Ajanlar henüz sonuç üretmedi. Ajanlar sekmesinden çalışmalarını canlı izleyebilirsin.";
     return el("p", { className: "notice", text: waiting });
   }
-  const reference = analysis.normal_reference_max ?? 0;
-  const scaleMax = Math.max(reference * 2.5, analysis.score * 1.1, 1);
+  const calibrated = !!analysis.threshold_source && analysis.threshold_source !== "normal_reference_max";
+  const boundary = analysis.decision_threshold ?? analysis.normal_reference_max ?? 0;
+  const label = calibrated ? "karar eşiği" : "normal referans aralığı";
+  const genitive = calibrated ? "karar eşiğinin" : "normal referans aralığının";
+  const scaleMax = Math.max(boundary * 2.5, analysis.score * 1.1, 1e-6);
   const pct = (v: number) => `${Math.min(100, (v / scaleMax) * 100).toFixed(1)}%`;
-  const bar = el("div", { className: "score-bar", attrs: { role: "img", "aria-label": `Skor ${analysis.score}, normal referans ${reference}` } },
-    el("div", { className: "score-ref", attrs: { style: `left:${pct(reference)}`, title: "Normal referans aralığının üst sınırı" } }),
+  const bar = el("div", { className: "score-bar", attrs: { role: "img", "aria-label": `Skor ${analysis.score}, ${label} ${boundary}` } },
+    el("div", { className: "score-ref", attrs: { style: `left:${pct(boundary)}`, title: calibrated ? "Karar eşiği (geliştirme verisinde kalibre edildi)" : "Normal referans aralığının üst sınırı" } }),
     el("div", { className: "score-marker", attrs: { style: `left:${pct(analysis.score)}` } }));
   const ratio = analysis.ratio_to_reference ?? 0;
   const verdict = analysis.reference_position === "above"
-    ? `Skor, normal referans aralığının ${ratio.toFixed(2)} katı: görüntüde normal örneklerden belirgin biçimde farklı bir bölge var. İnceleme önerilir.`
-    : `Skor normal referans aralığının içinde (oran ${ratio.toFixed(2)}): normal örneklerden belirgin bir fark görülmedi. Küçük kusurlar bu çözünürlükte kaçabilir.`;
+    ? `Skor, ${genitive} ${ratio.toFixed(2)} katı: görüntüde normal örneklerden belirgin biçimde farklı bir bölge var. İnceleme önerilir.`
+    : `Skor ${genitive} altında (oran ${ratio.toFixed(2)}): normal örneklerden belirgin bir fark görülmedi. Küçük kusurlar kaçabilir.`;
   return el("div", { className: "score" },
-    el("h3", { text: "Anomali skoru" }), bar,
-    el("p", { className: "score-text" }, el("strong", { text: `${analysis.score.toFixed(2)}` }),
-      ` · normal referans aralığı ≤ ${reference.toFixed(2)} (kesikli çizgi). ${verdict}`),
+    el("h3", { text: "Anomali skoru" }),
+    ...(calibrated ? [decisionBadge(item, analysis.predicted_defect === true)] : []),
+    bar,
+    el("p", { className: "score-text" }, el("strong", { text: `${analysis.score.toFixed(3)}` }),
+      ` · ${label} ${boundary.toFixed(3)} (kesikli çizgi). ${verdict}`),
+    ...(calibrated && analysis.model_metrics ? [metricsBox(item, analysis.model_metrics)] : []),
     el("ul", { className: "notes" }, ...analysis.notes.map((note) => el("li", { text: note }))));
+}
+
+function decisionBadge(item: Case, defect: boolean): HTMLElement {
+  const truth = item.asset.is_anomaly;
+  const correct = truth === null ? null : truth === defect;
+  return el("div", { className: `decision ${defect ? "decision-defect" : "decision-ok"}` },
+    el("strong", { text: `Model kararı: ${defect ? "KUSURLU" : "SAĞLAM"}` }),
+    el("span", { text: truth === null ? "" : ` · veri seti etiketi: ${truth ? "kusurlu" : "sağlam"} → ${correct ? "doğru karar ✓" : "yanlış karar ✕"}` }));
+}
+
+const pctText = (v: unknown) => (typeof v === "number" ? `%${(v * 100).toFixed(1).replace(".", ",")}` : "—");
+const numText = (v: unknown) => (typeof v === "number" ? v.toFixed(3).replace(".", ",") : "—");
+
+function metricsBox(item: Case, metrics: Record<string, any>): HTMLElement {
+  const rows: [string, Record<string, any> | undefined][] = [
+    ["Geliştirme doğrulaması (dev_confirm)", metrics.dev_confirm],
+    ["Final test (bir kez)", metrics.final],
+  ];
+  const header = el("tr", {}, ...["Ölçüm", "AUROC", "Dengeli doğruluk", "Doğruluk", "Duyarlılık", "Özgüllük", "F1", "Görüntü"].map((t) => el("th", { text: t })));
+  const body = rows.filter(([, m]) => m).map(([name, m]) => el("tr", {},
+    el("td", { text: name }), el("td", { text: numText(m!.auroc) }), el("td", { text: pctText(m!.balanced_accuracy) }),
+    el("td", { text: pctText(m!.accuracy) }), el("td", { text: pctText(m!.recall) }), el("td", { text: pctText(m!.specificity) }),
+    el("td", { text: numText(m!.f1) }), el("td", { text: String(m!.n ?? "—") })));
+  const notes: string[] = [];
+  if (metrics.final_note) notes.push(metrics.final_note);
+  if (!metrics.preregistered) notes.push("Bu ürünün eşiği ön kayıt dışıdır (işletim eşiği).");
+  return el("div", { className: "metrics-box" },
+    el("h4", { text: `Bu modelin ${categoryName(item.asset.category)} için ölçülmüş başarısı (aynı eşikle)` }),
+    el("table", { className: "metrics" }, el("thead", {}, header), el("tbody", {}, ...body)),
+    ...notes.map((n) => el("p", { className: "muted small", text: n })),
+    el("p", { className: "muted small", text: "Dengeli doğruluk = (duyarlılık + özgüllük) / 2. Görüntülerin çoğu kusurlu olduğu için düz doğruluk tek başına yanıltıcıdır." }));
 }
 
 function qualitySection(item: Case): HTMLElement {

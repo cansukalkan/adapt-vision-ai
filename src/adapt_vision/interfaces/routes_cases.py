@@ -47,14 +47,20 @@ def _analysis(prediction: Prediction | None, validate: AgentResult | None) -> An
     if prediction is None:
         return None
     reference = prediction.normal_reference_max
-    ratio = round(prediction.score / reference, 3) if reference else None
+    details = prediction.details or {}
+    boundary = details.get("decision_threshold") or reference  # v1: sınır = normal referans
+    ratio = round(prediction.score / boundary, 3) if boundary else None
     notes = list((validate.output or {}).get("notes", STANDARD_NOTES)) if validate else []
     position = None
-    if reference:
-        position = "above" if prediction.score > reference else "within"
+    if boundary:
+        position = "above" if prediction.score > boundary else "within"
+    calibrated = details.get("threshold_source") not in (None, "normal_reference_max")
     return AnalysisOut(
         prediction_id=prediction.id, score=prediction.score, normal_reference_max=reference,
         ratio_to_reference=ratio, reference_position=position,
+        decision_threshold=boundary, threshold_source=details.get("threshold_source"),
+        predicted_defect=(prediction.score > boundary) if calibrated and boundary else None,
+        model_metrics=details.get("model_metrics"),
         heatmap_url=f"/api/predictions/{prediction.id}/heatmap" if prediction.heatmap_uri else None,
         overlay_url=f"/api/predictions/{prediction.id}/overlay" if prediction.overlay_uri else None,
         model_version=prediction.model_version, notes=notes, created_at=prediction.created_at,

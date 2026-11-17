@@ -8,7 +8,7 @@ import { ApiError, api } from "../shared/api";
 import { byId, el } from "../shared/dom";
 import { categoryName } from "../shared/labels";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
-import type { AurocCell, ProjectSummary } from "../shared/types";
+import type { AurocCell, ProjectSummary, V3Cell } from "../shared/types";
 
 const fmt = (value: number | null | undefined, digits = 3): string =>
   value === null || value === undefined ? "—" : value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -82,7 +82,7 @@ function aurocText(cell: AurocCell | undefined): string {
 
 function inspectionCard(s: ProjectSummary): HTMLElement {
   if (!s.final.available) return card("Final sonuçları", false, missing("Final değerlendirme henüz yapılmadı."));
-  return card("Muayene başarısı (final test, AUROC)", false,
+  return card("Muayene başarısı v1: kapsül, fayans, fermuar (final, AUROC)", false,
     el("p", { className: "muted small", text: "AUROC 1'e ne kadar yakınsa model kusurluyu sağlamdan o kadar iyi ayırır; 0,5 yazı-tura demektir. Köşeli parantez %95 güven aralığı." }),
     el("table", { className: "table" },
       el("thead", {}, el("tr", {}, el("th", { text: "Ürün" }), el("th", { text: "Bizim model" }), el("th", { text: "Klasik referans" }))),
@@ -95,6 +95,34 @@ function inspectionCard(s: ProjectSummary): HTMLElement {
           el("td", { className: classic > ours ? "win" : "", text: aurocText(row.classic) }));
       }))),
     el("p", { className: "muted small", text: "Yeşil olan, o üründe daha iyi olandır. Fayansta klasik yöntem bizim modelden iyi çıktı; bunu saklamadık." }));
+}
+
+const pc = (v: number | undefined) => (v === undefined ? "—" : `%${(v * 100).toFixed(1).replace(".", ",")}`);
+
+function v3Row(name: string, cell: V3Cell | undefined, best: boolean): HTMLElement {
+  return el("tr", {},
+    el("td", { text: name }),
+    el("td", { className: best ? "win" : "", text: cell ? fmt(cell.auroc) : "—" }),
+    el("td", { className: best ? "win" : "", text: pc(cell?.balanced_accuracy) }),
+    el("td", { text: pc(cell?.accuracy) }), el("td", { text: pc(cell?.recall) }),
+    el("td", { text: pc(cell?.specificity) }), el("td", { text: cell ? fmt(cell.f1) : "—" }),
+    el("td", { className: "muted", text: pc(cell?.always_defect) }));
+}
+
+function v3Card(s: ProjectSummary): HTMLElement {
+  const final = s.final_v3;
+  if (!final?.available) return card("Muayene modeli v3", true, missing("v3 final sonucu yok."));
+  const header = el("tr", {}, ...["Ürün · model", "AUROC", "Dengeli doğruluk", "Doğruluk", "Duyarlılık", "Özgüllük", "F1", "\"Hep kusurlu\""].map((t) => el("th", { text: t })));
+  const body = (final.rows ?? []).flatMap((row) => {
+    const v3 = row.pc256, v1 = row.v1;
+    const v3Best = (v3?.balanced_accuracy ?? 0) >= (v1?.balanced_accuracy ?? 0);
+    return [v3Row(`${categoryName(row.category)} · v3 PatchCore (etkin)`, v3, v3Best),
+      v3Row(`${categoryName(row.category)} · v1 MobileNetV3`, v1, !v3Best)];
+  });
+  return card("Muayene modeli v3: vida, hap, ahşap (final test, bir kez · DEC-010)", true,
+    el("p", { className: "muted small", text: `Eşikler final açılmadan geliştirme verisinde seçildi; final bir kez ölçüldü (${final.run_id}). Dengeli doğruluk = (duyarlılık + özgüllük) / 2. "Hep kusurlu" sütunu her şeye kusurlu diyen bir modelin düz doğruluğudur; düz doğruluk ancak bunun üstündeyse anlamlıdır.` }),
+    el("table", { className: "table" }, el("thead", {}, header), el("tbody", {}, ...body)),
+    el("p", { className: "muted small", text: "Vida ve hapta v3 belirgin şekilde daha iyi. Ahşapta v1 finalde kusursuz çıktı ve v3'ten bir görüntü daha iyi; bunu saklamadık. Muayene sekmesindeki vakalar artık v3 ile analiz edilir ve model kararı (kusurlu / sağlam) bu eşiklerle verilir." }));
 }
 
 function dbadeCard(s: ProjectSummary): HTMLElement {
@@ -129,8 +157,8 @@ function modelsCard(s: ProjectSummary): HTMLElement {
     el("p", { className: "muted small", text: s.models.encoder ?? "" }),
     el("ul", { className: "versions" }, ...(s.models.versions ?? []).map((v) =>
       el("li", {}, el("strong", { text: v.id }), v.active ? el("span", { className: "pill pill-approved", text: "etkin" }) : "",
-        el("span", { className: "small", text: ` ${v.note} · ${v.max_patches?.toLocaleString("tr-TR") ?? "—"} patch · ${v.categories.map(categoryName).join(", ")}` })))),
-    el("p", { className: "muted small", text: "Sürüm geçişleri hash doğrulamalıdır; v1 → v2 → v1 geri dönüşü denendi, skorlar birebir aynı çıktı." }));
+        el("span", { className: "small", text: ` ${v.note} · ${v.type === "patchcore" ? "çekirdek küme bankası" : `${v.max_patches?.toLocaleString("tr-TR") ?? "—"} patch`} · ${v.categories.map(categoryName).join(", ")}` })))),
+    el("p", { className: "muted small", text: "Sürüm geçişleri banka özeti doğrulamalıdır; v1 → v2 → v1 geri dönüşü denendi, skorlar birebir aynı çıktı. Etkin sürüm v3'tür; v1'e `adapt model rollback` ile dönülebilir." }));
 }
 
 function decisionsCard(s: ProjectSummary): HTMLElement {
@@ -146,7 +174,8 @@ async function load(): Promise<void> {
     const summary = await api.projectSummary();
     setConnectionBadge(true);
     body.replaceChildren(dataCard(summary), galleryCard(summary), agentsCard(summary),
-      inspectionCard(summary), modelsCard(summary), dbadeCard(summary), decisionsCard(summary));
+      v3Card(summary), inspectionCard(summary), modelsCard(summary), dbadeCard(summary),
+      decisionsCard(summary));
   } catch (error) {
     setConnectionBadge(false);
     body.replaceChildren(missing(error instanceof ApiError ? error.message : "Proje özeti yüklenemedi."));

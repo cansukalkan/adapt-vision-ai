@@ -25,8 +25,10 @@ CLAIM_QUERIES = {
 def build_claims(case: dict[str, Any]) -> list[dict[str, Any]]:
     """Vakanın durumundan rapor iddiaları (ölçülen veya yöntem/koşul iddiaları)."""
     claims = [{"claim_id": "c_score", "kind": "measured",
-               "text_tr": f"Skor {case['score']:.2f}, normal referans aralığının "
-                          f"{'üstünde' if case['above'] else 'içinde'} (≤ "
+               "text_tr": f"Skor {case['score']:.2f}, "
+                          f"{case.get('reference_genitive', 'normal referans aralığının')} "
+                          f"{'üstünde' if case['above'] else case.get('below_word', 'içinde')} "
+                          f"(≤ "
                           f"{case['reference']:.2f}).",
                "tool_result_ids": case["score_result_ids"]},
               {"claim_id": "c_method", "kind": "literature", "topic": "method",

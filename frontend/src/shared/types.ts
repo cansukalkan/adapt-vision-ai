@@ -22,6 +22,10 @@ export interface Analysis {
   normal_reference_max: number | null;
   ratio_to_reference: number | null;
   reference_position: "above" | "within" | null;
+  decision_threshold?: number | null;
+  threshold_source?: string | null;
+  predicted_defect?: boolean | null;
+  model_metrics?: Record<string, any> | null;
   heatmap_url: string | null;
   overlay_url: string | null;
   model_version: string;
@@ -392,13 +396,17 @@ export interface ProjectSummary {
   agents: { available: boolean; total?: number; routing?: string;
     departments?: { name: string; description: string; accent: string; agents: string[] }[] };
   models: { available: boolean; active?: string; encoder?: string;
-    versions?: { id: string; note: string; max_patches: number | null; categories: string[]; active: boolean }[] };
+    versions?: { id: string; note: string; type?: string; max_patches: number | null; categories: string[]; active: boolean }[] };
   final: { available: boolean; cells?: number; sign_kept?: { kept: number; total: number };
     inspection?: { category: string; mobilenet?: AurocCell; classic?: AurocCell }[];
     policies?: { policy: string; label: string; final_gain_mean: number; n: number }[];
     comparisons?: { a: string; b: string; role: string; mean_difference: number; ci95: [number, number] | null;
       p_holm: number | null; wins: number; ties: number; losses: number }[] };
+  final_v3?: { available: boolean; run_id?: string; rows?: { category: string; pc256?: V3Cell; v1?: V3Cell }[] };
   decisions: { id: string; title: string; status: string }[];
 }
+
+export interface V3Cell { auroc: number; balanced_accuracy: number; accuracy: number; recall: number;
+  specificity: number; f1: number; n: number; always_defect: number }
 
 export interface AurocCell { auroc: number | null; low: number | null; high: number | null; n: number | null }

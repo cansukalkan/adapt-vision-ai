@@ -49,13 +49,22 @@ class CaseCreate(StrictModel):
 
 
 class AnalysisOut(BaseModel):
-    """Görsel modelin sonucu. Skor bir olasılık değildir; eşik kalibre edilmedi."""
+    """Görsel modelin sonucu. Skor bir olasılık değildir.
+
+    v1'de karar sınırı normal referans üst sınırıdır (kalibre edilmemiş). v3'te (DEC-010)
+    sınır, dev_search'te kalibre edilmiş eşiktir ve ``model_metrics`` o eşikle ölçülmüş
+    başarıyı (dev_confirm, varsa final) taşır.
+    """
 
     prediction_id: str
     score: float
     normal_reference_max: float | None
-    ratio_to_reference: float | None
-    reference_position: str | None  # "above" | "within" | None
+    ratio_to_reference: float | None  # skor / karar sınırı
+    reference_position: str | None  # "above" | "within" | None (karar sınırına göre)
+    decision_threshold: float | None = None
+    threshold_source: str | None = None  # "normal_reference_max" | "dev_search_youden" | ...
+    predicted_defect: bool | None = None
+    model_metrics: dict[str, Any] | None = None
     heatmap_url: str | None
     overlay_url: str | None
     model_version: str

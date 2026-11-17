@@ -103,6 +103,10 @@
 | PB-49 | Docker imajını torch'suz API + worker olarak bölmek | SHOULD | 2 | ✅ API 1,14 GB |
 | PB-60 | Vaka galerisi (35 görüntü, her kusur türü) ve görüntü filtreleri | MUST | 2 | ✅ (ürün sahibi isteği, DEC-009) |
 | PB-61 | Proje sekmesi: bütün çalışma tek sayfada | MUST | 2 | ✅ |
+| PB-62 | Eşik kalibrasyonu ve doğruluk metrikleri (dengeli doğruluk, F1, karışıklık matrisi) | MUST | 2 | ✅ DEC-010 |
+| PB-63 | Muayene modeli v3 (PatchCore 256), ön kayıtlı seçim, vida/hap/ahşap final bir kez | MUST | 5 | ✅ final_3460bce710 |
+| PB-64 | v3'ü vaka zincirinde etkinleştirme: model kararı ve ölçülmüş başarı arayüzde | MUST | 3 | ✅ |
+| PB-65 | Mimari bileşenler (LLM'siz): MCP, A2A, RAG, önbellek, sözleşmeler, imzalı mesaj, görev grafı, bağlantı, Judge | MUST | 13 | ⏳ sıradaki sprint |
 | PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ⏳ ertelendi: deney protokolünü bozar (DEC-009 §4) |
 | PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
 

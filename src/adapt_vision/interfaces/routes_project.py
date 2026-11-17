@@ -101,12 +101,31 @@ def _models_view(root: Path) -> dict[str, Any]:
     registry = _read_json(root / "configs" / "models" / "registry.json")
     if not registry:
         return {"available": False}
-    versions = [{"id": vid, "note": v.get("note", ""),
+    versions = [{"id": vid, "note": v.get("note", ""), "type": v.get("type", "patchnn"),
                  "max_patches": v.get("config", {}).get("max_patches"),
                  "categories": sorted(v.get("banks", {})), "active": vid == registry.get("active")}
                 for vid, v in registry.get("versions", {}).items()]
+    active = registry.get("versions", {}).get(registry.get("active"), {})
+    encoder = ("WideResNet-50-2 (ImageNet) + PatchCore çekirdek küme bankası; eşik "
+               "dev_search'te kalibre (DEC-010)" if active.get("type") == "patchcore"
+               else "MobileNetV3-Small (ImageNet) + patch-NN normal bankası")
     return {"available": True, "active": registry.get("active"), "versions": versions,
-            "encoder": "MobileNetV3-Small (ImageNet) + patch-NN normal bankası"}
+            "encoder": encoder}
+
+
+def _final_v3_view(root: Path) -> dict[str, Any]:
+    final = _read_json(root / "docs" / "results" / "final_v3.json")
+    if not final:
+        return {"available": False}
+    rows: dict[str, dict[str, Any]] = {}
+    for item in final.get("items", []):
+        m = item["at_youden"]
+        rows.setdefault(item["category"], {"category": item["category"]})[item["model"]] = {
+            "auroc": item["image"]["auroc"], "balanced_accuracy": m["balanced_accuracy"],
+            "accuracy": m["accuracy"], "recall": m["recall"], "specificity": m["specificity"],
+            "f1": m["f1"], "n": item["image"]["n"], "always_defect": m["always_defect_accuracy"]}
+    return {"available": True, "run_id": final.get("run_id"),
+            "rows": sorted(rows.values(), key=lambda r: r["category"])}
 
 
 def _final_view(root: Path) -> dict[str, Any]:
@@ -159,7 +178,8 @@ def _decisions_view(root: Path) -> list[dict[str, str]]:
 def project_summary(root: Path, layout: Any) -> dict[str, Any]:
     return {"split": _split_view(root), "gallery": _gallery_view(root),
             "agents": _agents_view(layout), "models": _models_view(root),
-            "final": _final_view(root), "decisions": _decisions_view(root),
+            "final": _final_view(root), "final_v3": _final_v3_view(root),
+            "decisions": _decisions_view(root),
             "current_sprint": getattr(layout, "current_sprint", None)}
 
 

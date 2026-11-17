@@ -42,12 +42,68 @@ def load(path: Path = REGISTRY_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def active_config(path: Path = REGISTRY_PATH) -> ModelConfig:
-    """Muayenede kullanılacak yapılandırma; kayıt yoksa Sprint 2'nin dondurulmuş modeli."""
+def active_entry(path: Path = REGISTRY_PATH) -> dict[str, Any]:
+    """Etkin sürümün kaydı (``type``: "patchnn" = v1/v2 MobileNetV3, "patchcore" = v3)."""
     data = load(path)
     if not data.get("active"):
+        return {"version": None, "type": "patchnn", "config": ModelConfig().to_dict()}
+    entry = data["versions"][data["active"]]
+    return {"version": data["active"], "type": entry.get("type", "patchnn"), **entry}
+
+
+def active_config(path: Path = REGISTRY_PATH) -> ModelConfig:
+    """Muayenede kullanılacak MobileNetV3 yapılandırması; kayıt yoksa Sprint 2 modeli.
+    Etkin sürüm PatchCore ise Sprint 2 modeli döner (sınıflandırıcı ikinci görüş vb. için)."""
+    entry = active_entry(path)
+    if entry["type"] != "patchnn":
         return ModelConfig()
-    return ModelConfig.from_dict(data["versions"][data["active"]]["config"])
+    return ModelConfig.from_dict(entry["config"])
+
+
+# ---- PatchCore (v3) sürümleri ----------------------------------------------------------------
+
+def patchcore_content_sha256(bank_file: Path) -> str:
+    """Banka içeriğinin özeti (npz dosyası zaman damgası taşır; bayt özeti kararlı değildir)."""
+    import hashlib
+
+    import numpy as np
+
+    with np.load(bank_file, allow_pickle=False) as data:
+        digest = hashlib.sha256()
+        digest.update(np.ascontiguousarray(data["memory"]).tobytes())
+        digest.update(np.ascontiguousarray(data["reference_scores"]).tobytes())
+    return digest.hexdigest()
+
+
+def _patchcore_hashes(entry: dict[str, Any], paths, project_root: Path,
+                      categories) -> dict[str, dict[str, str]]:
+    from adapt_vision.vision.patchcore_case import PatchCoreAnalyzer
+
+    analyzer = PatchCoreAnalyzer(paths, entry["candidate"], {})
+    hashes = {}
+    for category in categories:
+        bank = analyzer.bank_for(category)
+        file = paths.cache_dir / "patchcore" / f"{category}_{bank.meta['key']}.npz"
+        hashes[category] = {"bank_key": bank.meta["key"],
+                            "content_sha256": patchcore_content_sha256(file),
+                            "file": file.relative_to(project_root).as_posix()}
+    return hashes
+
+
+def register_patchcore(version: str, candidate: str, thresholds: dict[str, Any], note: str,
+                       paths, project_root: Path = PROJECT_ROOT,
+                       path: Path = REGISTRY_PATH) -> dict[str, Any]:
+    data = load(path)
+    if version in data["versions"]:
+        raise AppError(ErrorCode.IDEMPOTENCY_CONFLICT, f"Sürüm zaten kayıtlı: {version}", 409)
+    entry = {"type": "patchcore", "candidate": candidate, "note": note,
+             "registered_at": _now(), "thresholds": thresholds}
+    entry["banks"] = _patchcore_hashes(entry, paths, project_root, tuple(thresholds))
+    data["versions"][version] = entry
+    data["history"].append({"at": entry["registered_at"], "action": "register",
+                            "version": version})
+    write_json_atomic(data, path)
+    return entry
 
 
 def bank_config(config: ModelConfig, base: BankConfig = DEFAULT_BANK_CONFIG) -> BankConfig:
@@ -102,9 +158,18 @@ def verify(version: str, analyzer_factory, project_root: Path = PROJECT_ROOT,
     for category, expected in entry["banks"].items():
         if not (project_root / expected["file"]).is_file():
             rebuilt.append(category)
-    actual = _bank_hashes(analyzer_factory, ModelConfig.from_dict(entry["config"]),
-                          tuple(entry["banks"]), project_root)
-    mismatched = [c for c, e in entry["banks"].items() if actual[c]["sha256"] != e["sha256"]]
+    if entry.get("type") == "patchcore":
+        from adapt_vision.config import get_settings
+        from adapt_vision.execution.worker import analyzer_paths
+
+        actual = _patchcore_hashes(entry, analyzer_paths(get_settings()), project_root,
+                                   tuple(entry["banks"]))
+        field = "content_sha256"
+    else:
+        actual = _bank_hashes(analyzer_factory, ModelConfig.from_dict(entry["config"]),
+                              tuple(entry["banks"]), project_root)
+        field = "sha256"
+    mismatched = [c for c, e in entry["banks"].items() if actual[c][field] != e[field]]
     return {"version": version, "ok": not mismatched, "mismatched": mismatched,
             "rebuilt": rebuilt, "checked": list(entry["banks"])}
 

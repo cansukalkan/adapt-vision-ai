@@ -20,6 +20,7 @@ import json
 import os
 import random
 import tempfile
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -126,15 +127,20 @@ def _atomic_save(path: Path, **arrays) -> None:
         raise
 
 
-def features_for(encoder: PatchCoreEncoder, path: Path, cache_dir: Path) -> np.ndarray:
-    target = cache_dir / "features" / encoder.version / f"{sha256_file(path)}.npy"
+def features_for(encoder: PatchCoreEncoder, path: Path, cache_dir: Path,
+                 variant: tuple[str, Callable[[Image.Image], Image.Image]] | None = None,
+                 ) -> np.ndarray:
+    """Özellikler (float16 önbellek). ``variant``: (etiket, dönüşüm), ör. ışık normalizasyonu."""
+    digest = sha256_file(path)
+    name = f"{digest}_{variant[0]}.npy" if variant else f"{digest}.npy"
+    target = cache_dir / "features" / encoder.version / name
     if target.is_file():
         try:
             return np.load(target).astype(np.float32)
         except (OSError, ValueError):
             target.unlink(missing_ok=True)
     with Image.open(path) as image:
-        feats = encoder.extract(image)
+        feats = encoder.extract(variant[1](image) if variant else image)
     _atomic_save(target, data=feats.astype(np.float16))
     return feats.astype(np.float16).astype(np.float32)  # önbellekten okunanla birebir aynı
 

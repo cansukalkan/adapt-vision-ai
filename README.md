@@ -51,6 +51,7 @@ Uygulamanın dört bölümü (sekmesi) var:
 | D-BADE deney seçimi, ön kayıtlı 72 kampanyalık matris, karar gerekçesi paneli (sonuç: belirsiz, [bulgular](docs/results/s5_findings.md)) | ✅ (Sprint 5) |
 | Final değerlendirme bir kez yapıldı ([final bulgular](docs/results/final_findings.md)): muayene modeli capsule 0,842 · tile 0,909 · zipper 0,784 AUROC; D-BADE final testte de sabit sıradan iyi değil | ✅ (Sprint 6) |
 | Hash doğrulamalı model geri dönüşü, boş önbellekle yeniden üretim, temiz Docker kurulumu | ✅ (Sprint 6) |
+| Muayene modeli v3 (PatchCore 256): vida / hap / ahşap final dengeli doğruluk %91,7 / %90,6 / %97,8; vaka ekranında model kararı ve ölçülmüş başarı ([final_v3](docs/results/final_v3.md), [DEC-010](docs/decisions/DEC-010-inspection-model-v3-preregistration.md)) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).

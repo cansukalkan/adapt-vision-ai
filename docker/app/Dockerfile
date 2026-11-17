@@ -48,6 +48,9 @@ RUN uv sync --frozen --no-default-groups --group vision --no-install-project
 # Model ağırlıkları: imaja gömülür ve parmak izi doğrulanır (CPU pilot raporundaki değer).
 RUN python -c "from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights as W; mobilenet_v3_small(weights=W.IMAGENET1K_V1)" \
  && echo "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f  /opt/torch/hub/checkpoints/mobilenet_v3_small-047dcff4.pth" | sha256sum -c -
+# v3 (DEC-010): WideResNet-50-2 ağırlıkları, aynı biçimde gömülür ve doğrulanır.
+RUN python -c "from torchvision.models import wide_resnet50_2, Wide_ResNet50_2_Weights as W; wide_resnet50_2(weights=W.IMAGENET1K_V1)" \
+ && echo "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8  /opt/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth" | sha256sum -c -
 COPY src/ src/
 COPY configs/ configs/
 COPY migrations/ migrations/

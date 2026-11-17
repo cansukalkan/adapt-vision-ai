@@ -319,8 +319,8 @@ class CasePipeline:
         if step in ("match", "reanalysis_match"):
             variant = "illum_norm" if step == "reanalysis_match" else None
             return self._call(lambda: self.tools.match(path, category, variant),
-                              lambda o: f"Skor {o['score']:.2f} · referans ≤ "
-                              f"{o['normal_reference_max']:.2f} "
+                              lambda o: f"Skor {o['score']:.2f} · "
+                              f"{router.boundary_label(o)} ≤ {router.boundary(o):.2f} "
                               f"(oran {o['ratio_to_reference']:.2f})"
                               + (" · ışık normalizasyonlu" if variant else "")), None
         if step == "heatmap":
@@ -334,10 +334,14 @@ class CasePipeline:
                               "kaydedildi."), None
         if step == "vision":
             analysis = self._analysis(done)
-            above = analysis["score"] > analysis["normal_reference_max"]
-            summary = (f"Skor {analysis['score']:.2f}, normal referans aralığının "
-                       f"{'ÜSTÜNDE' if above else 'içinde'} (≤ "
-                       f"{analysis['normal_reference_max']:.2f}).")
+            above = analysis["score"] > router.boundary(analysis)
+            summary = (f"Skor {analysis['score']:.2f}, {router.boundary_genitive(analysis)} "
+                       f"{'ÜSTÜNDE' if above else router.below_word(analysis)} (≤ "
+                       f"{router.boundary(analysis):.2f})"
+                       + (f" → model kararı: {'KUSURLU' if above else 'sağlam'}"
+                          if analysis.get("threshold_source") not in (None,
+                                                                       "normal_reference_max")
+                          else "") + ".")
 
             def save_prediction(session: Session, data=analysis) -> None:
                 session.add(Prediction(
@@ -347,7 +351,10 @@ class CasePipeline:
                     heatmap_uri=data["heatmap_uri"], overlay_uri=data["overlay_uri"],
                     details={"bank": data.get("bank"),
                              "reference_scores": data.get("reference_scores"),
-                             "grid_max_position": data.get("grid_max_position")}))
+                             "grid_max_position": data.get("grid_max_position"),
+                             "decision_threshold": data.get("decision_threshold"),
+                             "threshold_source": data.get("threshold_source"),
+                             "model_metrics": data.get("model_metrics")}))
 
             return ToolResult(True, summary, {**analysis, "proposed_action": "report_finding",
                                               "hypotheses": [summary]}), save_prediction
@@ -449,6 +456,10 @@ class CasePipeline:
         bank, match, heat = done["bank"], done["match"], done["heatmap"]
         return {"score": match["score"], "normal_reference_max": match["normal_reference_max"],
                 "ratio_to_reference": match["ratio_to_reference"],
+                "decision_threshold": match.get("decision_threshold"),
+                "threshold_source": match.get("threshold_source"),
+                "model_metrics": match.get("model_metrics"),
+                "model_name": match.get("model_name", "MobileNetV3"),
                 "reference_scores": bank["reference_scores"],
                 "heatmap_uri": heat["heatmap_uri"], "overlay_uri": heat["overlay_uri"],
                 "model_version": bank["model_version"], "bank": bank["bank"],
@@ -534,7 +545,9 @@ class CasePipeline:
                 AgentResult.job_id == job.id, AgentResult.step.in_(("match", "vision")))))
         verdict = done["validate"]["verdict"]
         case = {"score": done["vision"]["score"],
-                "reference": done["vision"]["normal_reference_max"],
+                "reference": router.boundary(done["vision"]),
+                "reference_genitive": router.boundary_genitive(done["vision"]),
+                "below_word": router.below_word(done["vision"]),
                 "above": verdict["reference_position"] == "above", "score_result_ids": ids,
                 "flags": done["quality"].get("flags", []), "verdict": verdict["status"]}
         claims = attach_evidence(build_claims(case), self.evidence_search)
@@ -551,8 +564,9 @@ class CasePipeline:
         review = done["route_review"]
         verdict = done["validate"]["verdict"]
         extra = [s for s in ("reanalysis", "second_opinion") if s in done]
-        text = (f"Rota {review['route']}; skor {done['vision']['score']:.2f} / referans "
-                f"{done['vision']['normal_reference_max']:.2f}; karar "
+        text = (f"Rota {review['route']}; skor {done['vision']['score']:.2f} / "
+                f"{router.boundary_label(done['vision'])} "
+                f"{router.boundary(done['vision']):.2f}; karar "
                 f"{'yetersiz kanıt' if verdict['status'] == 'insufficient_evidence' else 'açık'}"
                 + (f"; ek adımlar: {', '.join(extra)}" if extra else "") + ".")
         checked = done["claim_check"]

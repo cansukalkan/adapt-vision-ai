@@ -56,6 +56,29 @@ def is_ambiguous(ratio: float | None) -> bool:
     return ratio is not None and AMBIGUOUS_BAND[0] <= ratio <= AMBIGUOUS_BAND[1]
 
 
+def boundary(analysis: dict) -> float:
+    """Karar sınırı: kalibre edilmiş eşik varsa o (v3, DEC-010), yoksa normal referans."""
+    value = analysis.get("decision_threshold")
+    return float(value) if value is not None else float(analysis["normal_reference_max"])
+
+
+def boundary_label(analysis: dict) -> str:
+    source = analysis.get("threshold_source") or "normal_reference_max"
+    return "normal referans aralığı" if source == "normal_reference_max" else "karar eşiği"
+
+
+def below_word(analysis: dict) -> str:
+    """Sınırın altında kalan skor için sözcük: referans "aralığının içinde", eşiğin "altında"."""
+    source = analysis.get("threshold_source") or "normal_reference_max"
+    return "içinde" if source == "normal_reference_max" else "altında"
+
+
+def boundary_genitive(analysis: dict) -> str:
+    """Tamlayan hâli: "normal referans aralığının" / "karar eşiğinin"."""
+    source = analysis.get("threshold_source") or "normal_reference_max"
+    return "normal referans aralığının" if source == "normal_reference_max" else "karar eşiğinin"
+
+
 def plan_after_vision(flags: list[str], ratio: float | None) -> Plan:
     """Görsel bulgudan sonra: isteğe bağlı uzmanlar. Sırası: yeniden analiz, ikinci görüş."""
     plan = Plan(route="standart")
@@ -105,11 +128,11 @@ def within_budget(plan: Plan, reanalyses_done: int = 0) -> tuple[bool, str]:
 def verdict(primary: dict[str, Any], reanalysis: dict[str, Any] | None,
             classic: dict[str, Any] | None, flags: list[str]) -> dict[str, Any]:
     """Denetçinin sonucu: açık mı, yoksa yetersiz kanıt mı?"""
-    above = primary["score"] > primary["normal_reference_max"]
-    sides = {"MobileNetV3": above}
+    above = primary["score"] > boundary(primary)
+    name = primary.get("model_name", "MobileNetV3")
+    sides = {name: above}
     if reanalysis is not None:
-        sides["MobileNetV3 (ışık normalizasyonlu)"] = (
-            reanalysis["score"] > reanalysis["normal_reference_max"])
+        sides[f"{name} (ışık normalizasyonlu)"] = reanalysis["score"] > boundary(reanalysis)
     if classic is not None:
         sides["klasik model"] = bool(classic["above_reference"])
     uncertainties = []
