@@ -1,0 +1,572 @@
+{
+ "run_id": "final_3460bce710",
+ "package_sha256": "61c1453e2bfad62c01e672716cd23e7f15b139b0ee03d26341e5ddbbeb8cdde2",
+ "items": [
+  {
+   "item_id": "pc256|screw",
+   "model": "pc256",
+   "category": "screw",
+   "role": "ana",
+   "bank_key": "529225d1cfba9728",
+   "image": {
+    "n": 64,
+    "n_anomalous": 48,
+    "n_normal": 16,
+    "prevalence": 0.75,
+    "auroc": 0.97265625,
+    "auprc": 0.9911083338239974,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.9309895833333334,
+     "high": 0.9973958333333334,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.5461372435092926,
+    "n": 64,
+    "accuracy": 0.90625,
+    "balanced_accuracy": 0.9166666666666667,
+    "precision": 0.9772727272727273,
+    "recall": 0.8958333333333334,
+    "specificity": 0.9375,
+    "f1": 0.9347826086956522,
+    "confusion": {
+     "tp": 43,
+     "fn": 5,
+     "fp": 1,
+     "tn": 15
+    },
+    "always_defect_accuracy": 0.75,
+    "balanced_accuracy_ci95": {
+     "low": 0.8434895833333338,
+     "high": 0.9791666666666667,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.5673719048500061,
+    "n": 64,
+    "accuracy": 0.828125,
+    "balanced_accuracy": 0.8854166666666667,
+    "precision": 1.0,
+    "recall": 0.7708333333333334,
+    "specificity": 1.0,
+    "f1": 0.8705882352941177,
+    "confusion": {
+     "tp": 37,
+     "fn": 11,
+     "fp": 0,
+     "tn": 16
+    },
+    "always_defect_accuracy": 0.75
+   },
+   "by_defect": {
+    "manipulated_front": {
+     "n": 10,
+     "recall": 0.6,
+     "auroc": 0.8875
+    },
+    "scratch_head": {
+     "n": 10,
+     "recall": 0.9,
+     "auroc": 0.98125
+    },
+    "scratch_neck": {
+     "n": 10,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "thread_side": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "thread_top": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   }
+  },
+  {
+   "item_id": "v1|screw",
+   "model": "v1",
+   "category": "screw",
+   "role": "karşılaştırma",
+   "bank_key": "c4ef6e27cc0f771f",
+   "image": {
+    "n": 64,
+    "n_anomalous": 48,
+    "n_normal": 16,
+    "prevalence": 0.75,
+    "auroc": 0.5924479166666666,
+    "auprc": 0.752298598006498,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.40621744791666675,
+     "high": 0.7786783854166666,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 6.803909540176392,
+    "n": 64,
+    "accuracy": 0.609375,
+    "balanced_accuracy": 0.59375,
+    "precision": 0.8108108108108109,
+    "recall": 0.625,
+    "specificity": 0.5625,
+    "f1": 0.7058823529411764,
+    "confusion": {
+     "tp": 30,
+     "fn": 18,
+     "fp": 7,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.75,
+    "balanced_accuracy_ci95": {
+     "low": 0.4479166666666667,
+     "high": 0.7291666666666667,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 10.141233444213867,
+    "n": 64,
+    "accuracy": 0.234375,
+    "balanced_accuracy": 0.46875,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 0.9375,
+    "f1": null,
+    "confusion": {
+     "tp": 0,
+     "fn": 48,
+     "fp": 1,
+     "tn": 15
+    },
+    "always_defect_accuracy": 0.75
+   },
+   "by_defect": {
+    "manipulated_front": {
+     "n": 10,
+     "recall": 0.9,
+     "auroc": 0.6625000000000001
+    },
+    "scratch_head": {
+     "n": 10,
+     "recall": 0.5,
+     "auroc": 0.5750000000000001
+    },
+    "scratch_neck": {
+     "n": 10,
+     "recall": 0.6,
+     "auroc": 0.5562499999999999
+    },
+    "thread_side": {
+     "n": 9,
+     "recall": 0.6666666666666666,
+     "auroc": 0.6180555555555556
+    },
+    "thread_top": {
+     "n": 9,
+     "recall": 0.4444444444444444,
+     "auroc": 0.5486111111111112
+    }
+   }
+  },
+  {
+   "item_id": "pc256|pill",
+   "model": "pc256",
+   "category": "pill",
+   "role": "ana",
+   "bank_key": "dec563d9f8305c4d",
+   "image": {
+    "n": 67,
+    "n_anomalous": 57,
+    "n_normal": 10,
+    "prevalence": 0.8507,
+    "auroc": 0.9491228070175439,
+    "auprc": 0.9909200106132958,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.8789473684210526,
+     "high": 0.9947368421052631,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.6307316720485687,
+    "n": 67,
+    "accuracy": 0.9104477611940298,
+    "balanced_accuracy": 0.906140350877193,
+    "precision": 0.9811320754716981,
+    "recall": 0.9122807017543859,
+    "specificity": 0.9,
+    "f1": 0.9454545454545454,
+    "confusion": {
+     "tp": 52,
+     "fn": 5,
+     "fp": 1,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8507462686567164,
+    "balanced_accuracy_ci95": {
+     "low": 0.7885964912280701,
+     "high": 0.9824561403508771,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.7230830192565918,
+    "n": 67,
+    "accuracy": 0.5970149253731343,
+    "balanced_accuracy": 0.763157894736842,
+    "precision": 1.0,
+    "recall": 0.5263157894736842,
+    "specificity": 1.0,
+    "f1": 0.6896551724137931,
+    "confusion": {
+     "tp": 30,
+     "fn": 27,
+     "fp": 0,
+     "tn": 10
+    },
+    "always_defect_accuracy": 0.8507462686567164
+   },
+   "by_defect": {
+    "color": {
+     "n": 10,
+     "recall": 0.8,
+     "auroc": 0.93
+    },
+    "combined": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "contamination": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.9875
+    },
+    "crack": {
+     "n": 10,
+     "recall": 0.7,
+     "auroc": 0.8300000000000001
+    },
+    "faulty_imprint": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.9625
+    },
+    "pill_type": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 10,
+     "recall": 1.0,
+     "auroc": 0.99
+    }
+   }
+  },
+  {
+   "item_id": "v1|pill",
+   "model": "v1",
+   "category": "pill",
+   "role": "karşılaştırma",
+   "bank_key": "8b136f0d84987cbe",
+   "image": {
+    "n": 67,
+    "n_anomalous": 57,
+    "n_normal": 10,
+    "prevalence": 0.8507,
+    "auroc": 0.7964912280701755,
+    "auprc": 0.9413121911763791,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.612280701754386,
+     "high": 0.9385964912280702,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 6.51340126991272,
+    "n": 67,
+    "accuracy": 0.7164179104477612,
+    "balanced_accuracy": 0.7096491228070175,
+    "precision": 0.9318181818181818,
+    "recall": 0.7192982456140351,
+    "specificity": 0.7,
+    "f1": 0.8118811881188119,
+    "confusion": {
+     "tp": 41,
+     "fn": 16,
+     "fp": 3,
+     "tn": 7
+    },
+    "always_defect_accuracy": 0.8507462686567164,
+    "balanced_accuracy_ci95": {
+     "low": 0.5508771929824561,
+     "high": 0.8596491228070176,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 7.963016033172607,
+    "n": 67,
+    "accuracy": 0.2835820895522388,
+    "balanced_accuracy": 0.537719298245614,
+    "precision": 0.9090909090909091,
+    "recall": 0.17543859649122806,
+    "specificity": 0.9,
+    "f1": 0.2941176470588235,
+    "confusion": {
+     "tp": 10,
+     "fn": 47,
+     "fp": 1,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8507462686567164
+   },
+   "by_defect": {
+    "color": {
+     "n": 10,
+     "recall": 0.8,
+     "auroc": 0.8200000000000001
+    },
+    "combined": {
+     "n": 7,
+     "recall": 0.8571428571428571,
+     "auroc": 0.8714285714285713
+    },
+    "contamination": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.925
+    },
+    "crack": {
+     "n": 10,
+     "recall": 0.6,
+     "auroc": 0.78
+    },
+    "faulty_imprint": {
+     "n": 8,
+     "recall": 0.375,
+     "auroc": 0.6625000000000001
+    },
+    "pill_type": {
+     "n": 4,
+     "recall": 0.75,
+     "auroc": 0.775
+    },
+    "scratch": {
+     "n": 10,
+     "recall": 0.7,
+     "auroc": 0.75
+    }
+   }
+  },
+  {
+   "item_id": "pc256|wood",
+   "model": "pc256",
+   "category": "wood",
+   "role": "ana",
+   "bank_key": "85c9b565fa6af7fc",
+   "image": {
+    "n": 31,
+    "n_anomalous": 23,
+    "n_normal": 8,
+    "prevalence": 0.7419,
+    "auroc": 0.9945652173913043,
+    "auprc": 0.9981884057971013,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.967391304347826,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.7432223260402679,
+    "n": 31,
+    "accuracy": 0.967741935483871,
+    "balanced_accuracy": 0.9782608695652174,
+    "precision": 1.0,
+    "recall": 0.9565217391304348,
+    "specificity": 1.0,
+    "f1": 0.9777777777777777,
+    "confusion": {
+     "tp": 22,
+     "fn": 1,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7419354838709677,
+    "balanced_accuracy_ci95": {
+     "low": 0.9347826086956521,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.605839192867279,
+    "n": 31,
+    "accuracy": 0.8709677419354839,
+    "balanced_accuracy": 0.75,
+    "precision": 0.8518518518518519,
+    "recall": 1.0,
+    "specificity": 0.5,
+    "f1": 0.92,
+    "confusion": {
+     "tp": 23,
+     "fn": 0,
+     "fp": 4,
+     "tn": 4
+    },
+    "always_defect_accuracy": 0.7419354838709677
+   },
+   "by_defect": {
+    "color": {
+     "n": 3,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "combined": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "hole": {
+     "n": 4,
+     "recall": 0.75,
+     "auroc": 0.96875
+    },
+    "liquid": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   }
+  },
+  {
+   "item_id": "v1|wood",
+   "model": "v1",
+   "category": "wood",
+   "role": "karşılaştırma",
+   "bank_key": "6d1b3df40e052fe9",
+   "image": {
+    "n": 31,
+    "n_anomalous": 23,
+    "n_normal": 8,
+    "prevalence": 0.7419,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999998,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 6.573319673538208,
+    "n": 31,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7419354838709677,
+    "balanced_accuracy_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 6.57565450668335,
+    "n": 31,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7419354838709677
+   },
+   "by_defect": {
+    "color": {
+     "n": 3,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "combined": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "hole": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "liquid": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   }
+  }
+ ]
+}

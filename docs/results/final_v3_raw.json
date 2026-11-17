@@ -1,0 +1,2205 @@
+{
+ "run_id": "final_3460bce710",
+ "version": "final-eval-v1",
+ "package_sha256": "61c1453e2bfad62c01e672716cd23e7f15b139b0ee03d26341e5ddbbeb8cdde2",
+ "items": [
+  {
+   "item_id": "pc256|screw",
+   "model": "pc256",
+   "category": "screw",
+   "role": "ana",
+   "bank_key": "529225d1cfba9728",
+   "image": {
+    "n": 64,
+    "n_anomalous": 48,
+    "n_normal": 16,
+    "prevalence": 0.75,
+    "auroc": 0.97265625,
+    "auprc": 0.9911083338239974,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.9309895833333334,
+     "high": 0.9973958333333334,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.5461372435092926,
+    "n": 64,
+    "accuracy": 0.90625,
+    "balanced_accuracy": 0.9166666666666667,
+    "precision": 0.9772727272727273,
+    "recall": 0.8958333333333334,
+    "specificity": 0.9375,
+    "f1": 0.9347826086956522,
+    "confusion": {
+     "tp": 43,
+     "fn": 5,
+     "fp": 1,
+     "tn": 15
+    },
+    "always_defect_accuracy": 0.75,
+    "balanced_accuracy_ci95": {
+     "low": 0.8434895833333338,
+     "high": 0.9791666666666667,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.5673719048500061,
+    "n": 64,
+    "accuracy": 0.828125,
+    "balanced_accuracy": 0.8854166666666667,
+    "precision": 1.0,
+    "recall": 0.7708333333333334,
+    "specificity": 1.0,
+    "f1": 0.8705882352941177,
+    "confusion": {
+     "tp": 37,
+     "fn": 11,
+     "fp": 0,
+     "tn": 16
+    },
+    "always_defect_accuracy": 0.75
+   },
+   "by_defect": {
+    "manipulated_front": {
+     "n": 10,
+     "recall": 0.6,
+     "auroc": 0.8875
+    },
+    "scratch_head": {
+     "n": 10,
+     "recall": 0.9,
+     "auroc": 0.98125
+    },
+    "scratch_neck": {
+     "n": 10,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "thread_side": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "thread_top": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47489
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.52587
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.50597
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.50913
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5372
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46366
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47958
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47496
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.53682
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46481
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.50321
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46207
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5556
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.48593
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45812
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47874
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.55113
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.6248
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.60184
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.52381
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.54659
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.66217
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.52013
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.51981
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.51635
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 0.57601
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.57352
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.55634
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.53616
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.5957
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.62562
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.69111
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.62026
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.60718
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.58307
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 0.60863
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.57738
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.78639
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.86989
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.86852
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.77387
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.67741
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.74644
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.83397
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.86475
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 0.65131
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.59273
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.56275
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.58831
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.57976
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.56427
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.66888
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.55749
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.59105
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 0.58103
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.62255
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.68515
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.5868
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.8325
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.70389
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.60306
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.65091
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.63509
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 0.66801
+    }
+   ]
+  },
+  {
+   "item_id": "v1|screw",
+   "model": "v1",
+   "category": "screw",
+   "role": "karşılaştırma",
+   "bank_key": "c4ef6e27cc0f771f",
+   "image": {
+    "n": 64,
+    "n_anomalous": 48,
+    "n_normal": 16,
+    "prevalence": 0.75,
+    "auroc": 0.5924479166666666,
+    "auprc": 0.752298598006498,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.40621744791666675,
+     "high": 0.7786783854166666,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 6.803909540176392,
+    "n": 64,
+    "accuracy": 0.609375,
+    "balanced_accuracy": 0.59375,
+    "precision": 0.8108108108108109,
+    "recall": 0.625,
+    "specificity": 0.5625,
+    "f1": 0.7058823529411764,
+    "confusion": {
+     "tp": 30,
+     "fn": 18,
+     "fp": 7,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.75,
+    "balanced_accuracy_ci95": {
+     "low": 0.4479166666666667,
+     "high": 0.7291666666666667,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 10.141233444213867,
+    "n": 64,
+    "accuracy": 0.234375,
+    "balanced_accuracy": 0.46875,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 0.9375,
+    "f1": null,
+    "confusion": {
+     "tp": 0,
+     "fn": 48,
+     "fp": 1,
+     "tn": 15
+    },
+    "always_defect_accuracy": 0.75
+   },
+   "by_defect": {
+    "manipulated_front": {
+     "n": 10,
+     "recall": 0.9,
+     "auroc": 0.6625000000000001
+    },
+    "scratch_head": {
+     "n": 10,
+     "recall": 0.5,
+     "auroc": 0.5750000000000001
+    },
+    "scratch_neck": {
+     "n": 10,
+     "recall": 0.6,
+     "auroc": 0.5562499999999999
+    },
+    "thread_side": {
+     "n": 9,
+     "recall": 0.6666666666666666,
+     "auroc": 0.6180555555555556
+    },
+    "thread_top": {
+     "n": 9,
+     "recall": 0.4444444444444444,
+     "auroc": 0.5486111111111112
+    }
+   },
+   "scores": [
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 7.83414
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.97998
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.45042
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.381
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 10.39852
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.92812
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.46772
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.11266
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 9.21931
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.97677
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 7.33517
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.36246
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.6365
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 7.4727
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.68615
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.19091
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.18534
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.11983
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 6.93026
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.2717
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 6.56302
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.1347
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.06853
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.05068
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 6.99081
+    },
+    {
+     "defect": "manipulated_front",
+     "y": 1,
+     "s": 7.07495
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 6.82882
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 7.28251
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 6.27864
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 7.63553
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 6.64931
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 7.43291
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 7.43653
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 6.56177
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 6.79129
+    },
+    {
+     "defect": "scratch_head",
+     "y": 1,
+     "s": 6.39008
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 7.11005
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 7.69305
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 8.1038
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 6.80718
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 6.44025
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 6.16769
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 6.30102
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 6.69717
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 6.82759
+    },
+    {
+     "defect": "scratch_neck",
+     "y": 1,
+     "s": 7.21017
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 7.19429
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 7.11641
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 7.20304
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 7.02876
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 7.75419
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 6.03441
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 6.50075
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 8.24598
+    },
+    {
+     "defect": "thread_side",
+     "y": 1,
+     "s": 6.48493
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 6.66186
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 6.78424
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 6.79868
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 7.36105
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 5.95496
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 7.56664
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 6.33037
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 6.9834
+    },
+    {
+     "defect": "thread_top",
+     "y": 1,
+     "s": 7.41758
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|pill",
+   "model": "pc256",
+   "category": "pill",
+   "role": "ana",
+   "bank_key": "dec563d9f8305c4d",
+   "image": {
+    "n": 67,
+    "n_anomalous": 57,
+    "n_normal": 10,
+    "prevalence": 0.8507,
+    "auroc": 0.9491228070175439,
+    "auprc": 0.9909200106132958,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.8789473684210526,
+     "high": 0.9947368421052631,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.6307316720485687,
+    "n": 67,
+    "accuracy": 0.9104477611940298,
+    "balanced_accuracy": 0.906140350877193,
+    "precision": 0.9811320754716981,
+    "recall": 0.9122807017543859,
+    "specificity": 0.9,
+    "f1": 0.9454545454545454,
+    "confusion": {
+     "tp": 52,
+     "fn": 5,
+     "fp": 1,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8507462686567164,
+    "balanced_accuracy_ci95": {
+     "low": 0.7885964912280701,
+     "high": 0.9824561403508771,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.7230830192565918,
+    "n": 67,
+    "accuracy": 0.5970149253731343,
+    "balanced_accuracy": 0.763157894736842,
+    "precision": 1.0,
+    "recall": 0.5263157894736842,
+    "specificity": 1.0,
+    "f1": 0.6896551724137931,
+    "confusion": {
+     "tp": 30,
+     "fn": 27,
+     "fp": 0,
+     "tn": 10
+    },
+    "always_defect_accuracy": 0.8507462686567164
+   },
+   "by_defect": {
+    "color": {
+     "n": 10,
+     "recall": 0.8,
+     "auroc": 0.93
+    },
+    "combined": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "contamination": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.9875
+    },
+    "crack": {
+     "n": 10,
+     "recall": 0.7,
+     "auroc": 0.8300000000000001
+    },
+    "faulty_imprint": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.9625
+    },
+    "pill_type": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 10,
+     "recall": 1.0,
+     "auroc": 0.99
+    }
+   },
+   "scores": [
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.59483
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.81088
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.64631
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.61857
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.76565
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.84035
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.71002
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.90105
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.84051
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.66416
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.7163
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.88104
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.82938
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.84666
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.82818
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.67708
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 0.8753
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.72749
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 1.05972
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.78526
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.87553
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.74551
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.85594
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.84781
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.63402
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.68077
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.58635
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.7357
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.76953
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.63319
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.63048
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.65346
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.57758
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.69221
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.65024
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.6762
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.71204
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.64907
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.74858
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.67245
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.68975
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.65241
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 0.79502
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58275
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.59152
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58965
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.61
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.57269
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.59842
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.67279
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.57335
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.59921
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.56525
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 0.98435
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 1.01017
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 0.93905
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 1.01343
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.6524
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.69434
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.69615
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.76651
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.8458
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.74238
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.80226
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.87517
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.69264
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.68018
+    }
+   ]
+  },
+  {
+   "item_id": "v1|pill",
+   "model": "v1",
+   "category": "pill",
+   "role": "karşılaştırma",
+   "bank_key": "8b136f0d84987cbe",
+   "image": {
+    "n": 67,
+    "n_anomalous": 57,
+    "n_normal": 10,
+    "prevalence": 0.8507,
+    "auroc": 0.7964912280701755,
+    "auprc": 0.9413121911763791,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.612280701754386,
+     "high": 0.9385964912280702,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 6.51340126991272,
+    "n": 67,
+    "accuracy": 0.7164179104477612,
+    "balanced_accuracy": 0.7096491228070175,
+    "precision": 0.9318181818181818,
+    "recall": 0.7192982456140351,
+    "specificity": 0.7,
+    "f1": 0.8118811881188119,
+    "confusion": {
+     "tp": 41,
+     "fn": 16,
+     "fp": 3,
+     "tn": 7
+    },
+    "always_defect_accuracy": 0.8507462686567164,
+    "balanced_accuracy_ci95": {
+     "low": 0.5508771929824561,
+     "high": 0.8596491228070176,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 7.963016033172607,
+    "n": 67,
+    "accuracy": 0.2835820895522388,
+    "balanced_accuracy": 0.537719298245614,
+    "precision": 0.9090909090909091,
+    "recall": 0.17543859649122806,
+    "specificity": 0.9,
+    "f1": 0.2941176470588235,
+    "confusion": {
+     "tp": 10,
+     "fn": 47,
+     "fp": 1,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8507462686567164
+   },
+   "by_defect": {
+    "color": {
+     "n": 10,
+     "recall": 0.8,
+     "auroc": 0.8200000000000001
+    },
+    "combined": {
+     "n": 7,
+     "recall": 0.8571428571428571,
+     "auroc": 0.8714285714285713
+    },
+    "contamination": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.925
+    },
+    "crack": {
+     "n": 10,
+     "recall": 0.6,
+     "auroc": 0.78
+    },
+    "faulty_imprint": {
+     "n": 8,
+     "recall": 0.375,
+     "auroc": 0.6625000000000001
+    },
+    "pill_type": {
+     "n": 4,
+     "recall": 0.75,
+     "auroc": 0.775
+    },
+    "scratch": {
+     "n": 10,
+     "recall": 0.7,
+     "auroc": 0.75
+    }
+   },
+   "scores": [
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 6.3455
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 7.30375
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 8.30174
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 5.96653
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 8.61055
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 8.25752
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 6.52673
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 7.69565
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 7.38856
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 9.24177
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 6.87976
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 7.77304
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 6.3701
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 8.31158
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 7.19817
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 7.56498
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 8.19104
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 6.82051
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 8.56324
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 8.73229
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 7.44945
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 8.24133
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 9.19375
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 7.66901
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 6.55614
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.97683
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.71114
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.03713
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 7.87324
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.22696
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.27965
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.45032
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 7.77899
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.99885
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 6.7164
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.6395
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.2888
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 5.81036
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.10554
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.26129
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.52351
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.50437
+    },
+    {
+     "defect": "faulty_imprint",
+     "y": 1,
+     "s": 6.75705
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.6582
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.80313
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.0393
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.06776
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.59691
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.27771
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 8.38646
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.55352
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.95779
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.9861
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 7.38644
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 5.99134
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 7.07906
+    },
+    {
+     "defect": "pill_type",
+     "y": 1,
+     "s": 7.14556
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 6.68276
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 6.17941
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 6.62027
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 6.53278
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 6.29513
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 7.72
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 7.22057
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 6.96675
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 7.15743
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 5.74605
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|wood",
+   "model": "pc256",
+   "category": "wood",
+   "role": "ana",
+   "bank_key": "85c9b565fa6af7fc",
+   "image": {
+    "n": 31,
+    "n_anomalous": 23,
+    "n_normal": 8,
+    "prevalence": 0.7419,
+    "auroc": 0.9945652173913043,
+    "auprc": 0.9981884057971013,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.967391304347826,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.7432223260402679,
+    "n": 31,
+    "accuracy": 0.967741935483871,
+    "balanced_accuracy": 0.9782608695652174,
+    "precision": 1.0,
+    "recall": 0.9565217391304348,
+    "specificity": 1.0,
+    "f1": 0.9777777777777777,
+    "confusion": {
+     "tp": 22,
+     "fn": 1,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7419354838709677,
+    "balanced_accuracy_ci95": {
+     "low": 0.9347826086956521,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.605839192867279,
+    "n": 31,
+    "accuracy": 0.8709677419354839,
+    "balanced_accuracy": 0.75,
+    "precision": 0.8518518518518519,
+    "recall": 1.0,
+    "specificity": 0.5,
+    "f1": 0.92,
+    "confusion": {
+     "tp": 23,
+     "fn": 0,
+     "fp": 4,
+     "tn": 4
+    },
+    "always_defect_accuracy": 0.7419354838709677
+   },
+   "by_defect": {
+    "color": {
+     "n": 3,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "combined": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "hole": {
+     "n": 4,
+     "recall": 0.75,
+     "auroc": 0.96875
+    },
+    "liquid": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.01038
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.06689
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.1036
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.11318
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.16508
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.04384
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.20016
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5402
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.54498
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.49771
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.61408
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.57536
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.63901
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.74101
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.68142
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.2154
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 0.94308
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 0.70279
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.00603
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 1.02215
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 1.02346
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 0.96285
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 0.92062
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.98356
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 1.02888
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 1.00698
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.96667
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.84991
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.90626
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.88678
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 1.01701
+    }
+   ]
+  },
+  {
+   "item_id": "v1|wood",
+   "model": "v1",
+   "category": "wood",
+   "role": "karşılaştırma",
+   "bank_key": "6d1b3df40e052fe9",
+   "image": {
+    "n": 31,
+    "n_anomalous": 23,
+    "n_normal": 8,
+    "prevalence": 0.7419,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999998,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 6.573319673538208,
+    "n": 31,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7419354838709677,
+    "balanced_accuracy_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 6.57565450668335,
+    "n": 31,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7419354838709677
+   },
+   "by_defect": {
+    "color": {
+     "n": 3,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "combined": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "hole": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "liquid": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 9.0257
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 12.95674
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 12.4275
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 15.34854
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 14.4956
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 13.86674
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 14.00509
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 4.99898
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.00732
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 4.79101
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 4.93199
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 4.8278
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.35358
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 6.03469
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 5.91662
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 16.96909
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 12.02565
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 6.68893
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 12.49481
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 9.61966
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 7.56457
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 7.20458
+    },
+    {
+     "defect": "liquid",
+     "y": 1,
+     "s": 8.04177
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 9.39221
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 11.73477
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 8.8972
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 10.70701
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 8.78572
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 12.68301
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 8.4075
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 9.33199
+    }
+   ]
+  }
+ ]
+}
