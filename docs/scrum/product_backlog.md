@@ -106,7 +106,7 @@
 | PB-62 | Eşik kalibrasyonu ve doğruluk metrikleri (dengeli doğruluk, F1, karışıklık matrisi) | MUST | 2 | ✅ DEC-010 |
 | PB-63 | Muayene modeli v3 (PatchCore 256), ön kayıtlı seçim, vida/hap/ahşap final bir kez | MUST | 5 | ✅ final_3460bce710 |
 | PB-64 | v3'ü vaka zincirinde etkinleştirme: model kararı ve ölçülmüş başarı arayüzde | MUST | 3 | ✅ |
-| PB-65 | Mimari bileşenler (LLM'siz): MCP, A2A, RAG, önbellek, sözleşmeler, imzalı mesaj, görev grafı, bağlantı, Judge | MUST | 13 | ⏳ sıradaki sprint |
+| PB-65 | Mimari bileşenler (LLM'siz): MCP, A2A, RAG, önbellek, sözleşmeler, imzalı mesaj, görev grafı, bağlantı, Judge | MUST | 13 | ✅ DEC-011, temiz kurulumda 9/9 (LLM kapsam dışı) |
 | PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ⏳ ertelendi: deney protokolünü bozar (DEC-009 §4) |
 | PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
 

@@ -1,0 +1,20 @@
+[14:08:37] Mimari kabulü (DEC-011) · temiz kurulum · proje adapt-clean, hacim adapt_pgdata_clean
+[14:10:56] up --build: çıkış 0 · 138 sn
+[14:10:59] 1. Sağlık: {"status":"ok","database":"ok","schema_revision":"0008","expected_revision":"0008"}
+[14:10:59] 2. Ajan anahtarları: 30 kart · 30 imzalı rol
+[14:11:03] 3. Vaka (worker imajı, v3): zipper split_teeth · awaiting_review · skor 0.8286 · eşik 0.4981 · karar KUSURLU · Hakem True 1.0 · adım 24
+[14:11:03] 4. A2A: 24 görev · {'completed': 24} · ihlal 0
+[14:11:03] 5. Mimari (10 bileşen):
+    ✓ 1. MCP · 8 araç (stdio: adapt mcp) · list_assets, create_case, case_status, search_evidence, model_quality, project_sum
+    ✓ 2. A2A · 30 ajan kartı · son vakada 24 görev, kuraldışı geçiş 0
+    — 3. LLM · Kapsam dışı (ürün sahibi kararı, DEC-005 / DEC-011)
+    ✓ 4. RAG · Karma getirme BM25 + TF-IDF (RRF) · 31 lisanslı pasaj · hybrid-bm25-tfidf-rrf-v1:bb749e32993bff47
+    ✓ 5. CAG · Bağlam önbelleği: güncel dizinde 1 kayıt, 0 veri tabanı isabeti (+ süreç içi LRU)
+    ✓ 6. Sözleşmeler · 8 JSON Schema sözleşmesi · kodla aynı
+    ✓ 7. Güvenlik · 30/30 rolün Ed25519 anahtarı · son vakada 22/22 saklanan imza yeniden doğrulandı
+    ✓ 8. TAG · Görev dağıtım grafı: vaka 29 adım, kampanya 12 adım · tutarlı
+    ✓ 9. Bağlantı · PostgreSQL iş kuyruğu (SKIP LOCKED) + LISTEN/NOTIFY → WebSocket /api/office/ws, SSE, yoklama yedeği
+    ✓ 10. Judge · judge_dod_v1: son 1 vakanın 1 tanesi DoD'yi karşıladı
+[14:11:14] 6. WebSocket: websocket · ilk olay seq 1 case_created
+[14:11:15] 7. İmajlar: adapt-vision-worker:dev 3.8GB;adapt-vision-api:dev 1.22GB;
+[14:11:20] 8. Test projesi 'down -v' ile silindi (yalnız adapt_pgdata_clean); asıl veri tabanı yeniden açıldı

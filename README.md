@@ -52,6 +52,7 @@ Uygulamanın dört bölümü (sekmesi) var:
 | Final değerlendirme bir kez yapıldı ([final bulgular](docs/results/final_findings.md)): muayene modeli capsule 0,842 · tile 0,909 · zipper 0,784 AUROC; D-BADE final testte de sabit sıradan iyi değil | ✅ (Sprint 6) |
 | Hash doğrulamalı model geri dönüşü, boş önbellekle yeniden üretim, temiz Docker kurulumu | ✅ (Sprint 6) |
 | Muayene modeli v3 (PatchCore 256): vida / hap / ahşap final dengeli doğruluk %91,7 / %90,6 / %97,8; vaka ekranında model kararı ve ölçülmüş başarı ([final_v3](docs/results/final_v3.md), [DEC-010](docs/decisions/DEC-010-inspection-model-v3-preregistration.md)) | ✅ |
+| Mimari bileşenler, LLM'siz ([rehber](docs/architecture_components.md), [DEC-011](docs/decisions/DEC-011-architecture-components-no-llm.md)): MCP sunucusu (`adapt mcp`), A2A ajan kartları ve görev yaşam döngüsü, karma RAG (BM25 + TF-IDF), bağlam önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı ajan mesajları, görev dağıtım grafı, WebSocket, bağımsız Hakem (DoD) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
@@ -143,6 +144,9 @@ uv run adapt experiment analyze               # ön kayıtlı matris analizi →
 uv run adapt experiment reproduce             # boş önbellekle yeniden üretim (3 kampanya)
 uv run adapt model list                       # muayene modeli sürümleri; promote / rollback
 uv run adapt final report                     # final sonuçları (final test bir kez açıldı)
+uv run adapt keys init                        # ajan imza anahtarları (git dışında, secrets/)
+uv run adapt contracts check                  # sözleşmeler kodla aynı mı
+uv run adapt mcp                              # MCP sunucusu (stdio; API açık olmalı)
 uv run adapt backup create                    # yedek → backups/<zaman>/ (git dışı)
 uv run adapt backup verify                    # yedeği geçici boş veri tabanına yükleyip karşılaştırır
 ```

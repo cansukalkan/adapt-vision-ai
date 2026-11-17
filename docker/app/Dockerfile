@@ -37,8 +37,11 @@ COPY configs/ configs/
 COPY contracts/ contracts/
 COPY migrations/ migrations/
 COPY alembic.ini ./
+# Derleme anında: torch YOK ve API'nin kullandığı her modül içe aktarılabiliyor (eksik bağımlılık
+# çalışma anında değil, burada yakalanır).
 RUN uv sync --frozen --no-default-groups \
- && python -c "import importlib.util as u, sys; sys.exit(1 if u.find_spec('torch') else 0)"
+ && python -c "import importlib.util as u, sys; sys.exit(1 if u.find_spec('torch') else 0)" \
+ && python -c "import adapt_vision.interfaces.api, adapt_vision.interfaces.cli, adapt_vision.interfaces.mcp_server, adapt_vision.agents.judge, adapt_vision.evidence.cache; import adapt_vision.domain.contracts as c; c.generate()"
 COPY --from=ui /ui/dist frontend/dist
 EXPOSE 8000
 CMD ["adapt", "serve"]
@@ -57,5 +60,6 @@ COPY configs/ configs/
 COPY contracts/ contracts/
 COPY migrations/ migrations/
 COPY alembic.ini ./
-RUN uv sync --frozen --no-default-groups --group vision
+RUN uv sync --frozen --no-default-groups --group vision \
+ && python -c "import adapt_vision.execution.worker, adapt_vision.agents.pipeline, adapt_vision.vision.patchcore_case, adapt_vision.interfaces.cli"
 CMD ["adapt", "worker"]

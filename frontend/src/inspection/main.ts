@@ -421,7 +421,9 @@ async function qualitySummary(category: string | null): Promise<HTMLElement> {
 
 async function showCase(caseId: string): Promise<void> {
   const item = await api.caseDetail(caseId);
-  const quality = await qualitySummary(item.asset.category);
+  // v3'te (kalibre eşik) ölçülmüş başarı skor bölümünde gösterilir; eski v1 kutusu gizlenir.
+  const calibrated = !!item.analysis?.model_metrics;
+  const quality = calibrated ? el("span") : await qualitySummary(item.asset.category);
   const box = byId("case-detail");
   const original = el("figure", {}, el("img", { attrs: { src: item.asset.image_url, alt: `Orijinal görüntü: ${describeAsset(item.asset)}` } }),
     el("figcaption", { text: `Orijinal · ${item.asset.width}×${item.asset.height} · ${describeAsset(item.asset)} (veri seti etiketi, demo bilgisi)` }));

@@ -123,3 +123,25 @@
 | v3 etkin (kayıt `v3`, içerik özeti doğrulandı); vaka ekranında model kararı, karar eşiği ve ölçülmüş metrikler; v1'e geri dönüş: `adapt model rollback` | ekran 05, 06, 07 |
 | Metal somun: işletim eşiği (ön kayıt dışı, final yok), arayüzde ve notlarda öyle etiketli | `reports/model_search/v3_operational.json` |
 | Testler: Python 259, arayüz 29 | — |
+
+## Mimari bileşenler, LLM'siz (17 Kasım 2026, ürün sahibi isteği)
+
+Kural: [DEC-011](../../docs/decisions/DEC-011-architecture-components-no-llm.md) · Rehber: [architecture_components.md](../../docs/architecture_components.md). LLM bileşeni ürün sahibi kararıyla kapsam dışı.
+
+| # | Bileşen | Kanıt |
+|---|---|---|
+| 1 | MCP | `adapt mcp`, 8 araç. Uçtan uca stdio: vaka açıldı, 24 adım, Hakem 9/9 (mcp_smoke.log) |
+| 2 | A2A | 30 ajan kartı. Gerçek 10 vakada 239 görev, kuraldışı geçiş 0 |
+| 4 | RAG | Karma getirme. Gerçek iddia sorgularında BM25 ile aynı pasajlar; konu kuralı korunur |
+| 5 | CAG | LRU + `context_cache` (migration 0008). İsabet = ıska sonucu (testli) |
+| 6 | Sözleşmeler | 8 JSON Schema. Gerçek mesajlar ve API yanıtları doğrulandı; sürüm kuralı testli |
+| 7 | Güvenlik | 30/30 rol Ed25519. Kurcalanmış, imzasız ve yanlış rol adına mesaj reddedilir |
+| 8 | TAG | Vaka 29, kampanya 12 adım. Vaka zinciri rol atamasını graftan yapar |
+| 9 | Bağlantı | WebSocket: kopup yeniden bağlanınca tekrar ve kayıp yok (testli) |
+| 10 | Judge | 9 kriter. Değiştirilmiş mesaj ve dosya yakalanır (testli) |
+| — | Temiz Docker kurulumu | Bütün bileşenler ✓ (architecture_clean_install.log); v3 vakası Docker'da yerelle aynı skor (0,8286) |
+| — | Testler | Python 289, arayüz 29 |
+
+Bu iş sırasında bulunan ve düzeltilen iki hata:
+- **Saklanan mesaj ile imzalanan mesaj farklıydı.** Hakem ilk çalışmada yakaladı; mesaj artık normalize edilmiş haliyle imzalanıyor ve imzalı hali saklanıyor.
+- **API imajında `httpx` eksikti.** Temiz kurulum testi yakaladı; paket ana bağımlılığa taşındı ve derlemeye içe aktarma kontrolü eklendi.
