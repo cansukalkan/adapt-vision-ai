@@ -58,6 +58,40 @@ def db_seed() -> None:
     typer.echo(f"Eklenen: {inserted}, zaten vardı: {skipped}")
 
 
+keys_app = typer.Typer(help="Ajan kimlik anahtarları (Ed25519, DEC-011 §7)", no_args_is_help=True)
+app.add_typer(keys_app, name="keys")
+
+
+@keys_app.command("init")
+def keys_init() -> None:
+    """Her ajan rolü için eksik anahtar çiftini üretir (var olanlara dokunmaz)."""
+    from adapt_vision.domain.messages import load_permissions
+    from adapt_vision.domain.security import KeyStore
+
+    store = KeyStore()
+    created = store.ensure(load_permissions())
+    typer.echo(f"{len(created)} yeni anahtar · toplam {len(store.public_keys())} rol · "
+               f"{store.keys_dir}")
+
+
+@keys_app.command("list")
+def keys_list() -> None:
+    """Rollerin açık anahtar parmak izleri."""
+    from adapt_vision.domain.security import KeyStore
+
+    for role, entry in sorted(KeyStore().public_keys().items()):
+        retired = f" · emekli {len(entry['retired'])}" if entry.get("retired") else ""
+        typer.echo(f"{role:24} {entry['key_id']}{retired}")
+
+
+@keys_app.command("rotate")
+def keys_rotate(role: str = typer.Argument(..., help="Anahtarı yenilenecek rol")) -> None:
+    """Rolün anahtarını yeniler; eski anahtarla imzalı mesajlar artık doğrulanmaz."""
+    from adapt_vision.domain.security import KeyStore
+
+    typer.echo(f"{role}: yeni anahtar {KeyStore().rotate(role)}")
+
+
 session_app = typer.Typer(help="60 dakikalık çalışma oturumu", no_args_is_help=True)
 experiment_app = typer.Typer(help="Deney kampanyaları", no_args_is_help=True)
 app.add_typer(session_app, name="session")

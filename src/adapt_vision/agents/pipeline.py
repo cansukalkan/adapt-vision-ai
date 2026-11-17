@@ -52,10 +52,13 @@ from adapt_vision.agents.validator import validate_result
 from adapt_vision.domain.errors import AppError
 from adapt_vision.domain.messages import (
     MESSAGE_SCHEMA_VERSION,
+    load_permissions,
     new_message_id,
     permission_gate,
     schema_gate,
+    signed_schema_gate,
 )
+from adapt_vision.domain.security import KeyStore
 from adapt_vision.evidence.claims import (
     attach_evidence,
     build_claims,
@@ -144,12 +147,16 @@ class _Stop(Exception):
 class CasePipeline:
     def __init__(self, session_factory: sessionmaker[Session], project_root: Path,
                  tools: CaseTools, worker_id: str,
-                 evidence_search: Callable[[str], list[dict[str, Any]]] | None = None):
+                 evidence_search: Callable[[str], list[dict[str, Any]]] | None = None,
+                 keystore: KeyStore | None = None):
         self.factory = session_factory
         self.evidence_search = evidence_search or default_index().search
         self.root = project_root
         self.tools = tools
         self.worker_id = worker_id
+        # Ajan kimlikleri: her rolün Ed25519 anahtarı (eksikse üretilir, DEC-011 §7)
+        self.keystore = keystore or KeyStore()
+        self.keystore.ensure(load_permissions())
 
     # ---- kayıt ve olaylar ---------------------------------------------------------------
 
@@ -223,9 +230,14 @@ class CasePipeline:
 
     def _store_message(self, session: Session, job: Job, step: str,
                        raw: dict[str, Any]) -> tuple[str, list[str]]:
-        gate = schema_gate(raw)
+        role = raw.get("role") or "?"
+        sent = self.keystore.sign(role, raw) if role in self.keystore.public_keys() else raw
+        gate, _ = signed_schema_gate(sent, self.keystore)
         notes = list(gate.notes)
         verdict = gate.gate
+        if gate.message is None and verdict == "rejected":
+            self._event(session, job, event_type="tool_failed", role_id="schema_gatekeeper",
+                        status="failed", error_code="SIGNATURE_INVALID", summary=notes[0])
         if gate.message is not None:
             allowed = permission_gate(gate.message)
             if allowed.gate == "rejected":
@@ -237,7 +249,7 @@ class CasePipeline:
             message_id=(gate.message.message_id if gate.message else new_message_id()),
             trace_id=job.case_id, job_id=job.id, case_id=job.case_id, step=step,
             role=raw.get("role") or "?", schema_version=MESSAGE_SCHEMA_VERSION,
-            body=(gate.message.model_dump() if gate.message else raw), gate=verdict,
+            body=(gate.message.model_dump() if gate.message else sent), gate=verdict,
             gate_notes=notes))
         return verdict, notes
 

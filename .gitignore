@@ -33,3 +33,6 @@ desktop.ini
 # --- graphify önbelleği ---
 graphify-out/cache/
 demo/derived/
+
+# --- Ajan anahtarları (DEC-011 §7; özel anahtarlar asla git'e girmez) ---
+secrets/

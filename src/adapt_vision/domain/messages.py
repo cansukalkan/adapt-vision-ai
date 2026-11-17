@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from adapt_vision.config import PROJECT_ROOT
 
-MESSAGE_SCHEMA_VERSION = "1.0"
+MESSAGE_SCHEMA_VERSION = "1.1"  # 1.1: imza alanı (DEC-011 §7)
 PERMISSIONS_PATH = PROJECT_ROOT / "configs" / "agents" / "permissions.json"
 
 
@@ -44,6 +44,8 @@ class AgentMessage(BaseModel):
     uncertainties: list[str] = Field(default_factory=list)
     cost_estimate: dict[str, float] = Field(default_factory=dict)
     note: str | None = Field(default=None, max_length=2000)  # serbest metin: yalnız açıklama
+    # Göndericinin Ed25519 imzası: {"alg", "key_id", "value"} (domain/security.py)
+    signature: dict[str, str] | None = None
 
 
 @lru_cache(maxsize=1)
@@ -97,6 +99,16 @@ def schema_gate(raw: dict[str, Any]) -> GateResult:
         notes += [f"düzeltme sonrası: {e['loc'][0] if e['loc'] else '?'} — {e['msg']}"
                   for e in second.errors()]
         return GateResult("fallback", None, notes + ["kural tabanlı varsayılana dönüldü"])
+
+
+def signed_schema_gate(raw: dict[str, Any], keystore) -> tuple[GateResult, str]:
+    """Önce imza (mesaj gönderildiği haliyle), sonra şema. İmza geçmezse mesaj reddedilir ve
+    düzeltme denenmez: düzeltme imzalı içeriği değiştirirdi (DEC-011 §7)."""
+    check = keystore.verify(raw)
+    if not check.ok:
+        return GateResult("rejected", None, [f"imza kapısı: {check.note}"]), check.note
+    gate = schema_gate(raw)
+    return GateResult(gate.gate, gate.message, [check.note, *gate.notes]), check.note
 
 
 def permission_gate(message: AgentMessage,
