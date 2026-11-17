@@ -1,0 +1,7 @@
+Sunucu: adapt-vision 0.1.0
+Araçlar: list_assets, create_case, case_status, search_evidence, model_quality, project_summary, agent_cards, case_tasks
+Seçilen görüntü: capsule · scratch
+Onaysız vaka açma: False · Vaka açmak ajan zincirini başlatır; onaylıyorsanız confirm=t
+Vaka açıldı: case_7241fea4d2ac
+{"status": "awaiting_review", "score": 0.6715, "decision_threshold": 0.4445, "predicted_defect": true, "route": "standart", "judge": {"passed": true, "score": 1.0, "failed": []}, "steps": 24}
+A2A görevleri: 24 · durumlar {'completed': 24} · ihlal 0

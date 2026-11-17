@@ -905,6 +905,14 @@ def serve() -> None:
                 port=settings.api_port, log_level="info")
 
 
+@app.command("mcp")
+def mcp_serve(api: str = typer.Option("http://127.0.0.1:8000", help="ADAPT API adresi")) -> None:
+    """MCP sunucusu (stdio): araçları MCP istemcilerine açar (DEC-011 §1)."""
+    from adapt_vision.interfaces.mcp_server import run_stdio
+
+    run_stdio(api)
+
+
 @data_app.command("manifest")
 def data_manifest() -> None:
     """Ham veri için SHA-256 manifestini (yeniden) üretir."""
