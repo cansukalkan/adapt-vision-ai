@@ -10,13 +10,13 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.experiments.policies import POLICIES, load_catalog
-from adapt_vision.interfaces.deps import get_session
+from adapt_vision.interfaces.deps import SESSION
 from adapt_vision.storage import campaigns_repo, sessions_repo
 from adapt_vision.storage.health_repo import latest_health
 from adapt_vision.storage.models import Campaign
@@ -57,7 +57,7 @@ def build_experiment_router() -> APIRouter:
         return _catalog_view()
 
     @router.get("/data-health")
-    def data_health(session: Session = Depends(get_session)) -> dict[str, Any]:
+    def data_health(session: Session = SESSION) -> dict[str, Any]:
         """Her kategorinin son veri sağlığı taraması (özet + sorunlar; liste sınırlı)."""
         reports = []
         for category in CATEGORIES:
@@ -86,16 +86,16 @@ def build_experiment_router() -> APIRouter:
         return {"reports": reports}
 
     @router.get("/sessions/current")
-    def session_current(session: Session = Depends(get_session)) -> dict[str, Any]:
+    def session_current(session: Session = SESSION) -> dict[str, Any]:
         status = sessions_repo.get_status(session)
         return {"session": status.to_dict() if status else None}
 
     @router.post("/sessions", status_code=201)
-    def session_start(body: SessionStart, session: Session = Depends(get_session)) -> dict:
+    def session_start(body: SessionStart, session: Session = SESSION) -> dict:
         return {"session": sessions_repo.start_session(session, body.note).to_dict()}
 
     @router.post("/sessions/current/{action}")
-    def session_action(action: str, session: Session = Depends(get_session)) -> dict[str, Any]:
+    def session_action(action: str, session: Session = SESSION) -> dict[str, Any]:
         handlers = {"pause": sessions_repo.pause_session, "resume": sessions_repo.resume_session,
                     "close": sessions_repo.close_session}
         if action not in handlers:
@@ -106,7 +106,7 @@ def build_experiment_router() -> APIRouter:
         return {"session": handlers[action](session, current.id).to_dict()}
 
     @router.get("/experiments/matrix")
-    def experiment_matrix(session: Session = Depends(get_session)) -> dict[str, Any]:
+    def experiment_matrix(session: Session = SESSION) -> dict[str, Any]:
         """Ön kayıtlı matrisin canlı özeti: ilerleme, seçici özeti, karşılaştırmalar."""
         from adapt_vision.experiments.analysis import LABELS, analyze
         from adapt_vision.experiments.confirm import already_confirmed, confirmation_view
@@ -138,13 +138,13 @@ def build_experiment_router() -> APIRouter:
 
     @router.get("/campaigns")
     def campaign_list(limit: int = Query(50, ge=1, le=200),
-                      session: Session = Depends(get_session)) -> dict[str, Any]:
+                      session: Session = SESSION) -> dict[str, Any]:
         return {"campaigns": [campaigns_repo.campaign_view(session, c, False)
                               for c in campaigns_repo.list_campaigns(session, limit)]}
 
     @router.post("/campaigns", status_code=201)
     def campaign_create(body: CampaignCreate,
-                        session: Session = Depends(get_session)) -> dict[str, Any]:
+                        session: Session = SESSION) -> dict[str, Any]:
         campaign = campaigns_repo.create_campaign(
             session, policy=body.policy, category=body.category, condition=body.condition,
             seed=body.seed, catalog=load_catalog())
@@ -152,7 +152,7 @@ def build_experiment_router() -> APIRouter:
 
     @router.get("/campaigns/{campaign_id}")
     def campaign_detail(campaign_id: str,
-                        session: Session = Depends(get_session)) -> dict[str, Any]:
+                        session: Session = SESSION) -> dict[str, Any]:
         campaign = session.get(Campaign, campaign_id)
         if campaign is None:
             raise AppError(ErrorCode.NOT_FOUND, f"Kampanya bulunamadı: {campaign_id}", 404)

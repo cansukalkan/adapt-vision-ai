@@ -11,22 +11,46 @@
 
 ## Hazırlık
 
-### Bir gün önce
-1. Docker Desktop açık olsun; `docker compose up -d db`.
-2. İki terminalde: `uv run adapt serve` ve `uv run adapt worker`.
-3. `uv run python scripts/demo_check.py` → her satır ✓ ve sonunda "Hazır." yazmalı.
-4. Bir vaka açıp kapat: modelin ilk yüklenmesi yaklaşık 10 sn sürer, sunumda bekleme olmasın.
+Demo, asıl veri tabanından ayrı bir **demo veri tabanında** (`adapt_demo`) çalışır. Vaka listesinde yalnız demo vakaları görünür; asıl veri tabanı hiç değişmez.
+
+### Başlatma (tek komut)
+Proje klasöründe bir PowerShell aç ve şunu çalıştır:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/demo_start.ps1
+```
+Betik sırasıyla:
+1. Docker Desktop kapalıysa açar.
+2. Veri tabanını başlatır.
+3. Sunucuyu ve ajan sürecini iki yeni pencerede açar.
+4. Hazırlık kontrolünü çalıştırır ve tarayıcıda Proje sekmesini açar.
+
+Kontrolün her satırı ✓ olmalı. **Kapatmak:** açılan iki pencereyi ("ADAPT sunucu (demo)", "ADAPT worker (demo)") kapat.
+
+### Vaka listesini sıfırlamak (prova sonrası, sunumdan önce)
+Prova ya da denemelerde açılan vakaları silip dört demo vakasını yeniden üretir:
+1. Açık iki pencereyi kapat.
+2. Şunu çalıştır:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/demo_start.ps1 -Reset
+   ```
+
+Vaka kimlikleri her sıfırlamada değişir. Güncel bağlantılar **`demo/demo_links.md`** dosyasındadır; bu senaryodaki "hazır vaka" bağlantıları yerine o dosyadakileri kullan.
 
 ### Sunumdan 10 dakika önce
-1. `uv run python scripts/demo_check.py` → "Hazır."
-2. Tarayıcıda dört sekmeyi bu sırayla aç:
+1. Başlatma komutunu çalıştır → "Hazır."
+2. Tarayıcıda sekmeleri bu sırayla aç:
    - http://127.0.0.1:8000/proje/
    - http://127.0.0.1:8000/#urun=zipper&durum=kusurlu
-   - http://127.0.0.1:8000/ajanlar/
-   - http://127.0.0.1:8000/#vaka=case_d3903c624f5d
+   - `demo_links.md`'deki Hakem vakası
 3. Bir terminali proje klasöründe hazır tut (sahne 5 için).
 4. Tarayıcı yakınlaştırmasını %110–125 yap; jüri ekranı uzaktan görür.
-5. **Kendin bir kez dene:** http://127.0.0.1:8000/ajanlar/#kayit=case_e46bb920b55c&hiz=1 — kayıt oynatma gerçek ekranda akıcı mı? (Provada ekransız tarayıcı 3D sahneyi saniyede 1 kare çizdiği için bunu ben ölçemedim.)
+5. **Kendin bir kez dene:** `demo_links.md`'deki "Ajanlar kaydı (1×)" bağlantısı gerçek ekranda akıcı mı? (Provada ekransız tarayıcı 3D sahneyi saniyede 1 kare çizdiği için bunu ben ölçemedim.)
+
+### Docker Desktop yeniden başladıysa
+Sağlık kontrolü "veri tabanına ulaşılamıyor" diyorsa veri tabanı container'ının port yönlendirmesi kaybolmuş olabilir (provada bir kez görüldü). Şu komut onarır; veriler silinmez:
+```powershell
+docker compose up -d --force-recreate db
+```
 
 ---
 
@@ -59,14 +83,14 @@
    - **Hakem: DoD karşılandı (9/9).** "Hakem başka ajanların özetine güvenmiyor: imzaları yeniden doğruluyor, dosya özetlerini yeniden hesaplıyor."
    - **İnsan Onay Masası:** "Onayla"ya bas. "Sistem kendisi 'onaylandı' demiyor; kararı insan veriyor ve kayda geçiyor."
 
-> **Yedek plan:** Vaka 30 saniyede bitmezse ya da worker kapalıysa, hazır vakayı aç: http://127.0.0.1:8000/#vaka=case_e46bb920b55c (fermuar · ayrık diş, KUSURLU, doğru). O vakanın ekranındaki **"Ajanlar'da bu vakanın kaydını izle"** düğmesi, ajan akışını hız seçeneğiyle (1× / 4× / anında) oynatır: http://127.0.0.1:8000/ajanlar/#kayit=case_e46bb920b55c
+> **Yedek plan:** Vaka 30 saniyede bitmezse ya da worker kapalıysa, hazır vakayı aç: http://127.0.0.1:8000/#vaka=case_07349abc65cb (fermuar · ayrık diş, KUSURLU, doğru). O vakanın ekranındaki **"Ajanlar'da bu vakanın kaydını izle"** düğmesi, ajan akışını hız seçeneğiyle (1× / 4× / anında) oynatır: http://127.0.0.1:8000/ajanlar/#kayit=case_07349abc65cb
 
 ## Sahne 3 · Zor vakalar: sistem emin değilse ne yapar? (2 dk) · Muayene
 
-1. **Karanlık fayans:** http://127.0.0.1:8000/#vaka=case_b00f00162ea2
+1. **Karanlık fayans:** http://127.0.0.1:8000/#vaka=case_f934e77c0f2b
    - **Göster:** Rota **"Kalite"**. Veri Uzmanı görüntünün çok karanlık olduğunu buldu ve ışık normalizasyonuyla yeniden analiz istedi; iki analiz karşılaştırıldı (28 adım).
    - **Dürüst sınır:** Bu karanlık görüntüye "bulanık" uyarısı da verildi; bu yanlış bir uyarı. Bulanıklık kuralı karanlık görüntüyü ayıramıyor. Kuralı şimdi değiştirmek dondurulmuş deneyleri bozacağı için ertelendi (DEC-009 §4).
-2. **Sınıra yakın metal somun:** http://127.0.0.1:8000/#vaka=case_93d868002d20
+2. **Sınıra yakın metal somun:** http://127.0.0.1:8000/#vaka=case_f7830a212cf9
    - **Göster:** Skor eşiğin 1,14 katı, yani sınıra yakın. Yönlendirici klasik modelden ikinci görüş istedi; klasik model aynı fikirde değil. Üstteki turuncu kutu: **"Yetersiz kanıt: kesin karar üretilmedi."**
    - **Dikkat:** Aynı ekranda "Model kararı: KUSURLU · doğru karar ✓" da görünür. **Söyle:** "Ana model kusurlu diyor ve haklı. Ama sınıra çok yakın ve ikinci görüş aynı fikirde değil. Bu yüzden sistem kendi kararını kesinleştirmiyor; ek fotoğraf veya uzman incelemesi istiyor ve kararı insana bırakıyor."
 
@@ -86,7 +110,7 @@
 1. **Proje → "Mimari: 10 bileşen"** kartı. "Bu satırların her biri sunucunun şu an yaptığı gerçek bir denetim: imzalar yeniden doğrulanıyor, sözleşmeler kodla karşılaştırılıyor. LLM bilerek kapsam dışı."
 2. **Kurcalama denemesi (terminal):**
    ```powershell
-   uv run python scripts/demo_tamper.py case_d3903c624f5d
+   uv run python scripts/demo_tamper.py case_508db7d29259
    ```
    Beklenen:
    - **1)** Hakem 9/9;

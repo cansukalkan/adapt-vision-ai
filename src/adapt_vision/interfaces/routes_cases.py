@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import uuid
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -24,7 +24,7 @@ from adapt_vision.domain.schemas import (
     ReviewOut,
     TrailStep,
 )
-from adapt_vision.interfaces.deps import get_session, research_file, safe_file
+from adapt_vision.interfaces.deps import SESSION, research_file, safe_file
 from adapt_vision.storage import repositories as repo
 from adapt_vision.storage.models import AgentResult, Asset, Case, HumanReview, Prediction
 
@@ -123,18 +123,18 @@ def build_case_router() -> APIRouter:
     router = APIRouter(prefix="/api")
 
     @router.get("/assets", response_model=list[AssetOut])
-    def list_assets(session: Session = Depends(get_session)) -> list[AssetOut]:
+    def list_assets(session: Session = SESSION) -> list[AssetOut]:
         return [asset_out(a) for a in repo.list_assets(session)]
 
     @router.get("/assets/{asset_id}/image")
     def asset_image(asset_id: str, request: Request,
-                    session: Session = Depends(get_session)) -> FileResponse:
+                    session: Session = SESSION) -> FileResponse:
         asset = repo.get_asset(session, asset_id)
         return FileResponse(research_file(request, asset.raw_uri), media_type=asset.mime)
 
     @router.get("/assets/{asset_id}/mask")
     def asset_mask(asset_id: str, request: Request,
-                   session: Session = Depends(get_session)) -> FileResponse:
+                   session: Session = SESSION) -> FileResponse:
         asset = repo.get_asset(session, asset_id)
         if not asset.mask_uri:
             raise AppError(ErrorCode.NOT_FOUND, "Bu görüntünün maskesi yok.", 404)
@@ -142,7 +142,7 @@ def build_case_router() -> APIRouter:
 
     @router.get("/predictions/{prediction_id}/{kind}")
     def prediction_image(prediction_id: str, kind: str, request: Request,
-                         session: Session = Depends(get_session)) -> FileResponse:
+                         session: Session = SESSION) -> FileResponse:
         prediction = session.get(Prediction, prediction_id)
         if prediction is None or kind not in ("heatmap", "overlay"):
             raise AppError(ErrorCode.NOT_FOUND, "Isı haritası bulunamadı.", 404)
@@ -152,7 +152,7 @@ def build_case_router() -> APIRouter:
 
     @router.post("/cases", response_model=CaseOut, status_code=201)
     def create_case(body: CaseCreate, request: Request,
-                    session: Session = Depends(get_session)) -> JSONResponse:
+                    session: Session = SESSION) -> JSONResponse:
         asset = repo.get_asset(session, body.asset_id)
         research_file(request, asset.raw_uri)  # final test görüntüsünden vaka açılamaz
         title = (body.title or "").strip() or f"{asset.category} incelemesi"
@@ -162,7 +162,7 @@ def build_case_router() -> APIRouter:
         return JSONResponse(payload, status_code=201 if created else 200)
 
     @router.post("/cases/{case_id}/analyze", response_model=CaseOut)
-    def analyze_case(case_id: str, session: Session = Depends(get_session)) -> CaseOut:
+    def analyze_case(case_id: str, session: Session = SESSION) -> CaseOut:
         case = repo.get_case(session, case_id)
         if case.status in REANALYZABLE:
             repo.queue_analysis(session, case)
@@ -170,7 +170,7 @@ def build_case_router() -> APIRouter:
 
     @router.post("/cases/{case_id}/review", response_model=CaseOut)
     def review_case(case_id: str, body: ReviewIn,
-                    session: Session = Depends(get_session)) -> CaseOut:
+                    session: Session = SESSION) -> CaseOut:
         """İnsan Onay Masası kararı. Yalnız insan incelemesi bekleyen (veya ek kanıt istenmiş)
         vakada verilebilir; karar not ve zamanla kaydedilir (DEC-005 Karar 4)."""
         case = repo.get_case(session, case_id)
@@ -210,14 +210,14 @@ def build_case_router() -> APIRouter:
 
     @router.get("/cases", response_model=list[CaseOut])
     def list_cases(limit: int = Query(50, ge=1, le=200),
-                   session: Session = Depends(get_session)) -> list[CaseOut]:
+                   session: Session = SESSION) -> list[CaseOut]:
         cases = repo.list_cases(session, limit)
         assets = {a.id: a for a in session.scalars(
             select(Asset).where(Asset.id.in_({c.asset_id for c in cases})))}
         return [case_out(session, c, assets[c.asset_id]) for c in cases]
 
     @router.get("/cases/{case_id}", response_model=CaseOut)
-    def get_case(case_id: str, session: Session = Depends(get_session)) -> CaseOut:
+    def get_case(case_id: str, session: Session = SESSION) -> CaseOut:
         case = repo.get_case(session, case_id)
         return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
 

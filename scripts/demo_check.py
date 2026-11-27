@@ -5,17 +5,22 @@
 
 from __future__ import annotations
 
+import json
 import sys
+from pathlib import Path
 
 import httpx
 
 API = "http://127.0.0.1:8000"
-DEMO_CASES = {
-    "case_d3903c624f5d": "Hakem demosu (metal somun · ters)",
-    "case_e46bb920b55c": "v3 doğru kusurlu kararı (fermuar · ayrık diş)",
-    "case_b00f00162ea2": "kalite rotası (karanlık fayans)",
-    "case_93d868002d20": "sınıra yakın / yetersiz kanıt (metal somun · çizik)",
-}
+CASES_FILE = Path(__file__).resolve().parents[1] / "demo" / "demo_cases.json"
+
+
+def demo_cases() -> dict[str, str]:
+    """Hazır vakalar: scripts/demo_db.py prepare'in yazdığı dosyadan."""
+    if not CASES_FILE.is_file():
+        return {}
+    data = json.loads(CASES_FILE.read_text(encoding="utf-8"))
+    return {v["case_id"]: f"{v['scene']} · {v['title']}" for v in data.values()}
 
 
 def main() -> int:
@@ -44,7 +49,12 @@ def main() -> int:
             check(summary["final_v3"]["available"], "v3 final sonuçları okunabiliyor")
             active = summary["models"]["active"]
             check(active == "v3", f"Etkin model: {active}")
-            for case_id, title in DEMO_CASES.items():
+            cases = demo_cases()
+            check(bool(cases), f"Hazır vaka listesi ({CASES_FILE.name}): {len(cases)} vaka")
+            listed = http.get("/api/cases").json()
+            check(len(listed) == len(cases), f"Vaka listesi temiz: {len(listed)} vaka "
+                  "(yalnız demo vakaları; değilse 'demo_db.py reset' + 'prepare')")
+            for case_id, title in cases.items():
                 response = http.get(f"/api/cases/{case_id}")
                 ok = response.status_code == 200 and response.json().get("analysis") is not None
                 check(ok, f"Hazır vaka {case_id}: {title}")

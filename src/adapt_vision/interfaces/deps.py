@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from pathlib import Path
 
-from fastapi import Request
+from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from adapt_vision.config import Settings
@@ -14,8 +14,16 @@ from adapt_vision.storage.db import session_scope
 
 
 def get_session(request: Request) -> Iterator[Session]:
+    """İstek başına bir transaction. Uçlar bunu ``SESSION`` ile
+    kullanır: commit yanıt GÖNDERİLMEDEN önce yapılır. Varsayılan ("request") kapsamda commit
+    yanıttan sonraya kalır; istemci yeni açtığı vakayı hemen okurken 404 alabilirdi
+    (demo hazırlığında bir kez gözlendi)."""
     with session_scope(request.app.state.session_factory) as session:
         yield session
+
+
+# Uçların ortak oturum bağımlılığı: commit yanıt gönderilmeden önce (scope="function").
+SESSION = Depends(get_session, scope="function")
 
 
 def research_file(request: Request, relative_uri: str) -> Path:

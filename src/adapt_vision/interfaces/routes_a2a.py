@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -12,7 +12,7 @@ from adapt_vision.domain import a2a, tags
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.messages import load_permissions
 from adapt_vision.domain.security import KeyStore
-from adapt_vision.interfaces.deps import get_session
+from adapt_vision.interfaces.deps import SESSION
 from adapt_vision.storage.models import Event
 
 
@@ -28,7 +28,7 @@ def build_a2a_router() -> APIRouter:
 
     @router.get("/tasks")
     def tasks(trace_id: str = Query(min_length=1, max_length=64),
-              session: Session = Depends(get_session)) -> dict[str, Any]:
+              session: Session = SESSION) -> dict[str, Any]:
         events = list(session.scalars(select(Event).where(Event.trace_id == trace_id)
                                       .order_by(Event.seq)))
         found, violations = a2a.tasks_from_events(events)

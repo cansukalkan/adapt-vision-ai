@@ -13,7 +13,7 @@ from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 
 import psycopg
-from fastapi import APIRouter, Depends, Header, Query, Request, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Header, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -26,7 +26,7 @@ from adapt_vision.domain.schemas import (
     QueueStatus,
     WorkerStatus,
 )
-from adapt_vision.interfaces.deps import get_session
+from adapt_vision.interfaces.deps import SESSION
 from adapt_vision.office.layout import Layout, derive_agent_states
 from adapt_vision.storage import repositories as repo
 from adapt_vision.storage.db import session_scope
@@ -68,7 +68,7 @@ def build_office_router() -> APIRouter:
         return request.app.state.layout
 
     @router.get("/state", response_model=OfficeState)
-    def office_state(request: Request, session: Session = Depends(get_session)) -> OfficeState:
+    def office_state(request: Request, session: Session = SESSION) -> OfficeState:
         role_events = session.scalars(
             select(Event).where(Event.role_id.is_not(None), Event.mode == "live")
             .order_by(Event.seq.desc()).limit(ROLE_EVENT_WINDOW)
@@ -86,7 +86,7 @@ def build_office_router() -> APIRouter:
     @router.get("/events", response_model=EventPage)
     def office_events(after_seq: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=500),
                       trace_id: str | None = Query(None, max_length=64),
-                      session: Session = Depends(get_session)) -> EventPage:
+                      session: Session = SESSION) -> EventPage:
         events = repo.list_events_after(session, after_seq, limit, trace_id)
         return EventPage(events=[EventOut.model_validate(e, from_attributes=True)
                                  for e in events],

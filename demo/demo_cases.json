@@ -1,0 +1,38 @@
+{
+ "hakem": {
+  "case_id": "case_508db7d29259",
+  "title": "Hakem demosu: metal somun ters",
+  "scene": "Sahne 5",
+  "status": "awaiting_review",
+  "route": "standart",
+  "predicted_defect": true,
+  "judge_passed": true
+ },
+ "dogru_karar": {
+  "case_id": "case_07349abc65cb",
+  "title": "Fermuar ayrik dis",
+  "scene": "Sahne 2 (yedek)",
+  "status": "awaiting_review",
+  "route": "standart",
+  "predicted_defect": true,
+  "judge_passed": true
+ },
+ "kalite": {
+  "case_id": "case_f934e77c0f2b",
+  "title": "Karanlik fayans (kalite rotasi)",
+  "scene": "Sahne 3",
+  "status": "awaiting_review",
+  "route": "kalite",
+  "predicted_defect": true,
+  "judge_passed": true
+ },
+ "sinira_yakin": {
+  "case_id": "case_f7830a212cf9",
+  "title": "Metal somun cizik (sinira yakin)",
+  "scene": "Sahne 3",
+  "status": "awaiting_review",
+  "route": "belirsiz",
+  "predicted_defect": true,
+  "judge_passed": true
+ }
+}
