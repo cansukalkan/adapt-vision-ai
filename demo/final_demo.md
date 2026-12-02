@@ -97,7 +97,7 @@ docker compose up -d --force-recreate db
 
 ## Sahne 4 · Doğruluk: model ne kadar başarılı? (2 dk) · Proje sekmesi
 
-**Göster:** "Muayene modeli v3: vida, hap, ahşap (final test, bir kez)" tablosu.
+**Göster:** Proje sekmesinin en üstündeki ana sonuç kutuları (0,976 AUROC, %93,3 dengeli doğruluk) ve hemen altındaki "Muayene modeli v3: 12 ürünün final testi" kartı: ürün başına dengeli doğruluk grafiği. Vida, hap, ahşap ayrıntısı kartın altındaki "Bütün metrikler" bölümünde.
 
 **Söyle:**
 1. "Final test görüntülerine model ve eşikler dondurulduktan sonra **bir kez** baktık; sıra git geçmişinde kayıtlı."

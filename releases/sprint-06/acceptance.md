@@ -72,7 +72,7 @@
 | AC-25 Supervisor + ≥3 uzman avatarı, görev aktarımı, ayrıntı paneli | ✅ | 30 ajan, 30/30 gerçek işte |
 | AC-26 Canlı / kayıt / sentetik ayrımı | ✅ | Rozetler; gerçek ajan yokken "çalışıyor" gösterilmiyor |
 | AC-27 Tarayıcı kapanması worker'ı düşürmüyor; reconnect tutarlı; final sızmıyor | ✅ | Otomatik tarayıcı testi 8/8 (S4); final bilgisi arayüzde yok |
-| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ✅ | 1280×720'de 3D medyan 30 FPS (worker yükte ve boşta), düşük güç 12 FPS (fps_720p.json). Önceki 22–24 FPS'in nedeni kare sınırındaki kayma hatasıydı (frameCap.ts). Düzeltme sonrası ölçüm ekransız Edge'de (GPU açık) |
+| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ✅ | 1280×720'de 3D medyan 30 FPS (worker yükte ve boşta), düşük güç 12 FPS (fps_720p.json). Önceki 22–24 FPS'in nedeni kare sınırındaki kayma hatasıydı (frameCap.ts). Düzeltme sonrası ölçüm ekransız Edge'de (GPU açık). Not: ölçüm 2 Aralık ofis dekorundan önce; dekor sonrası yeniden ölçülmedi |
 | AC-29 Kayıtlı akış yeniden açılışta oynatılıyor, yeni hesaplama yok | ✅ | Kayıtlar veri tabanında; oynatma yalnız olay okur |
 | AC-30 S1–S6 demo, senaryo, sürüm notu, kabul | ✅ | releases/sprint-0{1…6}, demo/sprint-0{1…6}.md |
 | AC-31 Gerçek PostgreSQL: migration, job/event, tekrar önleme, kalıcılık | ✅ | 240 entegrasyon ve birim testi gerçek PostgreSQL'de |

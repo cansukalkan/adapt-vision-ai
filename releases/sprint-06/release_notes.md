@@ -52,6 +52,12 @@
 | [screenshots/06-v3-fayans-saglam-karar.png](screenshots/06-v3-fayans-saglam-karar.png) | v3: sağlam fayansa "sağlam" kararı |
 | [screenshots/07-proje-v3.png](screenshots/07-proje-v3.png) | Proje sekmesi: v3 final sonuçları ve v1 karşılaştırması |
 | [final_v3_run.log](final_v3_run.log) | v3 final değerlendirmesi (vida/hap/ahşap, bir kez, 48 sn) |
+| [screenshots/10-yeni-arayuz-muayene.png](screenshots/10-yeni-arayuz-muayene.png) | Yeni arayüz (2 Aralık): Muayene; büyük görüntüler, karar paneli, İnsan Onay Masası |
+| [screenshots/11-yeni-arayuz-ajanlar-ofis.png](screenshots/11-yeni-arayuz-ajanlar-ofis.png) | Yeni 3D ofis: ahşap parke, pencereler, masada oturan ajanlar ve bilgisayarlar |
+| [screenshots/12-yeni-arayuz-deneyler.png](screenshots/12-yeni-arayuz-deneyler.png) | Deneyler: matris özeti bandı |
+| [screenshots/13-yeni-arayuz-proje.png](screenshots/13-yeni-arayuz-proje.png) | Proje: ana sonuç kutuları ve 12 ürünlük doğruluk grafiği |
+
+01–09 numaralı görüntüler arayüz yenilemesinden öncesine aittir; içerdikleri sayılar geçerlidir, görünüm eskidir.
 
 ## Yenilikler (Sprint 5'e göre)
 
@@ -67,6 +73,8 @@
 | Veri | `adapt data gallery` → `demo/gallery/gallery.json` (DEC-009) |
 | Betikler | `scripts/rollback_demo.sh`, `scripts/performance_report.ps1` |
 | Belgeler | `docs/results/final_findings.md`, `docs/literature_matrix.md`, `docs/delivery_package.md` |
+| Arayüz yenilemesi (2 Aralık) | Tema: siyah / powder blue / kırmızı, tek dosyada değişkenler (`frontend/src/shared/theme.css`), WCAG AA; Poppins yazı tipi (gömülü); Muayene pano düzeni ve sabit sol sütun; Proje ve Deneyler'de özet bandı, Proje'de 12 ürünlük doğruluk grafiği; başlık ikonları |
+| 3D ofis (2 Aralık) | Ahşap parke, bej duvar, pencere, kitaplık, su sebili, saat (`src/agents/decor.ts`); her masada bilgisayar seti; ajanlar masada oturur, görev devrinde kalkar; masalar arası 3,5 m, sıralar arası 4 m (`configs/office/layout.json`); kontroller sahne dışında |
 
 ## Sürüm kimlikleri
 
@@ -84,5 +92,6 @@
 - Worker imajı hâlâ 3,46 GB (CPU torch). API imajı 1,14 GB.
 - Bulanıklık kuralı v2 (PB-48, DEC-012) yalnız vaka zincirinde. Hafif bulanıklığı her üründe yakalamıyor (toplam %60); ızgarada bulanıklık denetimi yok.
 - 3D ofis gerçek ekranda, kayıt oynatılırken ilk ölçümde 22–24 FPS idi. Kare sınırındaki kayma hatası düzeltildikten sonra 720p'de medyan 30 FPS (fps_720p.json). Boşta sahne çizilmez (güç tasarrufu); düşük güç ve 2D modları çalışıyor.
+- 30 FPS ölçümü 3D ofis dekorundan (bilgisayar setleri, pencereler, kitaplık) önce yapıldı; dekordan sonra yeniden ölçülmedi.
 - 2× kayıt oynatmanın süresi gerçek ekranda ölçülmedi (tahmin ~1,3 dk; 1× ölçüldü: ~2,7 dk).
 - Tek kategori, tek veri seti; LLM yok.

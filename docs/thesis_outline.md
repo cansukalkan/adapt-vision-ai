@@ -240,5 +240,5 @@ Künyeleri yazmadan önce yayın yerini ve yılını kontrol et. 1–6 [literatu
 
 ## 6. Tez yazarken eklenecekler
 - Bütçeli deney seçimi literatürü (Bayesçi optimizasyon, Hyperband ve bandit yöntemleri) ve veri merkezli yapay zekâ. Özgünlük iddiası bunlarla karşılaştırılmadan kurulmamalı (AC-17).
-- Ekran görüntüleri: Muayene, Ajanlar (3D), Deneyler, Proje sekmeleri (`demo/`).
+- Ekran görüntüleri: güncel arayüz `releases/sprint-06/screenshots/10–13-yeni-arayuz-*.png` (Muayene, Ajanlar 3D ofis, Deneyler, Proje).
 - Mimari şeması: [architecture_components.md](architecture_components.md)'deki tablo şemaya dönüştürülebilir.

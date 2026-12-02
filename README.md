@@ -24,10 +24,12 @@ Uygulamanın dört bölümü (sekmesi) var:
 
 | Bölüm | Adres | Ne yapılır? |
 |---|---|---|
-| **Muayene** | http://127.0.0.1:8000 | 35 görüntülük galeriden (4 ürün, her kusur türü; ürün/durum filtresiyle) görüntü seç, vaka aç. Sonuç gelince ısı haritasını, skoru, kalite kontrollerini ve ajan izini gör |
-| **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departman × 6 ajanlık 3D ofiste hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle (3D / düşük güç / 2D liste) |
-| **Deneyler** | http://127.0.0.1:8000/deneyler/ | Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
-| **Proje** | http://127.0.0.1:8000/proje/ | Bütün çalışma tek sayfada: veri bölümleri, 30 ajan, final sonuçları, D-BADE cevabı, model sürümleri, kararlar |
+| **Muayene** | http://127.0.0.1:8000 | 35 görüntülük galeriden (4 ürün, her kusur türü; ürün/durum filtresiyle) görüntü seç, vaka aç. Sonuç gelince büyük orijinal görüntü ve ısı haritası, altında model kararı + skor ve İnsan Onay Masası; sonra ölçülmüş başarı, kanıt, hakem, rota, kalite ve ajan izi kartları |
+| **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departman × 6 ajanlık 3D ofiste (ahşap parke, pencereler, masada oturan ajanlar ve bilgisayarları) hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle (3D / düşük güç / 2D liste); kontroller sahnenin üstünde ayrı çubukta |
+| **Deneyler** | http://127.0.0.1:8000/deneyler/ | Üstte matris özeti (kampanya, seçici × koşul × seed, D-BADE harcaması, ana sonuç). Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
+| **Proje** | http://127.0.0.1:8000/proje/ | Bütün çalışma tek sayfada: üstte ana sonuç kutuları, 12 ürünün final dengeli doğruluk grafiği, D-BADE cevabı, mimari, veri bölümleri, 30 ajan, model sürümleri, kararlar |
+
+**Arayüz teması** (Muayene, Deneyler, Proje): siyah #222222 zemin, powder blue #B0E0E6 ana etkileşim, kırmızı #FF2E2E vurgu; Poppins yazı tipi. Renkler tek dosyada değişken olarak tanımlı ([frontend/src/shared/theme.css](frontend/src/shared/theme.css)); metin/zemin çiftleri WCAG AA kontrastını sağlar. Ajanlar sayfası kendi aydınlık ofis temasında kalır.
 
 | Özellik | Durum |
 |---|---|
