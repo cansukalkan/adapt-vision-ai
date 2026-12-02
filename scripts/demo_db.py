@@ -126,11 +126,11 @@ def prepare() -> None:
             text = text.replace(old_id, item["case_id"])
     scenario.write_text(text, encoding="utf-8")
     lines = ["# Demo bağlantıları (scripts/demo_db.py prepare üretir)", "",
-             "| Senaryo | Vaka | Muayene | Ajanlar kaydı (1×) |", "|---|---|---|---|"]
+             "| Senaryo | Vaka | Muayene | Ajanlar kaydı (2×) |", "|---|---|---|---|"]
     for item in links.values():
         cid = item["case_id"]
         lines.append(f"| {item['scene']} · {item['title']} | `{cid}` | {API}/#vaka={cid} "
-                     f"| {API}/ajanlar/#kayit={cid}&hiz=1 |")
+                     f"| {API}/ajanlar/#kayit={cid}&hiz=2 |")
     lines += ["", f"Kurcalama demosu: `uv run python scripts/demo_tamper.py "
                   f"{links['hakem']['case_id']}`", ""]
     (ROOT / "demo" / "demo_links.md").write_text("\n".join(lines), encoding="utf-8")

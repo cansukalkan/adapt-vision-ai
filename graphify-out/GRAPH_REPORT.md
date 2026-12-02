@@ -1,17 +1,17 @@
-# Graph Report - ADAPT-Vision AI  (2026-11-17)
+# Graph Report - ADAPT-Vision AI  (2026-12-02)
 
 ## Corpus Check
-- 329 files · ~422,049 words
+- 343 files · ~428,993 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 25 file(s) not represented in the graph (top: .log 12, .css 5, (none) 4)
+- Unclassified: 27 file(s) not represented in the graph (top: .log 14, .css 5, (none) 4)
 
 ## Summary
-- 3011 nodes · 7648 edges · 219 communities (180 shown, 39 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 534 edges (avg confidence: 0.91)
+- 3104 nodes · 7806 edges · 224 communities (179 shown, 45 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 524 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6bb0d7b9`
+- Built from commit: `091acb74`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - AppError
 - command
 - package.json
-- analyzer.py
+- ClassicEncoder
 - test_vision.py
 - ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi
 - test_api.py
@@ -50,8 +50,8 @@
 - test_pipeline.py
 - 24. Kabul ölçütleri ve teslim paketi
 - 27. Yerel çalışma ve 60 dakikalık oturum sözleşmesi
-- campaigns_repo.py
-- sprint-01/review.md
+- test_fixtures_split.py
+- CPU Kaynak Pilotu — Sprint 1
 - RealCaseTools
 - 11. D-BADE algoritması
 - 12. Deney, baseline ve ablation protokolü
@@ -69,25 +69,25 @@
 - ASSETS.md
 - pipeline.py
 - adapt-vision
-- Dosya haritası
+- Tez Sunumu Demo Senaryosu (yaklaşık 12 dakika)
 - Kabul kanıtları
 - README.md
 - experiments/main.ts
 - LiveFeed
-- commands.py
+- coverage.py
 - FakeTools
 - campaign.py
 - KeyStore
 - test_campaign_pipeline.py
-- analysis.py
+- test_agent_tools.py
 - .run
 - world.ts
 - test_final_eval.py
-- time
+- config.py
 - sessions_repo.py
 - Settings
-- choose
-- Avatar
+- selector.py
+- manifest.py
 - api
 - pipeline.py
 - router.py
@@ -109,16 +109,16 @@
 - DEC-003: Ana kategori seçimi ve split kilidi
 - browser_reconnect_test.ps1
 - Job
-- write_json_atomic
+- make_campaign_tools
 - Sprint 2 Retrospektif
 - json
 - config.py
 - Sprint 6 Demo Senaryosu: Tez Sunumu (yaklaşık 10 dakika)
 - sprint-06/acceptance.md
-- data_health
+- make_engine
 - Tasarım özeti
 - report.py
-- uuid
+- random
 - Tasarım özeti
 - 2. Kampanya pilotu (capsule, 3 seçici × 3 koşul, seed 0)
 - Kampanya ayrıntıları
@@ -131,14 +131,14 @@
 - DEC-004: Eylem kataloğu v1, koşullar, kabul kapısı ve bütçe (pilot sürüm)
 - build_experiment_router
 - ModelConfig
-- write_json_atomic
-- test_reproduction_compares_within_tolerance_using_a_fresh_cache
-- _Stop
+- commands.py
+- create_app
+- measure_real_screen.py
 - Sprint 4 Kabul Kaydı
 - Sprint 3 Review
 - features_for
 - Sprint 3 Retrospektif
-- avatar.ts
+- a2a.py
 - console.ts
 - Sprint 5 Review
 - Sprint 4 Demo Senaryosu: Gerçek Ajanlarla Çalışan 30 Ajanlık Ofis (yaklaşık 10 dakika)
@@ -149,7 +149,7 @@
 - DEC-006: Departman Başına En Az 6 Ajan (30 Ajanlık Kadro)
 - Sprint 4 Planning: Gerçek Ajanlarla Çalışan 3D Ofis
 - Tasarım özeti
-- test_agent_tools.py
+- data_checks.py
 - Worker
 - campaign_view
 - Sprint 5 Bulguları: D-BADE ve Ön Kayıtlı Deney Matrisi
@@ -162,23 +162,22 @@
 - test_final_v3.py
 - test_patchcore.py
 - Sprint 5 Retrospektif
-- cli.py
 - Sprint 6 Kabul Kaydı ve Proje Kabul Tablosu (AC-01…AC-34)
 - DEC-008: Final Değerlendirme Protokolü (Sprint 6)
 - test_migration.py
-- test_classic_and_dev_eval.py
+- case_out
 - performance_report.ps1
-- build_project_router
+- default_index
 - Final Bulguları ve Tez İçin Sonuç Özeti
 - Sürüm Notu: Sprint 2 (`sprint-02-demo`)
 - rollback_demo.sh
-- Veri Kapsam Matrisi — MVTec AD
+- Dosya haritası
 - apply_condition
-- Sürüm Notu: Sprint 6 (`sprint-06-demo`)
+- README.md
 - Final Değerlendirme Sonuçları (`final_v1`)
 - Sprint 6 Retrospektif (ve proje kapanışı)
-- Sprint 1 Kabul Kaydı
-- test_judge.py
+- DEC-007: D-BADE, Nominal Maliyet ve Ön Kayıt (Sprint 5)
+- docker_acceptance.sh
 - Sprint 3 Kabul Kaydı
 - test_gallery_and_project.py
 - db.py
@@ -190,131 +189,137 @@
 - Ajanlar Bölümü ve Gerçek Ajan Zinciri — Tasarım
 - DEC-010: Muayene Modeli v3, Eşik ve Doğruluk Metrikleri (Ön Kayıt)
 - 16. Veri modelleri ve sözleşmeler
-- CPU Kaynak Pilotu — Sprint 1
+- Mimari Bileşenler: Ne Var, Nasıl Çalışır, Nasıl Denetlenir?
 - fetch
-- README.md
+- Final v3: Vida, Hap, Ahşap (DEC-010) — final test BİR KEZ
 - Muayene Modeli v3: Geliştirme Sonuçları (DEC-010)
 - render_final_v3.py
-- Sprint 1 Demo Senaryosu (yaklaşık 7 dakika)
-- synthetic.ts
+- DEC-002 — Ayrı "Ajanlar" bölümü, departmanlı 3D ofis ve gerçek ajan zincirinin öne çekilmesi
+- DEC-009: Vaka Galerisi ve İki İmaj (Sprint 6 kapanışı)
 - test_mcp.py
 - build_office_layout.py
-- load_permissions
+- DEC-011: Mimari Bileşenler (LLM'siz) — MCP, A2A, RAG, CAG, Sözleşme, Güvenlik, TAG, Bağlantı, Judge
 - contracts.py
-- load_catalog
-- pathing.test.ts
+- DEC-012: Vaka Zinciri İçin Bulanıklık Kuralı v2 (PB-48)
+- get_session
 - Literatür Matrisi ve Özgünlük Sınırları (AC-17)
 - build_evidence_sources.py
-- test_worker_survives_a_lost_database_connection_and_resumes
+- JudgeReport
+- run_stdio
+- demo_links.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `session_scope()` - 136 edges
 2. `AppError` - 78 edges
 3. `el()` - 55 edges
 4. `ModelConfig` - 48 edges
-5. `Job` - 43 edges
-6. `ErrorCode` - 43 edges
-7. `get_settings()` - 43 edges
-8. `Settings` - 40 edges
-9. `write_json_atomic()` - 40 edges
+5. `get_settings()` - 45 edges
+6. `Job` - 41 edges
+7. `ErrorCode` - 41 edges
+8. `write_json_atomic()` - 40 edges
+9. `Settings` - 39 edges
 10. `CasePipeline` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `16.1. Temel varlıklar` --references--> `Review`  [INFERRED]
   needs.md → frontend/src/shared/types.ts
-- `Karar 3: Mesaj sözleşmesi (needs §10.2)` --references--> `AgentMessage`  [INFERRED]
-  docs/decisions/DEC-005-conditional-routing-and-messages.md → src/adapt_vision/domain/messages.py
 - `Task 8: Frontend — Ajanlar sayfası` --references--> `Director`  [INFERRED]
   docs/superpowers/plans/2026-11-15-sprint-02-agents-and-vision.md → frontend/src/agents/director.ts
+- `Karar 3: Mesaj sözleşmesi (needs §10.2)` --references--> `AgentMessage`  [INFERRED]
+  docs/decisions/DEC-005-conditional-routing-and-messages.md → src/adapt_vision/domain/messages.py
+- `B. Mesaj sözleşmesi ve kapılar (PB-26)` --references--> `AgentMessage`  [INFERRED]
+  docs/superpowers/plans/2026-11-15-sprint-04-real-agents-office.md → src/adapt_vision/domain/messages.py
 - `Karar 5: Nasıl (bir kez ve ayrık)` --references--> `SplitGuard`  [INFERRED]
   docs/decisions/DEC-008-final-evaluation-protocol.md → src/adapt_vision/data/split_guard.py
-- `Task 1: Proje iskeleti ve ayarlar` --references--> `Settings`  [INFERRED]
-  docs/superpowers/plans/2026-11-15-sprint-01-office-and-cases.md → src/adapt_vision/config.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (219 total, 39 thin omitted)
+## Communities (224 total, 45 thin omitted)
 
 ### Community 0 - "policies.py"
-Cohesion: 0.11
-Nodes (20): measure_quality(), quality_flags(), _detected(), score_fixture(), _issue(), run_health(), benign_copy(), calibrate_threshold() (+12 more)
+Cohesion: 0.08
+Nodes (28): variants(), measure_quality(), normalized_sharpness(), quality_flags(), quality_flags_v2(), _detected(), score_fixture(), _issue() (+20 more)
+
+### Community 1 - "OfficeWorld"
+Cohesion: 0.10
+Nodes (3): Avatar, limb(), OfficeWorld
 
 ### Community 2 - "db"
 Cohesion: 0.20
 Nodes (10): environment, image, ports, restart, volumes, PGTZ, POSTGRES_DB, POSTGRES_PASSWORD (+2 more)
 
 ### Community 3 - "api.py"
-Cohesion: 0.13
-Nodes (12): CaseCreate, EventPage, OfficeState, QueueStatus, ReviewIn, StrictModel, WorkerStatus, build_office_router() (+4 more)
+Cohesion: 0.20
+Nodes (12): CaseCreate, EventOut, EventPage, OfficeState, QueueStatus, ReviewIn, StrictModel, WorkerStatus (+4 more)
 
 ### Community 4 - "AppError"
-Cohesion: 0.11
-Nodes (27): save_prediction(), AppError, not_found(), AssetOut, ReviewOut, TrailStep, get_session(), research_file() (+19 more)
+Cohesion: 0.08
+Nodes (17): AppError, ErrorCode, research_file(), safe_file(), build_a2a_router(), agents(), build_case_router(), asset_image() (+9 more)
 
 ### Community 5 - "command"
 Cohesion: 0.06
-Nodes (29): get_settings(), backup_create(), backup_verify(), contracts_check(), contracts_export(), data_coverage(), data_export_final(), data_manifest() (+21 more)
+Nodes (41): get_settings(), build_fixture(), _analyzer_factory(), backup_create(), backup_verify(), contracts_check(), contracts_export(), data_coverage() (+33 more)
 
 ### Community 6 - "package.json"
 Cohesion: 0.11
 Nodes (22): dependencies, three@0.170.0, description, devDependencies, @types/node@22.10.2, @types/three@0.170.0, typescript@5.6.3, vite@6.0.7 (+14 more)
 
-### Community 7 - "analyzer.py"
-Cohesion: 0.16
-Nodes (5): Letterbox, colorize(), render(), to_original_coordinates(), PatchCoreAnalyzer
+### Community 7 - "ClassicEncoder"
+Cohesion: 0.14
+Nodes (8): ClassicEncoder, Letterbox, letterbox(), colorize(), render(), to_original_coordinates(), test_classic_encoder_produces_one_feature_vector_per_cell_deterministically(), test_letterbox_maps_heatmap_back_to_original_size()
 
 ### Community 8 - "test_vision.py"
-Cohesion: 0.15
-Nodes (13): letterbox(), _analyzer_fixture(), encoder(), _normals(), test_an_image_with_a_foreign_blob_scores_higher_than_a_normal_one(), test_analyzer_refuses_a_final_test_image(), test_analyzer_refuses_an_unlocked_split(), test_analyzer_uses_only_train_images_and_excludes_demo_sources() (+5 more)
+Cohesion: 0.22
+Nodes (11): _analyzer_fixture(), encoder(), _normals(), test_an_image_with_a_foreign_blob_scores_higher_than_a_normal_one(), test_analyzer_refuses_a_final_test_image(), test_analyzer_refuses_an_unlocked_split(), test_analyzer_uses_only_train_images_and_excludes_demo_sources(), test_bank_split_keeps_reference_images_out_of_the_bank() (+3 more)
 
 ### Community 9 - "ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi"
 Cohesion: 0.11
 Nodes (19): 13. Metrikler ve istatistiksel analiz, 14. Fonksiyonel gereksinimler, 15. Fonksiyonel olmayan gereksinimler, 17. Arayüzler ve araç sözleşmeleri, 18. Kullanıcı arayüzü, 1. Amaç ve problem tanımı, 20. Güvenlik ve kontrollü otomasyon, 21. Test ve doğrulama planı (+11 more)
 
 ### Community 10 - "test_api.py"
-Cohesion: 0.12
-Nodes (16): _first_asset(), _first_in(), _raw_asset(), test_analyze_does_not_queue_twice_while_a_job_is_pending(), test_busy_worker_with_a_live_lease_counts_as_online(), test_create_list_and_get_case(), test_development_images_from_raw_data_are_served(), test_event_cursor_returns_only_newer_events() (+8 more)
+Cohesion: 0.10
+Nodes (19): client(), _first_asset(), _first_in(), _raw_asset(), test_analyze_does_not_queue_twice_while_a_job_is_pending(), test_busy_worker_with_a_live_lease_counts_as_online(), test_case_detail_shows_analysis_quality_and_agent_trail(), test_create_list_and_get_case() (+11 more)
 
 ### Community 11 - "cpu_pilot.py"
 Cohesion: 0.18
 Nodes (3): main(), _percentile(), _summary()
 
 ### Community 12 - "model_search.py"
-Cohesion: 0.13
-Nodes (12): V3FinalScorer, evaluate_cell(), score_partition(), bootstrap_balanced_accuracy_ci(), normal_max_threshold(), threshold_metrics(), youden_threshold(), test_always_defect_model_has_high_accuracy_but_half_balanced_accuracy() (+4 more)
+Cohesion: 0.19
+Nodes (11): evaluate_cell(), score_partition(), bootstrap_balanced_accuracy_ci(), normal_max_threshold(), threshold_metrics(), youden_threshold(), test_always_defect_model_has_high_accuracy_but_half_balanced_accuracy(), test_bootstrap_ci_contains_point_estimate() (+3 more)
 
 ### Community 13 - "ADAPT-Vision AI v3 — Tasarım (sıfırdan yeniden yazım)"
-Cohesion: 0.22
-Nodes (9): 1. Kısaca ne yapıyoruz?, 2. Temel kararlar, 3. Veri seti, 4. Mimari (S1'de kurulan parçalar koyu), 5. Sprint takvimi, 6. Sprint 1 kapsamı, 7. Hata davranışı, 8. Anlaşılırlık ilkesi (+1 more)
+Cohesion: 0.15
+Nodes (11): Global Constraints, Sprint 1 — Ofis ve Vaka Kayıt Ürün İskeleti: Uygulama Planı, 1. Kısaca ne yapıyoruz?, 2. Temel kararlar, 3. Veri seti, 4. Mimari (S1'de kurulan parçalar koyu), 5. Sprint takvimi, 6. Sprint 1 kapsamı (+3 more)
 
 ### Community 14 - "session_scope"
-Cohesion: 0.13
-Nodes (23): session_scope(), _new_case(), seeded(), test_a_worker_restart_requeues_its_own_running_jobs_immediately(), test_claim_can_be_restricted_to_job_kinds(), test_creating_a_case_queues_its_pipeline_in_the_same_transaction(), test_expired_lease_is_reconciled_back_to_the_queue(), test_job_failing_too_often_is_marked_failed() (+15 more)
+Cohesion: 0.12
+Nodes (26): session_scope(), _new_case(), seeded(), test_a_worker_restart_requeues_its_own_running_jobs_immediately(), test_claim_can_be_restricted_to_job_kinds(), test_creating_a_case_queues_its_pipeline_in_the_same_transaction(), test_expired_lease_is_reconciled_back_to_the_queue(), test_job_failing_too_often_is_marked_failed() (+18 more)
 
 ### Community 15 - "backup.py"
-Cohesion: 0.20
-Nodes (9): _counts(), create_backup(), _docker(), _files_manifest(), verify_backup(), Base, _seed_case(), test_backup_is_refused_while_a_job_is_running() (+1 more)
+Cohesion: 0.31
+Nodes (8): _counts(), create_backup(), _docker(), _files_manifest(), verify_backup(), _seed_case(), test_backup_is_refused_while_a_job_is_running(), test_backup_restores_into_an_empty_database_with_identical_counts()
 
 ### Community 16 - "compilerOptions"
 Cohesion: 0.13
 Nodes (14): compilerOptions, isolatedModules, lib, module, moduleResolution, noFallthroughCasesInSwitch, noUnusedLocals, noUnusedParameters (+6 more)
 
 ### Community 17 - "agents/main.ts"
-Cohesion: 0.16
-Nodes (29): applySnapshot(), director, enterLive(), enterReplay(), enterSynthetic(), feed, loadReplayOptions(), onLiveEvents() (+21 more)
+Cohesion: 0.15
+Nodes (31): setWalkSpeedFactor(), applyReplaySpeed(), applySnapshot(), director, enterLive(), enterReplay(), enterSynthetic(), feed (+23 more)
 
 ### Community 18 - "Director"
-Cohesion: 0.10
-Nodes (13): Command, DEFAULT_DIRECTOR_OPTIONS, Director, DirectorOptions, ev(), handoff(), applyEvents(), emptyEventState() (+5 more)
+Cohesion: 0.08
+Nodes (17): Command, DEFAULT_DIRECTOR_OPTIONS, Director, DirectorOptions, ev(), handoff(), CHAIN, SCRIPT (+9 more)
 
 ### Community 19 - "sqlalchemy"
-Cohesion: 0.11
+Cohesion: 0.08
 Nodes (11): run_migrations_offline(), run_migrations_online(), _url(), upgrade(), upgrade(), upgrade(), upgrade(), upgrade() (+3 more)
 
 ### Community 20 - "worker.py"
-Cohesion: 0.07
-Nodes (14): artifact_lineage(), sha256_file(), Bank, _bank_key(), BankConfig, build_bank(), cached_features(), _save_npy_atomic() (+6 more)
+Cohesion: 0.10
+Nodes (11): AnalyzerPaths, Bank, _bank_key(), BankConfig, build_bank(), cached_features(), _save_npy_atomic(), select_images() (+3 more)
 
 ### Community 21 - "ADAPT-Vision AI"
 Cohesion: 0.17
@@ -333,8 +338,8 @@ Cohesion: 0.25
 Nodes (8): 28.1. Amaç, sahne ve kapsam, 28.2. Durum ve animasyon eşlemesi, 28.3. Olay akışı ve state modeli, 28. 3D ajan ofisi gereksinimleri, 28.4. Canlı, kayıt ve demo ayrımı, 28.5. Etkileşim ve erişilebilirlik, 28.6. Intel grafik için düşük yük profili, 28.7. Varlıklar, testler ve teslim
 
 ### Community 25 - "Veri Kartı — MVTec AD"
-Cohesion: 0.29
-Nodes (7): Kaynak ve lisans, Koruma kuralları, Kısaca, Projede nerede?, Sınırlılıklar, Veri Kartı — MVTec AD, Veriyi doğrulama
+Cohesion: 0.15
+Nodes (11): Kaynak ve lisans, Koruma kuralları, Kısaca, Projede nerede?, Sınırlılıklar, Veri Kartı — MVTec AD, Veriyi doğrulama, Ayrıntı (+3 more)
 
 ### Community 26 - "inspection/main.ts"
 Cohesion: 0.13
@@ -353,12 +358,12 @@ Cohesion: 0.33
 Nodes (5): Bağlam, DEC-001 — Projeyi needs.md v3.0'a göre sıfırdan yazma, Gerekçe, Karar, Sonuçlar
 
 ### Community 30 - "types.ts"
-Cohesion: 0.10
-Nodes (25): api, ApiError, request(), ACTIVE_STATUSES, AgentState, Analysis, Architecture, Asset (+17 more)
+Cohesion: 0.09
+Nodes (29): api, ApiError, request(), renderWorkerBanner(), watchOfficeState(), FeedHandlers, ACTIVE_STATUSES, AgentState (+21 more)
 
 ### Community 31 - "test_pipeline.py"
-Cohesion: 0.19
-Nodes (22): AgentResult, _claim(), _live_events(), setup(), _setup(), _steps(), test_a_broken_file_stops_the_chain_at_the_integrity_checker(), test_a_claim_without_evidence_is_marked_unsupported_not_invented() (+14 more)
+Cohesion: 0.16
+Nodes (23): _claim(), _live_events(), setup(), _setup(), _steps(), test_a_broken_file_stops_the_chain_at_the_integrity_checker(), test_a_claim_without_evidence_is_marked_unsupported_not_invented(), test_a_tool_error_is_retried_once() (+15 more)
 
 ### Community 32 - "24. Kabul ölçütleri ve teslim paketi"
 Cohesion: 0.33
@@ -368,17 +373,17 @@ Nodes (6): 24.1. Mühendislik kabulü, 24.2. Bilimsel kabul, 24.3. Koşullu kabu
 Cohesion: 0.33
 Nodes (6): 27.1. Donanıma göre çalışma profili, 27.2. İlk ölçüm ve küçültme kuralları, 27.3. Kalıcı iş ve checkpoint, 27.4. Örnek bir saatlik oturum, 27.5. Bilimsel kapsamın korunması, 27. Yerel çalışma ve 60 dakikalık oturum sözleşmesi
 
-### Community 34 - "campaigns_repo.py"
-Cohesion: 0.32
-Nodes (8): CandidateOutcome, as_outcomes(), candidates(), find_protocol_campaign(), record_candidate(), _steps(), update_campaign(), CampaignCandidate
+### Community 34 - "test_fixtures_split.py"
+Cohesion: 0.24
+Nodes (12): _allocate(), check_no_group_overlap(), draft_split(), _rec(), _records(), test_duplicate_of_a_train_image_is_pulled_into_train(), test_forced_demo_images_never_reach_final_test(), test_identical_content_stays_in_one_partition() (+4 more)
 
-### Community 35 - "sprint-01/review.md"
-Cohesion: 0.28
-Nodes (4): Gösterilen demo, Sonraki sprinte taşınanlar, Sprint 1 Review, Tamamlananlar
+### Community 35 - "CPU Kaynak Pilotu — Sprint 1"
+Cohesion: 0.11
+Nodes (16): CPU Kaynak Pilotu — Sprint 1, Ortam, Sistemin toplam bellek kullanımı (ölçüm anında), Sonuçlar (20 görüntü), Yorum ve kararlar, Yöntem, Gösterilen demo, Sonraki sprinte taşınanlar (+8 more)
 
 ### Community 36 - "RealCaseTools"
-Cohesion: 0.13
-Nodes (4): CaseTools, _defect_aurocs(), RealCaseTools, _vector()
+Cohesion: 0.12
+Nodes (5): artifact_lineage(), CaseTools, _defect_aurocs(), RealCaseTools, _vector()
 
 ### Community 37 - "11. D-BADE algoritması"
 Cohesion: 0.40
@@ -393,16 +398,16 @@ Cohesion: 0.40
 Nodes (5): 29.1. Sprintin tamamlanma tanımı, 29.2. Sprint bazında somut gösterim ve kabul, 29.3. Sprint içi ritim ve kapsam koruması, 29.4. Demo ile bilimsel sonuçların ayrılması, 29. Sprint sonunda demo ürün sözleşmesi
 
 ### Community 40 - "test_evidence.py"
-Cohesion: 0.19
-Nodes (12): attach_evidence(), build_claims(), check_claims(), maintenance_advice(), default_index(), _case(), test_collection_has_only_cc0_metadata_passages_with_locations(), test_lighting_claim_cites_the_lighting_passage_and_blur_claim_stays_unsupported() (+4 more)
+Cohesion: 0.24
+Nodes (4): attach_evidence(), build_claims(), check_claims(), maintenance_advice()
 
 ### Community 41 - "Definition of Done (Tamamlanma Tanımı)"
 Cohesion: 0.50
 Nodes (3): Definition of Done (Tamamlanma Tanımı), Her iş (backlog maddesi), Her sprint (needs §29.1)
 
 ### Community 42 - "final_run"
-Cohesion: 0.10
-Nodes (17): already_run(), FinalScorer, freeze_package(), load_frozen_package(), _mask(), run_once(), _sha(), build_package_v3() (+9 more)
+Cohesion: 0.09
+Nodes (16): already_run(), freeze_package(), load_frozen_package(), run_once(), _sha(), verify_final_files(), analyzer_paths(), write_json_atomic() (+8 more)
 
 ### Community 43 - "4. Kullanıcılar ve uçtan uca senaryolar"
 Cohesion: 0.50
@@ -433,108 +438,108 @@ Cohesion: 0.67
 Nodes (3): 19.1. Yerel asgari teknoloji seti, 19.2. Önerilen depo, 19. Teknoloji kararları ve repo yapısı
 
 ### Community 51 - "pipeline.py"
-Cohesion: 0.07
-Nodes (14): _check(), judge_case(), _notes_for(), cards(), tasks_from_events(), build_a2a_router(), agents(), tasks() (+6 more)
+Cohesion: 0.05
+Nodes (30): 16.1. Temel varlıklar, save_prediction(), _notes_for(), ContextCache, default_worker_id(), CandidateOutcome, _analysis(), as_outcomes() (+22 more)
 
-### Community 56 - "Dosya haritası"
-Cohesion: 0.17
-Nodes (12): Dosya haritası, Global Constraints, Sprint 2 — Ajanlar Bölümü, Gerçek Ajan Zinciri ve CPU Görsel Muayene: Uygulama Planı, Task 1: Şema 0002 ve yerleşim yapılandırması, Task 2: İş kuyruğu, Task 3: Veri Uzmanı ve Denetçi araçları, Task 4: Görsel model, Task 5: Ajan zinciri ve worker (+4 more)
+### Community 56 - "Tez Sunumu Demo Senaryosu (yaklaşık 12 dakika)"
+Cohesion: 0.12
+Nodes (16): Başlatma (tek komut), Docker Desktop yeniden başladıysa, Hazırlık, Kapanış (30 sn), Olası jüri soruları, Prova sonuçları (17 Kasım 2026), Sahne 1 · Proje ne yapıyor? (1 dk) · Proje sekmesi, Sahne 2 · Canlı vaka (3 dk) · Muayene + Ajanlar (+8 more)
 
 ### Community 57 - "Kabul kanıtları"
 Cohesion: 0.22
 Nodes (9): Ekran görüntüleri, Gerçek ajan zinciri (uçtan uca), Görsel modelin konum doğruluğu (gözle, demo görüntülerinde), Kabul kanıtları, Kalanlar (Sprint 2 çıkış kapısı için), Sprint 2 Ara Teslimi: Ajanlar Bölümü, Gerçek Ajan Zinciri, CPU Görsel Muayene, Teknik notlar, Testler (+1 more)
 
 ### Community 58 - "README.md"
-Cohesion: 0.10
-Nodes (16): Adımlar, Bilinen sınırlar, Sprint 2 Demo Senaryosu: Ajanlar Bölümü (yaklaşık 8 dakika), Ön koşul, DEC-002 — Ayrı "Ajanlar" bölümü, departmanlı 3D ofis ve gerçek ajan zincirinin öne çekilmesi, Karar, Korunan ilkeler, Sprint planına etkisi (+8 more)
+Cohesion: 0.15
+Nodes (9): Sprint 2 Planning: Ajanlar Bölümü + Gerçek Ajan Zinciri + CPU Görsel Muayene, Sprint backlog, Sprint hedefi, Sonraki sprinte taşınanlar, Sprint 2 Review, Tamamlananlar, Ürün sahibine gösterilen demo, Global Constraints (+1 more)
 
 ### Community 59 - "experiments/main.ts"
-Cohesion: 0.11
-Nodes (37): bestSoFar(), CurveCandidate, CurvePoint, yDomain(), campaigns, candidateTable(), conditionLabel(), curveChart() (+29 more)
+Cohesion: 0.12
+Nodes (34): bestSoFar(), CurveCandidate, CurvePoint, yDomain(), campaigns, candidateTable(), conditionLabel(), curveChart() (+26 more)
 
-### Community 61 - "commands.py"
-Cohesion: 0.05
-Nodes (56): Dosya haritası, Global Constraints, Sprint 1 — Ofis ve Vaka Kayıt Ürün İskeleti: Uygulama Planı, Task 10: Sprint 1 kabulü ve teslim, Task 1: Proje iskeleti ve ayarlar, Task 2: Ham veri manifesti, Task 3: MVTec tarayıcı ve kapsam matrisi, Task 4: Demo fixture ve split taslağı (+48 more)
-
-### Community 62 - "FakeTools"
-Cohesion: 0.22
-Nodes (3): test_case_detail_shows_analysis_quality_and_agent_trail(), test_human_review_is_recorded_and_changes_the_case_status(), FakeTools
+### Community 61 - "coverage.py"
+Cohesion: 0.19
+Nodes (14): make_coverage(), coverage_matrix(), CoverageRow, load_mapping(), render_coverage_markdown(), _target_of(), scan_mvtec(), _fake_mvtec() (+6 more)
 
 ### Community 63 - "campaign.py"
-Cohesion: 0.16
-Nodes (14): baseline_state(), CampaignState, _cost_family(), estimate_cost(), Evaluator, nominal_of(), remaining_actions(), run_step() (+6 more)
+Cohesion: 0.17
+Nodes (13): baseline_state(), CampaignState, _cost_family(), estimate_cost(), Evaluator, nominal_of(), remaining_actions(), run_campaign() (+5 more)
 
 ### Community 64 - "KeyStore"
 Cohesion: 0.11
-Nodes (11): canonical(), fingerprint(), KeyStore, _raw_public(), Verification, store(), test_canonical_form_ignores_key_order_and_signature(), test_rotation_invalidates_old_signatures() (+3 more)
+Nodes (12): canonical(), fingerprint(), KeyStore, _raw_public(), Verification, keys_init(), store(), test_canonical_form_ignores_key_order_and_signature() (+4 more)
 
 ### Community 65 - "test_campaign_pipeline.py"
 Cohesion: 0.25
 Nodes (18): Campaign, _campaign(), _claim(), CostedEvaluator, _dbade_pipeline(), _flat_priors(), _healthy(), _pipeline() (+10 more)
 
-### Community 67 - "analysis.py"
-Cohesion: 0.15
-Nodes (22): analyze(), auc_norm(), bootstrap_ci(), cell_metrics(), compare(), _comparison_rows(), _f(), holm() (+14 more)
+### Community 67 - "test_agent_tools.py"
+Cohesion: 0.06
+Nodes (40): check_asset(), validate_result(), analyze_final(), analyze(), auc_norm(), bootstrap_ci(), cell_metrics(), compare() (+32 more)
 
 ### Community 70 - ".run"
-Cohesion: 0.18
-Nodes (4): CampaignPipeline, failure(), context_for(), SelectionContext
+Cohesion: 0.19
+Nodes (3): CampaignPipeline, update_campaign(), test_campaign_is_refused_without_session_then_runs_and_shows_candidates()
 
 ### Community 74 - "world.ts"
-Cohesion: 0.14
-Nodes (18): aisleX(), dedupe(), edgeZ(), facingSign(), planPath(), SEAT_OFFSET, SIDE_OFFSET, spotOf() (+10 more)
+Cohesion: 0.07
+Nodes (32): Action, AvatarInfo, folderMaterial, pantsMaterial, sharedGeometry, skinMaterial, aisleX(), dedupe() (+24 more)
 
 ### Community 75 - "test_final_eval.py"
 Cohesion: 0.11
 Nodes (12): _f(), render_final(), _campaigns(), _image(), _package(), QuadrantEncoder, synthetic(), test_final_files_are_verified_against_the_manifest() (+4 more)
 
-### Community 76 - "time"
-Cohesion: 0.16
-Nodes (3): data(), main(), summarize()
+### Community 76 - "config.py"
+Cohesion: 0.07
+Nodes (14): demo_cases(), main(), demo_url(), prepare(), reset(), _url(), data(), main() (+6 more)
 
 ### Community 77 - "sessions_repo.py"
 Cohesion: 0.22
 Nodes (17): session_action(), session_current(), append_event(), WorkSession, close_session(), _elapsed(), get_status(), make_gate() (+9 more)
 
 ### Community 78 - "Settings"
-Cohesion: 0.09
-Nodes (15): Settings, create_app(), _app_error(), _db_error(), _validation_error(), client(), client(), test_unreachable_database_gives_503() (+7 more)
+Cohesion: 0.16
+Nodes (6): Settings, make_case_tools(), test_absolute_data_root_is_kept(), test_defaults_point_to_local_postgres_and_project_data(), test_environment_variable_overrides_database_url(), test_relative_data_root_is_resolved_against_project_root()
 
-### Community 79 - "choose"
-Cohesion: 0.18
-Nodes (10): choose(), Priors, _cand(), test_bucket_checks_darkness_before_blur(), test_cheap_candidate_wins_when_gain_per_cost_is_higher(), test_family_residual_updates_remaining_candidates_of_that_family(), test_quality_bucket_changes_the_choice(), test_stop_is_a_valid_decision_when_nothing_is_promising() (+2 more)
+### Community 79 - "selector.py"
+Cohesion: 0.11
+Nodes (18): context_for(), bucket_of(), build_priors(), choose(), DbadeParams, Decision, Priors, select_next() (+10 more)
+
+### Community 80 - "manifest.py"
+Cohesion: 0.26
+Nodes (11): Task 2: Ham veri manifesti, build_manifest(), _iter_files(), verify_manifest(), VerifyReport, write_manifest(), test_build_manifest_lists_sorted_relative_posix_paths_with_hashes(), test_changed_missing_and_extra_files_are_reported() (+3 more)
 
 ### Community 81 - "api"
 Cohesion: 0.18
 Nodes (11): command, depends_on, image, ports, profiles, restart, volumes, migrate (+3 more)
 
 ### Community 82 - "pipeline.py"
-Cohesion: 0.14
-Nodes (10): check_integrity(), CasePipeline, to_review(), _duplicate_summary(), _opinion_summary(), below_word(), boundary(), boundary_genitive() (+2 more)
+Cohesion: 0.09
+Nodes (14): _check(), judge_case(), CasePipeline, progress(), to_review(), _duplicate_summary(), _opinion_summary(), _Stop (+6 more)
 
 ### Community 83 - "router.py"
-Cohesion: 0.19
+Cohesion: 0.16
 Nodes (11): is_ambiguous(), Plan, plan_after_vision(), verdict(), within_budget(), test_blur_has_no_permitted_fix_and_is_marked_uncertain(), test_clean_clear_case_calls_no_extra_expert_and_explains_why(), test_disagreeing_analyses_give_insufficient_evidence_not_a_verdict() (+3 more)
 
 ### Community 84 - "Analyzer"
 Cohesion: 0.13
-Nodes (4): evaluate_partition(), _mask(), Analyzer, AnalyzerPaths
+Nodes (10): evaluate_partition(), _mask(), Analyzer, _evaluator(), test_baseline_config_is_measured_on_dev_search_with_cost(), test_catalog_changes_produce_distinct_versions_and_conditions_change_scores(), _dataset(), test_dev_evaluation_refuses_other_partitions() (+2 more)
 
 ### Community 85 - "ScriptedEvaluator"
-Cohesion: 0.19
-Nodes (10): plan(), run_campaign(), order_actions(), ScriptedEvaluator, test_budget_shortfall_skips_and_stops(), test_campaign_stops_after_three_rejections_and_respects_the_candidate_limit(), test_candidate_is_accepted_only_with_enough_gain_and_no_clean_regression(), test_fixed_order_is_the_catalog_order_and_random_is_seeded() (+2 more)
+Cohesion: 0.26
+Nodes (9): plan(), order_actions(), ScriptedEvaluator, test_budget_shortfall_skips_and_stops(), test_campaign_stops_after_three_rejections_and_respects_the_candidate_limit(), test_candidate_is_accepted_only_with_enough_gain_and_no_clean_regression(), test_fixed_order_is_the_catalog_order_and_random_is_seeded(), test_rule_policy_reacts_to_quality_signals() (+1 more)
 
 ### Community 86 - "repositories.py"
-Cohesion: 0.17
-Nodes (14): Asset, Case, Source, asset_id_for(), create_case(), _existing_for_key(), group_id_for(), list_assets() (+6 more)
+Cohesion: 0.11
+Nodes (24): Task 6: Depolar — seed, vaka ve olay, not_found(), analyze_case(), create_case(), get_case(), _event_json(), last_event_seq(), list_events_after() (+16 more)
 
 ### Community 87 - "worker"
 Cohesion: 0.25
 Nodes (8): worker, command, hostname, image, profiles, restart, stop_grace_period, volumes
 
 ### Community 88 - "build_server"
-Cohesion: 0.13
-Nodes (13): MCP'yi bir istemciye bağlamak, build_server(), agent_cards(), case_graph(), case_status(), case_tasks(), create_case(), list_assets() (+5 more)
+Cohesion: 0.14
+Nodes (12): MCP'yi bir istemciye bağlamak, build_server(), agent_cards(), case_graph(), case_status(), case_tasks(), create_case(), list_assets() (+4 more)
 
 ### Community 89 - "TZ"
 Cohesion: 0.43
@@ -551,10 +556,6 @@ Nodes (7): capsule, Geliştirme Ölçümleri: Sprint 2 (dev_search), Kusur tür�
 ### Community 92 - "Sprint 2 Kabul Kaydı"
 Cohesion: 0.29
 Nodes (7): Bilinen eksikler ve sonraki sprinte taşınanlar, Docker demo paketi, Split kilidi ve final test kapısı, Sprint 2 Kabul Kaydı, Testler, Çıkış kapısı (needs §22 S2, §29.2), Ölçümler (dev_search, geliştirme sonucu; final değil)
-
-### Community 93 - "test_api_experiments.py"
-Cohesion: 0.22
-Nodes (3): _healthy(), test_campaign_is_refused_without_session_then_runs_and_shows_candidates(), test_data_health_shows_latest_run_with_issues()
 
 ### Community 95 - "services"
 Cohesion: 0.33
@@ -585,48 +586,48 @@ Cohesion: 0.25
 Nodes (5): Cdp(), Js(), Log(), Probe(), Shot()
 
 ### Community 102 - "Job"
-Cohesion: 0.17
-Nodes (14): progress(), active_job_for_case(), claim_next(), count_attempt_keys(), enqueue(), finish(), heartbeat(), _lease_until() (+6 more)
+Cohesion: 0.18
+Nodes (12): active_job_for_case(), claim_next(), count_attempt_keys(), enqueue(), finish(), heartbeat(), _lease_until(), _owned() (+4 more)
 
-### Community 103 - "write_json_atomic"
-Cohesion: 0.11
-Nodes (14): analyzer_paths(), make_campaign_tools(), evaluator_for(), calibrate(), choose_campaigns(), reproduce(), _analyzer_factory(), _db() (+6 more)
+### Community 103 - "make_campaign_tools"
+Cohesion: 0.20
+Nodes (6): make_campaign_tools(), calibrate(), CandidateEvaluator, experiment_calibrate_cost(), experiment_priors(), evaluator_for()
 
 ### Community 104 - "Sprint 2 Retrospektif"
 Cohesion: 0.40
 Nodes (4): Aksiyonlar (Sprint 3), İyi gidenler, Sprint 2 Retrospektif, Zorlananlar
 
 ### Community 105 - "json"
-Cohesion: 0.12
-Nodes (21): fmt(), main(), f(), main(), pct(), export_final_test(), _mask_for(), _content_hash() (+13 more)
+Cohesion: 0.13
+Nodes (21): main(), fmt(), main(), f(), main(), pct(), export_final_test(), _mask_for() (+13 more)
 
 ### Community 106 - "config.py"
-Cohesion: 0.16
-Nodes (14): B. Mesaj sözleşmesi ve kapılar (PB-26), Yenilikler (Sprint 3'e göre), AgentMessage, _correct(), GateResult, new_message_id(), permission_gate(), schema_gate() (+6 more)
+Cohesion: 0.12
+Nodes (20): Bilinen sınırlar, Bu sürümde neler var?, Ekran görüntüleri, Sürüm kimlikleri, Sürüm Notu: Sprint 4 (`sprint-04-demo`), Yenilikler (Sprint 3'e göre), AgentMessage, _correct() (+12 more)
 
 ### Community 107 - "Sprint 6 Demo Senaryosu: Tez Sunumu (yaklaşık 10 dakika)"
 Cohesion: 0.14
 Nodes (12): 1. Canlı vaka (2 dk), 2. Kayıtlı gerçek deney oynatma (2 dk), 3. Sonuç ve ablation (3 dk), 4. İnsan incelemesi (1 dk), 5. Sürüm geri dönüşü (2 dk), Ek kanıtlar, Hazırlık (sunumdan önce), Sprint 6 Demo Senaryosu: Tez Sunumu (yaklaşık 10 dakika) (+4 more)
 
 ### Community 109 - "sprint-06/acceptance.md"
-Cohesion: 0.13
-Nodes (12): 1. Vaka galerisi, 2. Proje sekmesi, 3. İki imaj (PB-49), 4. PB-48 neden yapılmadı, DEC-009: Vaka Galerisi ve İki İmaj (Sprint 6 kapanışı), Kısıtlı veri ve erişim, Teslim Paketi Dizini (needs §24.5), Sprint 6 Planning: Tez ve Sunuma Hazır Bütünleşik Ürün (+4 more)
+Cohesion: 0.15
+Nodes (7): Kısıtlı veri ve erişim, Teslim Paketi Dizini (needs §24.5), Sprint 6 Planning: Tez ve Sunuma Hazır Bütünleşik Ürün, Sprint backlog, Sprint hedefi, Görevler (sıra önemli: final test en son), Sprint 6: Tez ve Sunuma Hazır Bütünleşik Ürün — Tasarım ve Uygulama Planı
 
-### Community 110 - "data_health"
-Cohesion: 0.19
-Nodes (8): make_case_tools(), data_health(), db_seed(), db_upgrade(), current_revision(), make_engine(), make_session_factory(), upgrade_database()
+### Community 110 - "make_engine"
+Cohesion: 0.11
+Nodes (13): main(), show(), data_health(), db_seed(), db_upgrade(), current_revision(), make_engine(), make_session_factory() (+5 more)
 
 ### Community 111 - "Tasarım özeti"
-Cohesion: 0.25
-Nodes (8): 0. 30 ajanlık kadro (PB-50, DEC-006), A. Koşullu yönlendirme (PB-25), C. İnsan kararı (PB-30), D. Ofis: kanıt paneli, yeniden bağlanma, 2D / düşük güç (PB-28, PB-29), E. Paketleme (PB-49), Görevler, Sprint 4: Gerçek Ajanlarla Çalışan 3D Ofis — Tasarım ve Uygulama Planı, Tasarım özeti
+Cohesion: 0.22
+Nodes (9): 0. 30 ajanlık kadro (PB-50, DEC-006), A. Koşullu yönlendirme (PB-25), B. Mesaj sözleşmesi ve kapılar (PB-26), C. İnsan kararı (PB-30), D. Ofis: kanıt paneli, yeniden bağlanma, 2D / düşük güç (PB-28, PB-29), E. Paketleme (PB-49), Görevler, Sprint 4: Gerçek Ajanlarla Çalışan 3D Ofis — Tasarım ve Uygulama Planı (+1 more)
 
 ### Community 113 - "report.py"
 Cohesion: 0.25
 Nodes (8): _f(), _gain(), pilot_table(), render_markdown(), _signed(), _camp(), test_latest_completed_campaign_per_cell_in_policy_order(), test_markdown_states_the_single_seed_warning_and_gains()
 
-### Community 114 - "uuid"
-Cohesion: 0.16
-Nodes (8): 16.1. Temel varlıklar, register_condition(), _upsert(), save_health_run(), DatasetVersion, QualityIssue, _report(), test_health_runs_are_stored_and_the_latest_one_is_returned()
+### Community 114 - "random"
+Cohesion: 0.21
+Nodes (7): copy_fixtures(), _fixture_id(), select_fixtures(), select_gallery(), MvtecRecord, test_select_and_copy_fixtures_keep_raw_bytes(), _write_png()
 
 ### Community 115 - "Tasarım özeti"
 Cohesion: 0.18
@@ -641,12 +642,12 @@ Cohesion: 0.15
 Nodes (13): B0 sabit sıra · blur_s1 (`camp_5c5a584180`), B0 sabit sıra · clean (`camp_a434b9f458`), B0 sabit sıra · illumination_s1 (`camp_61f09cf558`), B1 rastgele · blur_s1 (`camp_78e90e3cdd`), B1 rastgele · clean (`camp_79d2eb378b`), B1 rastgele · illumination_s1 (`camp_6299d7e82f`), B6 kural · blur_s1 (`camp_62521ed3b6`), B6 kural · clean (`camp_2b5865a439`) (+5 more)
 
 ### Community 118 - "Sürüm Notu — Sprint 1 (`sprint-01-demo`)"
-Cohesion: 0.33
-Nodes (6): Bilinen eksikler, Bu sürümde neler var?, Nasıl çalıştırılır?, Sürüm kimlikleri, Sürüm Notu — Sprint 1 (`sprint-01-demo`), Yenilikler
+Cohesion: 0.16
+Nodes (11): Adımlar, Bilinen sınırlar, Demo sonrası temizlik, Sprint 1 Demo Senaryosu (yaklaşık 7 dakika), Ön koşul (demodan önce, bir kez), Bilinen eksikler, Bu sürümde neler var?, Nasıl çalıştırılır? (+3 more)
 
 ### Community 119 - "SplitGuard"
-Cohesion: 0.14
-Nodes (5): mask_to_image(), SplitGuard, LockedSplit, default_worker_id(), quality_signal()
+Cohesion: 0.18
+Nodes (4): mask_to_image(), SplitGuard, LockedSplit, quality_signal()
 
 ### Community 120 - "session_60min_test.sh"
 Cohesion: 0.47
@@ -661,28 +662,32 @@ Cohesion: 0.33
 Nodes (6): Bilinen sınırlar, Bu sürümde neler var?, Ekran görüntüleri, Sürüm kimlikleri, Sürüm Notu: Sprint 3 (`sprint-03-demo`), Yenilikler (Sprint 2'ye göre)
 
 ### Community 123 - "layout.py"
-Cohesion: 0.14
-Nodes (18): Agent, AgentState, Department, derive_agent_states(), _EventLike, Floor, Layout, load_layout() (+10 more)
+Cohesion: 0.05
+Nodes (38): Dosya haritası, Task 1: Şema 0002 ve yerleşim yapılandırması, Task 2: İş kuyruğu, Task 3: Veri Uzmanı ve Denetçi araçları, Task 4: Görsel model, Task 5: Ajan zinciri ve worker, Task 6: API, Task 7: Frontend — kabuk ve Muayene sayfası (+30 more)
 
 ### Community 124 - "DEC-004: Eylem kataloğu v1, koşullar, kabul kapısı ve bütçe (pilot sürüm)"
 Cohesion: 0.29
 Nodes (7): Başlangıç yapılandırması (E0 / incumbent), Bütçe ve durma (pilot), DEC-004: Eylem kataloğu v1, koşullar, kabul kapısı ve bütçe (pilot sürüm), Eylem kataloğu v1 (`configs/actions/catalog_v1.json`), Kabul kapısı, Koşullar, Seçiciler (S3)
 
 ### Community 125 - "build_experiment_router"
-Cohesion: 0.13
-Nodes (14): already_confirmed(), confirmation_view(), run_confirmation(), measure(), build_experiment_router(), campaign_detail(), data_health(), experiment_catalog() (+6 more)
+Cohesion: 0.14
+Nodes (17): already_confirmed(), confirmation_view(), run_confirmation(), load_catalog(), experiment_analyze(), experiment_reproduce(), build_experiment_router(), campaign_create() (+9 more)
 
 ### Community 126 - "ModelConfig"
 Cohesion: 0.06
-Nodes (32): CostModel, feature_keys(), _by_defect(), CandidateEvaluator, ModelConfig, active_config(), active_entry(), _bank_hashes() (+24 more)
+Nodes (37): failure(), evaluator_for(), measure(), CostModel, feature_keys(), _by_defect(), ModelConfig, encoder_for() (+29 more)
 
-### Community 127 - "write_json_atomic"
-Cohesion: 0.13
-Nodes (12): _load_json(), make_fixtures(), make_gallery(), make_manifest(), make_split_draft(), Paths, verify(), write_json_atomic() (+4 more)
+### Community 127 - "commands.py"
+Cohesion: 0.40
+Nodes (7): _load_json(), make_fixtures(), make_gallery(), make_manifest(), make_split_draft(), Paths, verify()
 
-### Community 128 - "test_reproduction_compares_within_tolerance_using_a_fresh_cache"
-Cohesion: 0.47
-Nodes (3): test_choice_is_one_campaign_per_condition_independent_of_results(), test_reproduction_compares_within_tolerance_using_a_fresh_cache(), _view()
+### Community 128 - "create_app"
+Cohesion: 0.19
+Nodes (9): Health, create_app(), _app_error(), _db_error(), health(), _validation_error(), client(), test_unreachable_database_gives_503() (+1 more)
+
+### Community 129 - "measure_real_screen.py"
+Cohesion: 0.30
+Nodes (4): fps_samples(), main(), Page, summary()
 
 ### Community 130 - "Sprint 4 Kabul Kaydı"
 Cohesion: 0.29
@@ -694,15 +699,15 @@ Nodes (5): Sonraki sprinte taşınanlar, Sprint 3 Review, Tamamlananlar, Önemli
 
 ### Community 132 - "features_for"
 Cohesion: 0.10
-Nodes (15): log(), main(), scorer(), main(), scorer(), labelled(), model_for(), _atomic_save() (+7 more)
+Nodes (11): model_for(), _atomic_save(), _Bank, PatchCoreAnalyzer, features_for(), fit(), greedy_coreset(), PatchCoreEncoder (+3 more)
 
 ### Community 133 - "Sprint 3 Retrospektif"
 Cohesion: 0.40
 Nodes (4): Aksiyonlar (Sprint 4–5), İyi gidenler, Sprint 3 Retrospektif, Zorlananlar
 
-### Community 135 - "avatar.ts"
-Cohesion: 0.20
-Nodes (10): Action, AvatarInfo, folderMaterial, limb(), pantsMaterial, sharedGeometry, skinMaterial, Spot (+2 more)
+### Community 135 - "a2a.py"
+Cohesion: 0.24
+Nodes (6): A2ATask, AgentCard, cards(), tasks_from_events(), TaskTransition, tasks()
 
 ### Community 136 - "console.ts"
 Cohesion: 0.31
@@ -744,13 +749,13 @@ Nodes (4): Kapsam değişikliği, Sprint 4 Planning: Gerçek Ajanlarla Çalışa
 Cohesion: 0.20
 Nodes (10): A. Nominal maliyet (PB-46), B. Seed ve seçici arayüzü, C. D-BADE (PB-31), D. Protokol dondurma ve matris (PB-32), E. `dev_confirm` (PB-47), F. Analiz ve konsol (PB-33), G. Kanıt (PB-34), Görevler (+2 more)
 
-### Community 148 - "test_agent_tools.py"
-Cohesion: 0.14
-Nodes (14): _AssetLike, check_asset(), check_quality(), validate_result(), _analysis(), _asset(), test_blurred_image_is_flagged_but_not_blocked(), test_changed_file_is_an_artifact_mismatch() (+6 more)
+### Community 148 - "data_checks.py"
+Cohesion: 0.33
+Nodes (4): _AssetLike, _blur_calibration(), check_integrity(), check_quality()
 
 ### Community 150 - "campaign_view"
-Cohesion: 0.16
-Nodes (15): _content_hash(), freeze(), linked_files(), load_protocol(), require_frozen(), verify(), experiment_analyze(), experiment_report() (+7 more)
+Cohesion: 0.24
+Nodes (10): build_package(), _content_hash(), freeze(), linked_files(), load_protocol(), require_frozen(), verify(), sha256_file() (+2 more)
 
 ### Community 151 - "Sprint 5 Bulguları: D-BADE ve Ön Kayıtlı Deney Matrisi"
 Cohesion: 0.22
@@ -761,11 +766,11 @@ Cohesion: 0.22
 Nodes (9): 1. Seçici özeti, 2. Ön kayıtlı karşılaştırmalar (AUC_norm, Holm düzeltmeli), 3. Keşifsel karşılaştırmalar (düzeltme yok; hipotez üretir, kanıt değil), 4. Hücre tablosu, 5. dev_confirm doğrulaması (tek seferlik), AUC_norm, Son incumbent kazancı (dev_search), Sprint 5: Ön Kayıtlı Deney Matrisi Sonuçları (+1 more)
 
 ### Community 153 - "test_rag_cag.py"
-Cohesion: 0.20
-Nodes (12): cache_key(), cache_summary(), ContextCache, HybridIndex, ContextCacheRow, _passages(), test_cache_memory_and_db_layers_return_identical_results(), test_cached_result_cannot_be_mutated_by_caller() (+4 more)
+Cohesion: 0.24
+Nodes (8): cache_key(), cache_summary(), _passages(), test_cache_memory_and_db_layers_return_identical_results(), test_cached_result_cannot_be_mutated_by_caller(), test_hybrid_finds_paraphrase_that_bm25_threshold_misses(), test_new_index_version_does_not_reuse_old_entries(), test_real_collection_keeps_topic_rule_results()
 
 ### Community 154 - "test_migration_0002.py"
-Cohesion: 0.33
+Cohesion: 0.39
 Nodes (5): _plain(), test_a_job_step_result_is_recorded_only_once(), test_event_insert_sends_notification_after_commit(), test_job_insert_wakes_workers(), test_new_case_statuses_are_allowed()
 
 ### Community 155 - "Sürüm Notu: Sprint 5 (`sprint-05-demo`)"
@@ -773,32 +778,28 @@ Cohesion: 0.29
 Nodes (6): Bilinen sınırlar, Bu sürümde neler var?, Ekran görüntüleri, Sürüm kimlikleri, Sürüm Notu: Sprint 5 (`sprint-05-demo`), Yenilikler (Sprint 4'e göre)
 
 ### Community 156 - "DEC-007-dbade-protocol-preregistration.md"
-Cohesion: 0.11
-Nodes (17): Açıklama: bu tasarım pilotu gördükten sonra yapıldı, DEC-007: D-BADE, Nominal Maliyet ve Ön Kayıt (Sprint 5), Karar 1: Nominal maliyet (PB-46), Karar 2: D-BADE seçicisi (B5 / E4), Karar 3: Deney matrisi, Karar 4: Ölçütler ve ana karşılaştırma, Karar 5: `dev_confirm` bir kez (PB-47), Karar 6: Kanıt koleksiyonu (ürün sahibi: açık yayınlar) (+9 more)
+Cohesion: 0.18
+Nodes (9): Sprint 5 Planning: D-BADE Araştırma Konsolu, Sprint backlog, Sprint hedefi, Bilinen sınırlar, Kanıt koleksiyonu, Sprint 5 Kabul Kaydı, Testler, Çıkış kapısı (needs §22 S5, §29.2) (+1 more)
 
 ### Community 157 - "Sprint 1 Retrospektif"
 Cohesion: 0.33
 Nodes (5): Aksiyonlar (Sprint 2), İyi gidenler, Sprint 1 Retrospektif, Zorlananlar, test_orm_models_match_migrated_schema()
 
 ### Community 158 - "test_final_v3.py"
-Cohesion: 0.29
-Nodes (7): _keys(), _scorer(), model_for(), _search(), test_package_refuses_other_selection(), test_scorer_stops_when_bank_differs_from_package(), test_scorer_uses_frozen_thresholds_and_reports_by_defect()
+Cohesion: 0.18
+Nodes (9): build_package_v3(), V3FinalScorer, _keys(), _scorer(), _search(), test_package_lists_chosen_and_comparison_and_freezes(), test_package_refuses_other_selection(), test_scorer_stops_when_bank_differs_from_package() (+1 more)
 
 ### Community 159 - "test_patchcore.py"
 Cohesion: 0.11
-Nodes (10): choose(), _backbone(), greedy_coreset(), PatchCoreConfig, _cell(), FakeEncoder, _images(), test_choose_prefers_faster_within_margin_and_excludes_v1_and_slow() (+2 more)
+Nodes (11): choose(), labelled(), _backbone(), PatchCoreConfig, model_for(), _cell(), FakeEncoder, _images() (+3 more)
 
 ### Community 160 - "Sprint 5 Retrospektif"
 Cohesion: 0.40
 Nodes (4): Aksiyonlar (Sprint 6), İyi gidenler, Sprint 5 Retrospektif, Zorlananlar
 
-### Community 161 - "cli.py"
-Cohesion: 0.11
-Nodes (8): build_fixture(), analyze_final(), build_package(), bucket_of(), build_priors(), DbadeParams, data_fault_injection(), test_priors_are_built_per_bucket_with_a_sigma_floor()
-
 ### Community 162 - "Sprint 6 Kabul Kaydı ve Proje Kabul Tablosu (AC-01…AC-34)"
-Cohesion: 0.17
-Nodes (12): Bilimsel, Bu sprintte bulunan ve düzeltilen sorunlar, Kapanış rötuşu (17 Kasım 2026, ürün sahibi isteği), Koşullu, Muayene modeli v3 ve doğruluk metrikleri (17 Kasım 2026, ürün sahibi isteği), Mühendislik, Proje kabul tablosu (needs §24), Sprint 6 Kabul Kaydı ve Proje Kabul Tablosu (AC-01…AC-34) (+4 more)
+Cohesion: 0.15
+Nodes (13): Bilimsel, Bu sprintte bulunan ve düzeltilen sorunlar, Kapanış düzeltmeleri (2 Aralık 2026, ürün sahibi: "eksikleri giderelim"), Kapanış rötuşu (17 Kasım 2026, ürün sahibi isteği), Koşullu, Muayene modeli v3 ve doğruluk metrikleri (17 Kasım 2026, ürün sahibi isteği), Mühendislik, Proje kabul tablosu (needs §24) (+5 more)
 
 ### Community 163 - "DEC-008: Final Değerlendirme Protokolü (Sprint 6)"
 Cohesion: 0.22
@@ -808,17 +809,17 @@ Nodes (9): A. Ana tez karşılaştırması (`protocol_v1` matrisi, capsule), B. 
 Cohesion: 0.21
 Nodes (12): _insert_source(), test_asset_requires_existing_source(), test_duplicate_event_id_is_rejected(), test_invalid_case_status_is_rejected(), test_migration_reaches_expected_revision(), test_session_time_limit_cannot_exceed_sixty_minutes(), test_changes_outside_the_catalog_schema_are_refused(), _draft() (+4 more)
 
-### Community 169 - "test_classic_and_dev_eval.py"
-Cohesion: 0.16
-Nodes (10): encoder_for(), ClassicEncoder, _evaluator(), test_baseline_config_is_measured_on_dev_search_with_cost(), test_catalog_changes_produce_distinct_versions_and_conditions_change_scores(), _dataset(), test_classic_encoder_produces_one_feature_vector_per_cell_deterministically(), test_dev_evaluation_refuses_other_partitions() (+2 more)
+### Community 169 - "case_out"
+Cohesion: 0.20
+Nodes (8): AssetOut, CaseOut, ReviewOut, TrailStep, asset_out(), list_assets(), list_cases(), case_out()
 
 ### Community 170 - "performance_report.ps1"
 Cohesion: 0.46
 Nodes (7): Cdp(), CpuOf(), EdgeIds(), Js(), LoadIds(), Measure-View(), MemOf()
 
-### Community 171 - "build_project_router"
-Cohesion: 0.12
-Nodes (15): Bileşenler, Bilinçli olarak yapılmayanlar, Bir vaka sistemde nasıl yol alır?, Hakem neleri denetler?, Mimari Bileşenler: Ne Var, Nasıl Çalışır, Nasıl Denetlenir?, Bileşenler, DEC-011: Mimari Bileşenler (LLM'siz) — MCP, A2A, RAG, CAG, Sözleşme, Güvenlik, TAG, Bağlantı, Judge, İlkeler (+7 more)
+### Community 171 - "default_index"
+Cohesion: 0.20
+Nodes (13): Mimari bileşenler, LLM'siz (17 Kasım 2026, ürün sahibi isteği), default_index(), build_project_router(), architecture(), context_cache(), summary(), _case(), test_collection_has_only_cc0_metadata_passages_with_locations() (+5 more)
 
 ### Community 172 - "Final Bulguları ve Tez İçin Sonuç Özeti"
 Cohesion: 0.29
@@ -832,17 +833,17 @@ Nodes (7): Bilinen eksikler, Bu sürümde neler var?, Ekran görüntüleri, Nas�
 Cohesion: 0.43
 Nodes (5): log(), PYTHONIOENCODING, rollback_demo.sh script, start_worker(), stop_worker()
 
-### Community 175 - "Veri Kapsam Matrisi — MVTec AD"
-Cohesion: 0.33
-Nodes (4): Ayrıntı, Ne anlama geliyor?, Veri Kapsam Matrisi — MVTec AD, Özet
+### Community 175 - "Dosya haritası"
+Cohesion: 0.22
+Nodes (9): Dosya haritası, Task 10: Sprint 1 kabulü ve teslim, Task 1: Proje iskeleti ve ayarlar, Task 3: MVTec tarayıcı ve kapsam matrisi, Task 4: Demo fixture ve split taslağı, Task 5: PostgreSQL, Compose ve ilk migration, Task 7: FastAPI ve CLI, Task 8: 3D ofis arayüzü (+1 more)
 
 ### Community 176 - "apply_condition"
-Cohesion: 0.27
-Nodes (8): apply_condition(), brightness_variants(), illum_norm(), _image(), _mean(), test_brightness_variants_are_two_labelled_copies(), test_conditions_are_deterministic_and_change_the_image_as_described(), test_illumination_normalization_brings_a_darkened_image_back_closer()
+Cohesion: 0.16
+Nodes (11): FinalScorer, _mask(), apply_condition(), brightness_variants(), illum_norm(), _image(), _mean(), test_brightness_variants_are_two_labelled_copies() (+3 more)
 
-### Community 177 - "Sürüm Notu: Sprint 6 (`sprint-06-demo`)"
-Cohesion: 0.29
-Nodes (6): Bilinen sınırlar, Bu sürümde neler var?, Ekran görüntüleri ve kayıtlar, Sürüm kimlikleri, Sürüm Notu: Sprint 6 (`sprint-06-demo`), Yenilikler (Sprint 5'e göre)
+### Community 177 - "README.md"
+Cohesion: 0.11
+Nodes (14): Adımlar, Bilinen sınırlar, Sprint 2 Demo Senaryosu: Ajanlar Bölümü (yaklaşık 8 dakika), Ön koşul, Adımlar, Beklenen ekranlar, Sprint 3 Demo Senaryosu: Veri Sağlığı ve Deney Masası (yaklaşık 10 dakika), Ön koşul (+6 more)
 
 ### Community 178 - "Final Değerlendirme Sonuçları (`final_v1`)"
 Cohesion: 0.33
@@ -852,25 +853,25 @@ Nodes (6): 1. Muayene modeli (temiz, final test), 2. Ön kayıtlı karşılaşt�
 Cohesion: 0.33
 Nodes (5): Açık kalanlar, İyi gidenler, Proje boyunca öğrenilenler, Sprint 6 Retrospektif (ve proje kapanışı), Zorlananlar
 
-### Community 180 - "Sprint 1 Kabul Kaydı"
-Cohesion: 0.33
-Nodes (6): Doğrulanamayanlar ve eksikler (dürüstlük notu), Kabul ölçütleri, Kaynak kullanımı (ölçülen), Sprint 1 Kabul Kaydı, Testler, Uçtan uca kabul senaryosu (needs §29.2 S1)
+### Community 180 - "DEC-007: D-BADE, Nominal Maliyet ve Ön Kayıt (Sprint 5)"
+Cohesion: 0.25
+Nodes (8): Açıklama: bu tasarım pilotu gördükten sonra yapıldı, DEC-007: D-BADE, Nominal Maliyet ve Ön Kayıt (Sprint 5), Karar 1: Nominal maliyet (PB-46), Karar 2: D-BADE seçicisi (B5 / E4), Karar 3: Deney matrisi, Karar 4: Ölçütler ve ana karşılaştırma, Karar 5: `dev_confirm` bir kez (PB-47), Karar 6: Kanıt koleksiyonu (ürün sahibi: açık yayınlar)
 
-### Community 181 - "test_judge.py"
-Cohesion: 0.22
-Nodes (8): _rejudge(), _run(), test_changed_artifact_fails_lineage_check(), test_clean_case_passes_dod_and_goes_to_review(), test_tampered_stored_message_fails_signature_check(), _add(), _receive_office(), test_websocket_streams_events_in_order_and_resumes()
+### Community 181 - "docker_acceptance.sh"
+Cohesion: 0.60
+Nodes (5): json(), PYTHONIOENCODING, run_case(), say(), docker_acceptance.sh script
 
 ### Community 182 - "Sprint 3 Kabul Kaydı"
 Cohesion: 0.33
 Nodes (6): Bilinen sınırlar, Gerçek 60 dakikalık oturum testi, Sprint 3 Kabul Kaydı, Testler, Yedek ve geri yükleme, Çıkış kapısı (needs §22 S3, §29.2)
 
 ### Community 183 - "test_gallery_and_project.py"
-Cohesion: 0.19
+Cohesion: 0.17
 Nodes (8): _rec(), test_api_import_does_not_load_torch(), test_committed_gallery_never_touches_final_test_or_fixtures(), test_gallery_is_deterministic_and_respects_exclusions(), test_gallery_takes_only_dev_search_test_images_and_every_defect(), test_project_summary_reads_real_files(), test_project_summary_survives_missing_files(), _world()
 
 ### Community 184 - "db.py"
-Cohesion: 0.14
-Nodes (6): alembic_config(), database_url(), engine(), session_factory(), _test_url(), test_schema_can_be_rolled_back_and_reapplied_without_data_loss()
+Cohesion: 0.17
+Nodes (4): alembic_config(), _report(), test_health_runs_are_stored_and_the_latest_one_is_returned(), test_schema_can_be_rolled_back_and_reapplied_without_data_loss()
 
 ### Community 185 - "volumes"
 Cohesion: 0.50
@@ -881,12 +882,12 @@ Cohesion: 0.38
 Nodes (8): allocate(), allocation(), graph_view(), holders(), load(), validate(), graph(), architecture_status()
 
 ### Community 188 - "test_contracts.py"
-Cohesion: 0.23
-Nodes (5): produced(), _schema(), test_changed_schema_with_same_version_is_refused(), test_contract_rejects_message_with_unknown_field(), test_real_messages_and_api_payloads_follow_contracts()
+Cohesion: 0.17
+Nodes (7): _schema(), test_changed_schema_with_same_version_is_refused(), test_contract_rejects_message_with_unknown_field(), test_real_messages_and_api_payloads_follow_contracts(), _add(), _receive_office(), test_websocket_streams_events_in_order_and_resumes()
 
 ### Community 189 - "EvidenceIndex"
-Cohesion: 0.33
-Nodes (4): EvidenceIndex, Passage, tokenize(), test_tokenizer_drops_stopwords_and_plural_s()
+Cohesion: 0.28
+Nodes (6): EvidenceIndex, HybridIndex, Passage, tokenize(), test_hybrid_returns_nothing_for_unrelated_query_and_version_tracks_content(), test_tokenizer_drops_stopwords_and_plural_s()
 
 ### Community 190 - "Sprint 3 Planning: Veri Sağlığı ve Deney Masası"
 Cohesion: 0.50
@@ -904,17 +905,17 @@ Nodes (6): 1. Veri, 2. Adaylar (yalnız bunlar), 3. Seçim kuralı, 4. Eşik ve 
 Cohesion: 0.67
 Nodes (3): 16.2. İlişki diyagramı, 16.3. Örnek kayıtlar, 16. Veri modelleri ve sözleşmeler
 
-### Community 194 - "CPU Kaynak Pilotu — Sprint 1"
-Cohesion: 0.33
-Nodes (6): CPU Kaynak Pilotu — Sprint 1, Ortam, Sistemin toplam bellek kullanımı (ölçüm anında), Sonuçlar (20 görüntü), Yorum ve kararlar, Yöntem
+### Community 194 - "Mimari Bileşenler: Ne Var, Nasıl Çalışır, Nasıl Denetlenir?"
+Cohesion: 0.40
+Nodes (5): Bileşenler, Bilinçli olarak yapılmayanlar, Bir vaka sistemde nasıl yol alır?, Hakem neleri denetler?, Mimari Bileşenler: Ne Var, Nasıl Çalışır, Nasıl Denetlenir?
 
 ### Community 196 - "fetch"
-Cohesion: 0.31
-Nodes (9): quality_for(), office_stream(), fetch(), stream(), wait_for_notify(), office_ws(), fetch(), _event_json() (+1 more)
+Cohesion: 0.33
+Nodes (8): quality_for(), office_stream(), fetch(), stream(), wait_for_notify(), office_ws(), fetch(), factory()
 
-### Community 197 - "README.md"
-Cohesion: 0.10
-Nodes (14): Adımlar, Beklenen ekranlar, Sprint 3 Demo Senaryosu: Veri Sağlığı ve Deney Masası (yaklaşık 10 dakika), Ön koşul, 1. Ana sonuç, 2. Kusur türüne göre yakalama oranı (v3, Youden eşiği), 3. İkincil eşik (yalnız normal görüntülerden, kusur görmeden), 4. Yorum ve sınırlar (+6 more)
+### Community 197 - "Final v3: Vida, Hap, Ahşap (DEC-010) — final test BİR KEZ"
+Cohesion: 0.33
+Nodes (5): 1. Ana sonuç, 2. Kusur türüne göre yakalama oranı (v3, Youden eşiği), 3. İkincil eşik (yalnız normal görüntülerden, kusur görmeden), 4. Yorum ve sınırlar, Final v3: Vida, Hap, Ahşap (DEC-010) — final test BİR KEZ
 
 ### Community 198 - "Muayene Modeli v3: Geliştirme Sonuçları (DEC-010)"
 Cohesion: 0.33
@@ -924,57 +925,53 @@ Nodes (6): 1. Aday seçimi (dev_search, DEC-010 §3), 2. v1 MobileNetV3 (mevcut)
 Cohesion: 0.47
 Nodes (3): f(), main(), pct()
 
-### Community 200 - "Sprint 1 Demo Senaryosu (yaklaşık 7 dakika)"
+### Community 200 - "DEC-002 — Ayrı "Ajanlar" bölümü, departmanlı 3D ofis ve gerçek ajan zincirinin öne çekilmesi"
 Cohesion: 0.40
-Nodes (5): Adımlar, Bilinen sınırlar, Demo sonrası temizlik, Sprint 1 Demo Senaryosu (yaklaşık 7 dakika), Ön koşul (demodan önce, bir kez)
+Nodes (5): DEC-002 — Ayrı "Ajanlar" bölümü, departmanlı 3D ofis ve gerçek ajan zincirinin öne çekilmesi, Karar, Korunan ilkeler, Sprint planına etkisi, Ürün sahibinin isteği
 
-### Community 201 - "synthetic.ts"
-Cohesion: 0.28
-Nodes (6): buildSyntheticScenario(), CHAIN, SCRIPT, Step, SYNTHETIC_TRACE, layout
+### Community 201 - "DEC-009: Vaka Galerisi ve İki İmaj (Sprint 6 kapanışı)"
+Cohesion: 0.40
+Nodes (5): 1. Vaka galerisi, 2. Proje sekmesi, 3. İki imaj (PB-49), 4. PB-48 neden yapılmadı, DEC-009: Vaka Galerisi ve İki İmaj (Sprint 6 kapanışı)
 
 ### Community 202 - "test_mcp.py"
-Cohesion: 0.43
-Nodes (5): call(), test_api_errors_surface_as_tool_errors(), test_create_case_requires_confirmation_and_then_queues(), test_read_tools_go_through_api(), test_tools_are_listed()
+Cohesion: 0.31
+Nodes (6): call(), server(), test_api_errors_surface_as_tool_errors(), test_create_case_requires_confirmation_and_then_queues(), test_read_tools_go_through_api(), test_tools_are_listed()
 
-### Community 205 - "load_permissions"
-Cohesion: 0.09
-Nodes (12): load_permissions(), test_every_role_in_the_office_has_a_permission_entry_except_tools_and_later_roles(), _event(), test_agent_cards_carry_tags_actions_and_key(), test_ambiguous_or_missing_tag_is_rejected(), test_graph_is_valid_and_covers_every_role(), test_out_of_order_events_are_reported(), test_tasks_follow_lifecycle_from_real_event_order() (+4 more)
+### Community 205 - "DEC-011: Mimari Bileşenler (LLM'siz) — MCP, A2A, RAG, CAG, Sözleşme, Güvenlik, TAG, Bağlantı, Judge"
+Cohesion: 0.40
+Nodes (5): Bileşenler, DEC-011: Mimari Bileşenler (LLM'siz) — MCP, A2A, RAG, CAG, Sözleşme, Güvenlik, TAG, Bağlantı, Judge, İlkeler, Kapsam dışı, Uygulama notları (17 Kasım 2026)
 
 ### Community 206 - "contracts.py"
-Cohesion: 0.13
-Nodes (16): JudgeCheck, JudgeReport, A2ATask, AgentCard, TaskTransition, check(), _digest(), export() (+8 more)
+Cohesion: 0.25
+Nodes (7): check(), _digest(), export(), generate(), registry(), _schema(), AnalysisOut
 
-### Community 207 - "load_catalog"
-Cohesion: 0.32
-Nodes (5): load_catalog(), experiment_matrix(), experiment_start(), campaign_create(), create_campaign()
-
-### Community 208 - "pathing.test.ts"
-Cohesion: 0.33
-Nodes (3): DESK_HALF, LAYOUT, TEST_LAYOUT
+### Community 207 - "DEC-012: Vaka Zinciri İçin Bulanıklık Kuralı v2 (PB-48)"
+Cohesion: 0.40
+Nodes (5): DEC-012: Vaka Zinciri İçin Bulanıklık Kuralı v2 (PB-48), Karar, Sonuçlar (kalibrasyondan ayrı örneklem, ürün başına 25 train görüntüsü), Sorun, Sınırlar
 
 ### Community 209 - "Literatür Matrisi ve Özgünlük Sınırları (AC-17)"
 Cohesion: 0.33
 Nodes (5): 1. Kaynaklar ve bu projedeki rolleri, 2. Bu tezin katkısı ne değildir, 3. Önerilen yöntem ve sınanan iddia, 4. Literatür taramasında açık kalanlar, Literatür Matrisi ve Özgünlük Sınırları (AC-17)
 
 ## Knowledge Gaps
-- **3 isolated node(s):** `adapt-vision`, `PYTHONIOENCODING`, `PYTHONIOENCODING`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1108 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 isolated node(s):** `PYTHONIOENCODING`, `PYTHONIOENCODING`, `PYTHONIOENCODING`, `adapt-vision`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1158 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **45 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `16.1. Temel varlıklar` connect `uuid` to `repositories.py`, `AppError`, `16. Veri modelleri ve sözleşmeler`, `types.ts`?**
-  _High betweenness centrality (0.204) - this node is a cross-community bridge._
+- **Why does `16.1. Temel varlıklar` connect `pipeline.py` to `16. Veri modelleri ve sözleşmeler`, `types.ts`?**
+  _High betweenness centrality (0.199) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `AppError` (e.g. with `Dosya haritası` and `SplitGuard`) actually correct?**
   _`AppError` has 14 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `adapt-vision`, `PYTHONIOENCODING`, `PYTHONIOENCODING` to the rest of the system?**
-  _3 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `PYTHONIOENCODING`, `PYTHONIOENCODING`, `PYTHONIOENCODING` to the rest of the system?**
+  _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `policies.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.11382113821138211 - nodes in this community are weakly interconnected._
-- **Why does `Review` connect `types.ts` to `uuid`?**
-  _High betweenness centrality (0.160) - this node is a cross-community bridge._
-- **Should `api.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.13230769230769232 - nodes in this community are weakly interconnected._
-- **Why does `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` connect `ADAPT-Vision AI — Proje Gereksinimleri ve Tez Mimarisi` to `24. Kabul ölçütleri ve teslim paketi`, `16. Veri modelleri ve sözleşmeler`, `27. Yerel çalışma ve 60 dakikalık oturum sözleşmesi`, `11. D-BADE algoritması`, `README.md`, `12. Deney, baseline ve ablation protokolü`, `29. Sprint sonunda demo ürün sözleşmesi`, `4. Kullanıcılar ve uçtan uca senaryolar`, `5. Veri stratejisi ve etiketleme`, `7. CV, DL ve ML bileşenleri`, `8. Sensör füzyonu ve bakım karar desteği`, `9. Sistem mimarisi`, `10. Ajanlar ve dinamik orkestrasyon`, `19. Teknoloji kararları ve repo yapısı`, `28. 3D ajan ofisi gereksinimleri`, `30. PostgreSQL, Supabase ve Docker gereksinimleri`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+  _Cohesion score 0.08220211161387632 - nodes in this community are weakly interconnected._
+- **Why does `Review` connect `types.ts` to `pipeline.py`?**
+  _High betweenness centrality (0.162) - this node is a cross-community bridge._
+- **Should `OfficeWorld` be split into smaller, more focused modules?**
+  _Cohesion score 0.09743589743589744 - nodes in this community are weakly interconnected._
+- **Why does `session_scope()` connect `session_scope` to `api.py`, `AppError`, `command`, `test_api.py`, `backup.py`, `worker.py`, `Worker`, `campaign_view`, `routes_project.py`, `test_sessions.py`, `test_rag_cag.py`, `test_pipeline.py`, `final_run`, `default_index`, `pipeline.py`, `db.py`, `architecture_status`, `test_contracts.py`, `test_campaign_pipeline.py`, `fetch`, `.run`, `test_mcp.py`, `test_final_eval.py`, `sessions_repo.py`, `get_session`, `pipeline.py`, `repositories.py`, `test_api_experiments.py`, `make_campaign_tools`, `make_engine`, `build_experiment_router`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._

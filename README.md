@@ -147,6 +147,7 @@ uv run adapt final report                     # final sonuçları (final test bi
 uv run adapt keys init                        # ajan imza anahtarları (git dışında, secrets/)
 uv run adapt contracts check                  # sözleşmeler kodla aynı mı
 uv run adapt mcp                              # MCP sunucusu (stdio; API açık olmalı)
+powershell -ExecutionPolicy Bypass -File scripts/demo_start.ps1   # sunum demosu (ayrı demo veri tabanı)
 uv run adapt backup create                    # yedek → backups/<zaman>/ (git dışı)
 uv run adapt backup verify                    # yedeği geçici boş veri tabanına yükleyip karşılaştırır
 ```

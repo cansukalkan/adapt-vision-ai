@@ -23,6 +23,7 @@
 
 ## Açık kalanlar
 
-- PB-48 bulanıklık kuralı ve PB-53 D-BADE iyileştirmesi (yeni ön kayıtla, yeni veride). PB-49 kapanışta yapıldı.
+- PB-53 D-BADE iyileştirmesi (yeni ön kayıtla, yeni veride). PB-49 ve PB-48 (vaka zinciri, DEC-012) kapanışta yapıldı.
 - Not: demo görüntü listesi deneylerin hariç tutma listesiyle aynı dosyaydı. Galeriyi büyütürken bu bağ fark edildi ve galeri ayrı dosyaya alındı. Ders: "gösterim" verisi ile "deney" verisi baştan ayrı tutulmalı.
-- Gerçek ekranda FPS ölçümü.
+- ~~Gerçek ekranda FPS ölçümü~~ → 2 Aralık'ta yapıldı: 22–24 FPS.
+- Ders: ekransız ölçüm 3D sahneyi saniyede ~1 kare çizdiği için yanıltıcıydı; görünür pencere gerekti. Ölçüm pencereleri kullanıcının ekranını meşgul etti; bir sonraki sefer önceden haber verilmeli.

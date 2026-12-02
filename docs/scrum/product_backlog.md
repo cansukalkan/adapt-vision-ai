@@ -107,7 +107,9 @@
 | PB-63 | Muayene modeli v3 (PatchCore 256), ön kayıtlı seçim, vida/hap/ahşap final bir kez | MUST | 5 | ✅ final_3460bce710 |
 | PB-64 | v3'ü vaka zincirinde etkinleştirme: model kararı ve ölçülmüş başarı arayüzde | MUST | 3 | ✅ |
 | PB-65 | Mimari bileşenler (LLM'siz): MCP, A2A, RAG, önbellek, sözleşmeler, imzalı mesaj, görev grafı, bağlantı, Judge | MUST | 13 | ✅ DEC-011, temiz kurulumda 9/9 (LLM kapsam dışı) |
-| PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ⏳ ertelendi: deney protokolünü bozar (DEC-009 §4) |
+| PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ✅ vaka zincirinde quality_rules_v2 (DEC-012); deneyler v1'de |
+| PB-66 | Sunum demosu: senaryo, ayrı demo veri tabanı, tek komutla başlatma, kurcalama demosu | MUST | 3 | ✅ |
+| PB-67 | Gerçek ekranda FPS ve kayıt oynatma ölçümü; 2× oynatma hızı | SHOULD | 1 | ✅ 22–24 FPS |
 | PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
 
 ## Sonraya kalanlar (COULD)

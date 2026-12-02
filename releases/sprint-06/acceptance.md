@@ -72,7 +72,7 @@
 | AC-25 Supervisor + ≥3 uzman avatarı, görev aktarımı, ayrıntı paneli | ✅ | 30 ajan, 30/30 gerçek işte |
 | AC-26 Canlı / kayıt / sentetik ayrımı | ✅ | Rozetler; gerçek ajan yokken "çalışıyor" gösterilmiyor |
 | AC-27 Tarayıcı kapanması worker'ı düşürmüyor; reconnect tutarlı; final sızmıyor | ✅ | Otomatik tarayıcı testi 8/8 (S4); final bilgisi arayüzde yok |
-| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ⚠️ | Headless Edge'de ~23 FPS: 30 hedefi tutmadı. Ağır yük FPS'i değiştirmedi. Kurala uygun olarak düşük güç (12 FPS) ve 2D fallback çalışıyor; temel 3D sahne korunuyor |
+| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ⚠️ | Gerçek ekranda (görünür Edge, 2 Aralık) kayıt oynatılırken 22–24 FPS: 30 hedefi tutmadı (real_screen.json). Headless Edge'de de ~23 FPS. Ağır yük FPS'i değiştirmedi. Kurala uygun olarak düşük güç (12 FPS) ve 2D fallback çalışıyor; temel 3D sahne korunuyor |
 | AC-29 Kayıtlı akış yeniden açılışta oynatılıyor, yeni hesaplama yok | ✅ | Kayıtlar veri tabanında; oynatma yalnız olay okur |
 | AC-30 S1–S6 demo, senaryo, sürüm notu, kabul | ✅ | releases/sprint-0{1…6}, demo/sprint-0{1…6}.md |
 | AC-31 Gerçek PostgreSQL: migration, job/event, tekrar önleme, kalıcılık | ✅ | 240 entegrasyon ve birim testi gerçek PostgreSQL'de |
@@ -89,8 +89,8 @@
 ## Yapılmayanlar
 
 - **PB-53:** D-BADE iyileştirmesi yeni ön kayıtla yapılmadı. Final, iyileştirilmemiş D-BADE ile yapıldı.
-- **PB-48:** bulanıklık kuralı değiştirilmedi. Kural deney politikalarının kalite sinyalinde de kullanılıyor; şimdi değiştirmek dondurulmuş protokolü ve finali yeniden üretilemez kılar ([DEC-009](../../docs/decisions/DEC-009-case-gallery-and-image-split.md) §4).
-- **FPS ölçümü:** gerçek (headless olmayan) ekranda ayrıca ölçülmedi.
+- **PB-48:** 2 Aralık'ta vaka zinciri için yapıldı ([DEC-012](../../docs/decisions/DEC-012-quality-rules-v2.md)). Deneyler ve veri sağlığı v1 kuralında kaldı; dondurulmuş sonuçlar etkilenmedi.
+- **FPS ölçümü:** 2 Aralık'ta gerçek ekranda yapıldı; 22–24 FPS (yukarıda AC-28).
 
 ## Testler
 
@@ -145,3 +145,19 @@ Kural: [DEC-011](../../docs/decisions/DEC-011-architecture-components-no-llm.md)
 Bu iş sırasında bulunan ve düzeltilen iki hata:
 - **Saklanan mesaj ile imzalanan mesaj farklıydı.** Hakem ilk çalışmada yakaladı; mesaj artık normalize edilmiş haliyle imzalanıyor ve imzalı hali saklanıyor.
 - **API imajında `httpx` eksikti.** Temiz kurulum testi yakaladı; paket ana bağımlılığa taşındı ve derlemeye içe aktarma kontrolü eklendi.
+
+## Kapanış düzeltmeleri (2 Aralık 2026, ürün sahibi: "eksikleri giderelim")
+
+| Ne | Kanıt |
+|---|---|
+| PB-48 bulanıklık kuralı v2 (vaka zinciri): karanlık ama keskin görüntüde yanlış uyarı %93 → %0; güçlü bulanıklık %100 yakalanır (14 ürün, kalibrasyondan ayrı örneklem) | DEC-012, `configs/quality/blur_v2.json`, test_blur_v2.py |
+| Gerçek ekran: kayıt oynatma sırasında 22–24 FPS; canlı akış WebSocket ile; 1× oynatma ~2,7 dk → 2× hız eklendi | real_screen.json |
+| Yazma uçlarında commit yanıttan önce (FastAPI `scope="function"`): yeni açılan vakanın hemen okunamaması bir kez gözlendi | deps.py |
+| Ayrı demo veri tabanı ve tek komutluk başlatma (Docker Desktop → db → sunucu + worker → kontrol) | scripts/demo_start.ps1, demo_db.py |
+| Docker Desktop yeniden başlayınca kaybolan port yönlendirmesi için onarım adımı | demo/final_demo.md "Hazırlık" |
+| 3D ofiste uzun ajan isimleri iki satıra kırılır | agents/style.css |
+
+**Açık kalanlar:**
+- PB-53 (D-BADE iyileştirmesi, yeni ön kayıt ve yeni veri gerektirir);
+- 2× oynatma süresinin gerçek ekranda ölçümü;
+- GitHub'a gönderim (depo adresi bekleniyor).

@@ -30,6 +30,10 @@
   - Model: PatchCore 256 (WideResNet-50). Eşik geliştirme verisinde kalibre edildi; vaka ekranında artık "Model kararı: KUSURLU / SAĞLAM" ve ölçülmüş başarı görünüyor.
   - Vida, hap ve ahşap final testinde bir kez ölçüldü. Dengeli doğruluk v3'te %91,7 / %90,6 / %97,8; v1'de %59,4 / %71,0 / %100.
 
+- **Sunum demosu:** `scripts/demo_start.ps1` tek komutla başlatır; ayrı demo veri tabanı (`adapt_demo`), senaryo `demo/final_demo.md`, bağlantılar `demo/demo_links.md`.
+- **Bulanıklık kuralı v2 (PB-48):** karanlık ama keskin görüntüye artık "bulanık" denmiyor (yanlış uyarı %93 → %0).
+- **Kayıt oynatma 2×:** yürüyüşlü hızlı oynatma.
+
 ## Ekran görüntüleri ve kayıtlar
 
 | Dosya | Ne gösteriyor? |
@@ -78,6 +82,7 @@
 ## Bilinen sınırlar
 
 - Worker imajı hâlâ 3,46 GB (CPU torch). API imajı 1,14 GB.
-- Bulanıklık kuralı (PB-48) değiştirilmedi: deney protokolünü bozar (DEC-009 §4).
-- 3D ofis headless ölçümde yaklaşık 23 FPS; 30 FPS hedefi tutmadı. Düşük güç ve 2D modları çalışıyor.
+- Bulanıklık kuralı v2 (PB-48, DEC-012) yalnız vaka zincirinde. Hafif bulanıklığı her üründe yakalamıyor (toplam %60); ızgarada bulanıklık denetimi yok.
+- 3D ofis gerçek ekranda, kayıt oynatılırken 22–24 FPS; 30 FPS hedefinin altında. Boşta sahne çizilmez (güç tasarrufu); düşük güç ve 2D modları çalışıyor.
+- 2× kayıt oynatmanın süresi gerçek ekranda ölçülmedi (tahmin ~1,3 dk; 1× ölçüldü: ~2,7 dk).
 - Tek kategori, tek veri seti; LLM yok.
