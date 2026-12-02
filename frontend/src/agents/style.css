@@ -47,7 +47,8 @@
 .agent-label small.inactive { font-style: italic; }
 .agent-label small.task { color: #1d2430; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .agent-label.compact { padding: 1px 5px; gap: 0; opacity: .82; }
-.agent-label.compact strong { font-size: 10px; font-weight: 600; }
+.agent-label.compact { max-width: 78px; text-align: center; }
+.agent-label.compact strong { font-size: 10px; font-weight: 600; white-space: normal; line-height: 1.1; }  /* uzun isimler iki satıra kırılır: komşu masa etiketleriyle çakışmaz */
 .agent-label.compact .status { display: none; }
 .agent-label.selected { border-color: #f08c00; box-shadow: 0 0 0 2px #ffd43b; }
 .agent-label.dimmed { opacity: .3; }
