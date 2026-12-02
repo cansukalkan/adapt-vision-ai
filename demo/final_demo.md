@@ -83,15 +83,15 @@ docker compose up -d --force-recreate db
    - **Hakem: DoD karşılandı (9/9).** "Hakem başka ajanların özetine güvenmiyor: imzaları yeniden doğruluyor, dosya özetlerini yeniden hesaplıyor."
    - **İnsan Onay Masası:** "Onayla"ya bas. "Sistem kendisi 'onaylandı' demiyor; kararı insan veriyor ve kayda geçiyor."
 
-> **Yedek plan:** Vaka 30 saniyede bitmezse ya da worker kapalıysa, hazır vakayı aç: http://127.0.0.1:8000/#vaka=case_efe69beadd3c (fermuar · ayrık diş, KUSURLU, doğru). O vakanın ekranındaki **"Ajanlar'da bu vakanın kaydını izle"** düğmesi, ajan akışını hız seçeneğiyle (1× / 4× / anında) oynatır: http://127.0.0.1:8000/ajanlar/#kayit=case_efe69beadd3c
+> **Yedek plan:** Vaka 30 saniyede bitmezse ya da worker kapalıysa, hazır vakayı aç: http://127.0.0.1:8000/#vaka=case_b29408386ac3 (fermuar · ayrık diş, KUSURLU, doğru). O vakanın ekranındaki **"Ajanlar'da bu vakanın kaydını izle"** düğmesi, ajan akışını hız seçeneğiyle (1× / 4× / anında) oynatır: http://127.0.0.1:8000/ajanlar/#kayit=case_b29408386ac3
 
 ## Sahne 3 · Zor vakalar: sistem emin değilse ne yapar? (2 dk) · Muayene
 
-1. **Karanlık fayans:** http://127.0.0.1:8000/#vaka=case_923564effdaa
+1. **Karanlık fayans:** http://127.0.0.1:8000/#vaka=case_40662d450555
    - **Göster:** Rota **"Kalite"**. Veri Uzmanı görüntünün çok karanlık olduğunu buldu ve ışık normalizasyonuyla yeniden analiz istedi; iki analiz karşılaştırıldı (28 adım).
    - **Göster (kalite kutusu):** Yalnız "çok karanlık" uyarısı var. Altında "Bulanıklık (ürün başına kalibre): normalize keskinlik … · eşik … → keskin" yazıyor.
    - **Söyle:** "Eski kural bu karanlık görüntüye yanlışlıkla 'bulanık' diyordu; karanlık görüntülerin %93'ünde bu hatayı yapıyordu. Provada bunu görünce kuralı düzelttik: artık keskinliği kontrasta göre ölçüyoruz ve eşiği her ürün için ayrı kalibre ediyoruz. Deneyler eski kuralla dondurulduğu için orada eski kural kaldı, sonuçlar değişmedi (DEC-012)."
-2. **Sınıra yakın metal somun:** http://127.0.0.1:8000/#vaka=case_bddbe86775c1
+2. **Sınıra yakın metal somun:** http://127.0.0.1:8000/#vaka=case_f8542f819860
    - **Göster:** Skor eşiğin 1,14 katı, yani sınıra yakın. Yönlendirici klasik modelden ikinci görüş istedi; klasik model aynı fikirde değil. Üstteki turuncu kutu: **"Yetersiz kanıt: kesin karar üretilmedi."**
    - **Dikkat:** Aynı ekranda "Model kararı: KUSURLU · doğru karar ✓" da görünür. **Söyle:** "Ana model kusurlu diyor ve haklı. Ama sınıra çok yakın ve ikinci görüş aynı fikirde değil. Bu yüzden sistem kendi kararını kesinleştirmiyor; ek fotoğraf veya uzman incelemesi istiyor ve kararı insana bırakıyor."
 
@@ -111,7 +111,7 @@ docker compose up -d --force-recreate db
 1. **Proje → "Mimari: 10 bileşen"** kartı. "Bu satırların her biri sunucunun şu an yaptığı gerçek bir denetim: imzalar yeniden doğrulanıyor, sözleşmeler kodla karşılaştırılıyor. LLM bilerek kapsam dışı."
 2. **Kurcalama denemesi (terminal):**
    ```powershell
-   uv run python scripts/demo_tamper.py case_cd62b4859b07
+   uv run python scripts/demo_tamper.py case_9ffc4064fb6c
    ```
    Beklenen:
    - **1)** Hakem 9/9;
