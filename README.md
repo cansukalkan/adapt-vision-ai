@@ -53,6 +53,7 @@ Uygulamanın dört bölümü (sekmesi) var:
 | Hash doğrulamalı model geri dönüşü, boş önbellekle yeniden üretim, temiz Docker kurulumu | ✅ (Sprint 6) |
 | Muayene modeli v3 (PatchCore 256): vida / hap / ahşap final dengeli doğruluk %91,7 / %90,6 / %97,8; vaka ekranında model kararı ve ölçülmüş başarı ([final_v3](docs/results/final_v3.md), [DEC-010](docs/decisions/DEC-010-inspection-model-v3-preregistration.md)) | ✅ |
 | Mimari bileşenler, LLM'siz ([rehber](docs/architecture_components.md), [DEC-011](docs/decisions/DEC-011-architecture-components-no-llm.md)): MCP sunucusu (`adapt mcp`), A2A ajan kartları ve görev yaşam döngüsü, karma RAG (BM25 + TF-IDF), bağlam önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı ajan mesajları, görev dağıtım grafı, WebSocket, bağımsız Hakem (DoD) | ✅ |
+| **v3 final, 12 ürün (her biri bir kez): ortalama AUROC 0,976 · dengeli doğruluk %93,3 · doğruluk %92,6** ([final_v3_all](docs/results/final_v3_all.md), [model kartı](docs/model_card.md)) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).

@@ -72,7 +72,7 @@
 | AC-25 Supervisor + ≥3 uzman avatarı, görev aktarımı, ayrıntı paneli | ✅ | 30 ajan, 30/30 gerçek işte |
 | AC-26 Canlı / kayıt / sentetik ayrımı | ✅ | Rozetler; gerçek ajan yokken "çalışıyor" gösterilmiyor |
 | AC-27 Tarayıcı kapanması worker'ı düşürmüyor; reconnect tutarlı; final sızmıyor | ✅ | Otomatik tarayıcı testi 8/8 (S4); final bilgisi arayüzde yok |
-| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ⚠️ | Gerçek ekranda (görünür Edge, 2 Aralık) kayıt oynatılırken 22–24 FPS: 30 hedefi tutmadı (real_screen.json). Headless Edge'de de ~23 FPS. Ağır yük FPS'i değiştirmedi. Kurala uygun olarak düşük güç (12 FPS) ve 2D fallback çalışıyor; temel 3D sahne korunuyor |
+| AC-28 720p düşük kalite 30 FPS hedefi, worker açık/kapalı | ✅ | 1280×720'de 3D medyan 30 FPS (worker yükte ve boşta), düşük güç 12 FPS (fps_720p.json). Önceki 22–24 FPS'in nedeni kare sınırındaki kayma hatasıydı (frameCap.ts). Düzeltme sonrası ölçüm ekransız Edge'de (GPU açık) |
 | AC-29 Kayıtlı akış yeniden açılışta oynatılıyor, yeni hesaplama yok | ✅ | Kayıtlar veri tabanında; oynatma yalnız olay okur |
 | AC-30 S1–S6 demo, senaryo, sürüm notu, kabul | ✅ | releases/sprint-0{1…6}, demo/sprint-0{1…6}.md |
 | AC-31 Gerçek PostgreSQL: migration, job/event, tekrar önleme, kalıcılık | ✅ | 240 entegrasyon ve birim testi gerçek PostgreSQL'de |
@@ -161,3 +161,14 @@ Bu iş sırasında bulunan ve düzeltilen iki hata:
 - PB-53 (D-BADE iyileştirmesi, yeni ön kayıt ve yeni veri gerektirir);
 - 2× oynatma süresinin gerçek ekranda ölçümü;
 - GitHub'a gönderim (depo adresi bekleniyor).
+
+## Doğruluk ve teslim paketi tamamlama (2 Aralık 2026, ürün sahibi: "tüm eksikleri plana uygun yapalım")
+
+| Ne | Kanıt |
+|---|---|
+| v3'ün final testi hiç açılmamış 9 üründe ölçümü: ön kayıt `93ea4ea` → geliştirme `25e7eed` → paket `0452c3f` → final bir kez (`final_d40cb876c2`); ikinci çalıştırma reddedildi | DEC-013, final_v4.md, final_v4_run.log |
+| 12 ürünlük v3 final özeti: ortalama AUROC 0,976, dengeli doğruluk %93,3, doğruluk %92,6. 10 üründe dengeli doğruluk %90'ın üstünde; diş fırçası %60,8 (raporda olduğu gibi duruyor) | final_v3_all.md |
+| v3.1 etkin: aynı model; 15 ürünün eşiği ve ölçülmüş başarısı vaka ekranında | registry.json |
+| AC-28 karşılandı: 720p'de 30 FPS | fps_720p.json |
+| Teslim paketi 4: model kartı | docs/model_card.md |
+| Teslim paketi 7: değerlendirme rubriği, 18 vakalık insan inceleme seti ve rapor betiği | report_rubric.md, human_review.py |

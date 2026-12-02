@@ -109,7 +109,10 @@
 | PB-65 | Mimari bileşenler (LLM'siz): MCP, A2A, RAG, önbellek, sözleşmeler, imzalı mesaj, görev grafı, bağlantı, Judge | MUST | 13 | ✅ DEC-011, temiz kurulumda 9/9 (LLM kapsam dışı) |
 | PB-48 | Bulanıklık kuralı karanlık görüntüyü ayırsın | COULD | 2 | ✅ vaka zincirinde quality_rules_v2 (DEC-012); deneyler v1'de |
 | PB-66 | Sunum demosu: senaryo, ayrı demo veri tabanı, tek komutla başlatma, kurcalama demosu | MUST | 3 | ✅ |
-| PB-67 | Gerçek ekranda FPS ve kayıt oynatma ölçümü; 2× oynatma hızı | SHOULD | 1 | ✅ 22–24 FPS |
+| PB-67 | Gerçek ekranda FPS ve kayıt oynatma ölçümü; 2× oynatma hızı | SHOULD | 1 | ✅ |
+| PB-68 | AC-28: 30 FPS sınırındaki kayma hatası | MUST | 1 | ✅ 720p 30 FPS |
+| PB-69 | v3'ün 9 yeni üründe final ölçümü (DEC-013) | MUST | 3 | ✅ 12 ürün ort. AUROC 0,976 |
+| PB-70 | Model kartı, değerlendirme rubriği, insan inceleme seti | MUST | 2 | ✅ (inceleme kararları ürün sahibinde) |
 | PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
 
 ## Sonraya kalanlar (COULD)
