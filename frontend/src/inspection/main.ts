@@ -266,6 +266,12 @@ function qualitySection(item: Case): HTMLElement {
       el("dt", { text: "Ortalama parlaklık (0–255)" }), el("dd", { text: String(m.mean_brightness) }),
       el("dt", { text: "Kontrast (std)" }), el("dd", { text: String(m.contrast_std) }),
       el("dt", { text: "Kural sürümü" }), el("dd", { text: item.quality.rules_version ?? "-" })));
+    const blur = item.quality.blur_check;
+    if (blur) {
+      box.append(el("p", { className: "muted small", text: blur.checked
+        ? `Bulanıklık (ürün başına kalibre, PB-48): normalize keskinlik ${blur.normalized_sharpness} · eşik ${blur.threshold} → ${blur.normalized_sharpness < (blur.threshold ?? 0) ? "bulanık" : "keskin"}`
+        : `Bulanıklık: ${blur.reason ?? "denetlenmedi"}` }));
+    }
   }
   return box;
 }

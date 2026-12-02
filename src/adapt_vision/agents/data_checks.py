@@ -5,11 +5,19 @@ Sıra: dosya var mı → parmak izi aynı mı → açılabiliyor mu → boyut do
 işaretlenir (needs §6.1: "kalite alarmı tek başına silme nedeni değil").
 
 Eşikler ``quality_rules_v1``: 15 MVTec kategorisinin normal eğitim görüntülerinde ölçülen
-aralığın dışına konmuş genel kurallardır. Kategoriye göre referans eşikler S3'te gelecek.
+aralığın dışına konmuş genel kurallardır. Veri sağlığı ve hata enjeksiyonu (ve deneyler) v1'de
+kalır; böylece dondurulmuş sonuçlar yeniden üretilebilir.
+
+**Vaka zinciri ``quality_rules_v2`` kullanır (PB-48).** Bulanıklık, kontrasta göre normalize
+keskinlikle ve **ürün başına** kalibre edilmiş eşikle ölçülür (``configs/quality/blur_v2.json``,
+``scripts/calibrate_blur_v2.py``). v1'in mutlak eşiği karanlık ama keskin görüntüyü "bulanık"
+sayıyordu. Ölçünün ayırt etmediği üründe (ızgara) bulanıklık denetimi yapılmaz ve bu açıkça yazılır.
 """
 
 from __future__ import annotations
 
+import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
 
@@ -19,7 +27,9 @@ from PIL import Image, UnidentifiedImageError
 from adapt_vision.agents.tools import ToolResult
 from adapt_vision.files import sha256_file
 
-QUALITY_RULES_VERSION = "quality_rules_v1"
+QUALITY_RULES_VERSION = "quality_rules_v1"  # veri sağlığı, hata enjeksiyonu, deneyler
+CASE_QUALITY_RULES_VERSION = "quality_rules_v2"  # vaka zinciri (PB-48)
+BLUR_V2_PATH = Path(__file__).resolve().parents[3] / "configs" / "quality" / "blur_v2.json"
 BLUR_LAPLACIAN_MIN = 8.0  # normal en düşük 12,1 (pill); güçlü bulanık en yüksek 6,2
 UNDEREXPOSED_MEAN = 15.0
 OVEREXPOSED_MEAN = 240.0
@@ -52,6 +62,13 @@ def measure_quality(image: Image.Image) -> dict[str, float]:
     }
 
 
+def normalized_sharpness(measurements: dict[str, float]) -> float:
+    """Kontrasta göre normalize keskinlik (PB-48). Görüntü karartılınca laplace varyansı ve
+    kontrast birlikte düşer; oran büyük ölçüde korunur (koyu tonlarda yuvarlama yüzünden tam
+    sabit değildir)."""
+    return measurements["laplacian_variance"] / max(measurements["contrast_std"], 1.0) ** 2
+
+
 def quality_flags(measurements: dict[str, float]) -> list[str]:
     flags = []
     if measurements["laplacian_variance"] < BLUR_LAPLACIAN_MIN:
@@ -63,6 +80,34 @@ def quality_flags(measurements: dict[str, float]) -> list[str]:
     if measurements["contrast_std"] < LOW_CONTRAST_STD:
         flags.append("low_contrast")
     return flags
+
+
+@lru_cache(maxsize=1)
+def _blur_calibration(path: Path = BLUR_V2_PATH) -> dict:
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))["categories"]
+
+
+def quality_flags_v2(measurements: dict[str, float],
+                     category: str | None) -> tuple[list[str], dict]:
+    """Vaka zinciri kalite kuralı: pozlama/kontrast v1 ile aynı; bulanıklık ürün başına (PB-48).
+
+    Dönüş: (uyarılar, bulanıklık denetiminin ayrıntısı)."""
+    flags = [f for f in quality_flags(measurements) if f != "blur_warning"]
+    calibration = _blur_calibration().get(category or "")
+    sharpness = normalized_sharpness(measurements)
+    if calibration and calibration.get("reliable"):
+        threshold = calibration["threshold"]
+        if sharpness < threshold:
+            flags.insert(0, "blur_warning")
+        blur = {"checked": True, "normalized_sharpness": round(sharpness, 6),
+                "threshold": round(threshold, 6)}
+    else:
+        blur = {"checked": False, "normalized_sharpness": round(sharpness, 6),
+                "reason": "Bu üründe bulanıklık ölçüsü ayırt edici değil (kalibrasyon); "
+                          "denetim yapılmadı."}
+    return flags, blur
 
 
 def check_asset(project_root: Path, asset: _AssetLike) -> ToolResult:
@@ -88,7 +133,7 @@ def check_asset(project_root: Path, asset: _AssetLike) -> ToolResult:
         return ToolResult(False, "Görüntü boyutu kayıtlı boyutla uyuşmuyor.",
                           {"expected": [asset.width, asset.height], "actual": list(size)},
                           "ARTIFACT_MISMATCH")
-    flags = quality_flags(measurements)
+    flags, blur = quality_flags_v2(measurements, getattr(asset, "category", None))
     if flags:
         summary = "Dosya sağlam; kalite uyarısı: " + ", ".join(FLAG_LABELS[f] for f in flags)
     else:
@@ -96,7 +141,8 @@ def check_asset(project_root: Path, asset: _AssetLike) -> ToolResult:
     return ToolResult(
         True, summary,
         {"sha256_verified": True, "size": list(size), "mode": mode,
-         "measurements": measurements, "rules_version": QUALITY_RULES_VERSION},
+         "measurements": measurements, "blur_check": blur,
+         "rules_version": CASE_QUALITY_RULES_VERSION},
         flags=flags,
     )
 
@@ -115,8 +161,11 @@ def check_quality(project_root: Path, asset: _AssetLike) -> ToolResult:
     """Kalite Ölçümcüsü: bulanıklık, pozlama, kontrast. Uyarılar zinciri durdurmaz."""
     with Image.open(project_root / asset.raw_uri) as image:
         measurements = measure_quality(image)
-    flags = quality_flags(measurements)
+    flags, blur = quality_flags_v2(measurements, getattr(asset, "category", None))
     summary = ("Kalite uyarısı: " + ", ".join(FLAG_LABELS[f] for f in flags) if flags
                else "Kalite ölçümleri normal aralıkta.")
-    return ToolResult(True, summary, {"measurements": measurements,
-                                      "rules_version": QUALITY_RULES_VERSION}, flags=flags)
+    if not blur["checked"]:
+        summary += " Bulanıklık bu üründe denetlenemedi (ölçü ayırt edici değil)."
+    return ToolResult(True, summary, {"measurements": measurements, "blur_check": blur,
+                                      "rules_version": CASE_QUALITY_RULES_VERSION},
+                      flags=flags)

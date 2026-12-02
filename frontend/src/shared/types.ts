@@ -57,6 +57,7 @@ export interface Case {
     flags: string[];
     measurements: Record<string, number> | null;
     rules_version: string | null;
+    blur_check?: { checked: boolean; normalized_sharpness: number; threshold?: number; reason?: string } | null;
   } | null;
   trail: TrailStep[];
   route: {

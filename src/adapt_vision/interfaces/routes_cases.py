@@ -86,6 +86,7 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
         quality = {"status": data_step.status, "summary": data_step.output.get("summary"),
                    "flags": data_step.output.get("flags", []),
                    "measurements": data_step.output.get("measurements"),
+                   "blur_check": data_step.output.get("blur_check"),
                    "rules_version": data_step.output.get("rules_version")}
     route = latest.get("route_review")
     verdict_step = latest.get("validate")

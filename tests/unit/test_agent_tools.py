@@ -16,7 +16,9 @@ FIXTURE = "demo/fixtures/mvtec_ad/tile/tile_train_good_219.png"
 def _asset(root: Path, rel: str) -> SimpleNamespace:
     with Image.open(root / rel) as image:
         width, height = image.size
-    return SimpleNamespace(raw_uri=rel, sha256=sha256_file(root / rel), width=width, height=height)
+    # Ürün bilgisi: vaka zincirinin bulanıklık kuralı (v2) ürün başına kalibre edilir (PB-48).
+    return SimpleNamespace(raw_uri=rel, sha256=sha256_file(root / rel), width=width, height=height,
+                           category="tile")
 
 
 def test_intact_fixture_passes_without_flags():

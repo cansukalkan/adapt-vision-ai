@@ -1,0 +1,230 @@
+{
+ "rules_version": "quality_rules_v2",
+ "decision": "PB-48",
+ "measure": "laplacian_variance / max(contrast_std, 1)^2 (kontrasta göre normalize)",
+ "blur_transform": "GaussianBlur(max(6, width // 40)) — hata enjeksiyonuyla aynı",
+ "dark_factor": 0.12,
+ "split": "yalnız train; kalibrasyon ve sınama ayrı örneklem",
+ "created_at": "2026-12-02T08:01:47+00:00",
+ "categories": {
+  "bottle": {
+   "reliable": true,
+   "threshold": 0.0010512284604398646,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.005852,
+    "max_blurred": 0.000189
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "cable": {
+   "reliable": true,
+   "threshold": 0.01126111109280123,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.051304,
+    "max_blurred": 0.002472
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "capsule": {
+   "reliable": true,
+   "threshold": 0.0012610679756118257,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.005506,
+    "max_blurred": 0.000289
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "carpet": {
+   "reliable": true,
+   "threshold": 0.2009519759187075,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.72812,
+    "max_blurred": 0.05546
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "grid": {
+   "reliable": false,
+   "threshold": null,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.04886,
+    "max_blurred": 0.11891
+   }
+  },
+  "hazelnut": {
+   "reliable": true,
+   "threshold": 0.008385911940107684,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.019474,
+    "max_blurred": 0.003611
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "leather": {
+   "reliable": true,
+   "threshold": 0.11169071380684213,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 1.106724,
+    "max_blurred": 0.011272
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "metal_nut": {
+   "reliable": true,
+   "threshold": 0.005690136993618882,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.018694,
+    "max_blurred": 0.001732
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "pill": {
+   "reliable": true,
+   "threshold": 0.0006332969154369969,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.002117,
+    "max_blurred": 0.000189
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "screw": {
+   "reliable": true,
+   "threshold": 0.006128162276973735,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.026495,
+    "max_blurred": 0.001417
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "tile": {
+   "reliable": true,
+   "threshold": 0.04120982858692638,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.088526,
+    "max_blurred": 0.019184
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "toothbrush": {
+   "reliable": true,
+   "threshold": 0.002872783694604722,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.013219,
+    "max_blurred": 0.000624
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "transistor": {
+   "reliable": true,
+   "threshold": 0.011323428252841097,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.037347,
+    "max_blurred": 0.003433
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "wood": {
+   "reliable": true,
+   "threshold": 0.10077174728778274,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.325295,
+    "max_blurred": 0.031218
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  },
+  "zipper": {
+   "reliable": true,
+   "threshold": 0.0019552402721290957,
+   "calibration": {
+    "n": 25,
+    "min_clean_or_dark": 0.0342,
+    "max_blurred": 0.000112
+   },
+   "held_out": {
+    "n": 25,
+    "false_alarm_clean": 0.0,
+    "false_alarm_dark": 0.0,
+    "detected_blurred": 1.0
+   }
+  }
+ }
+}
