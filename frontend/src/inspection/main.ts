@@ -223,7 +223,7 @@ function decisionBadge(item: Case, defect: boolean): HTMLElement {
   const correct = truth === null ? null : truth === defect;
   return el("div", { className: `decision ${defect ? "decision-defect" : "decision-ok"}` },
     el("strong", { text: `Model kararı: ${defect ? "KUSURLU" : "SAĞLAM"}` }),
-    el("span", { text: truth === null ? "" : ` · veri seti etiketi: ${truth ? "kusurlu" : "sağlam"} → ${correct ? "doğru karar ✓" : "yanlış karar ✕"}` }));
+    el("span", { text: truth === null ? "" : `Veri seti etiketi: ${truth ? "kusurlu" : "sağlam"} → ${correct ? "doğru karar ✓" : "yanlış karar ✕"}` }));
 }
 
 const pctText = (v: unknown) => (typeof v === "number" ? `%${(v * 100).toFixed(1).replace(".", ",")}` : "—");
@@ -449,21 +449,35 @@ async function showCase(caseId: string): Promise<void> {
     });
     actions.append(rerun);
   }
+  // Pano düzeni: üstte görüntüler + karar paneli (skor, insan kararı), altta ölçüm tablosu ve
+  // iki sütunlu kanıt / hakem / rota / kalite kartları, en altta ajan izi.
+  const score = scoreSection(item);
+  const wide = [...score.querySelectorAll<HTMLElement>(".metrics-box, .notes")];
+  wide.forEach((node) => node.remove());
+  const quality2 = qualitySection(item);
+  quality2.classList.add("panel");
+  const trail = trailSection(item);
+  trail.classList.add("panel", "panel-wide");
   box.replaceChildren(
     el("div", { className: "detail-head" },
       el("div", {}, el("h2", { text: item.title, attrs: { id: "detail-title" } }),
         el("p", { className: "muted", text: `Vaka ${item.id} · ${formatTime(item.created_at)} · ` }, el("span", { className: `pill pill-${item.status}`, text: item.status_label }))),
       actions),
-    el("div", { className: "images" }, original, heat),
-    ...[verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
-    scoreSection(item),
-    reviewSection(item),
-    evidenceSection(item),
-    judgeSection(item),
-    routeSection(item),
-    quality,
-    el("div", { className: "sections" }, qualitySection(item), trailSection(item)),
-    el("p", { className: "muted", text: item.analysis ? `Model: ${item.analysis.model_version}` : "" }));
+    el("div", { className: "case-hero" },
+      el("div", { className: "images" }, original, heat),
+      el("div", { className: "case-side" },
+        ...[verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
+        score,
+        reviewSection(item))),
+    ...wide,
+    el("div", { className: "case-grid" },
+      evidenceSection(item),
+      judgeSection(item),
+      routeSection(item),
+      quality2,
+      quality,
+      trail),
+    el("p", { className: "muted small model-line", text: item.analysis ? `Model: ${item.analysis.model_version}` : "" }));
 }
 
 // ---- canlı güncelleme -----------------------------------------------------------------------
