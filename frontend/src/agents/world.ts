@@ -10,6 +10,7 @@ import { CSS2DObject, CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRe
 import type { AgentDef, Department, Layout, StationDef } from "../shared/types";
 import { STATUS_LABELS } from "../shared/types";
 import { Avatar } from "./avatar";
+import { nextFrame } from "./frameCap";
 import { SEAT_OFFSET, spotOf } from "./pathing";
 
 const FULL_FPS = 30; // needs §28.6: 30 FPS tavanı
@@ -511,8 +512,9 @@ export class OfficeWorld {
     }
     const moving = this.controls.update();
     if (!(changed || moving || this.dirty)) return;
-    if (now - this.lastFrame < this.frameMs) return;
-    this.lastFrame = now;
+    const next = nextFrame(now, this.lastFrame, this.frameMs);  // 30 FPS tavanı (AC-28)
+    if (next === null) return;
+    this.lastFrame = next;
     this.framesThisSecond += 1;
     this.dirty = false;
     this.renderer.render(this.scene, this.camera);
