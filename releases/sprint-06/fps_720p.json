@@ -1,0 +1,39 @@
+{
+ "profile": "1280×720, DPR 1, ekransız Edge (GPU, d3d11), kayıt oynatılırken (hareket var)",
+ "fix": "frameCap.ts (de2cb9f): 30 FPS sınırındaki kayma hatası düzeltildi; önceki ölçüm 22–24 FPS",
+ "worker_busy": {
+  "note": "arka planda 9 ürünlük PatchCore ölçümü çalışırken",
+  "3d": {
+   "median": 30.0,
+   "min": 27,
+   "max": 31,
+   "n": 20,
+   "badge": "30 FPS (sınır 30)"
+  },
+  "low": {
+   "median": 12.0,
+   "min": 11,
+   "max": 13,
+   "n": 20,
+   "badge": "12 FPS (sınır 12)"
+  }
+ },
+ "worker_idle": {
+  "note": "arka planda yoğun hesaplama yokken",
+  "3d": {
+   "median": 30.0,
+   "min": 28,
+   "max": 31,
+   "n": 20,
+   "system_cpu_percent_median": 14.899999999999999
+  },
+  "low": {
+   "median": 12.0,
+   "min": 2,
+   "max": 13,
+   "n": 20,
+   "system_cpu_percent_median": 20.6
+  }
+ },
+ "target": "3D 30 FPS (AC-28), düşük güç 12 FPS"
+}

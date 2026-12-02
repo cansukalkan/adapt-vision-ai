@@ -2,6 +2,7 @@
 
 import pytest
 
+from adapt_vision.domain.errors import AppError
 from adapt_vision.evaluation.final import freeze_package, load_frozen_package
 from adapt_vision.evaluation.final_v4 import CATEGORIES_V4, build_package_v4
 
@@ -24,7 +25,7 @@ def test_package_has_nine_items_with_dev_thresholds_and_freezes(tmp_path):
     path = tmp_path / "final_v4.json"
     frozen = freeze_package(package, path)
     assert load_frozen_package(path)["frozen"] == frozen["frozen"]
-    with pytest.raises(Exception):  # ikinci dondurma reddedilir
+    with pytest.raises(AppError, match="zaten dondurulmuş"):  # ikinci dondurma reddedilir
         freeze_package(package, path)
 
 

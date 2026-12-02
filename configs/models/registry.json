@@ -1,6 +1,6 @@
 {
  "registry_id": "inspection_models",
- "active": "v3",
+ "active": "v3.1",
  "versions": {
   "v1": {
    "config": {
@@ -298,6 +298,568 @@
      "file": "cache/patchcore/metal_nut_c481f7c509765b97.npz"
     }
    }
+  },
+  "v3.1": {
+   "type": "patchcore",
+   "candidate": "pc256",
+   "note": "v3 ile aynı model; DEC-013 ile 9 ürünün ön kayıtlı eşiği ve final sonucu eklendi",
+   "registered_at": "2026-12-02T09:16:43+00:00",
+   "thresholds": {
+    "capsule": {
+     "value": 0.44448500871658325,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.9714285714285715,
+      "n": 26,
+      "n_anomalous": 21,
+      "n_normal": 5,
+      "balanced_accuracy": 0.9,
+      "accuracy": 0.9615384615384616,
+      "precision": 0.9545454545454546,
+      "recall": 1.0,
+      "specificity": 0.8,
+      "f1": 0.9767441860465117,
+      "always_defect_accuracy": 0.8076923076923077,
+      "auroc_ci95": [
+       0.8857142857142857,
+       1.0
+      ]
+     },
+     "final_note": "Bu kategorinin final testi DEC-008'de v1 ile bir kez açıldı; v3 için final sonucu yoktur."
+    },
+    "tile": {
+     "value": 0.7367668747901917,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 24,
+      "n_anomalous": 17,
+      "n_normal": 7,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.7083333333333334,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final_note": "Bu kategorinin final testi DEC-008'de v1 ile bir kez açıldı; v3 için final sonucu yoktur."
+    },
+    "zipper": {
+     "value": 0.49811984598636627,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 29,
+      "n_anomalous": 23,
+      "n_normal": 6,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.7931034482758621,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final_note": "Bu kategorinin final testi DEC-008'de v1 ile bir kez açıldı; v3 için final sonucu yoktur."
+    },
+    "screw": {
+     "value": 0.5461372435092926,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.985,
+      "n": 33,
+      "n_anomalous": 25,
+      "n_normal": 8,
+      "balanced_accuracy": 0.9175,
+      "accuracy": 0.9393939393939394,
+      "precision": 0.96,
+      "recall": 0.96,
+      "specificity": 0.875,
+      "f1": 0.96,
+      "always_defect_accuracy": 0.7575757575757576,
+      "auroc_ci95": [
+       0.94,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_3460bce710",
+      "auroc": 0.97265625,
+      "n": 64,
+      "balanced_accuracy": 0.9166666666666667,
+      "accuracy": 0.90625,
+      "precision": 0.9772727272727273,
+      "recall": 0.8958333333333334,
+      "specificity": 0.9375,
+      "f1": 0.9347826086956522,
+      "always_defect_accuracy": 0.75
+     }
+    },
+    "pill": {
+     "value": 0.6307316720485687,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.9142857142857144,
+      "n": 33,
+      "n_anomalous": 28,
+      "n_normal": 5,
+      "balanced_accuracy": 0.8464285714285715,
+      "accuracy": 0.8787878787878788,
+      "precision": 0.9615384615384616,
+      "recall": 0.8928571428571429,
+      "specificity": 0.8,
+      "f1": 0.9259259259259259,
+      "always_defect_accuracy": 0.8484848484848485,
+      "auroc_ci95": [
+       0.7214285714285714,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_3460bce710",
+      "auroc": 0.9491228070175439,
+      "n": 67,
+      "balanced_accuracy": 0.906140350877193,
+      "accuracy": 0.9104477611940298,
+      "precision": 0.9811320754716981,
+      "recall": 0.9122807017543859,
+      "specificity": 0.9,
+      "f1": 0.9454545454545454,
+      "always_defect_accuracy": 0.8507462686567164
+     }
+    },
+    "wood": {
+     "value": 0.7432223260402679,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-010",
+     "dev_confirm": {
+      "auroc": 0.9791666666666666,
+      "n": 16,
+      "n_anomalous": 12,
+      "n_normal": 4,
+      "balanced_accuracy": 0.9583333333333333,
+      "accuracy": 0.9375,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "specificity": 1.0,
+      "f1": 0.9565217391304348,
+      "always_defect_accuracy": 0.75,
+      "auroc_ci95": [
+       0.875,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_3460bce710",
+      "auroc": 0.9945652173913043,
+      "n": 31,
+      "balanced_accuracy": 0.9782608695652174,
+      "accuracy": 0.967741935483871,
+      "precision": 1.0,
+      "recall": 0.9565217391304348,
+      "specificity": 1.0,
+      "f1": 0.9777777777777777,
+      "always_defect_accuracy": 0.7419354838709677
+     }
+    },
+    "metal_nut": {
+     "value": 0.7479054927825928,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 23,
+      "n_anomalous": 19,
+      "n_normal": 4,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.8260869565217391,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 1.0,
+      "n": 46,
+      "balanced_accuracy": 0.9594594594594594,
+      "accuracy": 0.9347826086956522,
+      "precision": 1.0,
+      "recall": 0.918918918918919,
+      "specificity": 1.0,
+      "f1": 0.9577464788732395,
+      "always_defect_accuracy": 0.8043478260869565
+     }
+    },
+    "bottle": {
+     "value": 0.6089659035205841,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 16,
+      "n_anomalous": 12,
+      "n_normal": 4,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.75,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 1.0,
+      "n": 33,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.7575757575757576
+     }
+    },
+    "cable": {
+     "value": 0.8247131109237671,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 0.9953703703703703,
+      "n": 30,
+      "n_anomalous": 18,
+      "n_normal": 12,
+      "balanced_accuracy": 0.9166666666666667,
+      "accuracy": 0.9,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "specificity": 1.0,
+      "f1": 0.9090909090909091,
+      "always_defect_accuracy": 0.6,
+      "auroc_ci95": [
+       0.9722222222222222,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 1.0,
+      "n": 60,
+      "balanced_accuracy": 0.972972972972973,
+      "accuracy": 0.9666666666666667,
+      "precision": 1.0,
+      "recall": 0.9459459459459459,
+      "specificity": 1.0,
+      "f1": 0.9722222222222222,
+      "always_defect_accuracy": 0.6166666666666667
+     }
+    },
+    "carpet": {
+     "value": 0.6150643229484558,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 23,
+      "n_anomalous": 17,
+      "n_normal": 6,
+      "balanced_accuracy": 0.9166666666666667,
+      "accuracy": 0.9565217391304348,
+      "precision": 0.9444444444444444,
+      "recall": 1.0,
+      "specificity": 0.8333333333333334,
+      "f1": 0.9714285714285714,
+      "always_defect_accuracy": 0.7391304347826086,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 0.995085995085995,
+      "n": 48,
+      "balanced_accuracy": 0.941031941031941,
+      "accuracy": 0.9583333333333334,
+      "precision": 0.972972972972973,
+      "recall": 0.972972972972973,
+      "specificity": 0.9090909090909091,
+      "f1": 0.972972972972973,
+      "always_defect_accuracy": 0.7708333333333334
+     }
+    },
+    "grid": {
+     "value": 0.5955676138401031,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 0.975,
+      "n": 14,
+      "n_anomalous": 10,
+      "n_normal": 4,
+      "balanced_accuracy": 0.95,
+      "accuracy": 0.9285714285714286,
+      "precision": 1.0,
+      "recall": 0.9,
+      "specificity": 1.0,
+      "f1": 0.9473684210526316,
+      "always_defect_accuracy": 0.7142857142857143,
+      "auroc_ci95": [
+       0.85,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 0.9886363636363636,
+      "n": 30,
+      "balanced_accuracy": 0.9375,
+      "accuracy": 0.9666666666666667,
+      "precision": 0.9565217391304348,
+      "recall": 1.0,
+      "specificity": 0.875,
+      "f1": 0.9777777777777777,
+      "always_defect_accuracy": 0.7333333333333333
+     }
+    },
+    "hazelnut": {
+     "value": 0.8517227172851562,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 22,
+      "n_anomalous": 14,
+      "n_normal": 8,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.6363636363636364,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 1.0,
+      "n": 44,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.6363636363636364
+     }
+    },
+    "leather": {
+     "value": 0.595146656036377,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 25,
+      "n_anomalous": 19,
+      "n_normal": 6,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.76,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 1.0,
+      "n": 51,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.7450980392156863
+     }
+    },
+    "toothbrush": {
+     "value": 0.7568220794200897,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 8,
+      "n_anomalous": 6,
+      "n_normal": 2,
+      "balanced_accuracy": 0.9166666666666667,
+      "accuracy": 0.875,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "specificity": 1.0,
+      "f1": 0.9090909090909091,
+      "always_defect_accuracy": 0.75,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 0.8166666666666667,
+      "n": 17,
+      "balanced_accuracy": 0.6083333333333334,
+      "accuracy": 0.5294117647058824,
+      "precision": 0.8333333333333334,
+      "recall": 0.4166666666666667,
+      "specificity": 0.8,
+      "f1": 0.5555555555555556,
+      "always_defect_accuracy": 0.7058823529411765
+     }
+    },
+    "transistor": {
+     "value": 0.6915456652641296,
+     "source": "dev_search_youden",
+     "preregistered": "DEC-013",
+     "dev_confirm": {
+      "auroc": 1.0,
+      "n": 20,
+      "n_anomalous": 8,
+      "n_normal": 12,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "always_defect_accuracy": 0.4,
+      "auroc_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "final": {
+      "run_id": "final_d40cb876c2",
+      "auroc": 1.0,
+      "n": 40,
+      "balanced_accuracy": 0.9791666666666667,
+      "accuracy": 0.975,
+      "precision": 0.9411764705882353,
+      "recall": 1.0,
+      "specificity": 0.9583333333333334,
+      "f1": 0.9696969696969697,
+      "always_defect_accuracy": 0.4
+     }
+    }
+   },
+   "banks": {
+    "capsule": {
+     "bank_key": "e924591af59cc329",
+     "content_sha256": "ad6d45d26bbaeba2507d732cd180cbc142e8a43c22992f9277145b535bb6d091",
+     "file": "cache/patchcore/capsule_e924591af59cc329.npz"
+    },
+    "tile": {
+     "bank_key": "5413968cd55ffa98",
+     "content_sha256": "08223af2e172b5d801dd618e127807d85dfe63b01d6ef3794c0d03a5c40fed79",
+     "file": "cache/patchcore/tile_5413968cd55ffa98.npz"
+    },
+    "zipper": {
+     "bank_key": "6051e2b3e3847d37",
+     "content_sha256": "2e0573b3d31b39345470fb54776038b3ab8bc3e83d7ff127d25e3d8205e3c05f",
+     "file": "cache/patchcore/zipper_6051e2b3e3847d37.npz"
+    },
+    "screw": {
+     "bank_key": "529225d1cfba9728",
+     "content_sha256": "be14b227eca5f197ab5fd986f60ca953c55387ec2d01c96c44b21a1f04921900",
+     "file": "cache/patchcore/screw_529225d1cfba9728.npz"
+    },
+    "pill": {
+     "bank_key": "dec563d9f8305c4d",
+     "content_sha256": "622313cb533b91f10338eec3b96a30cb2a99de24396e9465f66cb182942ca257",
+     "file": "cache/patchcore/pill_dec563d9f8305c4d.npz"
+    },
+    "wood": {
+     "bank_key": "85c9b565fa6af7fc",
+     "content_sha256": "972edf8c29a0dabdad2ccd947d239f789d97231352a76dbf9963b58f894bd0bb",
+     "file": "cache/patchcore/wood_85c9b565fa6af7fc.npz"
+    },
+    "metal_nut": {
+     "bank_key": "c481f7c509765b97",
+     "content_sha256": "e36fd84c7912dd1cea7ba4515158ccf6cd241aedf7a2672af0ffac08939c6af3",
+     "file": "cache/patchcore/metal_nut_c481f7c509765b97.npz"
+    },
+    "bottle": {
+     "bank_key": "ba79bcae4c362d3c",
+     "content_sha256": "aeda7404c09accb52b4b978ea22898373ccaeed83d0eb289f68c1d98742e34dd",
+     "file": "cache/patchcore/bottle_ba79bcae4c362d3c.npz"
+    },
+    "cable": {
+     "bank_key": "32a2335b336e42d8",
+     "content_sha256": "1821a782ec74e38a7e39341a8872bcd9431633635ed3b8736bcf1d5c17709063",
+     "file": "cache/patchcore/cable_32a2335b336e42d8.npz"
+    },
+    "carpet": {
+     "bank_key": "2c75f249762356aa",
+     "content_sha256": "ef809296ce76333d774a51b4c38d3c6c90f5780420ba09aee0c1b6492f9e014f",
+     "file": "cache/patchcore/carpet_2c75f249762356aa.npz"
+    },
+    "grid": {
+     "bank_key": "b16fdb6491d4053e",
+     "content_sha256": "0d2eb4e92b93de9a5423d12cdb28eb3f31384a46f3e2006a1323d97bae7873ab",
+     "file": "cache/patchcore/grid_b16fdb6491d4053e.npz"
+    },
+    "hazelnut": {
+     "bank_key": "5b929b0f3f59ec6f",
+     "content_sha256": "5ea02f2cbca98cc629bf233f75d59da61ffd0dbe21d412ca87beeba07f7be913",
+     "file": "cache/patchcore/hazelnut_5b929b0f3f59ec6f.npz"
+    },
+    "leather": {
+     "bank_key": "480370f1d017714e",
+     "content_sha256": "150645d8675097533036816beadab1484090a03255cf1284d2abad11c7adbd0a",
+     "file": "cache/patchcore/leather_480370f1d017714e.npz"
+    },
+    "toothbrush": {
+     "bank_key": "0e00799d350ebacd",
+     "content_sha256": "ac160b330e778a35771a0498160ba640f68b10fe2832bd08385b7a8fbcbe1c97",
+     "file": "cache/patchcore/toothbrush_0e00799d350ebacd.npz"
+    },
+    "transistor": {
+     "bank_key": "c6b7de7dfd30b7ed",
+     "content_sha256": "d05736f4e57eab261699ba7f08d5e5912c33df4c2eb34088a75f7a5d75db19be",
+     "file": "cache/patchcore/transistor_c6b7de7dfd30b7ed.npz"
+    }
+   }
   }
  },
  "history": [
@@ -343,6 +905,19 @@
    "action": "promote",
    "version": "v3",
    "from": "v1",
+   "verified": true,
+   "rebuilt": []
+  },
+  {
+   "at": "2026-12-02T09:16:43+00:00",
+   "action": "register",
+   "version": "v3.1"
+  },
+  {
+   "at": "2026-12-02T09:16:49+00:00",
+   "action": "promote",
+   "version": "v3.1",
+   "from": "v3",
    "verified": true,
    "rebuilt": []
   }

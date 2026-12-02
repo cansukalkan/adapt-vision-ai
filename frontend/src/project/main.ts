@@ -115,14 +115,20 @@ function v3Card(s: ProjectSummary): HTMLElement {
   const header = el("tr", {}, ...["Ürün · model", "AUROC", "Dengeli doğruluk", "Doğruluk", "Duyarlılık", "Özgüllük", "F1", "\"Hep kusurlu\""].map((t) => el("th", { text: t })));
   const body = (final.rows ?? []).flatMap((row) => {
     const v3 = row.pc256, v1 = row.v1;
+    if (!v1) return [v3Row(`${categoryName(row.category)} · v3`, v3, false)];
     const v3Best = (v3?.balanced_accuracy ?? 0) >= (v1?.balanced_accuracy ?? 0);
-    return [v3Row(`${categoryName(row.category)} · v3 PatchCore (etkin)`, v3, v3Best),
-      v3Row(`${categoryName(row.category)} · v1 MobileNetV3`, v1, !v3Best)];
+    return [v3Row(`${categoryName(row.category)} · v3`, v3, v3Best),
+      v3Row(`${categoryName(row.category)} · v1 (karşılaştırma)`, v1, !v3Best)];
   });
-  return card("Muayene modeli v3: vida, hap, ahşap (final test, bir kez · DEC-010)", true,
+  const sm = final.summary;
+  return card(`Muayene modeli v3: ${sm?.categories ?? ""} ürünün final testi (her biri bir kez · DEC-010, DEC-013)`, true,
+    ...(sm ? [el("div", { className: "stats" },
+      el("div", { className: "stat" }, el("strong", { text: fmt(sm.auroc) }), el("span", { text: "ortalama AUROC" })),
+      el("div", { className: "stat" }, el("strong", { text: pc(sm.balanced_accuracy) }), el("span", { text: "ortalama dengeli doğruluk" })),
+      el("div", { className: "stat" }, el("strong", { text: pc(sm.accuracy) }), el("span", { text: "ortalama doğruluk" })))] : []),
     el("p", { className: "muted small", text: `Eşikler final açılmadan geliştirme verisinde seçildi; final bir kez ölçüldü (${final.run_id}). Dengeli doğruluk = (duyarlılık + özgüllük) / 2. "Hep kusurlu" sütunu her şeye kusurlu diyen bir modelin düz doğruluğudur; düz doğruluk ancak bunun üstündeyse anlamlıdır.` }),
     el("table", { className: "table" }, el("thead", {}, header), el("tbody", {}, ...body)),
-    el("p", { className: "muted small", text: "Vida ve hapta v3 belirgin şekilde daha iyi. Ahşapta v1 finalde kusursuz çıktı ve v3'ten bir görüntü daha iyi; bunu saklamadık. Muayene sekmesindeki vakalar artık v3 ile analiz edilir ve model kararı (kusurlu / sağlam) bu eşiklerle verilir." }));
+    el("p", { className: "muted small", text: "12 üründen 10'unda dengeli doğruluk %90'ın üstünde. Diş fırçası zayıf (%60,8: eşik çok küçük bir geliştirme setinde seçildi); ön kayıt gereği çıkarılmadı. Ahşapta v1 finalde kusursuz çıktı; bunu da saklamadık. Kapsül, fayans ve fermuarın final testi v1 ile açıldığı için v3'ün oradaki final sonucu yoktur." }));
 }
 
 function dbadeCard(s: ProjectSummary): HTMLElement {

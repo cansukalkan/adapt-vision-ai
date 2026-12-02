@@ -114,18 +114,30 @@ def _models_view(root: Path) -> dict[str, Any]:
 
 
 def _final_v3_view(root: Path) -> dict[str, Any]:
-    final = _read_json(root / "docs" / "results" / "final_v3.json")
-    if not final:
+    """v3'ün final sonuçları: DEC-010 (vida, hap, ahşap; v1 karşılaştırmalı) + DEC-013 (9 ürün)."""
+    runs = [(name, _read_json(root / "docs" / "results" / f"{name}.json"))
+            for name in ("final_v3", "final_v4")]
+    runs = [(name, data) for name, data in runs if data]
+    if not runs:
         return {"available": False}
     rows: dict[str, dict[str, Any]] = {}
-    for item in final.get("items", []):
-        m = item["at_youden"]
-        rows.setdefault(item["category"], {"category": item["category"]})[item["model"]] = {
-            "auroc": item["image"]["auroc"], "balanced_accuracy": m["balanced_accuracy"],
-            "accuracy": m["accuracy"], "recall": m["recall"], "specificity": m["specificity"],
-            "f1": m["f1"], "n": item["image"]["n"], "always_defect": m["always_defect_accuracy"]}
-    return {"available": True, "run_id": final.get("run_id"),
-            "rows": sorted(rows.values(), key=lambda r: r["category"])}
+    for name, final in runs:
+        for item in final.get("items", []):
+            m = item["at_youden"]
+            row = rows.setdefault(item["category"], {"category": item["category"],
+                                                     "run": name})
+            row[item["model"]] = {
+                "auroc": item["image"]["auroc"], "balanced_accuracy": m["balanced_accuracy"],
+                "accuracy": m["accuracy"], "recall": m["recall"],
+                "specificity": m["specificity"], "f1": m["f1"], "n": item["image"]["n"],
+                "always_defect": m["always_defect_accuracy"]}
+    v3 = [r["pc256"] for r in rows.values() if "pc256" in r]
+    mean = (lambda key: sum(c[key] for c in v3) / len(v3)) if v3 else None
+    return {"available": True, "run_id": ", ".join(d.get("run_id", "") for _, d in runs),
+            "rows": sorted(rows.values(), key=lambda r: r["category"]),
+            "summary": {"categories": len(v3), "auroc": mean("auroc"),
+                        "balanced_accuracy": mean("balanced_accuracy"),
+                        "accuracy": mean("accuracy")} if v3 else None}
 
 
 def _final_view(root: Path) -> dict[str, Any]:

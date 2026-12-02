@@ -405,7 +405,8 @@ export interface ProjectSummary {
     policies?: { policy: string; label: string; final_gain_mean: number; n: number }[];
     comparisons?: { a: string; b: string; role: string; mean_difference: number; ci95: [number, number] | null;
       p_holm: number | null; wins: number; ties: number; losses: number }[] };
-  final_v3?: { available: boolean; run_id?: string; rows?: { category: string; pc256?: V3Cell; v1?: V3Cell }[] };
+  final_v3?: { available: boolean; run_id?: string; rows?: { category: string; run?: string; pc256?: V3Cell; v1?: V3Cell }[];
+    summary?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null };
   decisions: { id: string; title: string; status: string }[];
 }
 
