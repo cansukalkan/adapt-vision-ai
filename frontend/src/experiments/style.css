@@ -131,3 +131,5 @@ details.decision tr.chosen td { background: var(--accent-soft); font-weight: 600
 .notice { border-radius: var(--radius); }
 details.decision { border-radius: var(--radius); }
 @media (max-width: 1000px) { .experiments-layout { grid-template-columns: 1fr; padding: 16px; } }
+
+.experiments-layout > .hero { grid-column: 1 / -1; }

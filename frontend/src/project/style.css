@@ -80,3 +80,11 @@
 .tag-flow li { border-radius: var(--radius-sm); background: var(--card); border-color: var(--line); box-shadow: var(--shadow-sm); }
 .tag-flow li.optional { border-color: var(--line-strong); background: var(--surface-2); }
 .tag-flow .tag { font-family: var(--font-mono); }
+
+/* ---------- Proje özeti bandı ---------- */
+.project-hero .flow { margin: 0 0 18px; }
+.project-hero .flow li { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); color: #e2e8f5; box-shadow: none; }
+.project-hero .flow li span { background: linear-gradient(180deg, #7c9bff, #3a5ff0); }
+.table-details { margin: 6px 0 4px; }
+.table-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.table-details[open] summary { margin-bottom: 4px; }

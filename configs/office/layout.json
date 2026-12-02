@@ -112,7 +112,7 @@
    "backend_role": "Supervisor",
    "desk": {
     "x": 0.0,
-    "z": -6.0
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#4c6ef5",
@@ -125,8 +125,8 @@
    "department_id": "coordination",
    "backend_role": "Supervisor · rule_router_v2",
    "desk": {
-    "x": -2.9,
-    "z": -6.0
+    "x": -3.48,
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#5c7cfa",
@@ -139,8 +139,8 @@
    "department_id": "coordination",
    "backend_role": "Supervisor · oturum kapısı",
    "desk": {
-    "x": 2.9,
-    "z": -6.0
+    "x": 3.48,
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#3b5bdb",
@@ -154,7 +154,7 @@
    "backend_role": "Supervisor · iş kuyruğu",
    "desk": {
     "x": 0.0,
-    "z": -9.2
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#748ffc",
@@ -167,8 +167,8 @@
    "department_id": "coordination",
    "backend_role": "Supervisor · bütçe",
    "desk": {
-    "x": -2.9,
-    "z": -9.2
+    "x": -3.48,
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#364fc7",
@@ -181,8 +181,8 @@
    "department_id": "coordination",
    "backend_role": "Supervisor · rapor",
    "desk": {
-    "x": 2.9,
-    "z": -9.2
+    "x": 3.48,
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#91a7ff",
@@ -196,7 +196,7 @@
    "backend_role": "Data Reliability",
    "desk": {
     "x": -11.5,
-    "z": -6.0
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#2f9e44",
@@ -209,8 +209,8 @@
    "department_id": "data",
    "backend_role": "Data Reliability · bütünlük",
    "desk": {
-    "x": -14.4,
-    "z": -6.0
+    "x": -14.98,
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#37b24d",
@@ -223,8 +223,8 @@
    "department_id": "data",
    "backend_role": "Data Reliability · kalite",
    "desk": {
-    "x": -8.6,
-    "z": -6.0
+    "x": -8.02,
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#2b8a3e",
@@ -238,7 +238,7 @@
    "backend_role": "Data Reliability · yakın tekrar",
    "desk": {
     "x": -11.5,
-    "z": -9.2
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#40c057",
@@ -251,8 +251,8 @@
    "department_id": "data",
    "backend_role": "Data Reliability · split kapısı",
    "desk": {
-    "x": -14.4,
-    "z": -9.2
+    "x": -14.98,
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#087f5b",
@@ -265,8 +265,8 @@
    "department_id": "data",
    "backend_role": "Data Reliability · lineage",
    "desk": {
-    "x": -8.6,
-    "z": -9.2
+    "x": -8.02,
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#0ca678",
@@ -280,7 +280,7 @@
    "backend_role": "Vision Analysis",
    "desk": {
     "x": 11.5,
-    "z": -6.0
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#e8590c",
@@ -293,8 +293,8 @@
    "department_id": "vision",
    "backend_role": "Vision Analysis · normal banka",
    "desk": {
-    "x": 8.6,
-    "z": -6.0
+    "x": 8.02,
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#fd7e14",
@@ -307,8 +307,8 @@
    "department_id": "vision",
    "backend_role": "Vision Analysis · encoder",
    "desk": {
-    "x": 14.4,
-    "z": -6.0
+    "x": 14.98,
+    "z": -5.6
    },
    "facing": "+z",
    "shirt": "#d9480f",
@@ -322,7 +322,7 @@
    "backend_role": "Vision Analysis · patch-NN",
    "desk": {
     "x": 11.5,
-    "z": -9.2
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#f76707",
@@ -335,8 +335,8 @@
    "department_id": "vision",
    "backend_role": "Vision Analysis · ısı haritası",
    "desk": {
-    "x": 8.6,
-    "z": -9.2
+    "x": 8.02,
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#ff922b",
@@ -349,8 +349,8 @@
    "department_id": "vision",
    "backend_role": "Failure Analysis",
    "desk": {
-    "x": 14.4,
-    "z": -9.2
+    "x": 14.98,
+    "z": -9.6
    },
    "facing": "+z",
    "shirt": "#f08c00",
@@ -364,7 +364,7 @@
    "backend_role": "Hypothesis/Experiment Planner",
    "desk": {
     "x": -11.45,
-    "z": 6.0
+    "z": 5.6
    },
    "facing": "-z",
    "shirt": "#9c36b5",
@@ -377,8 +377,8 @@
    "department_id": "research",
    "backend_role": "Experiment Planner · kampanya",
    "desk": {
-    "x": -14.35,
-    "z": 6.0
+    "x": -14.93,
+    "z": 5.6
    },
    "facing": "-z",
    "shirt": "#862e9c",
@@ -391,8 +391,8 @@
    "department_id": "research",
    "backend_role": "Experiment Planner · koşul",
    "desk": {
-    "x": -8.55,
-    "z": 6.0
+    "x": -7.97,
+    "z": 5.6
    },
    "facing": "-z",
    "shirt": "#be4bdb",
@@ -406,7 +406,7 @@
    "backend_role": "Experiment Planner · seçici",
    "desk": {
     "x": -11.45,
-    "z": 9.2
+    "z": 9.6
    },
    "facing": "-z",
    "shirt": "#cc5de8",
@@ -419,8 +419,8 @@
    "department_id": "research",
    "backend_role": "Experiment Planner · maliyet",
    "desk": {
-    "x": -14.35,
-    "z": 9.2
+    "x": -14.93,
+    "z": 9.6
    },
    "facing": "-z",
    "shirt": "#da77f2",
@@ -433,8 +433,8 @@
    "department_id": "research",
    "backend_role": "D-BADE Decision",
    "desk": {
-    "x": -8.55,
-    "z": 9.2
+    "x": -7.97,
+    "z": 9.6
    },
    "facing": "-z",
    "shirt": "#ae3ec9",
@@ -448,7 +448,7 @@
    "backend_role": "Validation/Critic",
    "desk": {
     "x": 11.0,
-    "z": 6.0
+    "z": 5.6
    },
    "facing": "-z",
    "shirt": "#c2255c",
@@ -461,8 +461,8 @@
    "department_id": "evidence",
    "backend_role": "Validation · şema",
    "desk": {
-    "x": 8.1,
-    "z": 6.0
+    "x": 7.52,
+    "z": 5.6
    },
    "facing": "-z",
    "shirt": "#e64980",
@@ -475,8 +475,8 @@
    "department_id": "evidence",
    "backend_role": "Validation · izin",
    "desk": {
-    "x": 13.9,
-    "z": 6.0
+    "x": 14.48,
+    "z": 5.6
    },
    "facing": "-z",
    "shirt": "#a61e4d",
@@ -490,7 +490,7 @@
    "backend_role": "Validation · kabul kapısı",
    "desk": {
     "x": 11.0,
-    "z": 9.2
+    "z": 9.6
    },
    "facing": "-z",
    "shirt": "#f06595",
@@ -503,8 +503,8 @@
    "department_id": "evidence",
    "backend_role": "Evidence Research",
    "desk": {
-    "x": 8.1,
-    "z": 9.2
+    "x": 7.52,
+    "z": 9.6
    },
    "facing": "-z",
    "shirt": "#e03131",
@@ -517,8 +517,8 @@
    "department_id": "evidence",
    "backend_role": "Maintenance Support",
    "desk": {
-    "x": 13.9,
-    "z": 9.2
+    "x": 14.48,
+    "z": 9.6
    },
    "facing": "-z",
    "shirt": "#c92a2a",

@@ -7,6 +7,7 @@ import "./style.css";
 import { ApiError, api } from "../shared/api";
 import { byId, el } from "../shared/dom";
 import { categoryName } from "../shared/labels";
+import { type IconName, decorateHeading, icon } from "../shared/icons";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import type { Architecture, AurocCell, ProjectSummary, V3Cell } from "../shared/types";
 
@@ -16,6 +17,56 @@ const signed = (value: number): string => `${value >= 0 ? "+" : "−"}${fmt(Math
 
 function card(title: string, wide: boolean, ...children: (Node | string)[]): HTMLElement {
   return el("section", { className: `card${wide ? " wide" : ""}` }, el("h2", { text: title }), ...children);
+}
+
+function withIcon(section: HTMLElement, name: IconName, tone = ""): HTMLElement {
+  decorateHeading(section.querySelector("h2"), name, tone);
+  return section;
+}
+
+function kpi(name: IconName, tone: string, value: string, label: string): HTMLElement {
+  const chip = icon(name, `icon-chip${tone ? ` tone-${tone}` : ""}`);
+  return el("div", { className: "kpi" }, chip, el("strong", { text: value }), el("span", { className: "kpi-label", text: label }));
+}
+
+/** Üst banttaki ana sonuçlar: hepsi /api/project/summary ve /api/architecture'dan. */
+function renderKpis(s: ProjectSummary, arch: Architecture | null): void {
+  const sm = s.final_v3?.summary;
+  const tiles: HTMLElement[] = [];
+  if (sm) {
+    tiles.push(kpi("target", "ok", fmt(sm.auroc), `${sm.categories} ürün · final ortalama AUROC`));
+    tiles.push(kpi("scale", "ok", pc(sm.balanced_accuracy), "ortalama dengeli doğruluk"));
+  }
+  if (s.agents.available) tiles.push(kpi("users", "violet", String(s.agents.total ?? "—"), "ajan · 5 departman"));
+  if (arch) {
+    const applicable = arch.components.filter((c) => c.ok !== null);
+    tiles.push(kpi("layers", "teal", `${applicable.filter((c) => c.ok).length}/${applicable.length}`, "mimari bileşen canlı doğrulandı"));
+  }
+  if (s.split.available) tiles.push(kpi("database", "", (s.split.total_images ?? 0).toLocaleString("tr-TR"), `görüntü · ${s.split.categories ?? "—"} ürün (MVTec AD)`));
+  tiles.push(kpi("file", "amber", String(s.decisions.length), "ön kayıtlı karar kaydı"));
+  byId("project-kpis").replaceChildren(...tiles);
+}
+
+/** Ürün başına dengeli doğruluk çubukları (%90 hedef çizgisiyle). */
+function v3Bars(final: NonNullable<ProjectSummary["final_v3"]>): HTMLElement {
+  const rows = (final.rows ?? []).filter((r) => r.pc256).sort((a, b) => b.pc256!.balanced_accuracy - a.pc256!.balanced_accuracy);
+  return el("div", {},
+    el("div", { className: "hbars", attrs: { role: "img", "aria-label": "Ürün başına dengeli doğruluk" } }, ...rows.map((r) => {
+      const v = r.pc256!.balanced_accuracy;
+      const fill = el("span", { className: `hbar-fill ${v >= 0.9 ? "good" : v >= 0.75 ? "mid" : "low"}` });
+      fill.style.width = `${(v * 100).toFixed(1)}%`;
+      const goal = el("span", { className: "hbar-goal", attrs: { title: "%90" } });
+      goal.style.left = "90%";
+      return el("div", { className: "hbar", attrs: { title: `${categoryName(r.category)}: AUROC ${fmt(r.pc256!.auroc)}` } },
+        el("span", { className: "hbar-name", text: categoryName(r.category) }),
+        el("span", { className: "hbar-track" }, fill, goal),
+        el("span", { className: "hbar-value", text: pc(v) }));
+    })),
+    el("div", { className: "hbar-legend" },
+      el("span", {}, el("i", { attrs: { style: "background:#1f9d55" } }), "%90 ve üstü"),
+      el("span", {}, el("i", { attrs: { style: "background:#e08a00" } }), "%75–90"),
+      el("span", {}, el("i", { attrs: { style: "background:#d43c3c" } }), "%75 altı"),
+      el("span", {}, "dikey çizgi = %90")));
 }
 
 function missing(text: string): HTMLElement {
@@ -127,7 +178,10 @@ function v3Card(s: ProjectSummary): HTMLElement {
       el("div", { className: "stat" }, el("strong", { text: pc(sm.balanced_accuracy) }), el("span", { text: "ortalama dengeli doğruluk" })),
       el("div", { className: "stat" }, el("strong", { text: pc(sm.accuracy) }), el("span", { text: "ortalama doğruluk" })))] : []),
     el("p", { className: "muted small", text: `Eşikler final açılmadan geliştirme verisinde seçildi; final bir kez ölçüldü (${final.run_id}). Dengeli doğruluk = (duyarlılık + özgüllük) / 2. "Hep kusurlu" sütunu her şeye kusurlu diyen bir modelin düz doğruluğudur; düz doğruluk ancak bunun üstündeyse anlamlıdır.` }),
-    el("table", { className: "table" }, el("thead", {}, header), el("tbody", {}, ...body)),
+    el("h3", { className: "sub", text: "Ürün başına dengeli doğruluk (final)" }),
+    v3Bars(final),
+    el("details", { className: "table-details" }, el("summary", { text: "Bütün metrikler (AUROC, doğruluk, duyarlılık, özgüllük, F1) ve v1 karşılaştırması" }),
+      el("table", { className: "table" }, el("thead", {}, header), el("tbody", {}, ...body))),
     el("p", { className: "muted small", text: "12 üründen 10'unda dengeli doğruluk %90'ın üstünde. Diş fırçası zayıf (%60,8: eşik çok küçük bir geliştirme setinde seçildi); ön kayıt gereği çıkarılmadı. Ahşapta v1 finalde kusursuz çıktı; bunu da saklamadık. Kapsül, fayans ve fermuarın final testi v1 ile açıldığı için v3'ün oradaki final sonucu yoktur." }));
 }
 
@@ -200,9 +254,18 @@ async function load(): Promise<void> {
     for (const d of summary.agents.departments ?? []) for (const a of d.agents) names.set(a, a);
     const cards = await api.agentCards().catch(() => null);
     const display = (id: string) => cards?.agents.find((c) => c.role_id === id)?.display_name ?? names.get(id) ?? id;
-    body.replaceChildren(...(arch ? [architectureCard(arch, display)] : []), dataCard(summary), galleryCard(summary), agentsCard(summary),
-      v3Card(summary), inspectionCard(summary), modelsCard(summary), dbadeCard(summary),
-      decisionsCard(summary));
+    renderKpis(summary, arch);
+    // Önce ana sonuçlar (model başarısı, D-BADE), sonra mimari, veri ve kayıtlar.
+    body.replaceChildren(
+      withIcon(v3Card(summary), "target", "ok"),
+      withIcon(dbadeCard(summary), "flask", "violet"),
+      ...(arch ? [withIcon(architectureCard(arch, display), "layers", "teal")] : []),
+      withIcon(dataCard(summary), "database"),
+      withIcon(galleryCard(summary), "image"),
+      withIcon(agentsCard(summary), "users", "violet"),
+      withIcon(inspectionCard(summary), "chart"),
+      withIcon(modelsCard(summary), "cpu"),
+      withIcon(decisionsCard(summary), "file", "amber"));
   } catch (error) {
     setConnectionBadge(false);
     body.replaceChildren(missing(error instanceof ApiError ? error.message : "Proje özeti yüklenemedi."));

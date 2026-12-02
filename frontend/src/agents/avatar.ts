@@ -20,6 +20,10 @@ const TURN_SPEED = 9; // rad/s
 const DELIVER_SECONDS = 0.6;
 const HOP_SECONDS = 0.6;
 const AVATAR_SCALE = 1.2; // okunurluk için gerçek boyuttan biraz büyük
+// Oturma duruşu: kalça sandalye yüksekliğine iner, bacaklar öne uzanır, eller klavyede.
+const SIT_DROP = -0.4;
+const SIT_LEG = -1.45;
+const SIT_ARM = -0.55;
 
 const sharedGeometry = {
   leg: new THREE.BoxGeometry(0.16, 0.78, 0.18),
@@ -77,6 +81,7 @@ export class Avatar {
   private clock = 0;
   private hop = 0;
   private walkPhase = 0;
+  private baseY = 0; // oturuyorsa SIT_DROP, ayaktaysa 0
 
   constructor(readonly info: AvatarInfo) {
     const shirt = new THREE.MeshLambertMaterial({ color: info.shirt, transparent: true });
@@ -135,6 +140,7 @@ export class Avatar {
     labelObject.position.set(0, 2.0, 0);
     this.group.add(labelObject);
     this.body.scale.setScalar(AVATAR_SCALE);
+    this.sit();
     this.renderLabel();
   }
 
@@ -240,11 +246,25 @@ export class Avatar {
     this.group.position.set(this.info.seat.x, 0, this.info.seat.z);
     this.group.rotation.y = this.info.homeAngle;
     this.folder.visible = false;
-    this.pose(0, 0);
+    this.sit();
   }
 
   receive(): void {
     this.hop = HOP_SECONDS * 0.6;
+  }
+
+  /** Masada oturma duruşu. Dönüş: duruş bu çağrıda değişti mi. */
+  private sit(arms = SIT_ARM): boolean {
+    const changed = this.legs[0].rotation.x !== SIT_LEG || this.arms[0].rotation.x !== arms
+      || this.arms[1].rotation.x !== arms || this.baseY !== SIT_DROP;
+    this.legs.forEach((leg) => (leg.rotation.x = SIT_LEG));
+    this.arms.forEach((arm) => (arm.rotation.x = arms));
+    this.baseY = SIT_DROP;
+    return changed;
+  }
+
+  private stand(): void {
+    this.baseY = 0;
   }
 
   private pose(legSwing: number, armSwing: number): void {
@@ -272,6 +292,7 @@ export class Avatar {
     let changed = false;
     const action = this.actions[0];
     if (action?.kind === "walk") {
+      this.stand();
       this.folder.visible = action.carry;
       const target = action.points[0];
       if (!target) {
@@ -295,6 +316,7 @@ export class Avatar {
       }
       changed = true;
     } else if (action?.kind === "pause") {
+      this.stand();
       action.seconds -= dt;
       this.pose(0, 0);
       if (action.deliver) this.arms.forEach((arm) => (arm.rotation.x = -1.4));
@@ -305,29 +327,33 @@ export class Avatar {
       }
       changed = true;
     } else if (action?.kind === "face") {
+      this.stand();
       this.pose(0, 0);
       if (this.turnTowards(action.angle, dt)) this.actions.shift();
       changed = true;
     } else if (this.status === "running") {
       // Klavyede yazma: kollar hızlı ve küçük hareket eder, baş hafifçe sallanır.
       const t = this.clock * 14;
-      this.legs.forEach((leg) => (leg.rotation.x = 0));
+      this.sit();
       this.arms[0].rotation.x = -0.9 + Math.sin(t) * 0.12;
       this.arms[1].rotation.x = -0.9 + Math.sin(t + 1.7) * 0.12;
       this.head.rotation.x = 0.18 + Math.sin(this.clock * 2.2) * 0.05;
       changed = true;
-    } else if (this.arms[0].rotation.x !== 0 || this.head.rotation.x !== 0) {
-      this.pose(0, 0);
-      this.head.rotation.x = 0;
-      changed = true;
+    } else {
+      // Masada: oturur (yürüyüşten döndüğünde yeniden oturur).
+      changed = this.sit() || changed;
+      if (this.head.rotation.x !== 0) {
+        this.head.rotation.x = 0;
+        changed = true;
+      }
     }
     if (this.hop > 0) {
       this.hop = Math.max(0, this.hop - dt);
-      this.body.position.y = Math.sin((1 - this.hop / HOP_SECONDS) * Math.PI) * 0.22;
+      this.body.position.y = this.baseY + Math.sin((1 - this.hop / HOP_SECONDS) * Math.PI) * 0.22;
       if (this.hop === 0) this.renderLabel(); // sevinç zıplaması bitti: etiket küçülür
       changed = true;
-    } else if (this.body.position.y !== 0) {
-      this.body.position.y = 0;
+    } else if (this.body.position.y !== this.baseY) {
+      this.body.position.y = this.baseY;
       changed = true;
     }
     return changed;

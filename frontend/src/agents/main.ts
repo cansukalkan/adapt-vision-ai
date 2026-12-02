@@ -6,6 +6,7 @@
 // - GERÇEK KAYIT: seçilen geçmiş vakanın olayları baştan oynatılır. Backend'de yeni iş başlamaz.
 // - SENTETİK DEMO: tarayıcıdaki örnek senaryo; backend'e hiçbir şey yazılmaz.
 
+import { type IconName, decorateHeading } from "../shared/icons";
 import "../shared/shell.css";
 import "./style.css";
 
@@ -221,6 +222,11 @@ async function loadReplayOptions(preselect: string | null): Promise<void> {
 
 async function start(): Promise<void> {
   setConnectionBadge(null);
+  const sideIcons: [IconName, string][] = [["activity", "ok"], ["user", ""], ["building", "violet"], ["rss", "teal"]];
+  document.querySelectorAll(".sidebar .card > h2").forEach((h, i) => {
+    const [name, tone] = sideIcons[i] ?? ["list", ""];
+    decorateHeading(h, name, tone);
+  });
   try {
     layout = await api.layout();
   } catch {

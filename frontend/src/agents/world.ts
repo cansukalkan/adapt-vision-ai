@@ -267,9 +267,9 @@ export class OfficeWorld {
     // Sandalye (ajanın arkasında)
     const chairMat = new THREE.MeshLambertMaterial({ color: department?.accent ?? "#495057" });
     const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), chairMat);
-    seat.position.set(0, 0.48, -SEAT_OFFSET - 0.15);
+    seat.position.set(0, 0.48, -SEAT_OFFSET - 0.05); // ajan bu sandalyeye oturur
     const back = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.07), chairMat);
-    back.position.set(0, 0.8, -SEAT_OFFSET - 0.42);
+    back.position.set(0, 0.8, -SEAT_OFFSET - 0.34);
     desk.add(seat, back);
 
     desk.position.set(agent.desk.x, 0, agent.desk.z);

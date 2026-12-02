@@ -8,9 +8,11 @@ import "./style.css";
 
 import { ApiError, api } from "../shared/api";
 import { byId, el, formatTime } from "../shared/dom";
+import { decorateHeadings, icon } from "../shared/icons";
+import type { IconName } from "../shared/icons";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import type {
-  Campaign, CampaignCandidate, ExperimentCatalog, HealthReport, WorkSession,
+  Campaign, CampaignCandidate, ExperimentCatalog, HealthReport, MatrixResponse, WorkSession,
 } from "../shared/types";
 import { decisionPanel, renderMatrix } from "./console";
 import { bestSoFar, yDomain } from "./curve";
@@ -362,9 +364,46 @@ async function refresh(): Promise<void> {
   renderDetail();
 }
 
+const tr1 = (v: number) => v.toFixed(1).replace(".", ",");
+
+function kpi(name: IconName, tone: string, value: string, label: string): HTMLElement {
+  return el("div", { className: "kpi" }, icon(name, `icon-chip${tone ? ` tone-${tone}` : ""}`),
+    el("strong", { text: value }), el("span", { className: "kpi-label", text: label }));
+}
+
+/** Üst bant: matrisin ilerlemesi, ana sonucu ve harcama karşılaştırması (sunucunun analizinden). */
+function renderExpKpis(data: MatrixResponse | null): void {
+  const box = byId("exp-kpis");
+  const p = data?.protocol;
+  if (!data || !p) {
+    box.replaceChildren();
+    return;
+  }
+  const total = p.policies.length * p.conditions.length * p.seeds.length;
+  const done = data.progress.completed ?? 0;
+  const row = (id: string) => data.report?.summary.find((r) => r.policy === id);
+  const dbade = row("dbade"), fixed = row("fixed");
+  const main = data.report?.confirmatory.find((c) => c.role === "ana");
+  const tiles = [
+    kpi("check", "ok", `${done}/${total}`, "kampanya tamamlandı"),
+    kpi("grid", "", `${p.policies.length} × ${p.conditions.length} × ${p.seeds.length}`, "seçici × koşul × seed"),
+  ];
+  if (dbade && fixed) {
+    tiles.push(kpi("zap", "teal", `${tr1(dbade.nominal_spent_mean)} sn`, `D-BADE ortalama harcama (sabit sıra ${tr1(fixed.nominal_spent_mean)} sn)`));
+  }
+  if (main) {
+    const zeroInside = main.ci95[0] <= 0 && main.ci95[1] >= 0;
+    tiles.push(kpi("scale", "amber", zeroInside ? "Belirsiz" : main.mean_difference > 0 ? "D-BADE önde" : "Sabit sıra önde",
+      `ana karşılaştırma · fark ${main.mean_difference >= 0 ? "+" : ""}${main.mean_difference.toFixed(4).replace(".", ",")}, Holm p = ${(main.p_holm ?? 0).toFixed(2).replace(".", ",")}`));
+  }
+  box.replaceChildren(...tiles);
+}
+
 async function refreshMatrix(): Promise<void> {
   try {
-    renderMatrix(byId("matrix-body"), await api.matrix());
+    const data = await api.matrix();
+    renderExpKpis(data);
+    renderMatrix(byId("matrix-body"), data);
   } catch {
     /* bağlantı rozeti durumu zaten gösterir */
   }
@@ -379,6 +418,10 @@ async function refreshHealth(): Promise<void> {
 }
 
 async function start(): Promise<void> {
+  decorateHeadings({
+    "session-title": ["clock", "teal"], "new-campaign-title": "plus", "health-title": ["heart", "ok"],
+    "matrix-title": ["grid", "violet"], "campaigns-title": "list", "detail-title": "chart",
+  });
   setConnectionBadge(null);
   try {
     catalog = await api.experimentCatalog();

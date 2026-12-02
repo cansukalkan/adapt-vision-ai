@@ -9,6 +9,7 @@ import "./style.css";
 import { ApiError, api } from "../shared/api";
 import { byId, describeAsset, el, formatTime } from "../shared/dom";
 import { categoryName } from "../shared/labels";
+import { decorateHeadings } from "../shared/icons";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import { LiveFeed } from "../shared/stream";
 import type { Asset, Case, Layout, OfficeEvent } from "../shared/types";
@@ -493,6 +494,7 @@ function onEvents(events: OfficeEvent[]): void {
 
 async function start(): Promise<void> {
   setConnectionBadge(null);
+  decorateHeadings({ "new-case-title": "plus", "cases-title": "list" });
   try {
     [layout, assets] = await Promise.all([api.layout(), api.assets()]);
     await refreshCases();
