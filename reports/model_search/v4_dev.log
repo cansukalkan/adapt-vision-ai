@@ -1,0 +1,9 @@
+bottle      dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 82.9 sn
+cable       dev_search AUROC 0.996 · dev_confirm AUROC 0.995 · dengeli doğruluk 0.917 · 98.7 sn
+carpet      dev_search AUROC 0.971 · dev_confirm AUROC 1.000 · dengeli doğruluk 0.917 · 132.6 sn
+grid        dev_search AUROC 1.000 · dev_confirm AUROC 0.975 · dengeli doğruluk 0.950 · 111.6 sn
+hazelnut    dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 185.7 sn
+leather     dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 108.8 sn
+metal_nut   dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 0.1 sn
+toothbrush  dev_search AUROC 0.967 · dev_confirm AUROC 1.000 · dengeli doğruluk 0.917 · 14.0 sn
+transistor  dev_search AUROC 1.000 · dev_confirm AUROC 1.000 · dengeli doğruluk 1.000 · 98.0 sn
