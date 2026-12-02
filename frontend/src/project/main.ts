@@ -3,6 +3,7 @@
 
 import "../shared/shell.css";
 import "./style.css";
+import "../shared/theme.css";
 
 import { ApiError, api } from "../shared/api";
 import { byId, el } from "../shared/dom";

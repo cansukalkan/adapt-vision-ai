@@ -5,6 +5,7 @@
 
 import "../shared/shell.css";
 import "./style.css";
+import "../shared/theme.css";
 
 import { ApiError, api } from "../shared/api";
 import { byId, describeAsset, el, formatTime } from "../shared/dom";
