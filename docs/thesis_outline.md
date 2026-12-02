@@ -1,0 +1,244 @@
+# Tez Hazırlık Dosyası
+
+**Başlık:** Veri Farkındalıklı Çok Ajanlı Yapay Zekâ ile Endüstriyel Görsel Anomali Tespitinde Adaptif Deney Planlama ve Güvenilir Veri Yönetimi
+
+Bu dosya tez metni değildir. İçinde şunlar var:
+- her bölüm için ne yazılacağı;
+- hazır sonuç tabloları;
+- olumsuz sonuçlar ve geçerlilik tehditleri;
+- kaynakça.
+
+Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satırın yanında yazıyor. Yeni ölçüm yapılmadı.
+
+---
+
+## 1. Bölüm iskeleti
+
+### 1. Giriş
+- **Problem:** Görsel muayene modeli yanıldığında neden yalnız model değil veri de suçlu olabilir? Örnekler: bulanıklık, aydınlatma kayması, tekrar eden görüntü.
+- **Amaç:** Veri ve model müdahalelerini bütçe altında birlikte seçen bir sistemin denenmesi. Seçim kuralının adı D-BADE.
+- **Araştırma soruları:** RQ1–RQ5 ([needs.md](../needs.md) §3). Ana soru RQ1.
+- **Katkılar:**
+  - D-BADE sezgiseli ve ön kayıtlı değerlendirmesi;
+  - uçtan uca yerel prototip (30 ajan, 3D ofis, PostgreSQL, Docker);
+  - final testi bir kez açan ön kayıt düzeni.
+- **Katkı olmayanlar** ([literature_matrix.md](literature_matrix.md) §2):
+  - yeni bir anomali modeli değil;
+  - MVTec AD'de en iyi sonuç iddiası yok;
+  - ajanlar LLM tabanlı değil.
+
+### 2. İlgili çalışmalar
+- **Endüstriyel anomali tespiti:** MVTec AD; bellek bankası yöntemleri (PatchCore, PaDiM, SPADE); tarama makalesi (Liu vd.).
+- **Dayanıklılık:** aydınlatma kayması (MVTec AD 2).
+- **Bütçeli deney seçimi ve veri merkezli yapay zekâ:** Bayesçi optimizasyon ve bandit yöntemleri. Bu kaynaklar henüz matriste yok; tez yazılırken eklenecek (bkz. §6).
+- **Konumlandırma:** D-BADE'nin farkı, veri ve model eylemlerini tek bütçede karşılaştırması.
+
+### 3. Yöntem
+- **Veri:** MVTec AD, 15 ürün, CC BY-NC-SA 4.0 lisanslı. `split_v1` kilitli: train / dev_search / dev_confirm / final_test. Sızıntı önlemi SHA-256 grup kimliğiyle sağlanıyor ([data_card.md](data_card.md)).
+- **Muayene modeli:**
+  - **v1:** MobileNetV3 patch-NN.
+  - **v3:** PatchCore 256. WideResNet-50-2, layer2+3, coreset %10, en fazla 20.000 patch.
+  - Eşik ürün başına `dev_search`'te Youden ile seçildi ([model_card.md](model_card.md)).
+- **D-BADE:** puanlama, nominal bütçe, kabul ve durma kuralları ([needs.md](../needs.md) §11, [DEC-007](decisions/DEC-007-dbade-protocol-preregistration.md)).
+- **Karşılaştırılan seçiciler:** sabit sıra, rastgele, kural. Ablation: maliyet terimsiz ve kalite sinyalsiz.
+- **Ön kayıt düzeni:** kural sonuçtan önce commit edilir, paket dondurulur, final bir kez açılır.
+  - DEC-008: v1 final.
+  - DEC-010: v3 seçimi.
+  - DEC-013: 9 yeni ürün.
+  - Bunun kendisi de bir yöntem katkısı olarak anlatılabilir.
+
+### 4. Sistem mimarisi
+- **Katmanlar:**
+  - FastAPI;
+  - PostgreSQL (Alembic 0001–0008);
+  - worker (torch);
+  - Vite/Three.js arayüzü;
+  - Docker Compose. API imajı ile worker imajı ayrı.
+- **30 rol:** Supervisor ve uzmanlar. Koşullu yönlendirme: standart / kalite / belirsiz ([DEC-005](decisions/DEC-005-conditional-routing-and-messages.md), [DEC-006](decisions/DEC-006-thirty-agent-roster.md)).
+- **Bileşenler:** MCP, A2A, TAG, RAG (BM25 + TF-IDF), CAG önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı mesajlar, WebSocket, Hakem (9 DoD kontrolü). Ayrıntılar: [architecture_components.md](architecture_components.md), DEC-011. LLM bilinçli olarak dışarıda.
+- **Güvenilirlik:**
+  - 60 dakikalık oturum ve devam etme;
+  - hash doğrulamalı geri dönüş;
+  - final alanı proje dışında ve ajanlara kapalı.
+- **Arayüz:** Muayene, Ajanlar (3D ofis), Deneyler ve Proje sekmeleri. Ekran görüntüleri: `demo/`.
+
+### 5. Deney düzeni
+- **D-BADE matrisi:**
+  - kapsül;
+  - 3 koşul: temiz, aydınlatma kayması, bulanıklık;
+  - 3 seed ve 8 seçici;
+  - 72 kampanya.
+- **Metrikler:** AUC_norm (arama süreci) ve final kazancı (sonuç). Bootstrap güven aralığı ve Holm düzeltmesi kullanıldı.
+- **Muayene:** image AUROC, dengeli doğruluk, doğruluk, kesinlik, duyarlılık, özgüllük, F1, %95 GA, "hep kusurlu" taban çizgisi.
+- **İnsan incelemesi:** 18 vaka ([report_rubric.md](report_rubric.md)).
+- **Donanım:** Intel Core Ultra 7 155H, 31 GB RAM, yalnız CPU.
+
+### 6. Sonuçlar
+Hazır tablolar aşağıda, §2'de.
+- **RQ1 (D-BADE):** geliştirmede belirsiz, finalde sabit sıranın gerisinde. Fark anlamlı değil.
+- **Muayene doğruluğu:** v3, 12 üründe ortalama AUROC 0,976.
+- **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
+
+### 7. Tartışma ve sınırlar
+- Neden D-BADE kazanamadı? Maliyet terimi pahalı ama güçlü eylemi engelledi; ablation bunu gösteriyor.
+- AUC_norm ile final kazancı farklı soruları cevaplıyor.
+- Olumsuz sonuçlar ve geçerlilik tehditleri §3'te.
+
+### 8. Sonuç ve gelecek çalışma
+- Önerilen sonuç cümlesi: [final_findings.md](results/final_findings.md) §5.
+- **Gelecek çalışma:**
+  - maliyet teriminin yeniden tasarımı;
+  - daha çok ürün ve hücreyle D-BADE;
+  - gerçek aydınlatma verisi (MVTec AD 2);
+  - LLM'li ajan karşılaştırması (B2–B4 hiç çalıştırılmadı).
+
+---
+
+## 2. Hazır tablolar
+
+### Tablo 1. Ana sonuç: D-BADE final testte
+Kaynak: [final_findings.md](results/final_findings.md) §2, `final_9483e5e964`.
+
+| Karşılaştırma | Ortalama fark | %95 GA | Kazanan / eşit / kaybeden | p (Holm) |
+|---|---:|---|---|---:|
+| D-BADE − sabit sıra (ana) | −0,039 | [−0,097, +0,004] | 1 / 5 / 3 | 1,00 |
+| D-BADE − rastgele | −0,014 | [−0,053, +0,012] | 2 / 5 / 2 | 1,00 |
+| D-BADE − kural | −0,041 | [−0,099, +0,000] | 0 / 7 / 2 | 1,00 |
+
+Geliştirmede AUC_norm farkı +0,0089 idi (GA [−0,0014, +0,0201]), yani belirsiz ([s5_findings.md](results/s5_findings.md) §1). D-BADE bütçenin yarısından azını harcadı: 9,4 saniye, sabit sırada 20,5 saniye.
+
+### Tablo 2. Muayene modeli seçimi (dev_search, ön kayıtlı)
+Kaynak: [model_v3_dev.md](results/model_v3_dev.md) §1, DEC-010.
+
+| Aday | Ortalama AUROC (6 ürün) | ms / görüntü |
+|---|---:|---:|
+| v1 MobileNetV3 | 0,860 | 55 |
+| PatchCore 224 | 0,967 | 194 |
+| **PatchCore 256 (seçilen)** | **0,982** | 250 |
+| PatchCore 320 | 0,985 | 336 |
+
+Seçim kuralı: en yüksek ortalamaya 0,005'ten yakın olan adaylar içinde en hızlısı.
+
+### Tablo 3. v3 final sonuçları, 12 ürün (her biri bir kez)
+Kaynak: [final_v3_all.md](results/final_v3_all.md). Ayrıntılı tablo (kesinlik, F1, karışıklık matrisi) o dosyada.
+
+| Ürün | Görüntü | AUROC [%95 GA] | Dengeli doğruluk | Doğruluk |
+|---|---:|---|---:|---:|
+| Şişe | 33 | 1,000 [1,00–1,00] | %100,0 | %100,0 |
+| Fındık | 44 | 1,000 [1,00–1,00] | %100,0 | %100,0 |
+| Deri | 51 | 1,000 [1,00–1,00] | %100,0 | %100,0 |
+| Transistör | 40 | 1,000 [1,00–1,00] | %97,9 | %97,5 |
+| Ahşap | 31 | 0,995 [0,97–1,00] | %97,8 | %96,8 |
+| Kablo | 60 | 1,000 [1,00–1,00] | %97,3 | %96,7 |
+| Metal somun | 46 | 1,000 [1,00–1,00] | %95,9 | %93,5 |
+| Halı | 48 | 0,995 [0,98–1,00] | %94,1 | %95,8 |
+| Izgara | 30 | 0,989 [0,95–1,00] | %93,8 | %96,7 |
+| Vida | 64 | 0,973 [0,93–1,00] | %91,7 | %90,6 |
+| Hap | 67 | 0,949 [0,88–0,99] | %90,6 | %91,0 |
+| Diş fırçası | 17 | 0,817 [0,55–1,00] | %60,8 | %52,9 |
+| **Ortalama** | | **0,976** | **%93,3** | **%92,6** |
+
+Kapsül, fayans ve fermuarın final testi v1 ile açıldı (DEC-008): AUROC 0,842 / 0,909 / 0,784. Bu üç üründe v3'ün yalnız geliştirme sonucu var.
+
+### Tablo 4. v1 → v3 aynı ürünlerde (final)
+Kaynak: [model_card.md](model_card.md).
+
+| Ürün | v1 AUROC | v3 AUROC |
+|---|---:|---:|
+| Vida | 0,592 | 0,973 |
+| Hap | 0,796 | 0,949 |
+| Ahşap | 1,000 | 0,995 |
+
+### Tablo 5. İnsan incelemesi (18 vaka, geliştirme galerisi)
+Kaynak: [human_review.md](results/human_review.md).
+
+| Ölçü | Değer |
+|---|---|
+| İncelenen | 18/18 (15 onay, 3 ret) |
+| Modelin veri seti etiketiyle uyumu | %100 |
+| İnsanın "model doğru" yargısı ile gerçeğin uyumu | %83 |
+| Cohen κ | hesaplanamaz (model hiç yanılmadı, varyans yok) |
+| Hakem DoD geçme oranı | %100 |
+
+3 ret de modelin doğru biçimde "sağlam" dediği görüntülerde. "Reddet" düğmesi büyük olasılıkla "kusur yok" anlamında kullanıldı. Bu bir arayüz bulgusu olarak yazılabilir; düğmeler sonradan açıklaştırıldı.
+
+### Tablo 6. Performans ve güvenilirlik
+| Ölçü | Değer | Kaynak |
+|---|---|---|
+| v3 çıkarım süresi | ~250 ms / görüntü (CPU) | model_v3_dev.md |
+| 3D ofis, 1280×720 | medyan 30 FPS (worker yükte ve boşta); düşük güç modu 12 FPS | releases/sprint-06/fps_720p.json |
+| Yeniden üretim | 3/3 çalıştırma, fark 0 | releases/sprint-06/reproduce.json |
+| Docker imajları | API 1,14 GB, worker 3,46 GB | releases/sprint-06/acceptance.md |
+| Veri sağlığı | 5 hata türünde recall 1,00, 0 yanlış alarm | acceptance.md AC-02 |
+| Kabul ölçütleri | AC-01–AC-34: 31'i karşılandı; AC-18, AC-19, AC-34 kapsam dışı (iddia yok) | releases/sprint-06/acceptance.md |
+
+---
+
+## 3. Olumsuz sonuçlar ve geçerlilik tehditleri
+
+**Olumsuz sonuçlar.** Hepsi raporda olduğu gibi yazılmalı.
+1. **D-BADE ana hipotezi desteklenmedi.** Finalde ortalama fark −0,039 ve anlamlı değil. Geliştirmede de belirsizdi.
+2. **Maliyet terimi hata modu.** Karanlık görüntülerde en güçlü eylem ışık normalizasyonuydu, ama bütçenin %67–90'ını tutuyordu. D-BADE bu yüzden onu hiç denemedi. Maliyet terimsiz sürüm sabit sırayla aynı kazancı yakaladı.
+3. **Kalite sinyalinin katkısı görülmedi.** Kalite sinyalsiz ablation, D-BADE ile birebir aynı sonucu verdi (RQ3 desteklenmedi).
+4. **Diş fırçası zayıf:** dengeli doğruluk %60,8, 12 kusurun 7'si kaçtı. Eşik 5 sağlam görüntülü küçük bir setten seçildi.
+5. **Fayansta v1 klasik referansın gerisinde:** final AUROC 0,909'a karşı 0,952. Geliştirmede sıralama tersti.
+6. **İkincil karşılaştırmalar (B2–B4) çalıştırılmadı.** RQ2 (tek ajan / statik / dinamik maliyet karşılaştırması) ve RQ4 (doğrulayıcı açık/kapalı) için ölçülmüş üstünlük yok. Bunlar yalnız işlevsel olarak gösterildi.
+
+**Geçerlilik tehditleri**
+- **Dış:**
+  - tek veri seti (MVTec AD);
+  - sabit kamera ve ışık;
+  - sentetik bozulmalar;
+  - D-BADE yalnız kapsülde. Saha genellemesi yok (AC-20).
+- **İç:**
+  - D-BADE parametreleri Sprint 3 pilotundan sonra seçildi;
+  - ön bilgi 2 kategori ve kova başına 2 gözleme dayanıyor;
+  - v3'ü seçmek, kapsam kararından ([needs.md](../needs.md): "tam PatchCore çekirdekten çıkarıldı") sonra alınan ayrı bir karardır (DEC-010). Gerekçesi ve sırası commit'lerle kayıtlı.
+- **İstatistiksel güç:**
+  - 9 hücre;
+  - v3 final kümelerinde ürün başına 5–24 sağlam görüntü;
+  - geniş güven aralıkları (diş fırçası AUROC 0,55–1,00);
+  - bootstrap görüntü düzeyinde yapıldı.
+- **Yapı:**
+  - AUC_norm süreç ölçüsü, final kazancı ise sonuç ölçüsü;
+  - nominal maliyet tek bir makinede kalibre edildi;
+  - eşik az veriye dayanıyor: AUROC 1,000 iken doğruluk %93–97 olabiliyor.
+- **İnsan incelemesi:**
+  - tek inceleyici (ürün sahibi);
+  - 18 vaka;
+  - geliştirme görüntüleri;
+  - model hiç yanılmadığı için κ hesaplanamadı;
+  - düğme anlamı karışıklığı.
+
+---
+
+## 4. Ön kayıt zinciri (yöntem bölümünde tablo olarak verilebilir)
+
+| Karar | Ne | Final kaydı |
+|---|---|---|
+| DEC-007 | D-BADE matrisi ve ana hipotez | — (geliştirme) |
+| DEC-008 | v1 + D-BADE final, bir kez | `final_9483e5e964` |
+| DEC-010 | v3 seçimi; vida, hap, ahşap finali | `final_3460bce710` |
+| DEC-013 | v3, 9 yeni ürün finali | `final_d40cb876c2` |
+
+Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
+
+---
+
+## 5. Kaynakça (projede kullanılan ve künyesi doğrulanmış)
+
+1. Bergmann, P., Fauser, M., Sattlegger, D., Steger, C. (2019). MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection. CVPR.
+2. Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., Gehler, P. (2022). Towards Total Recall in Industrial Anomaly Detection (PatchCore). CVPR. arXiv:2106.08265.
+3. Defard, T., Setkov, A., Loesch, A., Audigier, R. (2021). PaDiM: A Patch Distribution Modeling Framework for Anomaly Detection and Localization. ICPR Workshops. arXiv:2011.08785.
+4. Cohen, N., Hoshen, Y. (2020). Sub-Image Anomaly Detection with Deep Pyramid Correspondences (SPADE). arXiv:2005.02357.
+5. Liu, J. vd. (2023). Deep Industrial Image Anomaly Detection: A Survey. arXiv:2301.11514.
+6. Heckler-Kram, L. vd. (2025). The MVTec AD 2 Dataset. arXiv:2503.21622.
+7. Zagoruyko, S., Komodakis, N. (2016). Wide Residual Networks. BMVC. (v3 omurgası)
+8. Howard, A. vd. (2019). Searching for MobileNetV3. ICCV. (v1 omurgası)
+
+Künyeleri yazmadan önce yayın yerini ve yılını kontrol et. 1–6 [literature_matrix.md](literature_matrix.md)'den, 7–8 model kartından geliyor.
+
+## 6. Tez yazarken eklenecekler
+- Bütçeli deney seçimi literatürü (Bayesçi optimizasyon, Hyperband ve bandit yöntemleri) ve veri merkezli yapay zekâ. Özgünlük iddiası bunlarla karşılaştırılmadan kurulmamalı (AC-17).
+- Ekran görüntüleri: Muayene, Ajanlar (3D), Deneyler, Proje sekmeleri (`demo/`).
+- Mimari şeması: [architecture_components.md](architecture_components.md)'deki tablo şemaya dönüştürülebilir.
