@@ -44,7 +44,7 @@ Vaka kimlikleri her sıfırlamada değişir. Güncel bağlantılar **`demo/demo_
    - `demo_links.md`'deki Hakem vakası
 3. Bir terminali proje klasöründe hazır tut (sahne 5 için).
 4. Tarayıcı yakınlaştırmasını %110–125 yap; jüri ekranı uzaktan görür.
-5. **Kendin bir kez dene:** `demo_links.md`'deki "Ajanlar kaydı" bağlantısını 2× hızda izle. Gerçek ekranda 1× hız ve FPS ölçüldü (22–24 FPS); 2×'in süresi ölçülmedi.
+5. **Kendin bir kez dene:** `demo_links.md`'deki "Ajanlar kaydı" bağlantısını 2× hızda izle. Gerçek ekranda 1× hız ve FPS ölçüldü (düzeltme sonrası 720p'de 30 FPS); 2×'in süresi ölçülmedi.
 
 ### Docker Desktop yeniden başladıysa
 Sağlık kontrolü "veri tabanına ulaşılamıyor" diyorsa veri tabanı container'ının port yönlendirmesi kaybolmuş olabilir (provada bir kez görüldü). Şu komut onarır; veriler silinmez:
@@ -156,7 +156,7 @@ Sınırlar:
 |---|---|---|
 | Hazırlık kontrolü | 1 sn, "Hazır." | `scripts/demo_check.py` |
 | 2 · Canlı vaka | 4 sn, KUSURLU (doğru), Hakem 9/9, 24 adım | Akış kayıt oynatmayla gösterilir: 2× (~1,3 dk, tahmin); 1× gerçek ekranda ~2,7 dk |
-| Gerçek ekran (görünür Edge) | Oynatma sırasında 22–24 FPS; canlı akış WebSocket | `releases/sprint-06/real_screen.json` |
+| Gerçek ekran (görünür Edge) | Oynatma sırasında 30 FPS (720p, kare sınırı düzeltmesi sonrası; ilk ölçüm 22–24); canlı akış WebSocket | `releases/sprint-06/real_screen.json` |
 | 3 · Zor vakalar | Ekranlar doğru | Kalite rotası 28 adım; sınıra yakın vaka "yetersiz kanıt" |
 | 5 · Kurcalama | 2 sn, 9/9 → 8/9 → geri alındı | Kalıcı değişiklik yok |
 | 5 · MCP | 4 sn, vaka açıldı, Hakem 9/9 | Vaka listesine bir vaka ekler |

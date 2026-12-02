@@ -54,6 +54,8 @@ Uygulamanın dört bölümü (sekmesi) var:
 | Muayene modeli v3 (PatchCore 256): vida / hap / ahşap final dengeli doğruluk %91,7 / %90,6 / %97,8; vaka ekranında model kararı ve ölçülmüş başarı ([final_v3](docs/results/final_v3.md), [DEC-010](docs/decisions/DEC-010-inspection-model-v3-preregistration.md)) | ✅ |
 | Mimari bileşenler, LLM'siz ([rehber](docs/architecture_components.md), [DEC-011](docs/decisions/DEC-011-architecture-components-no-llm.md)): MCP sunucusu (`adapt mcp`), A2A ajan kartları ve görev yaşam döngüsü, karma RAG (BM25 + TF-IDF), bağlam önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı ajan mesajları, görev dağıtım grafı, WebSocket, bağımsız Hakem (DoD) | ✅ |
 | **v3 final, 12 ürün (her biri bir kez): ortalama AUROC 0,976 · dengeli doğruluk %93,3 · doğruluk %92,6** ([final_v3_all](docs/results/final_v3_all.md), [model kartı](docs/model_card.md)) | ✅ |
+| İnsan incelemesi: 18 vakada model 18/18 doğru, ürün sahibinin onayı ile uyum %83 ([human_review](docs/results/human_review.md), [rubrik](docs/report_rubric.md)) | ✅ |
+| Testler: 295 Python + 33 arayüz testi geçiyor (2 Aralık 2026) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
@@ -224,7 +226,7 @@ tests/               # unit · integration (gerçek PostgreSQL)
 | S5 | 11–24 Ocak 2027 | D-BADE araştırma konsolu, ön kayıtlı matris, kaynaklı kanıt | ✅ [sürüm notu](releases/sprint-05/release_notes.md) |
 | S6 | 25 Ocak–7 Şubat | Tez ve sunuma hazır bütünleşik ürün, final değerlendirme | ✅ [sürüm notu](releases/sprint-06/release_notes.md) |
 
-Gereksinimler: [needs.md](needs.md) · Tasarım: [docs/superpowers/specs](docs/superpowers/specs/2026-11-15-adapt-vision-v3-design.md) · Kararlar: [docs/decisions](docs/decisions/) · Scrum: [docs/scrum](docs/scrum/)
+Teslim paketi: [docs/delivery_package.md](docs/delivery_package.md) · Tez hazırlığı: [docs/thesis_outline.md](docs/thesis_outline.md) · Gereksinimler: [needs.md](needs.md) · Tasarım: [docs/superpowers/specs](docs/superpowers/specs/2026-11-15-adapt-vision-v3-design.md) · Kararlar: [docs/decisions](docs/decisions/) · Scrum: [docs/scrum](docs/scrum/)
 
 ## Veri seti ve lisans
 

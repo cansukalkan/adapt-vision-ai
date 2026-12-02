@@ -113,7 +113,7 @@
 | PB-68 | AC-28: 30 FPS sınırındaki kayma hatası | MUST | 1 | ✅ 720p 30 FPS |
 | PB-69 | v3'ün 9 yeni üründe final ölçümü (DEC-013) | MUST | 3 | ✅ 12 ürün ort. AUROC 0,976 |
 | PB-70 | Model kartı, değerlendirme rubriği, insan inceleme seti | MUST | 2 | ✅ (inceleme kararları ürün sahibinde) |
-| PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ⏳ yapılmadı (ürün sahibi kararı bekleniyor) |
+| PB-53 | D-BADE iyileştirmesi (yeni ön kayıt, yeni kategori) | COULD | 5 | ✖ kapsam dışı bırakıldı (2 Aralık): yeni bir final açmadan iddia değişmez; gelecek çalışma olarak tezde |
 
 ## Sonraya kalanlar (COULD)
 

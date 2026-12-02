@@ -83,6 +83,6 @@
 
 - Worker imajı hâlâ 3,46 GB (CPU torch). API imajı 1,14 GB.
 - Bulanıklık kuralı v2 (PB-48, DEC-012) yalnız vaka zincirinde. Hafif bulanıklığı her üründe yakalamıyor (toplam %60); ızgarada bulanıklık denetimi yok.
-- 3D ofis gerçek ekranda, kayıt oynatılırken 22–24 FPS; 30 FPS hedefinin altında. Boşta sahne çizilmez (güç tasarrufu); düşük güç ve 2D modları çalışıyor.
+- 3D ofis gerçek ekranda, kayıt oynatılırken ilk ölçümde 22–24 FPS idi. Kare sınırındaki kayma hatası düzeltildikten sonra 720p'de medyan 30 FPS (fps_720p.json). Boşta sahne çizilmez (güç tasarrufu); düşük güç ve 2D modları çalışıyor.
 - 2× kayıt oynatmanın süresi gerçek ekranda ölçülmedi (tahmin ~1,3 dk; 1× ölçüldü: ~2,7 dk).
 - Tek kategori, tek veri seti; LLM yok.

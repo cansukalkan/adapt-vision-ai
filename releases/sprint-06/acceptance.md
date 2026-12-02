@@ -90,7 +90,7 @@
 
 - **PB-53:** D-BADE iyileştirmesi yeni ön kayıtla yapılmadı. Final, iyileştirilmemiş D-BADE ile yapıldı.
 - **PB-48:** 2 Aralık'ta vaka zinciri için yapıldı ([DEC-012](../../docs/decisions/DEC-012-quality-rules-v2.md)). Deneyler ve veri sağlığı v1 kuralında kaldı; dondurulmuş sonuçlar etkilenmedi.
-- **FPS ölçümü:** 2 Aralık'ta gerçek ekranda yapıldı; 22–24 FPS (yukarıda AC-28).
+- **FPS ölçümü:** 2 Aralık'ta gerçek ekranda ilk ölçüm 22–24 FPS idi. Kare sınırındaki kayma hatası düzeltildikten sonra 720p'de medyan 30 FPS (fps_720p.json). (yukarıda AC-28)
 
 ## Testler
 
@@ -151,7 +151,7 @@ Bu iş sırasında bulunan ve düzeltilen iki hata:
 | Ne | Kanıt |
 |---|---|
 | PB-48 bulanıklık kuralı v2 (vaka zinciri): karanlık ama keskin görüntüde yanlış uyarı %93 → %0; güçlü bulanıklık %100 yakalanır (14 ürün, kalibrasyondan ayrı örneklem) | DEC-012, `configs/quality/blur_v2.json`, test_blur_v2.py |
-| Gerçek ekran: kayıt oynatma sırasında 22–24 FPS; canlı akış WebSocket ile; 1× oynatma ~2,7 dk → 2× hız eklendi | real_screen.json |
+| Gerçek ekran: kayıt oynatma sırasında 22–24 FPS (düzeltme öncesi; sonra 30 FPS, fps_720p.json); canlı akış WebSocket ile; 1× oynatma ~2,7 dk → 2× hız eklendi | real_screen.json |
 | Yazma uçlarında commit yanıttan önce (FastAPI `scope="function"`): yeni açılan vakanın hemen okunamaması bir kez gözlendi | deps.py |
 | Ayrı demo veri tabanı ve tek komutluk başlatma (Docker Desktop → db → sunucu + worker → kontrol) | scripts/demo_start.ps1, demo_db.py |
 | Docker Desktop yeniden başlayınca kaybolan port yönlendirmesi için onarım adımı | demo/final_demo.md "Hazırlık" |
