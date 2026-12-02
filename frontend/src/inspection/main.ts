@@ -354,8 +354,9 @@ function reviewSection(item: Case): HTMLElement {
     const note = el("input", { attrs: { maxlength: "1000", placeholder: "Not (isteğe bağlı), ör. yakın çekim fotoğraf gerekli", "aria-label": "Karar notu" } });
     const message = el("p", { className: "form-message", attrs: { role: "status", "aria-live": "polite" } });
     const choices: ["approve" | "reject" | "needs_evidence", string, string][] = [
-      ["approve", "✓ Onayla", "primary"], ["needs_evidence", "? Ek kanıt iste", "secondary"],
-      ["reject", "✕ Reddet", "secondary danger"]];
+      ["approve", "✓ Onayla: model kararı doğru", "primary"],
+      ["needs_evidence", "? Ek kanıt iste: emin değilim", "secondary"],
+      ["reject", "✕ Reddet: model kararı yanlış", "secondary danger"]];
     const buttons = choices.map(([decision, text, cls]) => {
       const button = el("button", { className: cls, text, attrs: { type: "button" } });
       button.addEventListener("click", async () => {
@@ -372,7 +373,7 @@ function reviewSection(item: Case): HTMLElement {
       });
       return button;
     });
-    box.append(el("p", { className: "muted", text: "Sistem senin kararın olmadan \"onaylandı\" demez. Kararın notuyla ve zamanıyla kaydedilir." }),
+    box.append(el("p", { className: "muted", text: "Görüntüdeki kusur durumunu değil, MODELİN KARARINI değerlendir: model \"sağlam\" dediyse ve görüntü gerçekten sağlamsa Onayla. Sistem senin kararın olmadan \"onaylandı\" demez; kararın notuyla ve zamanıyla kaydedilir." }),
       note, el("div", { className: "review-buttons" }, ...buttons), message);
   } else if (!item.reviews.length) {
     box.append(el("p", { className: "muted", text: "Ajanlar işini bitirince karar burada verilir." }));

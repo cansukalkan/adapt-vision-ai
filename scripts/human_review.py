@@ -60,8 +60,10 @@ def prepare() -> None:
 
 
 def _kappa(pairs: list[tuple[bool, bool]]) -> float | None:
+    """Cohen κ. Taraflardan biri hep aynı değeri veriyorsa (ör. model 18/18 doğru) κ anlamsızdır:
+    beklenen uyum gözlenen uyuma eşitlenir; bu durumda None döner ve raporda gerekçesi yazılır."""
     n = len(pairs)
-    if not n:
+    if not n or len({b for _, b in pairs}) < 2 or len({a for a, _ in pairs}) < 2:
         return None
     po = sum(a == b for a, b in pairs) / n
     pa = sum(a for a, _ in pairs) / n
@@ -116,8 +118,11 @@ def report() -> None:
              f"{summary['model_accuracy_on_set']:.0%}"
              if summary["model_accuracy_on_set"] is not None else "- Model kararı: —",
              f"- İnsanın 'model doğru' yargısı ile gerçek doğruluğun uyumu: "
-             f"{summary['human_model_agreement']:.0%} · Cohen κ = "
-             f"{summary['kappa']:.2f}" if summary["kappa"] is not None
+             f"{summary['human_model_agreement']:.0%}"
+             + (f" · Cohen κ = {summary['kappa']:.2f}" if summary["kappa"] is not None else
+                " · Cohen κ hesaplanamaz: model bu sette her vakada doğru olduğu için "
+                "karşılaştırılacak çeşitlilik yok")
+             if summary["human_model_agreement"] is not None
              else "- İnsan–model uyumu: henüz yeterli karar yok",
              f"- Hakem DoD geçme oranı: {summary['judge_pass_rate']:.0%}", "",
              "| # | Ürün | Kusur | Gerçek | Model | Denetçi | İnsan | Not | İddia | Hakem |",
@@ -129,6 +134,25 @@ def report() -> None:
                      f"{'kusurlu' if r['model_defect'] else 'sağlam'} | {r['verdict'] or '—'} | "
                      f"{tr[r['human']]} | {r['note'] or ''} | {r['claims']} | "
                      f"{'✓' if r['judge_passed'] else '✕'} |")
+    mismatch = [r for r in rows if r["human"] in ("approve", "reject")
+                and r["model_defect"] is not None
+                and (r["human"] == "approve") != (r["model_defect"] == r["truth_defect"])]
+    lines += ["", "## Uyuşmazlıklar (insan yargısı ≠ modelin gerçek doğruluğu)", ""]
+    if not mismatch:
+        lines.append("Yok.")
+    for r in sorted(mismatch, key=lambda r: r["n"]):
+        model_ok = r["model_defect"] == r["truth_defect"]
+        lines.append(f"- **#{r['n']}** {r['category']} · {r['defect_type']}: model "
+                     f"{'kusurlu' if r['model_defect'] else 'sağlam'} dedi ve "
+                     f"{'haklıydı' if model_ok else 'yanıldı'}; insan "
+                     f"{'reddetti' if r['human'] == 'reject' else 'onayladı'}"
+                     + (f" (not: \"{r['note']}\")" if r["note"] else "") + ".")
+    if mismatch and all(r["human"] == "reject" and not r["truth_defect"] for r in mismatch):
+        lines += ["", "Bütün uyuşmazlıklar modelin doğru biçimde **sağlam** dediği vakalarda. "
+                      "\"Reddet\" düğmesi \"görüntüde kusur yok\" anlamında kullanılmış olabilir; "
+                      "rubrikte ise \"model kararı yanlış\" demektir. Bu incelemeden sonra düğme "
+                      "metinleri açıklaştırıldı: \"Onayla: model kararı doğru\" / \"Reddet: model "
+                      "kararı yanlış\"."]
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:8]))
     print(f"\nYazıldı: {OUT_MD.relative_to(ROOT)}")
