@@ -7,7 +7,7 @@
 .button-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .button-row button:disabled { opacity: 0.45; cursor: not-allowed; }
 .field { display: grid; gap: 4px; font-size: 13px; margin-bottom: 10px; }
-.field select, .field input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.field select, .field input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
 .field-row { display: grid; grid-template-columns: 1fr 110px; gap: 10px; }
 .form-message { font-size: 13px; min-height: 1.2em; margin: 8px 0 0; }
 .form-message.error { color: var(--bad); }
@@ -17,12 +17,12 @@
 .pill-s-active, .pill-c-running { background: var(--ok-soft); color: var(--ok); }
 .pill-s-paused, .pill-c-paused { background: var(--warn-soft); color: var(--warn); }
 .pill-s-closed { background: var(--surface-3); color: var(--text-2); }
-.pill-c-queued { background: var(--info-soft); color: var(--info); }
-.pill-c-completed { background: var(--accent-soft); color: var(--accent); }
+.pill-c-queued { background: var(--primary-soft); color: var(--primary); }
+.pill-c-completed { background: var(--primary-soft); color: var(--primary); }
 .pill-c-failed { background: var(--bad-soft); color: var(--bad); }
 
 .session-bar { position: relative; height: 14px; background: var(--surface-3); border-radius: 7px; margin: 10px 0 2px; overflow: visible; }
-.session-used { height: 100%; background: var(--accent); border-radius: 7px; transition: width 0.4s; }
+.session-used { height: 100%; background: var(--primary); border-radius: 7px; transition: width 0.4s; }
 .session-cutoff { position: absolute; top: -4px; height: 22px; border-left: 2px dashed var(--bad); }
 .session-scale { position: relative; height: 18px; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
 .session-scale span { position: absolute; top: 0; white-space: nowrap; }
@@ -55,10 +55,10 @@ dl.kv dd { margin: 0; word-break: break-word; }
 .data-table td.reason { color: var(--muted); font-size: 12px; min-width: 220px; }
 #campaign-table tbody tr { cursor: pointer; }
 #campaign-table tbody tr:hover { background: var(--surface-2); }
-#campaign-table tbody tr[aria-selected="true"] { background: var(--accent-soft); }
+#campaign-table tbody tr[aria-selected="true"] { background: var(--primary-soft); }
 .decision { font-weight: 600; white-space: nowrap; }
 .d-accepted { color: var(--ok); }
-.d-rejected { color: #d9480f; }
+.d-rejected { color: var(--warn); }
 .d-failed { color: var(--bad); }
 .d-skipped { color: var(--muted); }
 
@@ -78,14 +78,14 @@ dl.kv dd { margin: 0; word-break: break-word; }
 .curve .tick { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .curve .axis-title { font-size: 12px; fill: var(--muted); }
 .curve .baseline { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
-.curve .best-line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
-.curve .mark { stroke: #fff; stroke-width: 2; }
+.curve .best-line { fill: none; stroke: var(--primary); stroke-width: 2.5; }
+.curve .mark { stroke: var(--card); stroke-width: 2; }
 .curve .pt:hover .mark { r: 8; }
 .curve .pt-label { font-size: 11px; font-weight: 700; fill: var(--text); }
 .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 4px; }
 .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { display: inline-block; }
-.swatch.line { width: 18px; height: 3px; background: var(--accent); }
+.swatch.line { width: 18px; height: 3px; background: var(--primary); }
 .swatch.dash { width: 18px; border-top: 2px dashed var(--muted); }
 .swatch.dot { width: 10px; height: 10px; border-radius: 50%; }
 .chart figcaption { font-size: 12px; margin-top: 4px; }
@@ -102,23 +102,23 @@ dl.kv dd { margin: 0; word-break: break-word; }
 .forest { width: 100%; max-width: 760px; height: auto; display: block; margin: 4px 0 8px; }
 .forest .zero { stroke: var(--text-2); stroke-width: 1.5; }
 .forest .practical { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
-.forest .ci { stroke: var(--accent); stroke-width: 2.5; }
-.forest .mean { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.forest .ci { stroke: var(--primary); stroke-width: 2.5; }
+.forest .mean { fill: var(--primary); stroke: var(--card); stroke-width: 2; }
 .forest .row-label { font-size: 12px; font-weight: 600; fill: var(--text); }
 .forest .tick { font-size: 11px; fill: var(--muted); }
-.inline-select { margin-left: auto; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.inline-select { margin-left: auto; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
 #campaign-table { display: block; max-height: 360px; overflow-y: auto; }
 .decision-panel { display: grid; gap: 6px; }
 details.decision { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--surface-2); font-size: 13px; }
 details.decision summary { cursor: pointer; }
-details.decision tr.chosen td { background: var(--accent-soft); font-weight: 600; }
+details.decision tr.chosen td { background: var(--primary-soft); font-weight: 600; }
 
 /* ---------- Premium katman (tasarım sistemi) ---------- */
 .experiments-layout { gap: 20px; padding: 20px 24px 28px; grid-template-columns: 410px minmax(0, 1fr); }
 .column { gap: 20px; }
 .field select, .field input { padding: 8px 10px; min-height: 36px; }
 .session-bar { height: 10px; border-radius: 999px; }
-.session-used { border-radius: 999px; background: linear-gradient(90deg, #5b7cff, var(--accent)); }
+.session-used { border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--primary)); }
 .health-item { border-radius: var(--radius); }
 .data-table th { text-transform: uppercase; letter-spacing: .04em; font-size: 10.5px; }
 .data-table td { border-bottom-color: var(--line); }

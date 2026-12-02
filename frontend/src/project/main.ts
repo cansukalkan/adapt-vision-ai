@@ -64,9 +64,9 @@ function v3Bars(final: NonNullable<ProjectSummary["final_v3"]>): HTMLElement {
         el("span", { className: "hbar-value", text: pc(v) }));
     })),
     el("div", { className: "hbar-legend" },
-      el("span", {}, el("i", { attrs: { style: "background:#1f9d55" } }), "%90 ve üstü"),
-      el("span", {}, el("i", { attrs: { style: "background:#e08a00" } }), "%75–90"),
-      el("span", {}, el("i", { attrs: { style: "background:#d43c3c" } }), "%75 altı"),
+      el("span", {}, el("i", { className: "leg-good" }), "%90 ve üstü"),
+      el("span", {}, el("i", { className: "leg-mid" }), "%75–90"),
+      el("span", {}, el("i", { className: "leg-low" }), "%75 altı"),
       el("span", {}, "dikey çizgi = %90")));
 }
 
