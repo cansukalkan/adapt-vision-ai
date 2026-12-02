@@ -1,0 +1,2659 @@
+{
+ "run_id": "final_d40cb876c2",
+ "version": "final-eval-v1",
+ "package_sha256": "2c5be85be5a45d12b3b01674536478d50d505fd064536a0f769c583495459ac4",
+ "items": [
+  {
+   "item_id": "pc256|bottle",
+   "model": "pc256",
+   "category": "bottle",
+   "role": "ana",
+   "bank_key": "ba79bcae4c362d3c",
+   "image": {
+    "n": 33,
+    "n_anomalous": 25,
+    "n_normal": 8,
+    "prevalence": 0.7576,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.6089659035205841,
+    "n": 33,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 25,
+     "fn": 0,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7575757575757576,
+    "balanced_accuracy_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.5201531648635864,
+    "n": 33,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 25,
+     "fn": 0,
+     "fp": 0,
+     "tn": 8
+    },
+    "always_defect_accuracy": 0.7575757575757576
+   },
+   "by_defect": {
+    "broken_large": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "broken_small": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "contamination": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.11191
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.20975
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.22696
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.09752
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.22402
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.0733
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.17275
+    },
+    {
+     "defect": "broken_large",
+     "y": 1,
+     "s": 1.27995
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 0.97597
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.0893
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.0545
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.2065
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 0.9957
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.08698
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.20758
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.34048
+    },
+    {
+     "defect": "broken_small",
+     "y": 1,
+     "s": 1.203
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.83897
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.92546
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.98828
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.74728
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 1.19033
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 1.14572
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 1.27595
+    },
+    {
+     "defect": "contamination",
+     "y": 1,
+     "s": 0.86192
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47872
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45399
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.44285
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46271
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45527
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.41577
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.43977
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.44068
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|cable",
+   "model": "pc256",
+   "category": "cable",
+   "role": "ana",
+   "bank_key": "32a2335b336e42d8",
+   "image": {
+    "n": 60,
+    "n_anomalous": 37,
+    "n_normal": 23,
+    "prevalence": 0.6167,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999998,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.8247131109237671,
+    "n": 60,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.972972972972973,
+    "precision": 1.0,
+    "recall": 0.9459459459459459,
+    "specificity": 1.0,
+    "f1": 0.9722222222222222,
+    "confusion": {
+     "tp": 35,
+     "fn": 2,
+     "fp": 0,
+     "tn": 23
+    },
+    "always_defect_accuracy": 0.6166666666666667,
+    "balanced_accuracy_ci95": {
+     "low": 0.9324324324324325,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.7838171720504761,
+    "n": 60,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 37,
+     "fn": 0,
+     "fp": 0,
+     "tn": 23
+    },
+    "always_defect_accuracy": 0.6166666666666667
+   },
+   "by_defect": {
+    "bent_wire": {
+     "n": 5,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cable_swap": {
+     "n": 5,
+     "recall": 0.8,
+     "auroc": 1.0
+    },
+    "combined": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cut_inner_insulation": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cut_outer_insulation": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "missing_cable": {
+     "n": 5,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "missing_wire": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "poke_insulation": {
+     "n": 4,
+     "recall": 0.75,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "bent_wire",
+     "y": 1,
+     "s": 1.25692
+    },
+    {
+     "defect": "bent_wire",
+     "y": 1,
+     "s": 1.20064
+    },
+    {
+     "defect": "bent_wire",
+     "y": 1,
+     "s": 0.95179
+    },
+    {
+     "defect": "bent_wire",
+     "y": 1,
+     "s": 1.30942
+    },
+    {
+     "defect": "bent_wire",
+     "y": 1,
+     "s": 1.17556
+    },
+    {
+     "defect": "cable_swap",
+     "y": 1,
+     "s": 0.82522
+    },
+    {
+     "defect": "cable_swap",
+     "y": 1,
+     "s": 0.8481
+    },
+    {
+     "defect": "cable_swap",
+     "y": 1,
+     "s": 0.78495
+    },
+    {
+     "defect": "cable_swap",
+     "y": 1,
+     "s": 0.86695
+    },
+    {
+     "defect": "cable_swap",
+     "y": 1,
+     "s": 0.82694
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.09703
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.07512
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.17877
+    },
+    {
+     "defect": "combined",
+     "y": 1,
+     "s": 1.12425
+    },
+    {
+     "defect": "cut_inner_insulation",
+     "y": 1,
+     "s": 0.92616
+    },
+    {
+     "defect": "cut_inner_insulation",
+     "y": 1,
+     "s": 1.00294
+    },
+    {
+     "defect": "cut_inner_insulation",
+     "y": 1,
+     "s": 0.83456
+    },
+    {
+     "defect": "cut_inner_insulation",
+     "y": 1,
+     "s": 0.90764
+    },
+    {
+     "defect": "cut_inner_insulation",
+     "y": 1,
+     "s": 1.06736
+    },
+    {
+     "defect": "cut_inner_insulation",
+     "y": 1,
+     "s": 0.98484
+    },
+    {
+     "defect": "cut_outer_insulation",
+     "y": 1,
+     "s": 1.00814
+    },
+    {
+     "defect": "cut_outer_insulation",
+     "y": 1,
+     "s": 0.99589
+    },
+    {
+     "defect": "cut_outer_insulation",
+     "y": 1,
+     "s": 1.014
+    },
+    {
+     "defect": "cut_outer_insulation",
+     "y": 1,
+     "s": 0.93156
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.69709
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.75563
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.72721
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.66971
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.70997
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.71788
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.67241
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.66363
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.69262
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.72547
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.70971
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.76279
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.70955
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.72772
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.6962
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.76659
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.7833
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.74857
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.7612
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.71693
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.72782
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.73279
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.77067
+    },
+    {
+     "defect": "missing_cable",
+     "y": 1,
+     "s": 1.11413
+    },
+    {
+     "defect": "missing_cable",
+     "y": 1,
+     "s": 1.14943
+    },
+    {
+     "defect": "missing_cable",
+     "y": 1,
+     "s": 1.14016
+    },
+    {
+     "defect": "missing_cable",
+     "y": 1,
+     "s": 1.18577
+    },
+    {
+     "defect": "missing_cable",
+     "y": 1,
+     "s": 1.19584
+    },
+    {
+     "defect": "missing_wire",
+     "y": 1,
+     "s": 0.97075
+    },
+    {
+     "defect": "missing_wire",
+     "y": 1,
+     "s": 1.04876
+    },
+    {
+     "defect": "missing_wire",
+     "y": 1,
+     "s": 1.00326
+    },
+    {
+     "defect": "missing_wire",
+     "y": 1,
+     "s": 1.04203
+    },
+    {
+     "defect": "poke_insulation",
+     "y": 1,
+     "s": 0.88373
+    },
+    {
+     "defect": "poke_insulation",
+     "y": 1,
+     "s": 0.81748
+    },
+    {
+     "defect": "poke_insulation",
+     "y": 1,
+     "s": 0.9222
+    },
+    {
+     "defect": "poke_insulation",
+     "y": 1,
+     "s": 0.91753
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|carpet",
+   "model": "pc256",
+   "category": "carpet",
+   "role": "ana",
+   "bank_key": "2c75f249762356aa",
+   "image": {
+    "n": 48,
+    "n_anomalous": 37,
+    "n_normal": 11,
+    "prevalence": 0.7708,
+    "auroc": 0.995085995085995,
+    "auprc": 0.9985583022567375,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.9778869778869779,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.6150643229484558,
+    "n": 48,
+    "accuracy": 0.9583333333333334,
+    "balanced_accuracy": 0.941031941031941,
+    "precision": 0.972972972972973,
+    "recall": 0.972972972972973,
+    "specificity": 0.9090909090909091,
+    "f1": 0.972972972972973,
+    "confusion": {
+     "tp": 36,
+     "fn": 1,
+     "fp": 1,
+     "tn": 10
+    },
+    "always_defect_accuracy": 0.7708333333333334,
+    "balanced_accuracy_ci95": {
+     "low": 0.8366093366093366,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.48736438155174255,
+    "n": 48,
+    "accuracy": 0.875,
+    "balanced_accuracy": 0.7272727272727273,
+    "precision": 0.8604651162790697,
+    "recall": 1.0,
+    "specificity": 0.45454545454545453,
+    "f1": 0.9249999999999999,
+    "confusion": {
+     "tp": 37,
+     "fn": 0,
+     "fp": 6,
+     "tn": 5
+    },
+    "always_defect_accuracy": 0.7708333333333334
+   },
+   "by_defect": {
+    "color": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cut": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "hole": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 0.987012987012987
+    },
+    "metal_contamination": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "thread": {
+     "n": 8,
+     "recall": 0.875,
+     "auroc": 0.9886363636363636
+    }
+   },
+   "scores": [
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.79049
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.87039
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.78235
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.19361
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.8206
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.73284
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.80116
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.75718
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.0354
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.06989
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.15323
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.94754
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.05407
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.11124
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.91606
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46559
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.57724
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.53192
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.62483
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46595
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.59866
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5737
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.48409
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.55049
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46354
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46503
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 0.61816
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 0.97612
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 0.87395
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.05915
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.09867
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.07417
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.02449
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.77159
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.88178
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 1.0096
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.97503
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.98612
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.74541
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.85541
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.91544
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.89372
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.8563
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.61503
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 1.01538
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 1.04172
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.92985
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.97039
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|grid",
+   "model": "pc256",
+   "category": "grid",
+   "role": "ana",
+   "bank_key": "b16fdb6491d4053e",
+   "image": {
+    "n": 30,
+    "n_anomalous": 22,
+    "n_normal": 8,
+    "prevalence": 0.7333,
+    "auroc": 0.9886363636363636,
+    "auprc": 0.9959575997125403,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.9488636363636364,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.5955676138401031,
+    "n": 30,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.9375,
+    "precision": 0.9565217391304348,
+    "recall": 1.0,
+    "specificity": 0.875,
+    "f1": 0.9777777777777777,
+    "confusion": {
+     "tp": 22,
+     "fn": 0,
+     "fp": 1,
+     "tn": 7
+    },
+    "always_defect_accuracy": 0.7333333333333333,
+    "balanced_accuracy_ci95": {
+     "low": 0.8125,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.5857576131820679,
+    "n": 30,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.9375,
+    "precision": 0.9565217391304348,
+    "recall": 1.0,
+    "specificity": 0.875,
+    "f1": 0.9777777777777777,
+    "confusion": {
+     "tp": 22,
+     "fn": 0,
+     "fp": 1,
+     "tn": 7
+    },
+    "always_defect_accuracy": 0.7333333333333333
+   },
+   "by_defect": {
+    "bent": {
+     "n": 5,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "broken": {
+     "n": 5,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "glue": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 0.9375
+    },
+    "metal_contamination": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "thread": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.8707
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.80439
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.69119
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.67135
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.87691
+    },
+    {
+     "defect": "broken",
+     "y": 1,
+     "s": 1.13186
+    },
+    {
+     "defect": "broken",
+     "y": 1,
+     "s": 0.98563
+    },
+    {
+     "defect": "broken",
+     "y": 1,
+     "s": 0.74681
+    },
+    {
+     "defect": "broken",
+     "y": 1,
+     "s": 0.75018
+    },
+    {
+     "defect": "broken",
+     "y": 1,
+     "s": 0.85181
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 0.62028
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 0.65773
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 0.73058
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 0.61282
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.48574
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.50375
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.52837
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.55741
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45663
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.52162
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.49475
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.62855
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.915
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.73342
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.7431
+    },
+    {
+     "defect": "metal_contamination",
+     "y": 1,
+     "s": 0.77322
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 1.12254
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 1.01358
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.77792
+    },
+    {
+     "defect": "thread",
+     "y": 1,
+     "s": 0.84984
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|hazelnut",
+   "model": "pc256",
+   "category": "hazelnut",
+   "role": "ana",
+   "bank_key": "5b929b0f3f59ec6f",
+   "image": {
+    "n": 44,
+    "n_anomalous": 28,
+    "n_normal": 16,
+    "prevalence": 0.6364,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.8517227172851562,
+    "n": 44,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 28,
+     "fn": 0,
+     "fp": 0,
+     "tn": 16
+    },
+    "always_defect_accuracy": 0.6363636363636364,
+    "balanced_accuracy_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.8935760259628296,
+    "n": 44,
+    "accuracy": 0.9772727272727273,
+    "balanced_accuracy": 0.9821428571428572,
+    "precision": 1.0,
+    "recall": 0.9642857142857143,
+    "specificity": 1.0,
+    "f1": 0.9818181818181818,
+    "confusion": {
+     "tp": 27,
+     "fn": 1,
+     "fp": 0,
+     "tn": 16
+    },
+    "always_defect_accuracy": 0.6363636363636364
+   },
+   "by_defect": {
+    "crack": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cut": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "hole": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "print": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 1.06285
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 1.05454
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 1.02873
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 1.13398
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 1.04173
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 1.05294
+    },
+    {
+     "defect": "crack",
+     "y": 1,
+     "s": 0.91009
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.01531
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.96352
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.8741
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.00211
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.98907
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.94383
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.02336
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.73134
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.66977
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.67734
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.72439
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.7621
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.7258
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.67692
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.73449
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.67337
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.72667
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.68139
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.68076
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.68365
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.75313
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.73712
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.751
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.24475
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.21862
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.19987
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.07397
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.16716
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.20825
+    },
+    {
+     "defect": "hole",
+     "y": 1,
+     "s": 1.1071
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.27497
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.15769
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.20279
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.51434
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.33221
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.2555
+    },
+    {
+     "defect": "print",
+     "y": 1,
+     "s": 1.1907
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|leather",
+   "model": "pc256",
+   "category": "leather",
+   "role": "ana",
+   "bank_key": "480370f1d017714e",
+   "image": {
+    "n": 51,
+    "n_anomalous": 38,
+    "n_normal": 13,
+    "prevalence": 0.7451,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.595146656036377,
+    "n": 51,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 38,
+     "fn": 0,
+     "fp": 0,
+     "tn": 13
+    },
+    "always_defect_accuracy": 0.7450980392156863,
+    "balanced_accuracy_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.5128631591796875,
+    "n": 51,
+    "accuracy": 0.9803921568627451,
+    "balanced_accuracy": 0.9615384615384616,
+    "precision": 0.9743589743589743,
+    "recall": 1.0,
+    "specificity": 0.9230769230769231,
+    "f1": 0.9870129870129869,
+    "confusion": {
+     "tp": 38,
+     "fn": 0,
+     "fp": 1,
+     "tn": 12
+    },
+    "always_defect_accuracy": 0.7450980392156863
+   },
+   "by_defect": {
+    "color": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cut": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "fold": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "glue": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "poke": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.1468
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.00615
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.81746
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.84564
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.87209
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.83308
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.96777
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.69624
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.8898
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.77152
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.10845
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.23544
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.76465
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.76275
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 0.77642
+    },
+    {
+     "defect": "cut",
+     "y": 1,
+     "s": 1.05902
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 1.01642
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 1.0998
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 1.02986
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 0.96244
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 1.01305
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 1.15132
+    },
+    {
+     "defect": "fold",
+     "y": 1,
+     "s": 1.05725
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 1.06003
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 0.6571
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 1.18113
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 1.21095
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 1.12263
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 1.02686
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 1.36971
+    },
+    {
+     "defect": "glue",
+     "y": 1,
+     "s": 0.92939
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47106
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45683
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46517
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47295
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.4747
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46437
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45976
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.45992
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.47845
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.43825
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.46802
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5072
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5273
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 0.94137
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 1.18715
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 1.12995
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 1.06307
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 0.99157
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 1.15041
+    },
+    {
+     "defect": "poke",
+     "y": 1,
+     "s": 1.16965
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|metal_nut",
+   "model": "pc256",
+   "category": "metal_nut",
+   "role": "ana",
+   "bank_key": "c481f7c509765b97",
+   "image": {
+    "n": 46,
+    "n_anomalous": 37,
+    "n_normal": 9,
+    "prevalence": 0.8043,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999998,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.7479054927825928,
+    "n": 46,
+    "accuracy": 0.9347826086956522,
+    "balanced_accuracy": 0.9594594594594594,
+    "precision": 1.0,
+    "recall": 0.918918918918919,
+    "specificity": 1.0,
+    "f1": 0.9577464788732395,
+    "confusion": {
+     "tp": 34,
+     "fn": 3,
+     "fp": 0,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8043478260869565,
+    "balanced_accuracy_ci95": {
+     "low": 0.9054054054054055,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.6902262568473816,
+    "n": 46,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 37,
+     "fn": 0,
+     "fp": 0,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8043478260869565
+   },
+   "by_defect": {
+    "bent": {
+     "n": 10,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "color": {
+     "n": 9,
+     "recall": 0.8888888888888888,
+     "auroc": 1.0
+    },
+    "flip": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 9,
+     "recall": 0.7777777777777778,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 1.03022
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.99612
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.81057
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.89933
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 1.05849
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.88885
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.98924
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.94591
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.96532
+    },
+    {
+     "defect": "bent",
+     "y": 1,
+     "s": 0.8177
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.906
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.00891
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.74668
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.7889
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.01029
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.93945
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.04039
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 1.0112
+    },
+    {
+     "defect": "color",
+     "y": 1,
+     "s": 0.87779
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.10353
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.01146
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.05831
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.09656
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.03761
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.04575
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.07052
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.03524
+    },
+    {
+     "defect": "flip",
+     "y": 1,
+     "s": 1.02452
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.61715
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.65788
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.65532
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.66115
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.62541
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.6767
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.65511
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.62948
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.56158
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.76822
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 1.00924
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.92776
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.90625
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.95026
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.85589
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.74892
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.72942
+    },
+    {
+     "defect": "scratch",
+     "y": 1,
+     "s": 0.72466
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|toothbrush",
+   "model": "pc256",
+   "category": "toothbrush",
+   "role": "ana",
+   "bank_key": "0e00799d350ebacd",
+   "image": {
+    "n": 17,
+    "n_anomalous": 12,
+    "n_normal": 5,
+    "prevalence": 0.7059,
+    "auroc": 0.8166666666666667,
+    "auprc": 0.9146536334036334,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.5495833333333341,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.7568220794200897,
+    "n": 17,
+    "accuracy": 0.5294117647058824,
+    "balanced_accuracy": 0.6083333333333334,
+    "precision": 0.8333333333333334,
+    "recall": 0.4166666666666667,
+    "specificity": 0.8,
+    "f1": 0.5555555555555556,
+    "confusion": {
+     "tp": 5,
+     "fn": 7,
+     "fp": 1,
+     "tn": 4
+    },
+    "always_defect_accuracy": 0.7058823529411765,
+    "balanced_accuracy_ci95": {
+     "low": 0.3666666666666667,
+     "high": 0.7916666666666667,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.5653369426727295,
+    "n": 17,
+    "accuracy": 0.8823529411764706,
+    "balanced_accuracy": 0.8,
+    "precision": 0.8571428571428571,
+    "recall": 1.0,
+    "specificity": 0.6,
+    "f1": 0.923076923076923,
+    "confusion": {
+     "tp": 12,
+     "fn": 0,
+     "fp": 2,
+     "tn": 3
+    },
+    "always_defect_accuracy": 0.7058823529411765
+   },
+   "by_defect": {
+    "defective": {
+     "n": 12,
+     "recall": 0.4166666666666667,
+     "auroc": 0.8166666666666667
+    }
+   },
+   "scores": [
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.64205
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.64181
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.75622
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.63066
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 1.23354
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.72628
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.654
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 1.23609
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 1.08177
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 1.27831
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.71282
+    },
+    {
+     "defect": "defective",
+     "y": 1,
+     "s": 0.88386
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.49837
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.68859
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.76572
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.51994
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.51345
+    }
+   ]
+  },
+  {
+   "item_id": "pc256|transistor",
+   "model": "pc256",
+   "category": "transistor",
+   "role": "ana",
+   "bank_key": "c6b7de7dfd30b7ed",
+   "image": {
+    "n": 40,
+    "n_anomalous": 16,
+    "n_normal": 24,
+    "prevalence": 0.4,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.6915456652641296,
+    "n": 40,
+    "accuracy": 0.975,
+    "balanced_accuracy": 0.9791666666666667,
+    "precision": 0.9411764705882353,
+    "recall": 1.0,
+    "specificity": 0.9583333333333334,
+    "f1": 0.9696969696969697,
+    "confusion": {
+     "tp": 16,
+     "fn": 0,
+     "fp": 1,
+     "tn": 23
+    },
+    "always_defect_accuracy": 0.4,
+    "balanced_accuracy_ci95": {
+     "low": 0.9375,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.728006899356842,
+    "n": 40,
+    "accuracy": 0.975,
+    "balanced_accuracy": 0.9791666666666667,
+    "precision": 0.9411764705882353,
+    "recall": 1.0,
+    "specificity": 0.9583333333333334,
+    "f1": 0.9696969696969697,
+    "confusion": {
+     "tp": 16,
+     "fn": 0,
+     "fp": 1,
+     "tn": 23
+    },
+    "always_defect_accuracy": 0.4
+   },
+   "by_defect": {
+    "bent_lead": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "cut_lead": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "damaged_case": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "misplaced": {
+     "n": 4,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   },
+   "scores": [
+    {
+     "defect": "bent_lead",
+     "y": 1,
+     "s": 0.78218
+    },
+    {
+     "defect": "bent_lead",
+     "y": 1,
+     "s": 0.78168
+    },
+    {
+     "defect": "bent_lead",
+     "y": 1,
+     "s": 0.81785
+    },
+    {
+     "defect": "bent_lead",
+     "y": 1,
+     "s": 0.86454
+    },
+    {
+     "defect": "cut_lead",
+     "y": 1,
+     "s": 0.80788
+    },
+    {
+     "defect": "cut_lead",
+     "y": 1,
+     "s": 0.85006
+    },
+    {
+     "defect": "cut_lead",
+     "y": 1,
+     "s": 0.88725
+    },
+    {
+     "defect": "cut_lead",
+     "y": 1,
+     "s": 0.76754
+    },
+    {
+     "defect": "damaged_case",
+     "y": 1,
+     "s": 0.97843
+    },
+    {
+     "defect": "damaged_case",
+     "y": 1,
+     "s": 0.77872
+    },
+    {
+     "defect": "damaged_case",
+     "y": 1,
+     "s": 0.89494
+    },
+    {
+     "defect": "damaged_case",
+     "y": 1,
+     "s": 1.02193
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58714
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.57946
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58219
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.56965
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.56881
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.55681
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.73412
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.56374
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58933
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.6026
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.62346
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.5702
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.6097
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.6237
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.60721
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.59154
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58029
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.57774
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.60775
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.58359
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.65011
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.6482
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.59252
+    },
+    {
+     "defect": "good",
+     "y": 0,
+     "s": 0.61882
+    },
+    {
+     "defect": "misplaced",
+     "y": 1,
+     "s": 0.77544
+    },
+    {
+     "defect": "misplaced",
+     "y": 1,
+     "s": 0.98488
+    },
+    {
+     "defect": "misplaced",
+     "y": 1,
+     "s": 1.1459
+    },
+    {
+     "defect": "misplaced",
+     "y": 1,
+     "s": 1.23342
+    }
+   ]
+  }
+ ]
+}
