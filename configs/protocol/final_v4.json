@@ -1,0 +1,158 @@
+{
+ "package_id": "final_v4",
+ "decision": "DEC-013",
+ "decision_commit": "93ea4ea",
+ "status": "frozen",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "final_manifest_sha256": "c3961a96e0391136e5437b6986d14018b37209f3a4f2332c71cba98d09a1e138",
+ "model": {
+  "id": "pc256",
+  "selection": "DEC-010'da seçildi; değişiklik yok"
+ },
+ "metrics": {
+  "image": "AUROC + AUPRC, katmanlı bootstrap %95 GA (2.000 tekrar)",
+  "threshold_primary": "dev_search Youden eşiği: doğruluk, dengeli doğruluk (+%95 GA), kesinlik, duyarlılık, özgüllük, F1, karışıklık matrisi",
+  "threshold_secondary": "normal-referans eşiği (kusur görmeden)"
+ },
+ "items": [
+  {
+   "item_id": "pc256|bottle",
+   "model": "pc256",
+   "category": "bottle",
+   "role": "ana",
+   "bank_key": "ba79bcae4c362d3c",
+   "thresholds": {
+    "youden_dev_search": 0.6089659035205841,
+    "normal_max": 0.5201531648635864
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   }
+  },
+  {
+   "item_id": "pc256|cable",
+   "model": "pc256",
+   "category": "cable",
+   "role": "ana",
+   "bank_key": "32a2335b336e42d8",
+   "thresholds": {
+    "youden_dev_search": 0.8247131109237671,
+    "normal_max": 0.7838171720504761
+   },
+   "dev_confirm": {
+    "auroc": 0.9953703703703703,
+    "balanced_accuracy": 0.9166666666666667
+   }
+  },
+  {
+   "item_id": "pc256|carpet",
+   "model": "pc256",
+   "category": "carpet",
+   "role": "ana",
+   "bank_key": "2c75f249762356aa",
+   "thresholds": {
+    "youden_dev_search": 0.6150643229484558,
+    "normal_max": 0.48736438155174255
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 0.9166666666666667
+   }
+  },
+  {
+   "item_id": "pc256|grid",
+   "model": "pc256",
+   "category": "grid",
+   "role": "ana",
+   "bank_key": "b16fdb6491d4053e",
+   "thresholds": {
+    "youden_dev_search": 0.5955676138401031,
+    "normal_max": 0.5857576131820679
+   },
+   "dev_confirm": {
+    "auroc": 0.975,
+    "balanced_accuracy": 0.95
+   }
+  },
+  {
+   "item_id": "pc256|hazelnut",
+   "model": "pc256",
+   "category": "hazelnut",
+   "role": "ana",
+   "bank_key": "5b929b0f3f59ec6f",
+   "thresholds": {
+    "youden_dev_search": 0.8517227172851562,
+    "normal_max": 0.8935760259628296
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   }
+  },
+  {
+   "item_id": "pc256|leather",
+   "model": "pc256",
+   "category": "leather",
+   "role": "ana",
+   "bank_key": "480370f1d017714e",
+   "thresholds": {
+    "youden_dev_search": 0.595146656036377,
+    "normal_max": 0.5128631591796875
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   }
+  },
+  {
+   "item_id": "pc256|metal_nut",
+   "model": "pc256",
+   "category": "metal_nut",
+   "role": "ana",
+   "bank_key": "c481f7c509765b97",
+   "thresholds": {
+    "youden_dev_search": 0.7479054927825928,
+    "normal_max": 0.6902262568473816
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   }
+  },
+  {
+   "item_id": "pc256|toothbrush",
+   "model": "pc256",
+   "category": "toothbrush",
+   "role": "ana",
+   "bank_key": "0e00799d350ebacd",
+   "thresholds": {
+    "youden_dev_search": 0.7568220794200897,
+    "normal_max": 0.5653369426727295
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 0.9166666666666667
+   }
+  },
+  {
+   "item_id": "pc256|transistor",
+   "model": "pc256",
+   "category": "transistor",
+   "role": "ana",
+   "bank_key": "c6b7de7dfd30b7ed",
+   "thresholds": {
+    "youden_dev_search": 0.6915456652641296,
+    "normal_max": 0.728006899356842
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   }
+  }
+ ],
+ "frozen": {
+  "frozen_at": "2026-12-02T09:13:44+00:00",
+  "content_sha256": "2c5be85be5a45d12b3b01674536478d50d505fd064536a0f769c583495459ac4"
+ }
+}
