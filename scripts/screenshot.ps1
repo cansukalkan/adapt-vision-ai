@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Çalışan ofis arayüzünün ekran görüntüsünü alır (Microsoft Edge, görünmez modda).
 
@@ -22,6 +22,9 @@ if (-not $edge) { throw "Microsoft Edge bulunamadı." }
 $target = [System.IO.Path]::GetFullPath($Out)
 New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
 $profileDir = Join-Path $env:TEMP "adapt-screenshot-profile"
+# Önbellek temizlenir: yeni derlenen arayüz yerine eski CSS/JS gösterilmesin.
+Remove-Item (Join-Path $profileDir "Default\Cache") -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $profileDir "Default\Code Cache") -Recurse -Force -ErrorAction SilentlyContinue
 
 # Gerçek GPU (Direct3D 11) kullanılır; yazılımsal swiftshader ile WebGL çıktısı yakalanamadı.
 # Not: Sayfada açık kalan bir akış (SSE) varsa Edge beklemeyi hiç bitiremez. Bu yüzden
