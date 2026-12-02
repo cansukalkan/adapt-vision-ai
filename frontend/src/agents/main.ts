@@ -14,6 +14,7 @@ import { byId, el } from "../shared/dom";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import { LiveFeed } from "../shared/stream";
 import type { Case, Layout, OfficeEvent, OfficeState } from "../shared/types";
+import { setWalkSpeedFactor } from "./avatar";
 import { DEFAULT_DIRECTOR_OPTIONS, Director } from "./director";
 import { type FeedEntry, type Mode, nameOf, renderActive, renderAgentDetail, renderDepartments, renderFeed, renderMode, renderTaskBoard } from "./panels";
 import { planPath } from "./pathing";
@@ -112,6 +113,7 @@ function applySnapshot(state: OfficeState): void {
 async function enterLive(): Promise<void> {
   mode = "live";
   director = new Director(DEFAULT_DIRECTOR_OPTIONS);
+  setWalkSpeedFactor(1);
   feed = [];
   renderMode("live");
   try {
@@ -129,17 +131,26 @@ async function enterLive(): Promise<void> {
 }
 
 // Kayıt oynatma hızı (PB-52). Zaman damgaları her hızda olayın gerçek zamanıdır.
-const REPLAY_SPEEDS: Record<string, { minGapMs: number; maxBacklog: number }> = {
-  "1": { minGapMs: REPLAY_GAP_MS, maxBacklog: 1000 }, // yürüyüşlerle, gerçekçi
-  "4": { minGapMs: REPLAY_GAP_MS / 4, maxBacklog: 0 }, // yürüyüşler anlık
-  anlik: { minGapMs: 0, maxBacklog: 0 }, // bütün kayıt hemen sonuç durumuna gelir
+// Gerçek ekranda ölçüldü (releases/sprint-06/real_screen.json): 98 olaylık bir vaka 1×'te ~2,7 dk.
+// 2× yürüyüşleri korur, hem beklemeleri hem yürümeyi hızlandırır (sunum için önerilen hız).
+const REPLAY_SPEEDS: Record<string, { minGapMs: number; maxBacklog: number; walk: number }> = {
+  "1": { minGapMs: REPLAY_GAP_MS, maxBacklog: 1000, walk: 1 }, // yürüyüşlerle, gerçekçi
+  "2": { minGapMs: REPLAY_GAP_MS / 2, maxBacklog: 1000, walk: 2.5 }, // yürüyüşlerle, hızlı
+  "4": { minGapMs: REPLAY_GAP_MS / 4, maxBacklog: 0, walk: 1 }, // yürüyüşler anlık
+  anlik: { minGapMs: 0, maxBacklog: 0, walk: 1 }, // bütün kayıt hemen sonuç durumuna gelir
 };
 let replaySpeed = "1";
+
+function applyReplaySpeed(): void {
+  director.setOptions(REPLAY_SPEEDS[replaySpeed]);
+  setWalkSpeedFactor(REPLAY_SPEEDS[replaySpeed].walk);
+}
 
 async function enterReplay(caseItem: Case): Promise<void> {
   mode = "replay";
   replayTitle = caseItem.title;
   director = new Director(REPLAY_SPEEDS[replaySpeed]);
+  setWalkSpeedFactor(REPLAY_SPEEDS[replaySpeed].walk);
   feed = [];
   world.resetAll();
   renderMode("replay", caseItem.title);
@@ -153,6 +164,7 @@ async function enterReplay(caseItem: Case): Promise<void> {
 function enterSynthetic(): void {
   mode = "synthetic";
   director = new Director({ minGapMs: 650, maxBacklog: 1000 });
+  setWalkSpeedFactor(1);
   feed = [];
   world.resetAll();
   renderMode("synthetic");
@@ -262,7 +274,7 @@ async function start(): Promise<void> {
   }
   speedSelect.addEventListener("change", () => {
     replaySpeed = speedSelect.value;
-    if (mode === "replay") director.setOptions(REPLAY_SPEEDS[replaySpeed]);
+    if (mode === "replay") applyReplaySpeed();
   });
   let savedView: string | null = null;
   try { savedView = localStorage.getItem("adapt.view"); } catch { savedView = null; }

@@ -10,6 +10,12 @@ import { STATUS_LABELS } from "../shared/types";
 import type { Point } from "../shared/types";
 
 const WALK_SPEED = 4.2; // m/s (okunurluk için hızlandırılmış yürüme)
+let walkFactor = 1; // kayıt oynatma hızına göre (2× oynatmada yürüyüş de hızlanır)
+
+/** Bütün avatarların yürüme hızı çarpanı (1 = normal). */
+export function setWalkSpeedFactor(factor: number): void {
+  walkFactor = factor > 0 ? factor : 1;
+}
 const TURN_SPEED = 9; // rad/s
 const DELIVER_SECONDS = 0.6;
 const HOP_SECONDS = 0.6;
@@ -275,7 +281,7 @@ export class Avatar {
         const toTarget = target.clone().sub(position);
         const distance = toTarget.length();
         this.turnTowards(Math.atan2(toTarget.x, toTarget.z), dt);
-        const step = WALK_SPEED * dt;
+        const step = WALK_SPEED * walkFactor * dt;
         if (distance <= step) {
           position.copy(target);
           action.points.shift();

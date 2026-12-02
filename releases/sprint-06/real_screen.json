@@ -1,0 +1,22 @@
+{
+ "browser": "Microsoft Edge, görünür pencere 1600×900 (örtülme kısıtlaması kapalı)",
+ "measured_at": "2026-12-02",
+ "idle": "Sahne yalnız bir şey değiştiğinde çizilir; boşta 0 FPS bir hata değil, güç tasarrufudur.",
+ "replay_1x": {
+  "case_id": "case_07349abc65cb",
+  "events": 98,
+  "fps_while_animating": {
+   "n": 30,
+   "min": 22,
+   "max": 24,
+   "median": 23
+  },
+  "progress": "60 sn'de 93 → 58 olay geride (~0,6 olay/sn); tamamı ~2,7 dk (tahmin, ölçümün ilk 60 sn'sinden)"
+ },
+ "replay_2x": {
+  "status": "ölçülmedi",
+  "note": "2× hız eklendi (beklemeler /2, yürüme ×2,5); süresi gerçek ekranda ölçülmedi. Tahmin ~1,3 dk."
+ },
+ "live_transport": "Gerçek tarayıcıda canlı akış WebSocket ile bağlandı (rozet: 'anlık akış · WebSocket')",
+ "target": "3D 30 FPS hedefi: hareket sırasında 22–24 FPS (hedefin altında; akıcı görünür)"
+}
