@@ -10,7 +10,10 @@ import { CSS2DObject, CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRe
 import type { AgentDef, Department, Layout, StationDef } from "../shared/types";
 import { STATUS_LABELS } from "../shared/types";
 import { Avatar } from "./avatar";
-import { OFFICE_COLORS, bookshelf, parquetTexture, screenUiTexture, wallClock, waterCooler, windowMesh, workstation } from "./decor";
+import {
+  OFFICE_COLORS, blackShelf, cityWindow, concreteTexture, deskFrame, fiddleTree, loungeSet, monstera, officeChair,
+  printerStation, screenUiTexture, snakePlant, wallClock, waterCooler, workstation,
+} from "./decor";
 import { nextFrame } from "./frameCap";
 import { SEAT_OFFSET, spotOf } from "./pathing";
 
@@ -115,29 +118,27 @@ export class OfficeWorld {
   // ---- sahne -------------------------------------------------------------------------
 
   private buildRoom(): void {
-    // Sıcak ofis ışığı: pencereden gelen gün ışığı tonu.
-    this.scene.add(new THREE.HemisphereLight("#fff6e8", "#b89b7a", 2.1));
-    const sun = new THREE.DirectionalLight("#fff1dc", 1.35);
+    // Gün ışığı: nötr beyaz, pencere tarafından hafif sıcak
+    this.scene.add(new THREE.HemisphereLight("#ffffff", "#c9ccd1", 2.2));
+    const sun = new THREE.DirectionalLight("#fff8ee", 1.3);
     sun.position.set(-8, 14, 10);
     this.scene.add(sun);
 
     const { width, depth } = this.layout.floor;
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(width, depth),
-      new THREE.MeshLambertMaterial({ map: parquetTexture(width, depth) }));
+      new THREE.MeshLambertMaterial({ map: concreteTexture(width, depth) }));
     floor.rotation.x = -Math.PI / 2;
     this.scene.add(floor);
 
-    // Koridorda kenar şeritli halı yolluk
-    const edge = new THREE.Mesh(new THREE.PlaneGeometry(width - 1, 3.2), new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.runnerEdge }));
-    edge.rotation.x = -Math.PI / 2;
-    edge.position.set(0, 0.006, this.layout.corridor_z);
-    const runner = new THREE.Mesh(new THREE.PlaneGeometry(width - 1.4, 2.8), new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.runner }));
-    runner.rotation.x = -Math.PI / 2;
-    runner.position.set(0, 0.008, this.layout.corridor_z);
-    this.scene.add(edge, runner);
+    // Koridor: bir ton koyu beton şerit
+    const corridor = new THREE.Mesh(new THREE.PlaneGeometry(width - 1, 3.2),
+      new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.corridor, transparent: true, opacity: 0.55 }));
+    corridor.rotation.x = -Math.PI / 2;
+    corridor.position.set(0, 0.006, this.layout.corridor_z);
+    this.scene.add(corridor);
     this.addSign({ x: -12.4, z: this.layout.corridor_z }, "Koridor", "#495057", 0.3, "corridor-sign");
 
-    // Bej duvarlar ve ahşap süpürgelik
+    // Beyaz duvarlar, koyu süpürgelik
     const wall = new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.wall });
     const base = new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.baseboard });
     const back = new THREE.Mesh(new THREE.BoxGeometry(width, 3.2, 0.2), wall);
@@ -146,39 +147,75 @@ export class OfficeWorld {
     left.position.set(-width / 2, 1.6, 0);
     const right = left.clone();
     right.position.x = width / 2;
-    const backBase = new THREE.Mesh(new THREE.BoxGeometry(width, 0.18, 0.24), base);
-    backBase.position.set(0, 0.09, -depth / 2 + 0.02);
-    const leftBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, depth), base);
-    leftBase.position.set(-width / 2 + 0.02, 0.09, 0);
+    const backBase = new THREE.Mesh(new THREE.BoxGeometry(width, 0.12, 0.24), base);
+    backBase.position.set(0, 0.06, -depth / 2 + 0.02);
+    const leftBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, depth), base);
+    leftBase.position.set(-width / 2 + 0.02, 0.06, 0);
     const rightBase = leftBase.clone();
     rightBase.position.x = width / 2 - 0.02;
     this.scene.add(back, left, right, backBase, leftBase, rightBase);
 
-    // Pencereler: arka duvarda (ortadaki durum ekranının iki yanında) ve yan duvarlarda
+    // Şehir manzaralı büyük pencereler: arka duvarda (durum ekranının iki yanında) ve yan duvarlarda
     const backZ = -depth / 2 + 0.11;
-    for (const x of [-14.2, -9.4, 9.4, 14.2]) {
-      const w = windowMesh(3.0, 1.5);
-      w.position.set(x, 1.95, backZ);
+    for (const x of [-12.6, -7.6, 7.6, 12.6]) {
+      const w = cityWindow(4.2, 2.3);
+      w.position.set(x, 1.75, backZ);
       this.scene.add(w);
     }
     for (const side of [-1, 1]) {
       for (const z of [-7.2, 7.2]) {
-        const w = windowMesh(3.4, 1.5);
-        w.position.set(side * (width / 2 - 0.11), 1.95, z);
+        const w = cityWindow(6.0, 2.3);
+        w.position.set(side * (width / 2 - 0.11), 1.75, z);
         w.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
         this.scene.add(w);
       }
-      // Koridor uçlarında kitaplık ve su sebili
-      const shelf = bookshelf();
-      shelf.position.set(side * (width / 2 - 0.32), 0, this.layout.corridor_z - 0.6);
+    }
+
+    // Koridor uçları: solda oturma köşesi ve raf, sağda yazıcı, raf ve su sebili
+    const cz = this.layout.corridor_z;
+    const lounge = loungeSet();
+    lounge.position.set(-width / 2 + 1.7, 0, cz);
+    this.scene.add(lounge);
+    for (const side of [-1, 1]) {
+      const shelf = blackShelf();
+      shelf.position.set(side * (width / 2 - 0.3), 0, cz + (side === -1 ? -1.25 : 0.9));
       shelf.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
       this.scene.add(shelf);
     }
+    const printer = printerStation();
+    printer.position.set(width / 2 - 0.45, 0, cz - 0.9);
+    printer.rotation.y = -Math.PI / 2;
     const cooler = waterCooler();
-    cooler.position.set(width / 2 - 0.45, 0, this.layout.corridor_z + 1.0);
-    this.scene.add(cooler);
+    cooler.position.set(width / 2 - 1.5, 0, cz - 1.25);
+    this.scene.add(printer, cooler);
+
+    // Büyük saksı bitkileri: oda köşeleri, departman araları ve koridor kenarları
+    const plants: [() => THREE.Group, number, number][] = [
+      // oda köşeleri
+      [() => fiddleTree(1.6), -width / 2 + 0.8, -depth / 2 + 0.8],
+      [() => monstera(1.7), width / 2 - 0.9, -depth / 2 + 0.9],
+      [() => snakePlant(1.5), -width / 2 + 0.7, depth / 2 - 0.7],
+      [() => fiddleTree(1.6), width / 2 - 0.8, depth / 2 - 0.8],
+      // arka sıradaki departmanların arası (duvar dibi ve koridor kenarı)
+      [() => snakePlant(1.4), -5.75, -depth / 2 + 0.7],
+      [() => snakePlant(1.4), 5.75, -depth / 2 + 0.7],
+      [() => monstera(1.4), -5.75, -2.4],
+      [() => monstera(1.4), 5.75, -2.4],
+      // ön sıra: onay masasının iki yanı ve duvar dibi (yürüyüş yollarının dışında)
+      [() => fiddleTree(1.4), -2.6, depth / 2 - 0.9],
+      [() => fiddleTree(1.4), 3.6, depth / 2 - 0.9],
+      [() => snakePlant(1.3), 4.6, 2.5],
+      // koridor uçları
+      [() => snakePlant(1.3), -width / 2 + 3.4, this.layout.corridor_z + 1.3],
+      [() => monstera(1.3), width / 2 - 2.8, this.layout.corridor_z + 1.3],
+    ];
+    for (const [make, x, z] of plants) {
+      const plant = make();
+      plant.position.set(x, 0, z);
+      this.scene.add(plant);
+    }
     const clock = wallClock();
-    clock.position.set(-5.2, 2.45, backZ + 0.02);
+    clock.position.set(-4.4, 2.55, backZ + 0.02);
     this.scene.add(clock);
   }
 
@@ -195,8 +232,8 @@ export class OfficeWorld {
 
   private buildDepartment(department: Department): void {
     const { center, size } = department;
-    // Departman halısı: kendi rengi, ofisin bej tonuyla yumuşatılır.
-    const rug = new THREE.Color(department.color).lerp(new THREE.Color(OFFICE_COLORS.beige), 0.35);
+    // Departman halısı: kendi rengi, beton tonuyla yumuşatılır.
+    const rug = new THREE.Color(department.color).lerp(new THREE.Color(OFFICE_COLORS.rugBase), 0.35);
     const zone = new THREE.Mesh(new THREE.PlaneGeometry(size.w, size.d), new THREE.MeshLambertMaterial({ color: rug }));
     zone.rotation.x = -Math.PI / 2;
     zone.position.set(center.x, 0.012, center.z);
@@ -220,9 +257,13 @@ export class OfficeWorld {
       top.position.set(x, WALL_HEIGHT + 0.04, z);
       this.scene.add(wall, top);
     }
-    // Köşelerde bitki
+    // Köşelerde saksı bitkileri (departmana göre değişen türler)
+    const kinds = [snakePlant, monstera, fiddleTree];
+    const k = this.layout.departments.indexOf(department);
     for (const sx of [-1, 1]) {
-      this.addPlant(center.x + sx * (size.w / 2 - 0.5), farZ + (isBackRow ? 0.5 : -0.5));
+      const plant = kinds[(k + (sx === 1 ? 1 : 0)) % kinds.length](1.25);
+      plant.position.set(center.x + sx * (size.w / 2 - 0.55), 0, farZ + (isBackRow ? 0.55 : -0.55));
+      this.scene.add(plant);
     }
     // Tabela departmanın koridora açılan kenarında, yere yakın durur (ajan etiketleriyle çakışmaz).
     // Arka sırada koridor kenarında, ön sırada kameraya yakın kenarda (ajan etiketlerinden uzak).
@@ -232,45 +273,22 @@ export class OfficeWorld {
     sign.addEventListener("click", () => this.callbacks.onSelectDepartment(department.department_id));
   }
 
-  private addPlant(x: number, z: number): void {
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.4, 12),
-      new THREE.MeshLambertMaterial({ color: "#a0522d" }));
-    pot.position.set(x, 0.2, z);
-    const leaves = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0),
-      new THREE.MeshLambertMaterial({ color: "#2f9e44" }));
-    leaves.position.set(x, 0.75, z);
-    this.scene.add(pot, leaves);
-  }
-
   private buildAgent(agent: AgentDef, index: number): void {
     const f = agent.facing === "+z" ? 1 : -1;
-    const department = this.layout.departments.find((d) => d.department_id === agent.department_id);
     const desk = new THREE.Group();
-    const wood = new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.desk });
-    const legWood = new THREE.MeshLambertMaterial({ color: OFFICE_COLORS.deskLeg });
-    const top = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.07, 0.85), wood);
-    top.position.y = 0.76;
-    desk.add(top);
-    for (const [x, z] of [[-0.78, -0.36], [0.78, -0.36], [-0.78, 0.36], [0.78, 0.36]]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.06), legWood);
-      leg.position.set(x, 0.38, z);
-      desk.add(leg);
-    }
-    // Bilgisayar: ekran ajana bakar; klavye, fare, kupa ve masa altı kasa
+    // Siyah metal ayaklı ahşap masa ve bilgisayar seti (ekran ajana bakar); her iki masadan birinde bitki
+    desk.add(deskFrame());
     const screen = new THREE.MeshBasicMaterial({ map: screenUiTexture(), color: SCREEN_IDLE });
-    desk.add(workstation(screen));
+    desk.add(workstation(screen, index % 2 === 0));
     const light = new THREE.MeshBasicMaterial({ color: LIGHT_COLORS.idle });
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), light);
     lamp.position.set(0.72, 0.84, 0.3);
     desk.add(lamp);
 
-    // Sandalye (ajanın arkasında)
-    const chairMat = new THREE.MeshLambertMaterial({ color: department?.accent ?? "#495057" });
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), chairMat);
-    seat.position.set(0, 0.48, -SEAT_OFFSET - 0.05); // ajan bu sandalyeye oturur
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.07), chairMat);
-    back.position.set(0, 0.8, -SEAT_OFFSET - 0.34);
-    desk.add(seat, back);
+    // Siyah ofis sandalyesi (ajan bu sandalyeye oturur)
+    const chair = officeChair();
+    chair.position.set(0, 0, -SEAT_OFFSET - 0.05);
+    desk.add(chair);
 
     desk.position.set(agent.desk.x, 0, agent.desk.z);
     desk.rotation.y = f === 1 ? 0 : Math.PI;

@@ -53,7 +53,7 @@
 | [screenshots/07-proje-v3.png](screenshots/07-proje-v3.png) | Proje sekmesi: v3 final sonuçları ve v1 karşılaştırması |
 | [final_v3_run.log](final_v3_run.log) | v3 final değerlendirmesi (vida/hap/ahşap, bir kez, 48 sn) |
 | [screenshots/10-yeni-arayuz-muayene.png](screenshots/10-yeni-arayuz-muayene.png) | Yeni arayüz (2 Aralık): Muayene; büyük görüntüler, karar paneli, İnsan Onay Masası |
-| [screenshots/11-yeni-arayuz-ajanlar-ofis.png](screenshots/11-yeni-arayuz-ajanlar-ofis.png) | Yeni 3D ofis: ahşap parke, pencereler, masada oturan ajanlar ve bilgisayarlar |
+| [screenshots/11-yeni-arayuz-ajanlar-ofis.png](screenshots/11-yeni-arayuz-ajanlar-ofis.png) | Yeni 3D ofis (beton zemin, pencereler, bitkiler, masada oturan ajanlar ve bilgisayarlar; görüntü 2 Aralık, bitkiler 9 Aralık'ta eklendi) |
 | [screenshots/12-yeni-arayuz-deneyler.png](screenshots/12-yeni-arayuz-deneyler.png) | Deneyler: matris özeti bandı |
 | [screenshots/13-yeni-arayuz-proje.png](screenshots/13-yeni-arayuz-proje.png) | Proje: ana sonuç kutuları ve 12 ürünlük doğruluk grafiği |
 
@@ -74,7 +74,7 @@
 | Betikler | `scripts/rollback_demo.sh`, `scripts/performance_report.ps1` |
 | Belgeler | `docs/results/final_findings.md`, `docs/literature_matrix.md`, `docs/delivery_package.md` |
 | Arayüz yenilemesi (2 Aralık) | Tema: siyah / powder blue / kırmızı, tek dosyada değişkenler (`frontend/src/shared/theme.css`), WCAG AA; Poppins yazı tipi (gömülü); Muayene pano düzeni ve sabit sol sütun; Proje ve Deneyler'de özet bandı, Proje'de 12 ürünlük doğruluk grafiği; başlık ikonları |
-| 3D ofis (2 Aralık) | Ahşap parke, bej duvar, pencere, kitaplık, su sebili, saat (`src/agents/decor.ts`); her masada bilgisayar seti; ajanlar masada oturur, görev devrinde kalkar; masalar arası 3,5 m, sıralar arası 4 m (`configs/office/layout.json`); kontroller sahne dışında |
+| 3D ofis (2–9 Aralık) | Modern açık ofis: cilalı beton zemin, beyaz duvar, şehir manzaralı pencereler, saksı bitkileri (paşa kılıcı, kauçuk ağacı, monstera, masa üstü sukulent), siyah metal raflar, oturma köşesi, yazıcı, su sebili, saat (`src/agents/decor.ts`); siyah metal ayaklı ahşap masalar, siyah ofis sandalyeleri, beyaz ekranlar, masa altı çöp kutuları; her masada bilgisayar seti; ajanlar masada oturur, görev devrinde kalkar; masalar arası 3,5 m, sıralar arası 4 m (`configs/office/layout.json`); kontroller sahne dışında |
 
 ## Sürüm kimlikleri
 
