@@ -1,6 +1,6 @@
 {
  "protocol_id": "protocol_v2",
- "status": "draft",
+ "status": "frozen",
  "decision": "DEC-015",
  "decision_link": [
   "DEC-015",
@@ -121,5 +121,15 @@
   "alpha": 0.05
  },
  "cost_calibration_file": "configs/protocol/cost_calibration.json",
- "priors_file": "configs/protocol/priors_v1.json"
+ "priors_file": "configs/protocol/priors_v1.json",
+ "frozen": {
+  "frozen_at": "2026-12-11T12:37:39+00:00",
+  "content_sha256": "37662ec0f9eff89adcb18d2117777337a0659cc771e5e09a30d5e2cd185e01d1",
+  "files_sha256": {
+   "cost_calibration": "dded162703e6ef57ef9e6ed6161b4fa26fdc6397a00d047cacbaea1fb0e3545b",
+   "priors": "8310153ba614006f3b1dd22cc4d358b429bd2b5f09cc3f242a6ea2ca677e011c",
+   "catalog": "6ec5f6c16cc2ed7ff6872de11ba3928cc9ec39a087ee7377412d7885d32b8c94"
+  },
+  "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5"
+ }
 }
