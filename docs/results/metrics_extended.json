@@ -723,7 +723,35 @@
     "threshold": 0.70279,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "color": {
+     "n": 3,
+     "caught": 3,
+     "recall": 1.0
+    },
+    "combined": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "hole": {
+     "n": 4,
+     "caught": 3,
+     "recall": 0.75
+    },
+    "liquid": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "scratch": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "leather",
@@ -754,7 +782,35 @@
     "threshold": 0.6571,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "color": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "cut": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "fold": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "glue": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "poke": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "toothbrush",
@@ -785,7 +841,143 @@
     "threshold": 0.63066,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "defective": {
+     "n": 12,
+     "caught": 5,
+     "recall": 0.4166666666666667
+    }
+   }
+  },
+  {
+   "category": "tile",
+   "run_id": "final_6e7380c533",
+   "n": 45,
+   "n_anomalous": 32,
+   "n_normal": 13,
+   "auroc": 1.0,
+   "aupr": 1.0,
+   "at_frozen_threshold": {
+    "threshold": 0.7367668747901917,
+    "n": 45,
+    "confusion": {
+     "tp": 32,
+     "fp": 0,
+     "tn": 13,
+     "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.73789,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true,
+   "second_evaluation": true,
+   "by_defect": {
+    "crack": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    },
+    "glue_strip": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "gray_stroke": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    },
+    "oil": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "rough": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    }
+   }
+  },
+  {
+   "category": "zipper",
+   "run_id": "final_6e7380c533",
+   "n": 60,
+   "n_anomalous": 47,
+   "n_normal": 13,
+   "auroc": 0.9754500818330605,
+   "aupr": 0.9929932913347956,
+   "at_frozen_threshold": {
+    "threshold": 0.49811984598636627,
+    "n": 60,
+    "confusion": {
+     "tp": 47,
+     "fp": 2,
+     "tn": 11,
+     "fn": 0
+    },
+    "precision": 0.9591836734693877,
+    "recall": 1.0,
+    "specificity": 0.8461538461538461,
+    "f1": 0.9791666666666666,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.9230769230769231
+   },
+   "f1_max": {
+    "f1_max": 0.9791666666666666,
+    "threshold": 0.50566,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true,
+   "second_evaluation": true,
+   "by_defect": {
+    "broken_teeth": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "combined": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    },
+    "fabric_border": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "fabric_interior": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    },
+    "rough": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "split_teeth": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "squeezed_teeth": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "hazelnut",
@@ -816,7 +1008,30 @@
     "threshold": 0.8741,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "crack": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "cut": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "hole": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "print": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "carpet",
@@ -847,7 +1062,35 @@
     "threshold": 0.61503,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "color": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "cut": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "hole": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "metal_contamination": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "thread": {
+     "n": 8,
+     "caught": 7,
+     "recall": 0.875
+    }
+   }
   },
   {
    "category": "pill",
@@ -878,7 +1121,45 @@
     "threshold": 0.61857,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "color": {
+     "n": 10,
+     "caught": 8,
+     "recall": 0.8
+    },
+    "combined": {
+     "n": 7,
+     "caught": 7,
+     "recall": 1.0
+    },
+    "contamination": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "crack": {
+     "n": 10,
+     "caught": 7,
+     "recall": 0.7
+    },
+    "faulty_imprint": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "pill_type": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "scratch": {
+     "n": 10,
+     "caught": 10,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "grid",
@@ -909,7 +1190,35 @@
     "threshold": 0.61282,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "bent": {
+     "n": 5,
+     "caught": 5,
+     "recall": 1.0
+    },
+    "broken": {
+     "n": 5,
+     "caught": 5,
+     "recall": 1.0
+    },
+    "glue": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "metal_contamination": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "thread": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "cable",
@@ -940,7 +1249,109 @@
     "threshold": 0.78495,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "bent_wire": {
+     "n": 5,
+     "caught": 5,
+     "recall": 1.0
+    },
+    "cable_swap": {
+     "n": 5,
+     "caught": 4,
+     "recall": 0.8
+    },
+    "combined": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "cut_inner_insulation": {
+     "n": 6,
+     "caught": 6,
+     "recall": 1.0
+    },
+    "cut_outer_insulation": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "missing_cable": {
+     "n": 5,
+     "caught": 5,
+     "recall": 1.0
+    },
+    "missing_wire": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "poke_insulation": {
+     "n": 4,
+     "caught": 3,
+     "recall": 0.75
+    }
+   }
+  },
+  {
+   "category": "capsule",
+   "run_id": "final_6e7380c533",
+   "n": 52,
+   "n_anomalous": 43,
+   "n_normal": 9,
+   "auroc": 0.9948320413436692,
+   "aupr": 0.998966408268734,
+   "at_frozen_threshold": {
+    "threshold": 0.44448500871658325,
+    "n": 52,
+    "confusion": {
+     "tp": 41,
+     "fp": 0,
+     "tn": 9,
+     "fn": 2
+    },
+    "precision": 1.0,
+    "recall": 0.9534883720930233,
+    "specificity": 1.0,
+    "f1": 0.9761904761904763,
+    "accuracy": 0.9615384615384616,
+    "balanced_accuracy": 0.9767441860465116
+   },
+   "f1_max": {
+    "f1_max": 0.988235294117647,
+    "threshold": 0.4394,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true,
+   "second_evaluation": true,
+   "by_defect": {
+    "crack": {
+     "n": 9,
+     "caught": 9,
+     "recall": 1.0
+    },
+    "faulty_imprint": {
+     "n": 9,
+     "caught": 9,
+     "recall": 1.0
+    },
+    "poke": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "scratch": {
+     "n": 9,
+     "caught": 7,
+     "recall": 0.7777777777777778
+    },
+    "squeeze": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "metal_nut",
@@ -971,7 +1382,30 @@
     "threshold": 0.72466,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "bent": {
+     "n": 10,
+     "caught": 10,
+     "recall": 1.0
+    },
+    "color": {
+     "n": 9,
+     "caught": 8,
+     "recall": 0.8888888888888888
+    },
+    "flip": {
+     "n": 9,
+     "caught": 9,
+     "recall": 1.0
+    },
+    "scratch": {
+     "n": 9,
+     "caught": 7,
+     "recall": 0.7777777777777778
+    }
+   }
   },
   {
    "category": "transistor",
@@ -1002,7 +1436,30 @@
     "threshold": 0.76754,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "bent_lead": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "cut_lead": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "damaged_case": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    },
+    "misplaced": {
+     "n": 4,
+     "caught": 4,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "screw",
@@ -1033,7 +1490,35 @@
     "threshold": 0.51635,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "manipulated_front": {
+     "n": 10,
+     "caught": 6,
+     "recall": 0.6
+    },
+    "scratch_head": {
+     "n": 10,
+     "caught": 9,
+     "recall": 0.9
+    },
+    "scratch_neck": {
+     "n": 10,
+     "caught": 10,
+     "recall": 1.0
+    },
+    "thread_side": {
+     "n": 9,
+     "caught": 9,
+     "recall": 1.0
+    },
+    "thread_top": {
+     "n": 9,
+     "caught": 9,
+     "recall": 1.0
+    }
+   }
   },
   {
    "category": "bottle",
@@ -1064,33 +1549,51 @@
     "threshold": 0.74728,
     "undefined_reason": null
    },
-   "verified_against_final_record": true
+   "verified_against_final_record": true,
+   "second_evaluation": false,
+   "by_defect": {
+    "broken_large": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    },
+    "broken_small": {
+     "n": 9,
+     "caught": 9,
+     "recall": 1.0
+    },
+    "contamination": {
+     "n": 8,
+     "caught": 8,
+     "recall": 1.0
+    }
+   }
   }
  ],
- "updated_at": "2026-12-11T09:03:53+00:00",
+ "updated_at": "2026-12-11T09:19:30+00:00",
  "final_image_total": {
-  "n": 531,
-  "products": 12,
+  "n": 688,
+  "products": 15,
   "at_frozen_threshold": {
    "threshold": null,
-   "n": 531,
+   "n": 688,
    "confusion": {
-    "tp": 356,
-    "fp": 6,
-    "tn": 145,
-    "fn": 24
+    "tp": 476,
+    "fp": 8,
+    "tn": 178,
+    "fn": 26
    },
-   "precision": 0.9834254143646409,
-   "recall": 0.9368421052631579,
-   "specificity": 0.9602649006622517,
-   "f1": 0.9595687331536388,
-   "accuracy": 0.943502824858757,
-   "balanced_accuracy": 0.9485535029627048
+   "precision": 0.9834710743801653,
+   "recall": 0.9482071713147411,
+   "specificity": 0.956989247311828,
+   "f1": 0.9655172413793104,
+   "accuracy": 0.9505813953488372,
+   "balanced_accuracy": 0.9525982093132845
   },
   "macro": {
-   "auroc": 0.9763944416498228,
-   "aupr": 0.9907821904672754,
-   "f1_max": 0.9825442071718667
+   "auroc": 0.9791343615316402,
+   "aupr": 0.9920897323473891,
+   "f1_max": 0.9838621631231143
   }
  }
 }

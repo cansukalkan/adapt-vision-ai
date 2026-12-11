@@ -114,9 +114,10 @@ def _models_view(root: Path) -> dict[str, Any]:
 
 
 def _final_v3_view(root: Path) -> dict[str, Any]:
-    """v3'ün final sonuçları: DEC-010 (vida, hap, ahşap; v1 karşılaştırmalı) + DEC-013 (9 ürün)."""
+    """v3'ün final sonuçları: DEC-010 (vida, hap, ahşap; v1 karşılaştırmalı) + DEC-013 (9 ürün) +
+    DEC-014 (kapsül, fayans, fermuar: ikinci değerlendirme, final görüntüleri v1 ile görülmüştü)."""
     runs = [(name, _read_json(root / "docs" / "results" / f"{name}.json"))
-            for name in ("final_v3", "final_v4")]
+            for name in ("final_v3", "final_v4", "final_v5")]
     runs = [(name, data) for name, data in runs if data]
     if not runs:
         return {"available": False}
@@ -125,19 +126,24 @@ def _final_v3_view(root: Path) -> dict[str, Any]:
         for item in final.get("items", []):
             m = item["at_youden"]
             row = rows.setdefault(item["category"], {"category": item["category"],
-                                                     "run": name})
+                                                     "run": name,
+                                                     "second_evaluation": name == "final_v5"})
             row[item["model"]] = {
                 "auroc": item["image"]["auroc"], "balanced_accuracy": m["balanced_accuracy"],
                 "accuracy": m["accuracy"], "recall": m["recall"],
                 "specificity": m["specificity"], "f1": m["f1"], "n": item["image"]["n"],
                 "always_defect": m["always_defect_accuracy"]}
     v3 = [r["pc256"] for r in rows.values() if "pc256" in r]
-    mean = (lambda key: sum(c[key] for c in v3) / len(v3)) if v3 else None
+    first = [r["pc256"] for r in rows.values() if "pc256" in r and not r["second_evaluation"]]
+    mean = (lambda key, xs=v3: sum(c[key] for c in xs) / len(xs)) if v3 else None
     return {"available": True, "run_id": ", ".join(d.get("run_id", "") for _, d in runs),
             "rows": sorted(rows.values(), key=lambda r: r["category"]),
             "summary": {"categories": len(v3), "auroc": mean("auroc"),
                         "balanced_accuracy": mean("balanced_accuracy"),
-                        "accuracy": mean("accuracy")} if v3 else None}
+                        "accuracy": mean("accuracy")} if v3 else None,
+            "summary_first_opening": {"categories": len(first), "auroc": mean("auroc", first),
+                                      "balanced_accuracy": mean("balanced_accuracy", first),
+                                      "accuracy": mean("accuracy", first)} if first else None}
 
 
 def _final_view(root: Path) -> dict[str, Any]:

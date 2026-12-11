@@ -91,9 +91,9 @@ def test_extended_metrics_match_the_final_records():
     import json
 
     view = project_summary(ROOT, load_layout())["metrics_extended"]
-    assert view["available"] and len(view["final_image"]) == 12
+    assert view["available"] and len(view["final_image"]) == 15
     records = {}
-    for name in ("final_v3_raw", "final_v4_raw"):
+    for name in ("final_v3_raw", "final_v4_raw", "final_v5_raw"):
         raw = json.loads((ROOT / "docs" / "results" / f"{name}.json").read_text(encoding="utf-8"))
         records.update({i["category"]: i for i in raw["items"] if i["model"] == "pc256"})
     for row in view["final_image"]:
@@ -101,6 +101,8 @@ def test_extended_metrics_match_the_final_records():
         assert row["at_frozen_threshold"]["confusion"] == stored["confusion"]
         assert abs(row["at_frozen_threshold"]["f1"] - stored["f1"]) < 1e-9
         assert row["f1_max"]["f1_max"] >= row["at_frozen_threshold"]["f1"] - 1e-9
+        caught = sum(d["caught"] for d in row["by_defect"].values())
+        assert caught == row["at_frozen_threshold"]["confusion"]["tp"]  # kusur türleri TP'yi verir
 
 
 def test_api_import_does_not_load_torch():

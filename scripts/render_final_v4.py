@@ -1,5 +1,6 @@
-"""docs/results/final_v4_raw.json → docs/results/final_v4.md + final_v4.json; ayrıca 12 ürünlük
-v3 final özeti (DEC-010 + DEC-013): docs/results/final_v3_all.md."""
+"""docs/results/final_v4_raw.json → docs/results/final_v4.md + final_v4.json.
+
+15 ürünlük v3 final özeti (final_v3_all.md) scripts/render_final_v5.py ile üretilir."""
 
 from __future__ import annotations
 
@@ -75,28 +76,8 @@ def main() -> None:
          "items": [{k: v for k, v in r.items() if k != "scores"} for r in items]},
         ensure_ascii=False, indent=1), encoding="utf-8")
 
-    v3 = json.loads((ROOT / "docs/results/final_v3.json").read_text("utf-8"))
-    all_items = [r for r in v3["items"] if r["model"] == "pc256"] + items
-    all_auc = statistics.mean(r["image"]["auroc"] for r in all_items)
-    all_ba = statistics.mean(r["at_youden"]["balanced_accuracy"] for r in all_items)
-    all_acc = statistics.mean(r["at_youden"]["accuracy"] for r in all_items)
-    summary = [
-        "# v3 Modelinin Final Sonuçları: 12 Ürün (DEC-010 + DEC-013)", "",
-        "Her ürünün final testi **bir kez** açıldı. Eşikler geliştirme verisinde seçildi.",
-        "",
-        f"- vida, hap, ahşap: [final_v3.md](final_v3.md) (`{v3['run_id']}`);",
-        f"- diğer 9 ürün: [final_v4.md](final_v4.md) (`{raw['run_id']}`).", "",
-        *HEADER, *[row(r) for r in sorted(all_items, key=lambda r: CAT[r["category"]])], "",
-        f"**12 ürün ortalaması:** AUROC **{f(all_auc)}**, dengeli doğruluk **{pct(all_ba)}**, "
-        f"doğruluk **{pct(all_acc)}**.", "",
-        "- **Zayıf ürünler:** diş fırçası (dengeli doğruluk %60,8) ve hap (%90,6). Raporda "
-        "olduğu gibi duruyorlar.",
-        "- **capsule, tile, zipper:** Final testi v1 ile açıldığı için (DEC-008) v3'ün final "
-        "sonucu yoktur. v3'ün bu üçteki geliştirme sonucu "
-        "[model_v3_dev.md](model_v3_dev.md)'dedir.", ""]
-    (ROOT / "docs/results/final_v3_all.md").write_text("\n".join(summary), encoding="utf-8")
-    print(f"Yazıldı · 9 ürün ort. AUROC {mean_auc:.3f}, BA {mean_ba:.3f} · 12 ürün ort. "
-          f"AUROC {all_auc:.3f}, BA {all_ba:.3f}, doğruluk {all_acc:.3f}")
+    print(f"Yazıldı · 9 ürün ort. AUROC {mean_auc:.3f}, BA {mean_ba:.3f}. 15 ürünlük özet "
+          "(final_v3_all.md) artık scripts/render_final_v5.py ile üretilir.")
 
 
 if __name__ == "__main__":

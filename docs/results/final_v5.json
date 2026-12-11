@@ -1,0 +1,289 @@
+{
+ "run_id": "final_6e7380c533",
+ "package_sha256": "9198baea74153d22ac64fe3be2539ec98e90162a11a118e102430f8c3ad4d29d",
+ "items": [
+  {
+   "item_id": "pc256|capsule",
+   "model": "pc256",
+   "category": "capsule",
+   "role": "ana",
+   "bank_key": "e924591af59cc329",
+   "image": {
+    "n": 52,
+    "n_anomalous": 43,
+    "n_normal": 9,
+    "prevalence": 0.8269,
+    "auroc": 0.9948320413436692,
+    "auprc": 0.998966408268734,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.9767441860465116,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.44448500871658325,
+    "n": 52,
+    "accuracy": 0.9615384615384616,
+    "balanced_accuracy": 0.9767441860465116,
+    "precision": 1.0,
+    "recall": 0.9534883720930233,
+    "specificity": 1.0,
+    "f1": 0.9761904761904763,
+    "confusion": {
+     "tp": 41,
+     "fn": 2,
+     "fp": 0,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8269230769230769,
+    "balanced_accuracy_ci95": {
+     "low": 0.9418604651162791,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.48453837633132935,
+    "n": 52,
+    "accuracy": 0.9423076923076923,
+    "balanced_accuracy": 0.9651162790697674,
+    "precision": 1.0,
+    "recall": 0.9302325581395349,
+    "specificity": 1.0,
+    "f1": 0.963855421686747,
+    "confusion": {
+     "tp": 40,
+     "fn": 3,
+     "fp": 0,
+     "tn": 9
+    },
+    "always_defect_accuracy": 0.8269230769230769
+   },
+   "by_defect": {
+    "crack": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "faulty_imprint": {
+     "n": 9,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "poke": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "scratch": {
+     "n": 9,
+     "recall": 0.7777777777777778,
+     "auroc": 0.9753086419753086
+    },
+    "squeeze": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   }
+  },
+  {
+   "item_id": "pc256|tile",
+   "model": "pc256",
+   "category": "tile",
+   "role": "ana",
+   "bank_key": "5413968cd55ffa98",
+   "image": {
+    "n": 45,
+    "n_anomalous": 32,
+    "n_normal": 13,
+    "prevalence": 0.7111,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.7367668747901917,
+    "n": 45,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 32,
+     "fn": 0,
+     "fp": 0,
+     "tn": 13
+    },
+    "always_defect_accuracy": 0.7111111111111111,
+    "balanced_accuracy_ci95": {
+     "low": 1.0,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.6333529353141785,
+    "n": 45,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "confusion": {
+     "tp": 32,
+     "fn": 0,
+     "fp": 0,
+     "tn": 13
+    },
+    "always_defect_accuracy": 0.7111111111111111
+   },
+   "by_defect": {
+    "crack": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "glue_strip": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "gray_stroke": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "oil": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "rough": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 1.0
+    }
+   }
+  },
+  {
+   "item_id": "pc256|zipper",
+   "model": "pc256",
+   "category": "zipper",
+   "role": "ana",
+   "bank_key": "6051e2b3e3847d37",
+   "image": {
+    "n": 60,
+    "n_anomalous": 47,
+    "n_normal": 13,
+    "prevalence": 0.7833,
+    "auroc": 0.9754500818330605,
+    "auprc": 0.9929932913347956,
+    "undefined_reason": null,
+    "auroc_ci95": {
+     "low": 0.9296235679214403,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_youden": {
+    "threshold": 0.49811984598636627,
+    "n": 60,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.9230769230769231,
+    "precision": 0.9591836734693877,
+    "recall": 1.0,
+    "specificity": 0.8461538461538461,
+    "f1": 0.9791666666666666,
+    "confusion": {
+     "tp": 47,
+     "fn": 0,
+     "fp": 2,
+     "tn": 11
+    },
+    "always_defect_accuracy": 0.7833333333333333,
+    "balanced_accuracy_ci95": {
+     "low": 0.8076923076923077,
+     "high": 1.0,
+     "resamples": 2000,
+     "level": 0.95,
+     "undefined_reason": null
+    }
+   },
+   "at_normal_max": {
+    "threshold": 0.47635382413864136,
+    "n": 60,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.9230769230769231,
+    "precision": 0.9591836734693877,
+    "recall": 1.0,
+    "specificity": 0.8461538461538461,
+    "f1": 0.9791666666666666,
+    "confusion": {
+     "tp": 47,
+     "fn": 0,
+     "fp": 2,
+     "tn": 11
+    },
+    "always_defect_accuracy": 0.7833333333333333
+   },
+   "by_defect": {
+    "broken_teeth": {
+     "n": 8,
+     "recall": 1.0,
+     "auroc": 0.9423076923076923
+    },
+    "combined": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 0.9871794871794872
+    },
+    "fabric_border": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "fabric_interior": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 0.9487179487179487
+    },
+    "rough": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 0.978021978021978
+    },
+    "split_teeth": {
+     "n": 7,
+     "recall": 1.0,
+     "auroc": 1.0
+    },
+    "squeezed_teeth": {
+     "n": 6,
+     "recall": 1.0,
+     "auroc": 0.9743589743589743
+    }
+   }
+  }
+ ]
+}

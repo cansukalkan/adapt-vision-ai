@@ -3,7 +3,7 @@
 
 İki kısım:
 
-A) Final, görüntü düzeyi (12 ürün, v3/pc256). Model çalıştırılmaz: final çalışmalarının kayıtlı
+A) Final, görüntü düzeyi (15 ürün, v3/pc256; kapsül/fayans/fermuar DEC-014 ikinci değerlendirme). Model çalıştırılmaz: final çalışmalarının kayıtlı
    görüntü skorları (`docs/results/final_v3_raw.json`, `final_v4_raw.json`; `adapt final report`
    ile tekil `final_runs` kayıtlarından üretildi) okunur. Eşik, geliştirmede (dev_search, Youden)
    seçilip dondurulmuş eşiktir (`configs/models/registry.json`); final verisinde eşik seçilmez.
@@ -43,7 +43,9 @@ OUT_JSON = ROOT / "docs" / "results" / "metrics_extended.json"
 OUT_MD = ROOT / "docs" / "results" / "metrics_extended.md"
 REGISTRY = ROOT / "configs" / "models" / "registry.json"
 FINAL_FILES = [ROOT / "docs" / "results" / "final_v3_raw.json",
-               ROOT / "docs" / "results" / "final_v4_raw.json"]
+               ROOT / "docs" / "results" / "final_v4_raw.json",
+               ROOT / "docs" / "results" / "final_v5_raw.json"]  # DEC-014: ikinci değerlendirme
+SECOND_EVALUATION = {"capsule", "tile", "zipper"}
 PIXEL_SIZE = 256
 SMOOTH_SIGMA = 4.0  # arayüz ısı haritasıyla aynı (patchcore_case.SMOOTH_SIGMA)
 NAMES = {"bottle": "Şişe", "cable": "Kablo", "capsule": "Kapsül", "carpet": "Halı", "grid": "Izgara",
@@ -54,7 +56,7 @@ NAMES = {"bottle": "Şişe", "cable": "Kablo", "capsule": "Kapsül", "carpet": "
 
 def thresholds() -> dict[str, float]:
     reg = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    return {c: v["value"] for c, v in reg["versions"]["v3.1"]["thresholds"].items()}
+    return {c: v["value"] for c, v in reg["versions"][reg["active"]]["thresholds"].items()}
 
 
 # ---- A) final, görüntü düzeyi (kayıtlı skorlardan) -----------------------------------------
@@ -75,18 +77,26 @@ def final_image_rows(thr: dict[str, float]) -> list[dict]:
             if at["confusion"] != item["at_youden"]["confusion"]:
                 raise SystemExit(f"{category}: karışıklık matrisi final kaydıyla uyuşmuyor")
             img = image_metrics(labels, scores)
+            by_defect = {}
+            for defect in sorted({x["defect"] for x in item["scores"] if int(x["y"]) == 1}):
+                hits = [float(x["s"]) >= frozen for x in item["scores"]
+                        if int(x["y"]) == 1 and x["defect"] == defect]
+                by_defect[defect] = {"n": len(hits), "caught": sum(hits),
+                                     "recall": sum(hits) / len(hits)}
             rows.append({
                 "category": category, "run_id": raw["run_id"], "n": img["n"],
                 "n_anomalous": img["n_anomalous"], "n_normal": img["n_normal"],
                 "auroc": img["auroc"], "aupr": img["auprc"], "at_frozen_threshold": at,
                 "f1_max": f1_max(labels, scores),
                 "verified_against_final_record": True,
+                "second_evaluation": category in SECOND_EVALUATION,
+                "by_defect": by_defect,
             })
     return sorted(rows, key=lambda r: NAMES[r["category"]])
 
 
 def final_total(rows: list[dict]) -> dict:
-    """12 ürünün karışıklık matrisleri toplanarak (mikro) ölçüler; AUROC/AUPR/F1-max ürün ortalaması."""
+    """Ürünlerin karışıklık matrisleri toplanarak (mikro) ölçüler; AUROC/AUPR/F1-max ürün ortalaması."""
     tot = {k: sum(r["at_frozen_threshold"]["confusion"][k] for r in rows) for k in ("tp", "fp", "tn", "fn")}
     p = tot["tp"] / (tot["tp"] + tot["fp"]) if tot["tp"] + tot["fp"] else None
     rc = tot["tp"] / (tot["tp"] + tot["fn"]) if tot["tp"] + tot["fn"] else None
@@ -163,7 +173,7 @@ def render(state: dict) -> None:
         f"Güncelleme: {state['updated_at']}. Üreten: `scripts/extended_metrics.py`.", "",
         "> **Final yeniden açılmadı.** Görüntü düzeyi final metrikleri, final çalışmalarının kayıtlı "
         "skorlarından hesaplandı; eşik geliştirmede (dev_search, Youden) seçilip dondurulmuş eşiktir. "
-        "Hesaplanan karışıklık matrisleri final kayıtlarıyla birebir karşılaştırıldı (12/12 aynı). "
+        f"Hesaplanan karışıklık matrisleri final kayıtlarıyla birebir karşılaştırıldı ({len(final)}/{len(final)} aynı). "
         "Piksel metrikleri için final ısı haritaları saklanmadığından ölçüm, ayarlamada hiç "
         "kullanılmamış **dev_confirm** bölmesinde yapıldı; bunlar geliştirme ölçümüdür.", "",
         "Metrik sözlüğü:",
@@ -175,7 +185,7 @@ def render(state: dict) -> None:
         "F1; eşik ölçülen veride seçildiği için **üst sınırdır**, karar eşiği değildir.",
         "- **P-AUROC / P-AP / P-F1max:** aynı ölçüler piksel düzeyinde (kusur maskesine göre). "
         "**AUPRO:** her kusur bölgesine eşit ağırlık veren örtüşme eğrisinin FPR ≤ 0,3 alanı.", "",
-        "## 1. Final, görüntü düzeyi (12 ürün, her biri bir kez açılmış finalin kayıtlı skorları)", "",
+        f"## 1. Final, görüntü düzeyi ({len(final)} ürün; her ürün v3 ile bir kez ölçüldü, kayıtlı skorlar)", "",
         "| Ürün | Görüntü | TP | FP | TN | FN | Kesinlik | Duyarlılık | Özgüllük | F1 | AUROC | AUPR | F1-max |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
@@ -184,7 +194,8 @@ def render(state: dict) -> None:
         a, c = r["at_frozen_threshold"], r["at_frozen_threshold"]["confusion"]
         for k in tot:
             tot[k] += c[k]
-        lines.append(f"| {NAMES[r['category']]} | {r['n']} | {c['tp']} | {c['fp']} | {c['tn']} | {c['fn']} | "
+        mark = " ²" if r.get("second_evaluation") else ""
+        lines.append(f"| {NAMES[r['category']]}{mark} | {r['n']} | {c['tp']} | {c['fp']} | {c['tn']} | {c['fn']} | "
                      f"{pct(a['precision'])} | {pct(a['recall'])} | {pct(a['specificity'])} | {num(a['f1'])} | "
                      f"{num(r['auroc'])} | {num(r['aupr'])} | {num(r['f1_max']['f1_max'])} |")
     if final:
@@ -197,8 +208,21 @@ def render(state: dict) -> None:
             f"{tot['fn']} | {pct(p)} | {pct(rc)} | {pct(sp)} | {num(2 * p * rc / (p + rc))} | {num(mean('auroc'))} | "
             f"{num(mean('aupr'))} | {num(sum(r['f1_max']['f1_max'] for r in final) / len(final))} |", "",
             "Toplam satırında kesinlik/duyarlılık/özgüllük/F1 bütün ürünlerin karışıklık matrisleri toplanarak "
-            "(mikro), AUROC/AUPR/F1-max ürün ortalaması (makro) olarak verildi.",
+            "(mikro), AUROC/AUPR/F1-max ürün ortalaması (makro) olarak verildi. ² Kapsül, fayans, "
+            "fermuar: DEC-014 ikinci değerlendirme (final görüntüleri DEC-008'de v1 ile görülmüştü).",
         ]
+        lines += ["", "## 1b. Kusur türüne göre yakalama oranı (final, dondurulmuş eşik)", "",
+                  "Hangi kusurların kaçtığını gösterir. Her satır bir kusur türü; *yakalanan / toplam*.", "",
+                  "| Ürün | Kusur türü | Yakalanan / toplam | Duyarlılık |", "|---|---|---:|---:|"]
+        for r in final:
+            for defect, d in r["by_defect"].items():
+                flag = " ⚠" if d["recall"] < 0.8 else ""
+                lines.append(f"| {NAMES[r['category']]} | {defect} | {d['caught']} / {d['n']} | {pct(d['recall'])}{flag} |")
+        weak = sorted(((r["category"], k, d) for r in final for k, d in r["by_defect"].items()),
+                      key=lambda x: x[2]["recall"])[:5]
+        lines += ["", "⚠ duyarlılık %80'in altında. En çok kaçırılan kusur türleri: " + "; ".join(
+            f"{NAMES[c]} · {k} ({d['caught']}/{d['n']})" for c, k, d in weak) + ".",
+            "Kusur türü başına örnek sayısı küçüktür (çoğunda 3–10); tek tek oranlar geniş aralıkla okunmalıdır."]
     lines += ["", "## 2. dev_confirm, piksel ve görüntü düzeyi (15 ürün, geliştirme ölçümü)", "",
               "| Ürün | Görüntü | P-AUROC | P-AP | P-F1max | AUPRO (0,3) | I-AUROC | I-AUPR | I-F1max | F1 (dondurulmuş eşik) |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]

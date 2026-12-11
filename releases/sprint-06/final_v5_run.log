@@ -1,0 +1,9 @@
+Final dosyaları doğrulandı: 279 dosya (capsule, tile, zipper).
+[1/3] pc256|capsule
+[2/3] pc256|tile
+[3/3] pc256|zipper
+v5 final değerlendirmesi bitti: final_6e7380c533 → C:\Users\cansu\OneDrive\Masaüstü\ADAPT-Vision AI\docs\results\final_v5_raw.json
+--- ikinci çalıştırma denemesi (reddedilmeli):
+│       package_id=package["package_id"], package_sha256=sha,                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+AppError: Bu final paketi zaten çalıştırıldı; ikinci kez ölçülmez (DEC-008).
