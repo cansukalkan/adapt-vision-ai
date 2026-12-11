@@ -1,0 +1,36 @@
+{
+ "category": "pill",
+ "version": "health-v2+quality_rules_v1+near_dup_v2-gray64-mad-selfcal2x",
+ "issues": [],
+ "summary": {
+  "images_checked": 367,
+  "per_partition": {
+   "dev_search": 67,
+   "dev_confirm": 33,
+   "train": 267
+  },
+  "issue_counts": {},
+  "blocking": 0,
+  "experiments_allowed": true,
+  "typical_size": [
+   800,
+   800
+  ],
+  "reference": {
+   "images": 267,
+   "mean_brightness": 77.888,
+   "laplacian_variance": 13.748
+  },
+  "near_duplicate_calibration": {
+   "threshold": 0.00695,
+   "max_copy_distance": 0.00347,
+   "calibration_images": 20
+  },
+  "near_duplicate": {
+   "reliable": true,
+   "images_with_partner_ratio": 0.0,
+   "closest_pairs": []
+  }
+ },
+ "run_id": "health_5214b7149234"
+}

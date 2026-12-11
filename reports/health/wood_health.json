@@ -1,0 +1,36 @@
+{
+ "category": "wood",
+ "version": "health-v2+quality_rules_v1+near_dup_v2-gray64-mad-selfcal2x",
+ "issues": [],
+ "summary": {
+  "images_checked": 295,
+  "per_partition": {
+   "dev_search": 32,
+   "dev_confirm": 16,
+   "train": 247
+  },
+  "issue_counts": {},
+  "blocking": 0,
+  "experiments_allowed": true,
+  "typical_size": [
+   1024,
+   1024
+  ],
+  "reference": {
+   "images": 247,
+   "mean_brightness": 132.618,
+   "laplacian_variance": 180.177
+  },
+  "near_duplicate_calibration": {
+   "threshold": 0.09902,
+   "max_copy_distance": 0.04951,
+   "calibration_images": 20
+  },
+  "near_duplicate": {
+   "reliable": true,
+   "images_with_partner_ratio": 0.0,
+   "closest_pairs": []
+  }
+ },
+ "run_id": "health_0bfd87a349be"
+}

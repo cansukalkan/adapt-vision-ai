@@ -1,0 +1,65 @@
+{
+ "category": "screw",
+ "version": "health-v2+quality_rules_v1+near_dup_v2-gray64-mad-selfcal2x",
+ "issues": [
+  {
+   "image_path": "screw/train/good/053.png",
+   "partition": "train",
+   "issue_type": "near_duplicate",
+   "severity": "info",
+   "disposition": "flagged",
+   "measurement": {
+    "other": "screw/train/good/173.png",
+    "other_partition": "train",
+    "distance": 0.01437,
+    "threshold": 0.02424
+   }
+  },
+  {
+   "image_path": "screw/train/good/173.png",
+   "partition": "train",
+   "issue_type": "near_duplicate",
+   "severity": "info",
+   "disposition": "flagged",
+   "measurement": {
+    "other": "screw/train/good/053.png",
+    "other_partition": "train",
+    "distance": 0.01437,
+    "threshold": 0.02424
+   }
+  }
+ ],
+ "summary": {
+  "images_checked": 416,
+  "per_partition": {
+   "dev_search": 63,
+   "dev_confirm": 33,
+   "train": 320
+  },
+  "issue_counts": {
+   "near_duplicate": 2
+  },
+  "blocking": 0,
+  "experiments_allowed": true,
+  "typical_size": [
+   1024,
+   1024
+  ],
+  "reference": {
+   "images": 320,
+   "mean_brightness": 184.178,
+   "laplacian_variance": 41.7
+  },
+  "near_duplicate_calibration": {
+   "threshold": 0.02424,
+   "max_copy_distance": 0.01212,
+   "calibration_images": 20
+  },
+  "near_duplicate": {
+   "reliable": true,
+   "images_with_partner_ratio": 0.0048,
+   "closest_pairs": []
+  }
+ },
+ "run_id": "health_33ed154d7222"
+}

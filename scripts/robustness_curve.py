@@ -93,11 +93,15 @@ def aggregate(state: dict, conditions: dict) -> dict:
     cats = state["categories"]
     for name in conditions:
         n_seeds = max(len(c["conditions"][name]) for c in cats)
-        per_seed_auc, per_seed_f1 = [], []
+        per = {"auroc": [], "f1": [], "specificity": [], "balanced": []}
         for i in range(n_seeds):
-            per_seed_auc.append(statistics.mean(c["conditions"][name][i]["auroc"] for c in cats))
-            per_seed_f1.append(statistics.mean((c["conditions"][name][i]["f1"] or 0.0) for c in cats))
-        out[name] = {"auroc": mean_sd(per_seed_auc), "f1": mean_sd(per_seed_f1), "seeds": n_seeds}
+            runs = [c["conditions"][name][i] for c in cats]
+            per["auroc"].append(statistics.mean(r["auroc"] for r in runs))
+            per["f1"].append(statistics.mean((r["f1"] or 0.0) for r in runs))
+            per["specificity"].append(statistics.mean((r["specificity"] or 0.0) for r in runs))
+            per["balanced"].append(statistics.mean(((r["recall"] or 0.0) + (r["specificity"] or 0.0)) / 2
+                                                   for r in runs))
+        out[name] = {**{k: mean_sd(v) for k, v in per.items()}, "seeds": n_seeds}
     return out
 
 
@@ -107,8 +111,8 @@ def draw(agg: dict) -> None:
     canvas = Image.new("RGB", (W, H), (26, 26, 26))
     d = ImageDraw.Draw(canvas)
     caption(d, (14, 12), "Bozulma şiddeti arttıkça başarı: v3, 15 ürün ortalaması (dev_confirm)", 17, (242, 242, 242), bold=True)
-    caption(d, (14, 38), "Mavi: AUROC · kırmızı: F1 (dondurulmuş eşik) · gürültüde dikey çizgi = 5 seed ±1 std · 0 = temiz", 12, (160, 160, 160))
-    y0, y1 = 0.5, 1.0
+    caption(d, (14, 38), "Mavi: AUROC · kırmızı: dengeli doğruluk (dondurulmuş eşik) · gürültüde dikey çizgi = 5 seed ±1 std · 0 = temiz", 12, (160, 160, 160))
+    y0, y1 = 0.4, 1.0
     ph = H - top - 60
 
     def ypos(v):
@@ -117,13 +121,13 @@ def draw(agg: dict) -> None:
     for f, (fam, label) in enumerate(FAMILIES):
         x0 = left + f * panel_w
         d.rectangle([x0, top, x0 + panel_w - 30, top + ph], outline=(60, 60, 60))
-        for g in (0.6, 0.7, 0.8, 0.9, 1.0):
+        for g in (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
             d.line([x0, ypos(g), x0 + panel_w - 30, ypos(g)], fill=(45, 45, 45))
             if f == 0:
                 caption(d, (x0 - 40, ypos(g) - 8), f"{g:.1f}".replace(".", ","), 11, (160, 160, 160))
         caption(d, (x0 + 4, top + ph + 8), label, 12, (242, 242, 242), bold=True)
         names = ["clean"] + [f"{fam}_s{i}" for i in (1, 2, 3)]
-        for metric, color in (("auroc", (176, 224, 230)), ("f1", (255, 46, 46))):
+        for metric, color in (("auroc", (176, 224, 230)), ("balanced", (255, 46, 46))):
             pts = []
             for i, n in enumerate(names):
                 x = x0 + 15 + i * (panel_w - 60) / 3
@@ -151,19 +155,23 @@ def render(state: dict, conditions: dict) -> None:
              f"Güncelleme: {state.get('updated_at', '—')}. Üreten: `scripts/robustness_curve.py`. Model v3.2 (pc256), banka ve eşik değişmeden; "
              f"15 ürünün dev_confirm görüntüleri ({sum(c['n'] for c in state['categories'])} görüntü), bozulma yalnız skorlanan görüntüye. Koşullar `configs/actions/catalog_v2.json`.", "",
              "![Şiddet eğrisi](figures/robustness_curve.png)", "",
-             "| Koşul | Şiddet | AUROC (15 ürün ort.) | F1 (dondurulmuş eşik) | Seed |", "|---|---|---:|---:|---:|"]
+             "Eşikli ölçüler DEC-010 dondurulmuş eşiğiyle. **Dengeli doğruluk** = (duyarlılık + özgüllük) / 2; her şeye \"kusurlu\" diyen model 0,5 alır.", "",
+             "| Koşul | Şiddet | AUROC (15 ürün ort.) | Dengeli doğruluk | Özgüllük | F1 | Seed |", "|---|---|---:|---:|---:|---:|---:|"]
     for name, cond in conditions.items():
         a, f = agg[name]["auroc"], agg[name]["f1"]
+        b, s = agg[name]["balanced"], agg[name]["specificity"]
         sev = "—" if name == "clean" else name.split("_s")[1]
         multi = agg[name]["seeds"] > 1
         sd = lambda x, multi=multi: f" ± {f3(x[1])}" if multi else ""  # noqa: E731
-        lines.append(f"| {cond['label_tr']} | {sev} | {f3(a[0])}{sd(a)} | {f3(f[0])}{sd(f)} | {agg[name]['seeds']} |")
+        lines.append(f"| {cond['label_tr']} | {sev} | {f3(a[0])}{sd(a)} | {f3(b[0])}{sd(b)} | {f3(s[0])}{sd(s)} | {f3(f[0])}{sd(f)} | {agg[name]['seeds']} |")
     clean_auc = agg["clean"]["auroc"][0]
     drops = sorted(((agg[f"{fam}_s3"]["auroc"][0] - clean_auc, label) for fam, label in FAMILIES))
     lines += ["", "## Okuma", "",
               f"- **Temiz:** AUROC {f3(clean_auc)}. En ağır şiddette (3) düşüş: " + "; ".join(f"{label} {d:+.3f}".replace(".", ",") for d, label in drops) + ".",
               "- Gürültü 5 seed ile ölçüldü (ortalama ± standart sapma). Diğer bozulmalar deterministik: aynı görüntü aynı çıktıyı verir, seed sonucu değiştirmez; bu yüzden tek ölçüm ve std yok.",
-              "- Banka yalnız temiz görüntülerden kurulu; bozulmuş görüntüdeki her değişiklik 'normalden farklı' sayılır. Bu yüzden F1, AUROC'tan önce ve daha sert düşer: sağlam ama bozulmuş görüntüler eşiği geçip yanlış alarm olur.",
+              "- Banka yalnız temiz görüntülerden kurulu; bozulmuş görüntüdeki her değişiklik 'normalden farklı' sayılır. Bu yüzden bozulma büyüdükçe sağlam görüntüler de eşiği geçer: **özgüllük çöker** (yanlış alarm), duyarlılık ise 1'e yaklaşır.",
+              f"- **F1 burada yanıltıcıdır.** Aydınlatma şiddet 2 ve 3'te özgüllük {f3(agg['illumination_s2']['specificity'][0])} / {f3(agg['illumination_s3']['specificity'][0])}: model her görüntüye \"kusurlu\" diyor. Kusurlu oranı yüksek olduğu için F1 yine ~0,83 kalır; bu bir başarı değildir. Dengeli doğruluk bu durumda 0,5'e iner ve tabloda/grafikte asıl eşikli ölçü olarak o kullanıldı.",
+              "- AUROC eşikten bağımsızdır: sıralama hâlâ kısmen doğru olabilir (ör. aydınlatma s2'de 0,78) ama sabit eşik artık işe yaramaz. Pratik sonuç: bozulma varken ya eşik yeniden ayarlanmalı ya da görüntü/banka düzeltilmelidir (D-BADE'in eylemleri).",
               "- Bu eğri, D-BADE'in neden var olduğunu gösterir: bozulma türüne göre doğru düzeltme (veri ya da model eylemi) seçilmezse başarı belirgin düşer. D-BADE matrisi: [dbade_v2.md](dbade_v2.md).",
               "", "## Ürün başına AUROC (temiz → şiddet 3)", "",
               "| Ürün | Temiz | " + " | ".join(label for _, label in FAMILIES) + " |", "|---|---:|" + "---:|" * len(FAMILIES)]
