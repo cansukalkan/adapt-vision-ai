@@ -24,7 +24,7 @@ Uygulamanın dört bölümü (sekmesi) var:
 
 | Bölüm | Adres | Ne yapılır? |
 |---|---|---|
-| **Muayene** | http://127.0.0.1:8000 | 35 görüntülük galeriden (4 ürün, her kusur türü; ürün/durum filtresiyle) görüntü seç, vaka aç. Sonuç gelince büyük orijinal görüntü ve ısı haritası, altında model kararı + skor ve İnsan Onay Masası; sonra ölçülmüş başarı, kanıt, hakem, rota, kalite ve ajan izi kartları |
+| **Muayene** | http://127.0.0.1:8000 | 57 görüntülük galeriden (15 ürünün hepsi; ilk 4 üründe her kusur türü, diğerlerinde 1 sağlam + 1 kusurlu; ürün/durum filtresiyle) görüntü seç, vaka aç. Sonuç gelince büyük orijinal görüntü ve ısı haritası, altında model kararı + skor ve İnsan Onay Masası; sonra ölçülmüş başarı, kanıt, hakem, rota, kalite ve ajan izi kartları |
 | **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departman × 6 ajanlık 3D modern açık ofiste (beton zemin, şehir manzaralı pencereler, saksı bitkileri, siyah ayaklı ahşap masalarda oturan ajanlar ve bilgisayarları) hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle (3D / düşük güç / 2D liste); kontroller sahnenin üstünde ayrı çubukta |
 | **Deneyler** | http://127.0.0.1:8000/deneyler/ | Üstte matris özeti (kampanya, seçici × koşul × seed, D-BADE harcaması, ana sonuç). Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
 | **Proje** | http://127.0.0.1:8000/proje/ | Bütün çalışma tek sayfada: üstte ana sonuç kutuları, 12 ürünün final dengeli doğruluk grafiği, D-BADE cevabı, mimari, veri bölümleri, 30 ajan, model sürümleri, kararlar |
@@ -55,10 +55,11 @@ Uygulamanın dört bölümü (sekmesi) var:
 | Hash doğrulamalı model geri dönüşü, boş önbellekle yeniden üretim, temiz Docker kurulumu | ✅ (Sprint 6) |
 | Muayene modeli v3 (PatchCore 256): vida / hap / ahşap final dengeli doğruluk %91,7 / %90,6 / %97,8; vaka ekranında model kararı ve ölçülmüş başarı ([final_v3](docs/results/final_v3.md), [DEC-010](docs/decisions/DEC-010-inspection-model-v3-preregistration.md)) | ✅ |
 | Mimari bileşenler, LLM'siz ([rehber](docs/architecture_components.md), [DEC-011](docs/decisions/DEC-011-architecture-components-no-llm.md)): MCP sunucusu (`adapt mcp`), A2A ajan kartları ve görev yaşam döngüsü, karma RAG (BM25 + TF-IDF), bağlam önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı ajan mesajları, görev dağıtım grafı, WebSocket, bağımsız Hakem (DoD) | ✅ |
-| **v3 final, 12 ürün (her biri bir kez): ortalama AUROC 0,976 · dengeli doğruluk %93,3 · doğruluk %92,6** ([final_v3_all](docs/results/final_v3_all.md), [model kartı](docs/model_card.md)) | ✅ |
-| Genişletilmiş metrikler ([metrics_extended](docs/results/metrics_extended.md)): final 12 ürün toplamı kesinlik %98,3 · duyarlılık %93,7 · F1 0,960 · AUPR 0,991 (kayıtlı skorlardan, final yeniden açılmadan); piksel düzeyi dev_confirm P-AUROC 0,979 · AUPRO 0,924. Muayene ve Proje sekmelerinde karışıklık matrisi kartı | ✅ |
+| **v3 final, 15 ürün (her biri v3 ile bir kez): ortalama AUROC 0,979 · dengeli doğruluk %94,0 · doğruluk %93,6** (final görüntüleri ilk kez açılan 12 ürün: 0,976 / %93,3; kapsül, fayans, fermuar DEC-014 ikinci değerlendirme) ([final_v3_all](docs/results/final_v3_all.md), [model kartı](docs/model_card.md)) | ✅ |
+| Genişletilmiş metrikler ([metrics_extended](docs/results/metrics_extended.md)): final 15 ürün toplamı kesinlik %98,3 · duyarlılık %94,8 · F1 0,966 · AUPR 0,992 (kayıtlı skorlardan, final yeniden açılmadan); piksel düzeyi dev_confirm P-AUROC 0,979 · AUPRO 0,924. Muayene ve Proje sekmelerinde karışıklık matrisi kartı | ✅ |
+| Görsel analiz ([visual_analysis](docs/results/visual_analysis.md)): 15 ürünlük sağlam / kusurlu / maske / ısı haritası ızgarası, kusur türüne göre yakalama oranı, en iyi 3 ve en kötü 3 vaka yorumu; Proje sekmesinde | ✅ |
 | İnsan incelemesi: 18 vakada model 18/18 doğru, ürün sahibinin onayı ile uyum %83 ([human_review](docs/results/human_review.md), [rubrik](docs/report_rubric.md)) | ✅ |
-| Testler: 302 Python + 33 arayüz testi geçiyor (11 Aralık 2026) | ✅ |
+| Testler: 304 Python + 33 arayüz testi geçiyor (11 Aralık 2026) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).

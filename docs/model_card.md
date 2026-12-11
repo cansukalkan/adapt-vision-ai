@@ -17,7 +17,7 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 
 ### Final test başarısı (her ürün bir kez · [final_v3_all.md](results/final_v3_all.md))
 
-**12 ürün ortalaması:** AUROC **0,976**, dengeli doğruluk **%93,3**, doğruluk **%92,6**.
+**15 ürün ortalaması:** AUROC **0,979**, dengeli doğruluk **%94,0**, doğruluk **%93,6**. Final görüntüleri ilk kez açılan 12 ürünün (DEC-010 + DEC-013) ortalaması ayrıca: AUROC 0,976, dengeli doğruluk %93,3, doğruluk %92,6.
 
 | Ürün | AUROC | Dengeli doğruluk | Ön kayıt |
 |---|---:|---:|---|
@@ -25,20 +25,23 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 | Fındık | 1,000 | %100 | DEC-013 |
 | Deri | 1,000 | %100 | DEC-013 |
 | Transistör | 1,000 | %97,9 | DEC-013 |
+| Fayans ² | 1,000 | %100 | DEC-014 |
 | Ahşap | 0,995 | %97,8 | DEC-010 |
+| Kapsül ² | 0,995 | %97,7 | DEC-014 |
 | Kablo | 1,000 | %97,3 | DEC-013 |
 | Metal somun | 1,000 | %95,9 | DEC-013 |
 | Halı | 0,995 | %94,1 | DEC-013 |
 | Izgara | 0,989 | %93,8 | DEC-013 |
+| Fermuar ² | 0,975 | %92,3 | DEC-014 |
 | Vida | 0,973 | %91,7 | DEC-010 |
 | Hap | 0,949 | %90,6 | DEC-010 |
 | Diş fırçası | 0,817 | %60,8 | DEC-013 |
 
-**Kapsül, fayans, fermuar:** Final testleri v1 ile açıldı (DEC-008); v3'ün bunlarda yalnız geliştirme sonucu var (`dev_confirm` dengeli doğruluk %90 / %100 / %100).
+² **Kapsül, fayans, fermuar (DEC-014, ikinci değerlendirme):** Final görüntüleri DEC-008'de v1 ile bir kez görülmüştü (v1 AUROC 0,842 / 0,909 / 0,784). v3 için ilk ve tek ölçümdür; eşikler DEC-010'da dev_search'te seçildi, final görüntüleri hiçbir ayarda kullanılmadı ([final_v5.md](results/final_v5.md)).
 
 ### Genişletilmiş metrikler ([metrics_extended.md](results/metrics_extended.md))
 
-**Final, görüntü düzeyi (12 ürün toplamı, kayıtlı skorlardan; final yeniden açılmadı):** TP 356 · FP 6 · TN 145 · FN 24. Kesinlik **%98,3**, duyarlılık **%93,7**, özgüllük **%96,0**, F1 **0,960**; ürün ortalaması AUPR **0,991**, F1-max **0,983** (F1-max eşiği ölçülen veride seçtiği için üst sınırdır). Hesaplanan karışıklık matrisleri final kayıtlarıyla birebir aynıdır (12/12).
+**Final, görüntü düzeyi (15 ürün toplamı, kayıtlı skorlardan):** TP 476 · FP 8 · TN 178 · FN 26. Kesinlik **%98,3**, duyarlılık **%94,8**, özgüllük **%95,7**, F1 **0,966**; ürün ortalaması AUPR **0,992**, F1-max **0,984** (F1-max eşiği ölçülen veride seçtiği için üst sınırdır). Hesaplanan karışıklık matrisleri final kayıtlarıyla birebir aynıdır (15/15). Kusur türüne göre yakalama oranı ve görsel analiz: [metrics_extended.md](results/metrics_extended.md) §1b, [visual_analysis.md](results/visual_analysis.md).
 
 **Piksel düzeyi (dev_confirm, 15 ürün, geliştirme ölçümü):** P-AUROC **0,979**, AUPRO (FPR ≤ 0,3) **0,924**, P-AP 0,585, P-F1max 0,590. Final ısı haritaları saklanmadığı için piksel metrikleri finalde ölçülmedi; ölçmek finali ikinci kez açmak olurdu. En zayıf ürün ahşap (P-AUROC 0,894).
 

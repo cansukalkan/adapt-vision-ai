@@ -10,7 +10,7 @@ import "../shared/theme.css";
 
 import { ApiError, api } from "../shared/api";
 import { byId, el } from "../shared/dom";
-import { categoryName } from "../shared/labels";
+import { categoryName, defectName } from "../shared/labels";
 import { type IconName, decorateHeading, icon } from "../shared/icons";
 import { confusionCard } from "../shared/confusion";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
@@ -171,13 +171,14 @@ function v3Card(s: ProjectSummary): HTMLElement {
   const header = el("tr", {}, ...["Ürün · model", "AUROC", "Dengeli doğruluk", "Doğruluk", "Duyarlılık", "Özgüllük", "F1", "\"Hep kusurlu\""].map((t) => el("th", { text: t })));
   const body = (final.rows ?? []).flatMap((row) => {
     const v3 = row.pc256, v1 = row.v1;
-    if (!v1) return [v3Row(`${categoryName(row.category)} · v3`, v3, false)];
+    const mark = row.second_evaluation ? " ²" : "";
+    if (!v1) return [v3Row(`${categoryName(row.category)}${mark} · v3`, v3, false)];
     const v3Best = (v3?.balanced_accuracy ?? 0) >= (v1?.balanced_accuracy ?? 0);
     return [v3Row(`${categoryName(row.category)} · v3`, v3, v3Best),
       v3Row(`${categoryName(row.category)} · v1 (karşılaştırma)`, v1, !v3Best)];
   });
   const sm = final.summary;
-  return card(`Muayene modeli v3: ${sm?.categories ?? ""} ürünün final testi (her biri bir kez · DEC-010, DEC-013)`, true,
+  return card(`Muayene modeli v3: ${sm?.categories ?? ""} ürünün final testi (her biri v3 ile bir kez · DEC-010, DEC-013, DEC-014²)`, true,
     ...(sm ? [el("div", { className: "stats" },
       el("div", { className: "stat" }, el("strong", { text: fmt(sm.auroc) }), el("span", { text: "ortalama AUROC" })),
       el("div", { className: "stat" }, el("strong", { text: pc(sm.balanced_accuracy) }), el("span", { text: "ortalama dengeli doğruluk" })),
@@ -187,7 +188,7 @@ function v3Card(s: ProjectSummary): HTMLElement {
     v3Bars(final),
     el("details", { className: "table-details" }, el("summary", { text: "Bütün metrikler (AUROC, doğruluk, duyarlılık, özgüllük, F1) ve v1 karşılaştırması" }),
       el("table", { className: "table" }, el("thead", {}, header), el("tbody", {}, ...body))),
-    el("p", { className: "muted small", text: "12 üründen 10'unda dengeli doğruluk %90'ın üstünde. Diş fırçası zayıf (%60,8: eşik çok küçük bir geliştirme setinde seçildi); ön kayıt gereği çıkarılmadı. Ahşapta v1 finalde kusursuz çıktı; bunu da saklamadık. Kapsül, fayans ve fermuarın final testi v1 ile açıldığı için v3'ün oradaki final sonucu yoktur." }));
+    el("p", { className: "muted small", text: `${(final.rows ?? []).filter((r) => (r.pc256?.balanced_accuracy ?? 0) >= 0.9).length} / ${(final.rows ?? []).filter((r) => r.pc256).length} üründe dengeli doğruluk %90 ve üstü. Diş fırçası zayıf (%60,8: eşik çok küçük bir geliştirme setinde seçildi); ön kayıt gereği çıkarılmadı. Ahşapta v1 finalde kusursuz çıktı; bunu da saklamadık. ² Kapsül, fayans, fermuar (DEC-014): final görüntüleri DEC-008'de v1 ile bir kez görülmüştü; v3 için ilk ve tek ölçüm, ayar yok. Final görüntüleri ilk kez açılan 12 ürünün ortalaması: AUROC ${fmt(final.summary_first_opening?.auroc)}, dengeli doğruluk ${pc(final.summary_first_opening?.balanced_accuracy)}.` }));
 }
 
 const n3 = (v: number | null | undefined) => (v === null || v === undefined ? "—" : fmt(v));
@@ -197,7 +198,7 @@ function metricsCard(m: MetricsExtended | undefined): HTMLElement {
   if (!m?.available) return card("Genişletilmiş metrikler", true, missing("Genişletilmiş metrik dosyası yok (scripts/extended_metrics.py)."));
   const total = m.final_image_total;
   const parts: (Node | string)[] = [
-    el("p", { className: "muted small", text: "Final yeniden açılmadı: görüntü düzeyi sayılar, final çalışmalarının kayıtlı skorlarından ve geliştirmede dondurulmuş eşikle hesaplandı; karışıklık matrisleri final kayıtlarıyla birebir aynı (12/12). Piksel metrikleri, final ısı haritaları saklanmadığı için dev_confirm bölmesinde ölçüldü." }),
+    el("p", { className: "muted small", text: "Final yeniden açılmadı: görüntü düzeyi sayılar, final çalışmalarının kayıtlı skorlarından ve geliştirmede dondurulmuş eşikle hesaplandı; karışıklık matrisleri final kayıtlarıyla birebir aynı (" + `${(m.final_image ?? []).length}/${(m.final_image ?? []).length}` + "). Piksel metrikleri, final ısı haritaları saklanmadığı için dev_confirm bölmesinde ölçüldü." }),
   ];
   if (total) {
     const devMean = (f: (r: NonNullable<MetricsExtended["dev_confirm"]>[number]) => number | null) => {
@@ -237,6 +238,38 @@ function metricsCard(m: MetricsExtended | undefined): HTMLElement {
         el("td", { text: n3(r.pixel.aupro_0_3) }), el("td", { text: n3(r.image.auroc) }), el("td", { text: n3(r.image.f1_max.f1_max) })))))),
     el("p", { className: "muted small", text: "AUPRO: her kusur bölgesine eşit ağırlık veren örtüşme eğrisinin FPR ≤ 0,3 aralığındaki normalize alanı. P-AP piksel düzeyinde kusur oranı çok düşük olduğu için doğal olarak AUROC'tan çok daha küçüktür." }));
   return card("Genişletilmiş metrikler: karışıklık matrisi, F1, AUPR, piksel düzeyi", true, ...parts);
+}
+
+/** Görsel analiz: 15 ürünlük ızgara, kusur türü kırılımı, en iyi / en kötü 3 vaka. */
+function visualCard(m: MetricsExtended | undefined): HTMLElement {
+  const figure = (src: string, alt: string, note: string) => el("figure", { className: "va-figure" },
+    el("a", { attrs: { href: src, target: "_blank", rel: "noopener" } }, el("img", { attrs: { src, alt, loading: "lazy" } })),
+    el("figcaption", { className: "muted small", text: note }));
+  const rows = (m?.final_image ?? []).flatMap((r) => Object.entries(r.by_defect ?? {}).map(([d, v]) => ({ r, d, v })))
+    .sort((a, b) => a.v.recall - b.v.recall);
+  const weak = rows.filter((x) => x.v.recall < 0.8);
+  const defectTable = el("table", { className: "table" },
+    el("thead", {}, el("tr", {}, ...["Ürün", "Kusur türü", "Yakalanan / toplam", "Duyarlılık"].map((t) => el("th", { text: t })))),
+    el("tbody", {}, ...rows.map(({ r, d, v }) => el("tr", { className: v.recall < 0.8 ? "va-weak" : "" },
+      el("td", { text: categoryName(r.category) + (r.second_evaluation ? " ²" : "") }), el("td", { text: defectName(d) }),
+      el("td", { text: `${v.caught} / ${v.n}` }), el("td", { text: pc(v.recall) })))));
+  return card("Görsel analiz: 15 ürün, kusur türleri, başarı ve başarısızlık örnekleri", true,
+    el("p", { className: "muted small", text: "Isı haritaları arayüzdekiyle aynıdır (renk ölçeği üst sınırı = karar eşiği × 2). Izgara ve örnekler geliştirme verisinden; final görüntülerine yeniden bakılmadı. Görsele tıklayınca tam boyut açılır." }),
+    el("h3", { className: "sub", text: "15 ürün: sağlam örnek, kusurlu örnek, gerçek maske, ısı haritası" }),
+    figure("/figures/category_grid.jpg", "15 ürünlük görsel ızgara", "30 görüntünün 29'unda karar doğru; tek hata hapta ince çatlak (kırmızı ile işaretli). Görüntüler galeriden (dev_search)."),
+    el("h3", { className: "sub", text: "Kusur türüne göre yakalama oranı (final, dondurulmuş eşik)" }),
+    el("p", { className: "small", text: weak.length
+      ? `%80'in altında kalan ${weak.length} kusur türü: ${weak.map((x) => `${categoryName(x.r.category)} · ${defectName(x.d)} (${x.v.caught}/${x.v.n})`).join("; ")}. Ortak özellik: küçük, ince ya da düşük kontrastlı kusurlar.`
+      : "Bütün kusur türlerinde duyarlılık %80 ve üstü." }),
+    el("details", { className: "table-details" }, el("summary", { text: `Bütün kusur türleri (${rows.length})` }), defectTable,
+      el("p", { className: "muted small", text: "² Kapsül, fayans, fermuar: DEC-014 ikinci değerlendirme. Kusur türü başına örnek sayısı küçüktür (çoğunda 3–10)." })),
+    el("h3", { className: "sub", text: "En kötü 3 ve en iyi 3 vaka (dev_confirm)" }),
+    figure("/figures/failure_cases.jpg", "Başarı ve başarısızlık örnekleri", "Final kayıtlarında görüntü yolu olmadığı ve final görüntülerine yeniden bakılmadığı için örnekler dev_confirm'den (342 görüntü; 4 yanlış pozitif, 10 yanlış negatif)."),
+    el("ul", { className: "va-notes" },
+      el("li", {}, el("strong", { text: "Yanlış alarmlar sınırda: " }), "üçü de eşiğin yalnız 1,06–1,13 katı (hapın doğal kırmızı benekleri, kapsülde toz noktası, vidanın değişken duruşu). Bu skorlar insan incelemesine gider."),
+      el("li", {}, el("strong", { text: "Kaçan kusurlar küçük, ince ya da kenarda: " }), "diş fırçası kılları arasında küçük kusur, ızgaranın kenarında yapışkan, hapta ince çatlak. Girdi 256 piksel, patch adımı 8 piksel: dar kusurlar tek patch içinde eriyor."),
+      el("li", {}, el("strong", { text: "En net tespitler büyük ve kontrastlı: " }), "fermuarda yırtık, şişede yabancı cisim, deride yapışkan damlası; skor eşiğin 2,4 katı, harita maskeyle örtüşüyor.")),
+    el("p", { className: "small" }, el("a", { text: "Ayrıntılı yorum: docs/results/visual_analysis.md", attrs: { href: "https://github.com/cansukalkan/adapt-vision-ai/blob/main/docs/results/visual_analysis.md", target: "_blank", rel: "noopener" } })));
 }
 
 function dbadeCard(s: ProjectSummary): HTMLElement {
@@ -313,6 +346,7 @@ async function load(): Promise<void> {
     body.replaceChildren(
       withIcon(v3Card(summary), "target", "ok"),
       withIcon(metricsCard(summary.metrics_extended), "grid", "ok"),
+      withIcon(visualCard(summary.metrics_extended), "image"),
       withIcon(dbadeCard(summary), "flask", "violet"),
       ...(arch ? [withIcon(architectureCard(arch, display), "layers", "teal")] : []),
       withIcon(dataCard(summary), "database"),

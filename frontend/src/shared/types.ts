@@ -405,8 +405,9 @@ export interface ProjectSummary {
     policies?: { policy: string; label: string; final_gain_mean: number; n: number }[];
     comparisons?: { a: string; b: string; role: string; mean_difference: number; ci95: [number, number] | null;
       p_holm: number | null; wins: number; ties: number; losses: number }[] };
-  final_v3?: { available: boolean; run_id?: string; rows?: { category: string; run?: string; pc256?: V3Cell; v1?: V3Cell }[];
-    summary?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null };
+  final_v3?: { available: boolean; run_id?: string; rows?: { category: string; run?: string; second_evaluation?: boolean; pc256?: V3Cell; v1?: V3Cell }[];
+    summary?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null;
+    summary_first_opening?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null };
   metrics_extended?: MetricsExtended;
   decisions: { id: string; title: string; status: string }[];
 }
@@ -417,7 +418,8 @@ export interface AtThreshold { threshold: number; n: number; confusion: Confusio
   balanced_accuracy: number | null }
 export interface F1Max { f1_max: number | null; threshold: number | null }
 export interface FinalImageMetrics { category: string; run_id: string; n: number; n_anomalous: number;
-  n_normal: number; auroc: number | null; aupr: number | null; at_frozen_threshold: AtThreshold; f1_max: F1Max }
+  n_normal: number; auroc: number | null; aupr: number | null; at_frozen_threshold: AtThreshold; f1_max: F1Max;
+  second_evaluation?: boolean; by_defect?: Record<string, { n: number; caught: number; recall: number }> }
 export interface DevConfirmMetrics { category: string; n: number; n_anomalous: number; n_normal: number;
   image: { auroc: number | null; aupr: number | null; at_frozen_threshold: AtThreshold; f1_max: F1Max };
   pixel: { pixel_auroc: number | null; pixel_ap: number | null; pixel_f1_max: number | null;

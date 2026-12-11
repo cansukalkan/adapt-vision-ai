@@ -15,6 +15,8 @@ from adapt_vision.data.coverage import coverage_matrix, load_mapping, render_cov
 from adapt_vision.data.fixtures import (
     FIXTURE_CATEGORIES,
     GALLERY_CATEGORIES,
+    GALLERY_EXTRA_CATEGORIES,
+    GALLERY_EXTRA_SEED,
     GALLERY_SEED,
     FIXTURE_SEED,
     PREFERRED_DEFECTS,
@@ -109,8 +111,12 @@ def make_gallery(settings: Settings) -> list[dict[str, Any]]:
     paths = Paths(settings)
     split = load_locked_split(settings.locked_split_file)
     fixture_sources = {f["source_path"] for f in _load_json(paths.fixtures_index)["fixtures"]}
-    chosen = select_gallery(scan_mvtec(paths.mvtec_raw), split.by_path, GALLERY_CATEGORIES,
-                            GALLERY_SEED, exclude=fixture_sources)
+    records = scan_mvtec(paths.mvtec_raw)
+    chosen = select_gallery(records, split.by_path, GALLERY_CATEGORIES, GALLERY_SEED,
+                            exclude=fixture_sources)
+    chosen += select_gallery(records, split.by_path, GALLERY_EXTRA_CATEGORIES, GALLERY_EXTRA_SEED,
+                             exclude=fixture_sources, good_per_category=1,
+                             defect_types_per_category=1)
     leaked = [r.image_path for r in chosen if split.by_path[r.image_path]["split"] != "dev_search"]
     if leaked:
         raise RuntimeError(f"Galeriye dev_search dışı görüntü girdi: {leaked[:3]}")
@@ -122,6 +128,7 @@ def make_gallery(settings: Settings) -> list[dict[str, Any]]:
             "attribution": ATTRIBUTION,
             "license": "CC BY-NC-SA 4.0",
             "seed": GALLERY_SEED,
+            "extra_seed": GALLERY_EXTRA_SEED,
             "root": "demo/gallery/mvtec_ad",
             "split_sha256": split.assignments_hash,
             "note": "Vaka galerisi: kilitli split'te dev_search olan resmî test görüntüleri. "

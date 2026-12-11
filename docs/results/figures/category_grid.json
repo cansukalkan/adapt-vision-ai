@@ -1,0 +1,139 @@
+{
+ "rows": [
+  {
+   "category": "wood",
+   "good": "017.png",
+   "defect": "006.png",
+   "defect_type": "hole",
+   "good_score": 0.725,
+   "defect_score": 0.7799,
+   "threshold": 0.7432
+  },
+  {
+   "category": "leather",
+   "good": "029.png",
+   "defect": "013.png",
+   "defect_type": "fold",
+   "good_score": 0.4934,
+   "defect_score": 0.9061,
+   "threshold": 0.5951
+  },
+  {
+   "category": "toothbrush",
+   "good": "004.png",
+   "defect": "014.png",
+   "defect_type": "defective",
+   "good_score": 0.4912,
+   "defect_score": 1.1909,
+   "threshold": 0.7568
+  },
+  {
+   "category": "tile",
+   "good": "017.png",
+   "defect": "004.png",
+   "defect_type": "crack",
+   "good_score": 0.7088,
+   "defect_score": 1.0423,
+   "threshold": 0.7368
+  },
+  {
+   "category": "zipper",
+   "good": "012.png",
+   "defect": "004.png",
+   "defect_type": "broken_teeth",
+   "good_score": 0.3897,
+   "defect_score": 0.6592,
+   "threshold": 0.4981
+  },
+  {
+   "category": "hazelnut",
+   "good": "018.png",
+   "defect": "002.png",
+   "defect_type": "print",
+   "good_score": 0.7241,
+   "defect_score": 1.3985,
+   "threshold": 0.8517
+  },
+  {
+   "category": "carpet",
+   "good": "023.png",
+   "defect": "003.png",
+   "defect_type": "metal_contamination",
+   "good_score": 0.4679,
+   "defect_score": 0.8255,
+   "threshold": 0.6151
+  },
+  {
+   "category": "pill",
+   "good": "005.png",
+   "defect": "013.png",
+   "defect_type": "crack",
+   "good_score": 0.5919,
+   "defect_score": 0.5628,
+   "threshold": 0.6307
+  },
+  {
+   "category": "grid",
+   "good": "009.png",
+   "defect": "009.png",
+   "defect_type": "metal_contamination",
+   "good_score": 0.4615,
+   "defect_score": 0.6559,
+   "threshold": 0.5956
+  },
+  {
+   "category": "cable",
+   "good": "030.png",
+   "defect": "009.png",
+   "defect_type": "cut_outer_insulation",
+   "good_score": 0.7739,
+   "defect_score": 0.9875,
+   "threshold": 0.8247
+  },
+  {
+   "category": "capsule",
+   "good": "001.png",
+   "defect": "013.png",
+   "defect_type": "crack",
+   "good_score": 0.3039,
+   "defect_score": 0.5984,
+   "threshold": 0.4445
+  },
+  {
+   "category": "metal_nut",
+   "good": "011.png",
+   "defect": "023.png",
+   "defect_type": "bent",
+   "good_score": 0.6752,
+   "defect_score": 0.9448,
+   "threshold": 0.7479
+  },
+  {
+   "category": "transistor",
+   "good": "005.png",
+   "defect": "004.png",
+   "defect_type": "damaged_case",
+   "good_score": 0.5904,
+   "defect_score": 0.8607,
+   "threshold": 0.6915
+  },
+  {
+   "category": "screw",
+   "good": "012.png",
+   "defect": "009.png",
+   "defect_type": "manipulated_front",
+   "good_score": 0.4912,
+   "defect_score": 0.6194,
+   "threshold": 0.5461
+  },
+  {
+   "category": "bottle",
+   "good": "019.png",
+   "defect": "002.png",
+   "defect_type": "broken_large",
+   "good_score": 0.499,
+   "defect_score": 1.1081,
+   "threshold": 0.609
+  }
+ ]
+}

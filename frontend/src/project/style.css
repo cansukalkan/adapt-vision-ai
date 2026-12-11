@@ -88,3 +88,10 @@
 .table-details { margin: 6px 0 4px; }
 .table-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--primary); padding: 6px 0; }
 .table-details[open] summary { margin-bottom: 4px; }
+
+/* ---------- Görsel analiz kartı ---------- */
+.va-figure { margin: 8px 0 14px; }
+.va-figure img { display: block; width: 100%; max-width: 1100px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); }
+.va-figure figcaption { margin-top: 6px; }
+.table tr.va-weak td { color: var(--bad); }
+.va-notes { margin: 6px 0 10px; padding-left: 20px; display: grid; gap: 6px; font-size: 13px; }

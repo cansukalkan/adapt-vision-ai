@@ -1,0 +1,105 @@
+{
+ "partition": "dev_confirm",
+ "counts": {
+  "fp": 4,
+  "fn": 10,
+  "tp": 239,
+  "n": 342
+ },
+ "worst_fp": [
+  {
+   "category": "pill",
+   "path": "pill/test/good/023.png",
+   "label": 0,
+   "defect": "good",
+   "score": 0.7108,
+   "threshold": 0.6307,
+   "ratio": 1.127,
+   "kind": "Yanlış pozitif (yanlış alarm)"
+  },
+  {
+   "category": "capsule",
+   "path": "capsule/test/good/006.png",
+   "label": 0,
+   "defect": "good",
+   "score": 0.4896,
+   "threshold": 0.4445,
+   "ratio": 1.1016,
+   "kind": "Yanlış pozitif (yanlış alarm)"
+  },
+  {
+   "category": "screw",
+   "path": "screw/test/good/004.png",
+   "label": 0,
+   "defect": "good",
+   "score": 0.5763,
+   "threshold": 0.5461,
+   "ratio": 1.0553,
+   "kind": "Yanlış pozitif (yanlış alarm)"
+  }
+ ],
+ "worst_fn": [
+  {
+   "category": "toothbrush",
+   "path": "toothbrush/test/defective/018.png",
+   "label": 1,
+   "defect": "defective",
+   "score": 0.5622,
+   "threshold": 0.7568,
+   "ratio": 0.7428,
+   "kind": "Yanlış negatif (kaçan kusur)"
+  },
+  {
+   "category": "grid",
+   "path": "grid/test/glue/008.png",
+   "label": 1,
+   "defect": "glue",
+   "score": 0.515,
+   "threshold": 0.5956,
+   "ratio": 0.8648,
+   "kind": "Yanlış negatif (kaçan kusur)"
+  },
+  {
+   "category": "pill",
+   "path": "pill/test/crack/016.png",
+   "label": 1,
+   "defect": "crack",
+   "score": 0.5792,
+   "threshold": 0.6307,
+   "ratio": 0.9184,
+   "kind": "Yanlış negatif (kaçan kusur)"
+  }
+ ],
+ "best": [
+  {
+   "category": "zipper",
+   "path": "zipper/test/combined/006.png",
+   "label": 1,
+   "defect": "combined",
+   "score": 1.2234,
+   "threshold": 0.4981,
+   "ratio": 2.456,
+   "kind": "Doğru pozitif (en net tespit)"
+  },
+  {
+   "category": "bottle",
+   "path": "bottle/test/contamination/013.png",
+   "label": 1,
+   "defect": "contamination",
+   "score": 1.4846,
+   "threshold": 0.609,
+   "ratio": 2.4379,
+   "kind": "Doğru pozitif (en net tespit)"
+  },
+  {
+   "category": "leather",
+   "path": "leather/test/glue/000.png",
+   "label": 1,
+   "defect": "glue",
+   "score": 1.4036,
+   "threshold": 0.5951,
+   "ratio": 2.3585,
+   "kind": "Doğru pozitif (en net tespit)"
+  }
+ ]
+}

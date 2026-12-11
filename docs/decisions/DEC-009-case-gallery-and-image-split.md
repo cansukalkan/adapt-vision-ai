@@ -35,3 +35,10 @@
 ## 4. PB-48 neden yapılmadı
 
 Bulanıklık kuralı (`quality_rules_v1`) yalnız vaka zincirinde değil, deney politikalarının kalite sinyalinde de kullanılıyor (`experiments/policies.py`). Kuralı şimdi değiştirmek dondurulmuş protokolü ve final sonucunu yeniden üretilemez kılar. Kural, yeni bir ön kayıtla (`quality_rules_v2`) ve yeni bir veride ele alınmalıdır. Bu, PB-53 ile birlikte gelecek çalışmadır.
+
+
+## Ek (11 Aralık 2026): galeri 15 ürüne genişletildi
+
+- Ürün sahibinin isteğiyle (Öncelik 2) kalan 11 ürün de galeriye eklendi: her birinden 1 sağlam + 1 kusurlu görüntü (kusur türü deterministik seçilir, seed `20261211`).
+- İlk 4 ürünün seçimi değişmedi (aynı seed `20261117`); eski 29 görüntünün hepsi korundu. Galeri 51 görüntü, sabit 6 demo görüntüsüyle 57.
+- Kural aynı: yalnız kilitli split'te `dev_search` olan resmî test görüntüleri; eğitim bankasında ve final testte yoklar. Deney hariç tutma listesi (`fixtures.json`) değişmedi.

@@ -97,6 +97,11 @@ def copy_fixtures(records: list[MvtecRecord], raw_root: Path, out_root: Path) ->
 GALLERY_CATEGORIES = ("capsule", "metal_nut", "tile", "zipper")
 GALLERY_GOOD_PER_CATEGORY = 2
 GALLERY_SEED = 20261117
+# Ek (11 Aralık 2026, Öncelik 2): kalan 11 ürün de galeride. Her birinden 1 sağlam + 1 kusurlu
+# (kusur türü deterministik seçilir). İlk 4 ürünün seçimi değişmez (ayrı seed ile seçilir).
+GALLERY_EXTRA_CATEGORIES = ("bottle", "cable", "carpet", "grid", "hazelnut", "leather", "pill",
+                            "screw", "toothbrush", "transistor", "wood")
+GALLERY_EXTRA_SEED = 20261211
 
 
 def select_gallery(
@@ -106,8 +111,13 @@ def select_gallery(
     seed: int,
     exclude: set[str] | frozenset[str] = frozenset(),
     good_per_category: int = GALLERY_GOOD_PER_CATEGORY,
+    defect_types_per_category: int | None = None,
 ) -> list[MvtecRecord]:
-    """Her kategoriden birkaç sağlam ve HER kusur türünden bir görüntü (deterministik)."""
+    """Her kategoriden birkaç sağlam ve her kusur türünden bir görüntü (deterministik).
+
+    ``defect_types_per_category`` verilirse kusur türlerinden yalnız o kadarı (rastgele,
+    deterministik) seçilir; verilmezse hepsi.
+    """
     rng = random.Random(seed)
     chosen: list[MvtecRecord] = []
     for category in categories:
@@ -116,7 +126,10 @@ def select_gallery(
                 and r.image_path not in exclude]
         goods = sorted(r for r in pool if not r.is_anomaly)
         chosen += rng.sample(goods, min(good_per_category, len(goods)))
-        for defect in sorted({r.defect_type for r in pool if r.is_anomaly}):
+        defects = sorted({r.defect_type for r in pool if r.is_anomaly})
+        if defect_types_per_category is not None:
+            defects = sorted(rng.sample(defects, min(defect_types_per_category, len(defects))))
+        for defect in defects:
             candidates = sorted(r for r in pool if r.defect_type == defect)
             chosen.append(rng.choice(candidates))
     return chosen

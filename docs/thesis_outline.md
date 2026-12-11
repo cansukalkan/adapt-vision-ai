@@ -119,7 +119,7 @@ Kaynak: [model_v3_dev.md](results/model_v3_dev.md) §1, DEC-010.
 
 Seçim kuralı: en yüksek ortalamaya 0,005'ten yakın olan adaylar içinde en hızlısı.
 
-### Tablo 3. v3 final sonuçları, 12 ürün (her biri bir kez)
+### Tablo 3. v3 final sonuçları, 15 ürün (her biri v3 ile bir kez)
 Kaynak: [final_v3_all.md](results/final_v3_all.md). Ayrıntılı tablo (kesinlik, F1, karışıklık matrisi) o dosyada.
 
 | Ürün | Görüntü | AUROC [%95 GA] | Dengeli doğruluk | Doğruluk |
@@ -136,9 +136,13 @@ Kaynak: [final_v3_all.md](results/final_v3_all.md). Ayrıntılı tablo (kesinlik
 | Vida | 64 | 0,973 [0,93–1,00] | %91,7 | %90,6 |
 | Hap | 67 | 0,949 [0,88–0,99] | %90,6 | %91,0 |
 | Diş fırçası | 17 | 0,817 [0,55–1,00] | %60,8 | %52,9 |
-| **Ortalama** | | **0,976** | **%93,3** | **%92,6** |
+| Kapsül ² | 52 | 0,995 | %97,7 | %96,2 |
+| Fayans ² | 45 | 1,000 | %100,0 | %100,0 |
+| Fermuar ² | 60 | 0,975 | %92,3 | %96,7 |
+| **Ortalama (15)** | | **0,979** | **%94,0** | **%93,6** |
+| Ortalama (ilk açılış 12) | | 0,976 | %93,3 | %92,6 |
 
-Kapsül, fayans ve fermuarın final testi v1 ile açıldı (DEC-008): AUROC 0,842 / 0,909 / 0,784. Bu üç üründe v3'ün yalnız geliştirme sonucu var.
+² Kapsül, fayans, fermuar (DEC-014): final görüntüleri DEC-008'de v1 ile bir kez görülmüştü (v1 AUROC 0,842 / 0,909 / 0,784); v3 için ilk ve tek ölçüm, ayar yok. Tezde 'ikinci değerlendirme' olarak açıkça yazılmalı.
 
 ### Tablo 4. v1 → v3 aynı ürünlerde (final)
 Kaynak: [model_card.md](model_card.md).
@@ -167,14 +171,21 @@ Kaynak: [metrics_extended.md](results/metrics_extended.md), `scripts/extended_me
 
 | Ölçü | Değer | Not |
 |---|---|---|
-| TP / FP / TN / FN (12 ürün, final) | 356 / 6 / 145 / 24 | Dondurulmuş eşikte; kayıtlı skorlardan |
-| Kesinlik / Duyarlılık / Özgüllük | %98,3 / %93,7 / %96,0 | Mikro (matrisler toplanarak) |
-| F1 (dondurulmuş eşik) | 0,960 | |
-| AUPR (I-PR) / F1-max (I-F1max) | 0,991 / 0,983 | Ürün ortalaması; F1-max üst sınır |
+| TP / FP / TN / FN (15 ürün, final) | 476 / 8 / 178 / 26 | Dondurulmuş eşikte; kayıtlı skorlardan |
+| Kesinlik / Duyarlılık / Özgüllük | %98,3 / %94,8 / %95,7 | Mikro (matrisler toplanarak) |
+| F1 (dondurulmuş eşik) | 0,966 | |
+| AUPR (I-PR) / F1-max (I-F1max) | 0,992 / 0,984 | Ürün ortalaması; F1-max üst sınır |
 | P-AUROC / AUPRO (0,3) | 0,979 / 0,924 | dev_confirm, 15 ürün (geliştirme ölçümü) |
 | P-AP / P-F1max | 0,585 / 0,590 | Piksel kusur oranı düşük olduğundan doğal olarak küçük |
 
-**Yöntem katkısı olarak anlatılabilir:** Final test tek açılışlıdır (DEC-008/010/013). Yeni metrikler finali yeniden çalıştırmadan, final çalışmalarının kayıtlı görüntü skorlarından ve geliştirmede dondurulmuş eşikle hesaplandı; karışıklık matrisleri final kayıtlarıyla 12/12 birebir doğrulandı. Piksel metrikleri için final ısı haritaları saklanmadığından, ikinci bir final açılışı yerine ayarlamada kullanılmamış dev_confirm bölmesi raporlandı.
+**Yöntem katkısı olarak anlatılabilir:** Final test tek açılışlıdır (DEC-008/010/013). Yeni metrikler finali yeniden çalıştırmadan, final çalışmalarının kayıtlı görüntü skorlarından ve geliştirmede dondurulmuş eşikle hesaplandı; karışıklık matrisleri final kayıtlarıyla 15/15 birebir doğrulandı. Piksel metrikleri için final ısı haritaları saklanmadığından, ikinci bir final açılışı yerine ayarlamada kullanılmamış dev_confirm bölmesi raporlandı.
+
+### Tablo 5c. Görsel analiz ve başarısızlık örnekleri
+Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/results/figures/category_grid.png`, `failure_cases.png`.
+
+- 15 ürünlük ızgara: 30 galeri görüntüsünün 29'unda doğru karar; tek hata hapta ince çatlak.
+- %80 altı kusur türleri (final): diş fırçası defective 5/12, vida bozuk ön yüz 6/10, hap çatlak 7/10, ahşap delik 3/4, kablo yalıtımda delik 3/4, kapsül ve metal somun çizik 7/9.
+- dev_confirm hataları (342 görüntü; 4 FP, 10 FN): yanlış alarmlar sınırda (eşiğin 1,06–1,13 katı); kaçırmalar küçük, ince ya da kenardaki kusurlar (256 px girdi, 8 px patch adımı).
 
 ### Tablo 6. Performans ve güvenilirlik
 | Ölçü | Değer | Kaynak |
