@@ -407,8 +407,25 @@ export interface ProjectSummary {
       p_holm: number | null; wins: number; ties: number; losses: number }[] };
   final_v3?: { available: boolean; run_id?: string; rows?: { category: string; run?: string; pc256?: V3Cell; v1?: V3Cell }[];
     summary?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null };
+  metrics_extended?: MetricsExtended;
   decisions: { id: string; title: string; status: string }[];
 }
+
+export interface Confusion { tp: number; fp: number; tn: number; fn: number }
+export interface AtThreshold { threshold: number; n: number; confusion: Confusion; precision: number | null;
+  recall: number | null; specificity: number | null; f1: number | null; accuracy: number | null;
+  balanced_accuracy: number | null }
+export interface F1Max { f1_max: number | null; threshold: number | null }
+export interface FinalImageMetrics { category: string; run_id: string; n: number; n_anomalous: number;
+  n_normal: number; auroc: number | null; aupr: number | null; at_frozen_threshold: AtThreshold; f1_max: F1Max }
+export interface DevConfirmMetrics { category: string; n: number; n_anomalous: number; n_normal: number;
+  image: { auroc: number | null; aupr: number | null; at_frozen_threshold: AtThreshold; f1_max: F1Max };
+  pixel: { pixel_auroc: number | null; pixel_ap: number | null; pixel_f1_max: number | null;
+    aupro_0_3: number | null; resolution: number } }
+export interface MetricsExtended { available: boolean; updated_at?: string; model?: string;
+  final_image?: FinalImageMetrics[]; dev_confirm?: DevConfirmMetrics[];
+  final_image_total?: { n: number; products: number; at_frozen_threshold: AtThreshold;
+    macro: { auroc: number; aupr: number; f1_max: number } } | null }
 
 export interface V3Cell { auroc: number; balanced_accuracy: number; accuracy: number; recall: number;
   specificity: number; f1: number; n: number; always_defect: number }

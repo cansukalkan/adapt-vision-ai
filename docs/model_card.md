@@ -36,6 +36,12 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 
 **Kapsül, fayans, fermuar:** Final testleri v1 ile açıldı (DEC-008); v3'ün bunlarda yalnız geliştirme sonucu var (`dev_confirm` dengeli doğruluk %90 / %100 / %100).
 
+### Genişletilmiş metrikler ([metrics_extended.md](results/metrics_extended.md))
+
+**Final, görüntü düzeyi (12 ürün toplamı, kayıtlı skorlardan; final yeniden açılmadı):** TP 356 · FP 6 · TN 145 · FN 24. Kesinlik **%98,3**, duyarlılık **%93,7**, özgüllük **%96,0**, F1 **0,960**; ürün ortalaması AUPR **0,991**, F1-max **0,983** (F1-max eşiği ölçülen veride seçtiği için üst sınırdır). Hesaplanan karışıklık matrisleri final kayıtlarıyla birebir aynıdır (12/12).
+
+**Piksel düzeyi (dev_confirm, 15 ürün, geliştirme ölçümü):** P-AUROC **0,979**, AUPRO (FPR ≤ 0,3) **0,924**, P-AP 0,585, P-F1max 0,590. Final ısı haritaları saklanmadığı için piksel metrikleri finalde ölçülmedi; ölçmek finali ikinci kez açmak olurdu. En zayıf ürün ahşap (P-AUROC 0,894).
+
 ### Bilinen sınırlar
 
 - **Diş fırçası zayıf:** Eşik, 5 sağlam görüntülü küçük bir geliştirme setinden seçildi ve o sete fazla uydu; finalde 12 kusurun 7'si kaçtı.

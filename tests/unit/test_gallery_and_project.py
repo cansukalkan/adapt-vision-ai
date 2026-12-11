@@ -82,6 +82,25 @@ def test_project_summary_survives_missing_files(tmp_path):
     assert summary["agents"] == {"available": False}
     assert summary["gallery"]["available"] is False
     assert summary["decisions"] == []
+    assert summary["metrics_extended"] == {"available": False}
+
+
+def test_extended_metrics_match_the_final_records():
+    """Genişletilmiş final metrikleri kayıtlı skorlardan gelir; karışıklık matrisleri final
+    çalışmalarının kendi kayıtlarıyla birebir aynı olmalıdır (final yeniden açılmaz)."""
+    import json
+
+    view = project_summary(ROOT, load_layout())["metrics_extended"]
+    assert view["available"] and len(view["final_image"]) == 12
+    records = {}
+    for name in ("final_v3_raw", "final_v4_raw"):
+        raw = json.loads((ROOT / "docs" / "results" / f"{name}.json").read_text(encoding="utf-8"))
+        records.update({i["category"]: i for i in raw["items"] if i["model"] == "pc256"})
+    for row in view["final_image"]:
+        stored = records[row["category"]]["at_youden"]
+        assert row["at_frozen_threshold"]["confusion"] == stored["confusion"]
+        assert abs(row["at_frozen_threshold"]["f1"] - stored["f1"]) < 1e-9
+        assert row["f1_max"]["f1_max"] >= row["at_frozen_threshold"]["f1"] - 1e-9
 
 
 def test_api_import_does_not_load_torch():

@@ -162,6 +162,20 @@ Kaynak: [human_review.md](results/human_review.md).
 
 3 ret de modelin doğru biçimde "sağlam" dediği görüntülerde. "Reddet" düğmesi büyük olasılıkla "kusur yok" anlamında kullanıldı. Bu bir arayüz bulgusu olarak yazılabilir; düğmeler sonradan açıklaştırıldı.
 
+### Tablo 5b. Genişletilmiş metrikler (karışıklık matrisi, F1, AUPR, piksel düzeyi)
+Kaynak: [metrics_extended.md](results/metrics_extended.md), `scripts/extended_metrics.py`.
+
+| Ölçü | Değer | Not |
+|---|---|---|
+| TP / FP / TN / FN (12 ürün, final) | 356 / 6 / 145 / 24 | Dondurulmuş eşikte; kayıtlı skorlardan |
+| Kesinlik / Duyarlılık / Özgüllük | %98,3 / %93,7 / %96,0 | Mikro (matrisler toplanarak) |
+| F1 (dondurulmuş eşik) | 0,960 | |
+| AUPR (I-PR) / F1-max (I-F1max) | 0,991 / 0,983 | Ürün ortalaması; F1-max üst sınır |
+| P-AUROC / AUPRO (0,3) | 0,979 / 0,924 | dev_confirm, 15 ürün (geliştirme ölçümü) |
+| P-AP / P-F1max | 0,585 / 0,590 | Piksel kusur oranı düşük olduğundan doğal olarak küçük |
+
+**Yöntem katkısı olarak anlatılabilir:** Final test tek açılışlıdır (DEC-008/010/013). Yeni metrikler finali yeniden çalıştırmadan, final çalışmalarının kayıtlı görüntü skorlarından ve geliştirmede dondurulmuş eşikle hesaplandı; karışıklık matrisleri final kayıtlarıyla 12/12 birebir doğrulandı. Piksel metrikleri için final ısı haritaları saklanmadığından, ikinci bir final açılışı yerine ayarlamada kullanılmamış dev_confirm bölmesi raporlandı.
+
 ### Tablo 6. Performans ve güvenilirlik
 | Ölçü | Değer | Kaynak |
 |---|---|---|

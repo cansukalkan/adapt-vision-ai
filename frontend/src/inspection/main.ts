@@ -14,9 +14,10 @@ import { ApiError, api } from "../shared/api";
 import { byId, describeAsset, el, formatTime } from "../shared/dom";
 import { categoryName } from "../shared/labels";
 import { decorateHeadings } from "../shared/icons";
+import { confusionCard } from "../shared/confusion";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import { LiveFeed } from "../shared/stream";
-import type { Asset, Case, Layout, OfficeEvent } from "../shared/types";
+import type { Asset, Case, Layout, MetricsExtended, OfficeEvent } from "../shared/types";
 
 const FLAG_TEXT: Record<string, string> = {
   blur_warning: "bulanıklık uyarısı",
@@ -70,6 +71,30 @@ let selectedAsset: string | null = null;
 let selectedCase: string | null = null;
 let pendingKey: string | null = null;
 let refreshTimer = 0;
+// Genişletilmiş metrikler bir kez alınır (dosya değişmez; sunucu yeniden okumaz).
+let metricsPromise: Promise<MetricsExtended | null> | null = null;
+function loadMetrics(): Promise<MetricsExtended | null> {
+  metricsPromise ??= api.projectMetrics().catch(() => null);
+  return metricsPromise;
+}
+
+/** Vakanın ürünü için karışıklık matrisi kartı: final varsa final (kayıtlı skorlardan),
+ * yoksa dev_confirm; piksel metrikleri dev_confirm'den. */
+function confusionFor(category: string, metrics: MetricsExtended | null): HTMLElement | null {
+  if (!metrics?.available) return null;
+  const name = categoryName(category);
+  const fin = metrics.final_image?.find((r) => r.category === category);
+  const dev = metrics.dev_confirm?.find((r) => r.category === category);
+  if (fin) {
+    return confusionCard({ title: `Karışıklık matrisi · ${name}`, source: `Final test (bir kez açıldı) · ${fin.n} görüntü · kayıtlı skorlardan`,
+      at: fin.at_frozen_threshold, aupr: fin.aupr, f1Max: fin.f1_max, pixel: dev?.pixel ?? null });
+  }
+  if (dev) {
+    return confusionCard({ title: `Karışıklık matrisi · ${name}`, source: `dev_confirm (geliştirme ölçümü; bu ürünün finali v1 ile açıldı) · ${dev.n} görüntü`,
+      at: dev.image.at_frozen_threshold, aupr: dev.image.aupr, f1Max: dev.image.f1_max, pixel: dev.pixel });
+  }
+  return null;
+}
 
 function roleName(roleId: string): string {
   return layout?.agents.find((a) => a.role_id === roleId)?.display_name ?? roleId;
@@ -432,7 +457,7 @@ async function qualitySummary(category: string | null): Promise<HTMLElement> {
 }
 
 async function showCase(caseId: string): Promise<void> {
-  const item = await api.caseDetail(caseId);
+  const [item, metrics] = await Promise.all([api.caseDetail(caseId), loadMetrics()]);
   // v3'te (kalibre eşik) ölçülmüş başarı skor bölümünde gösterilir; eski v1 kutusu gizlenir.
   const calibrated = !!item.analysis?.model_metrics;
   const quality = calibrated ? el("span") : await qualitySummary(item.asset.category);
@@ -459,6 +484,8 @@ async function showCase(caseId: string): Promise<void> {
   const score = scoreSection(item);
   const wide = [...score.querySelectorAll<HTMLElement>(".metrics-box, .notes")];
   wide.forEach((node) => node.remove());
+  const cm = item.analysis && item.asset.category ? confusionFor(item.asset.category, metrics) : null;
+  if (cm) wide.push(cm);
   const quality2 = qualitySection(item);
   quality2.classList.add("panel");
   const trail = trailSection(item);

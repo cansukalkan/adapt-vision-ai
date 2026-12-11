@@ -56,8 +56,9 @@ Uygulamanın dört bölümü (sekmesi) var:
 | Muayene modeli v3 (PatchCore 256): vida / hap / ahşap final dengeli doğruluk %91,7 / %90,6 / %97,8; vaka ekranında model kararı ve ölçülmüş başarı ([final_v3](docs/results/final_v3.md), [DEC-010](docs/decisions/DEC-010-inspection-model-v3-preregistration.md)) | ✅ |
 | Mimari bileşenler, LLM'siz ([rehber](docs/architecture_components.md), [DEC-011](docs/decisions/DEC-011-architecture-components-no-llm.md)): MCP sunucusu (`adapt mcp`), A2A ajan kartları ve görev yaşam döngüsü, karma RAG (BM25 + TF-IDF), bağlam önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı ajan mesajları, görev dağıtım grafı, WebSocket, bağımsız Hakem (DoD) | ✅ |
 | **v3 final, 12 ürün (her biri bir kez): ortalama AUROC 0,976 · dengeli doğruluk %93,3 · doğruluk %92,6** ([final_v3_all](docs/results/final_v3_all.md), [model kartı](docs/model_card.md)) | ✅ |
+| Genişletilmiş metrikler ([metrics_extended](docs/results/metrics_extended.md)): final 12 ürün toplamı kesinlik %98,3 · duyarlılık %93,7 · F1 0,960 · AUPR 0,991 (kayıtlı skorlardan, final yeniden açılmadan); piksel düzeyi dev_confirm P-AUROC 0,979 · AUPRO 0,924. Muayene ve Proje sekmelerinde karışıklık matrisi kartı | ✅ |
 | İnsan incelemesi: 18 vakada model 18/18 doğru, ürün sahibinin onayı ile uyum %83 ([human_review](docs/results/human_review.md), [rubrik](docs/report_rubric.md)) | ✅ |
-| Testler: 295 Python + 33 arayüz testi geçiyor (2 Aralık 2026) | ✅ |
+| Testler: 302 Python + 33 arayüz testi geçiyor (11 Aralık 2026) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).

@@ -254,10 +254,24 @@ def architecture_status(state: Any) -> dict[str, Any]:
             "case_graph": tags.graph_view("case")}
 
 
+def metrics_extended_view(root: Path) -> dict[str, Any]:
+    """Genişletilmiş metrikler (scripts/extended_metrics.py): final görüntü düzeyi (kayıtlı
+    skorlardan, final yeniden açılmadan) ve dev_confirm piksel düzeyi."""
+    data = _read_json(root / "docs" / "results" / "metrics_extended.json")
+    if not data:
+        return {"available": False}
+    return {"available": True, "updated_at": data.get("updated_at"), "model": data.get("model"),
+            "final_image": data.get("final_image", []),
+            "final_image_total": data.get("final_image_total"),
+            "dev_confirm": [{k: v for k, v in cell.items() if k != "bank_key"}
+                            for cell in data.get("dev_confirm", [])]}
+
+
 def project_summary(root: Path, layout: Any) -> dict[str, Any]:
     return {"split": _split_view(root), "gallery": _gallery_view(root),
             "agents": _agents_view(layout), "models": _models_view(root),
             "final": _final_view(root), "final_v3": _final_v3_view(root),
+            "metrics_extended": metrics_extended_view(root),
             "decisions": _decisions_view(root),
             "current_sprint": getattr(layout, "current_sprint", None)}
 
@@ -280,6 +294,12 @@ def build_project_router() -> APIRouter:
         with session_scope(request.app.state.session_factory) as session:
             summary = cache_summary(session)
         return {"current_index_version": default_index().index_version, **summary}
+
+    @router.get("/project/metrics")
+    def metrics(request: Request) -> dict[str, Any]:
+        """Genişletilmiş metrikler: karışıklık matrisi, kesinlik/duyarlılık/F1, AUPR, F1-max,
+        piksel metrikleri (P-AUROC, P-AP, P-F1max, AUPRO)."""
+        return metrics_extended_view(request.app.state.settings.project_root)
 
     @router.get("/project/summary")
     def summary(request: Request) -> dict[str, Any]:

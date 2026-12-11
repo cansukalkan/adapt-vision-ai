@@ -2,7 +2,7 @@
 
 import type {
   Asset, Campaign, Case, EventPage, ExperimentCatalog, HealthReport, Layout, ModelQuality,
-  Architecture, MatrixResponse, OfficeState, ProjectSummary, WorkSession,
+  Architecture, MatrixResponse, MetricsExtended, OfficeState, ProjectSummary, WorkSession,
 } from "./types";
 
 export class ApiError extends Error {
@@ -58,6 +58,7 @@ export const api = {
     request<Case>("/api/cases", { method: "POST", body: JSON.stringify(body) }),
   experimentCatalog: () => request<ExperimentCatalog>("/api/experiments/catalog"),
   projectSummary: () => request<ProjectSummary>("/api/project/summary"),
+  projectMetrics: () => request<MetricsExtended>("/api/project/metrics"),
   architecture: () => request<Architecture>("/api/project/architecture"),
   agentCards: () => request<{ agents: { role_id: string; display_name: string }[] }>("/api/a2a/agents"),
   dataHealth: () => request<{ reports: HealthReport[] }>("/api/data-health"),

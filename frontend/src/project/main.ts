@@ -12,8 +12,9 @@ import { ApiError, api } from "../shared/api";
 import { byId, el } from "../shared/dom";
 import { categoryName } from "../shared/labels";
 import { type IconName, decorateHeading, icon } from "../shared/icons";
+import { confusionCard } from "../shared/confusion";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
-import type { Architecture, AurocCell, ProjectSummary, V3Cell } from "../shared/types";
+import type { Architecture, AurocCell, MetricsExtended, ProjectSummary, V3Cell } from "../shared/types";
 
 const fmt = (value: number | null | undefined, digits = 3): string =>
   value === null || value === undefined ? "—" : value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -189,6 +190,55 @@ function v3Card(s: ProjectSummary): HTMLElement {
     el("p", { className: "muted small", text: "12 üründen 10'unda dengeli doğruluk %90'ın üstünde. Diş fırçası zayıf (%60,8: eşik çok küçük bir geliştirme setinde seçildi); ön kayıt gereği çıkarılmadı. Ahşapta v1 finalde kusursuz çıktı; bunu da saklamadık. Kapsül, fayans ve fermuarın final testi v1 ile açıldığı için v3'ün oradaki final sonucu yoktur." }));
 }
 
+const n3 = (v: number | null | undefined) => (v === null || v === undefined ? "—" : fmt(v));
+
+/** Genişletilmiş metrikler: 12 ürünün toplam karışıklık matrisi, ürün başına tablo, piksel düzeyi. */
+function metricsCard(m: MetricsExtended | undefined): HTMLElement {
+  if (!m?.available) return card("Genişletilmiş metrikler", true, missing("Genişletilmiş metrik dosyası yok (scripts/extended_metrics.py)."));
+  const total = m.final_image_total;
+  const parts: (Node | string)[] = [
+    el("p", { className: "muted small", text: "Final yeniden açılmadı: görüntü düzeyi sayılar, final çalışmalarının kayıtlı skorlarından ve geliştirmede dondurulmuş eşikle hesaplandı; karışıklık matrisleri final kayıtlarıyla birebir aynı (12/12). Piksel metrikleri, final ısı haritaları saklanmadığı için dev_confirm bölmesinde ölçüldü." }),
+  ];
+  if (total) {
+    const devMean = (f: (r: NonNullable<MetricsExtended["dev_confirm"]>[number]) => number | null) => {
+      const rows = m.dev_confirm ?? [];
+      const values = rows.map(f).filter((v): v is number => v !== null);
+      return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+    };
+    parts.push(confusionCard({
+      title: `Karışıklık matrisi · ${total.products} ürün toplamı`,
+      source: `Final test (her ürün bir kez) · ${total.n} görüntü · AUROC/AUPR/F1-max ürün ortalaması`,
+      at: { ...total.at_frozen_threshold, threshold: NaN },
+      aupr: total.macro.aupr, f1Max: { f1_max: total.macro.f1_max, threshold: null },
+      pixel: { pixel_auroc: devMean((r) => r.pixel.pixel_auroc), aupro_0_3: devMean((r) => r.pixel.aupro_0_3),
+        pixel_ap: devMean((r) => r.pixel.pixel_ap), pixel_f1_max: devMean((r) => r.pixel.pixel_f1_max), resolution: 256 },
+    }));
+  }
+  const finalRows = m.final_image ?? [];
+  parts.push(el("details", { className: "table-details" },
+    el("summary", { text: "Ürün başına: TP / FP / TN / FN, kesinlik, duyarlılık, özgüllük, F1, AUPR, F1-max (final)" }),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, ...["Ürün", "TP", "FP", "TN", "FN", "Kesinlik", "Duyarlılık", "Özgüllük", "F1", "AUPR", "F1-max"].map((t) => el("th", { text: t })))),
+      el("tbody", {}, ...finalRows.map((r) => {
+        const a = r.at_frozen_threshold, c = a.confusion;
+        return el("tr", {}, el("td", { text: categoryName(r.category) }),
+          ...[c.tp, c.fp, c.tn, c.fn].map((v) => el("td", { text: String(v) })),
+          el("td", { text: pc(a.precision ?? undefined) }), el("td", { text: pc(a.recall ?? undefined) }),
+          el("td", { text: pc(a.specificity ?? undefined) }), el("td", { text: n3(a.f1) }),
+          el("td", { text: n3(r.aupr) }), el("td", { text: n3(r.f1_max.f1_max) }));
+      })))));
+  const devRows = m.dev_confirm ?? [];
+  parts.push(el("details", { className: "table-details" },
+    el("summary", { text: `Piksel düzeyi (dev_confirm, ${devRows.length} ürün): P-AUROC, P-AP, P-F1max, AUPRO` }),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, ...["Ürün", "Görüntü", "P-AUROC", "P-AP", "P-F1max", "AUPRO (0,3)", "I-AUROC", "I-F1max"].map((t) => el("th", { text: t })))),
+      el("tbody", {}, ...devRows.map((r) => el("tr", {}, el("td", { text: categoryName(r.category) }), el("td", { text: String(r.n) }),
+        el("td", { text: n3(r.pixel.pixel_auroc) }), el("td", { text: n3(r.pixel.pixel_ap) }), el("td", { text: n3(r.pixel.pixel_f1_max) }),
+        el("td", { text: n3(r.pixel.aupro_0_3) }), el("td", { text: n3(r.image.auroc) }), el("td", { text: n3(r.image.f1_max.f1_max) })))))),
+    el("p", { className: "muted small", text: "AUPRO: her kusur bölgesine eşit ağırlık veren örtüşme eğrisinin FPR ≤ 0,3 aralığındaki normalize alanı. P-AP piksel düzeyinde kusur oranı çok düşük olduğu için doğal olarak AUROC'tan çok daha küçüktür." }));
+  return card("Genişletilmiş metrikler: karışıklık matrisi, F1, AUPR, piksel düzeyi", true, ...parts);
+}
+
 function dbadeCard(s: ProjectSummary): HTMLElement {
   if (!s.final.available) return card("D-BADE", true, missing("Final değerlendirme henüz yapılmadı."));
   const main = (s.final.comparisons ?? []).find((c) => c.role === "ana");
@@ -262,6 +312,7 @@ async function load(): Promise<void> {
     // Önce ana sonuçlar (model başarısı, D-BADE), sonra mimari, veri ve kayıtlar.
     body.replaceChildren(
       withIcon(v3Card(summary), "target", "ok"),
+      withIcon(metricsCard(summary.metrics_extended), "grid", "ok"),
       withIcon(dbadeCard(summary), "flask", "violet"),
       ...(arch ? [withIcon(architectureCard(arch, display), "layers", "teal")] : []),
       withIcon(dataCard(summary), "database"),

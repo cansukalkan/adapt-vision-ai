@@ -1,0 +1,1096 @@
+{
+ "dev_confirm": [
+  {
+   "category": "bottle",
+   "partition": "dev_confirm",
+   "bank_key": "ba79bcae4c362d3c",
+   "n": 16,
+   "n_anomalous": 12,
+   "n_normal": 4,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 1.0,
+    "at_frozen_threshold": {
+     "threshold": 0.6089659035205841,
+     "n": 16,
+     "confusion": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.9127968549728394,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1048576,
+    "anomalous_pixels": 57915,
+    "pixel_auroc": 0.9869321221728016,
+    "undefined_reason": null,
+    "pixel_ap": 0.7310522471240948,
+    "pixel_f1_max": 0.7499869165725905,
+    "aupro_0_3": 0.9506569438132351,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 1.9
+  },
+  {
+   "category": "cable",
+   "partition": "dev_confirm",
+   "bank_key": "32a2335b336e42d8",
+   "n": 30,
+   "n_anomalous": 18,
+   "n_normal": 12,
+   "image": {
+    "auroc": 0.9953703703703703,
+    "aupr": 0.997076023391813,
+    "at_frozen_threshold": {
+     "threshold": 0.8247131109237671,
+     "n": 30,
+     "confusion": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 12,
+      "fn": 3
+     },
+     "precision": 1.0,
+     "recall": 0.8333333333333334,
+     "specificity": 1.0,
+     "f1": 0.9090909090909091,
+     "accuracy": 0.9,
+     "balanced_accuracy": 0.9166666666666667
+    },
+    "f1_max": {
+     "f1_max": 0.972972972972973,
+     "threshold": 0.7699252367019653,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1966080,
+    "anomalous_pixels": 54592,
+    "pixel_auroc": 0.9891602867065906,
+    "undefined_reason": null,
+    "pixel_ap": 0.6404981113076776,
+    "pixel_f1_max": 0.6680074380890816,
+    "aupro_0_3": 0.9535280874128934,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 3.7
+  },
+  {
+   "category": "capsule",
+   "partition": "dev_confirm",
+   "bank_key": "e924591af59cc329",
+   "n": 26,
+   "n_anomalous": 21,
+   "n_normal": 5,
+   "image": {
+    "auroc": 0.9714285714285715,
+    "aupr": 0.9931869717584003,
+    "at_frozen_threshold": {
+     "threshold": 0.44448500871658325,
+     "n": 26,
+     "confusion": {
+      "tp": 21,
+      "fp": 1,
+      "tn": 4,
+      "fn": 0
+     },
+     "precision": 0.9545454545454546,
+     "recall": 1.0,
+     "specificity": 0.8,
+     "f1": 0.9767441860465117,
+     "accuracy": 0.9615384615384616,
+     "balanced_accuracy": 0.9
+    },
+    "f1_max": {
+     "f1_max": 0.9767441860465117,
+     "threshold": 0.4592216908931732,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1703936,
+    "anomalous_pixels": 15097,
+    "pixel_auroc": 0.989941849789326,
+    "undefined_reason": null,
+    "pixel_ap": 0.4875821841215004,
+    "pixel_f1_max": 0.5340409496294436,
+    "aupro_0_3": 0.8768749028029398,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 3.2
+  },
+  {
+   "category": "carpet",
+   "partition": "dev_confirm",
+   "bank_key": "2c75f249762356aa",
+   "n": 23,
+   "n_anomalous": 17,
+   "n_normal": 6,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 1.0,
+    "at_frozen_threshold": {
+     "threshold": 0.6150643229484558,
+     "n": 23,
+     "confusion": {
+      "tp": 17,
+      "fp": 1,
+      "tn": 5,
+      "fn": 0
+     },
+     "precision": 0.9444444444444444,
+     "recall": 1.0,
+     "specificity": 0.8333333333333334,
+     "f1": 0.9714285714285714,
+     "accuracy": 0.9565217391304348,
+     "balanced_accuracy": 0.9166666666666667
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.6366127729415894,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1507328,
+    "anomalous_pixels": 23627,
+    "pixel_auroc": 0.9876338615053707,
+    "undefined_reason": null,
+    "pixel_ap": 0.6137952397278932,
+    "pixel_f1_max": 0.561991316117918,
+    "aupro_0_3": 0.9352988453831368,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 2.8
+  },
+  {
+   "category": "grid",
+   "partition": "dev_confirm",
+   "bank_key": "b16fdb6491d4053e",
+   "n": 14,
+   "n_anomalous": 10,
+   "n_normal": 4,
+   "image": {
+    "auroc": 0.975,
+    "aupr": 0.9909090909090909,
+    "at_frozen_threshold": {
+     "threshold": 0.5955676138401031,
+     "n": 14,
+     "confusion": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 4,
+      "fn": 1
+     },
+     "precision": 1.0,
+     "recall": 0.9,
+     "specificity": 1.0,
+     "f1": 0.9473684210526316,
+     "accuracy": 0.9285714285714286,
+     "balanced_accuracy": 0.95
+    },
+    "f1_max": {
+     "f1_max": 0.9523809523809523,
+     "threshold": 0.5150207877159119,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 917504,
+    "anomalous_pixels": 4440,
+    "pixel_auroc": 0.9715107181833775,
+    "undefined_reason": null,
+    "pixel_ap": 0.22990513548016675,
+    "pixel_f1_max": 0.3023398073099862,
+    "aupro_0_3": 0.8484865453078058,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 1.7
+  },
+  {
+   "category": "hazelnut",
+   "partition": "dev_confirm",
+   "bank_key": "5b929b0f3f59ec6f",
+   "n": 22,
+   "n_anomalous": 14,
+   "n_normal": 8,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 0.9999999999999998,
+    "at_frozen_threshold": {
+     "threshold": 0.8517227172851562,
+     "n": 22,
+     "confusion": {
+      "tp": 14,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.9654433131217957,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1441792,
+    "anomalous_pixels": 15909,
+    "pixel_auroc": 0.9908920972946844,
+    "undefined_reason": null,
+    "pixel_ap": 0.5474407216765879,
+    "pixel_f1_max": 0.6215856834173639,
+    "aupro_0_3": 0.951689296307295,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 2.7
+  },
+  {
+   "category": "leather",
+   "partition": "dev_confirm",
+   "bank_key": "480370f1d017714e",
+   "n": 25,
+   "n_anomalous": 19,
+   "n_normal": 6,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 1.0,
+    "at_frozen_threshold": {
+     "threshold": 0.595146656036377,
+     "n": 25,
+     "confusion": {
+      "tp": 19,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.7876102328300476,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1638400,
+    "anomalous_pixels": 10462,
+    "pixel_auroc": 0.9933511425553736,
+    "undefined_reason": null,
+    "pixel_ap": 0.5260923384018996,
+    "pixel_f1_max": 0.49940159892766534,
+    "aupro_0_3": 0.9721704858143804,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 3.0
+  },
+  {
+   "category": "metal_nut",
+   "partition": "dev_confirm",
+   "bank_key": "c481f7c509765b97",
+   "n": 23,
+   "n_anomalous": 19,
+   "n_normal": 4,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 0.9999999999999996,
+    "at_frozen_threshold": {
+     "threshold": 0.7479054927825928,
+     "n": 23,
+     "confusion": {
+      "tp": 19,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.7936062216758728,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1507328,
+    "anomalous_pixels": 182076,
+    "pixel_auroc": 0.9885639812219731,
+    "undefined_reason": null,
+    "pixel_ap": 0.8959371724258083,
+    "pixel_f1_max": 0.8492567344208359,
+    "aupro_0_3": 0.9409883841806681,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 2.8
+  },
+  {
+   "category": "pill",
+   "partition": "dev_confirm",
+   "bank_key": "dec563d9f8305c4d",
+   "n": 33,
+   "n_anomalous": 28,
+   "n_normal": 5,
+   "image": {
+    "auroc": 0.9142857142857144,
+    "aupr": 0.9813535258947751,
+    "at_frozen_threshold": {
+     "threshold": 0.6307316720485687,
+     "n": 33,
+     "confusion": {
+      "tp": 25,
+      "fp": 1,
+      "tn": 4,
+      "fn": 3
+     },
+     "precision": 0.9615384615384616,
+     "recall": 0.8928571428571429,
+     "specificity": 0.8,
+     "f1": 0.9259259259259259,
+     "accuracy": 0.8787878787878788,
+     "balanced_accuracy": 0.8464285714285715
+    },
+    "f1_max": {
+     "f1_max": 0.9824561403508771,
+     "threshold": 0.5792349576950073,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 2162688,
+    "anomalous_pixels": 73018,
+    "pixel_auroc": 0.9777576879226786,
+    "undefined_reason": null,
+    "pixel_ap": 0.7863070976468465,
+    "pixel_f1_max": 0.7277520594117565,
+    "aupro_0_3": 0.943639813782774,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 3.9
+  },
+  {
+   "category": "screw",
+   "partition": "dev_confirm",
+   "bank_key": "529225d1cfba9728",
+   "n": 33,
+   "n_anomalous": 25,
+   "n_normal": 8,
+   "image": {
+    "auroc": 0.985,
+    "aupr": 0.995194871794872,
+    "at_frozen_threshold": {
+     "threshold": 0.5461372435092926,
+     "n": 33,
+     "confusion": {
+      "tp": 24,
+      "fp": 1,
+      "tn": 7,
+      "fn": 1
+     },
+     "precision": 0.96,
+     "recall": 0.96,
+     "specificity": 0.875,
+     "f1": 0.96,
+     "accuracy": 0.9393939393939394,
+     "balanced_accuracy": 0.9175
+    },
+    "f1_max": {
+     "f1_max": 0.9803921568627451,
+     "threshold": 0.5427403450012207,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 2162688,
+    "anomalous_pixels": 5971,
+    "pixel_auroc": 0.9916306193487314,
+    "undefined_reason": null,
+    "pixel_ap": 0.324711757356715,
+    "pixel_f1_max": 0.3349972268441487,
+    "aupro_0_3": 0.9628197382855574,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 4.0
+  },
+  {
+   "category": "tile",
+   "partition": "dev_confirm",
+   "bank_key": "5413968cd55ffa98",
+   "n": 24,
+   "n_anomalous": 17,
+   "n_normal": 7,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 1.0,
+    "at_frozen_threshold": {
+     "threshold": 0.7367668747901917,
+     "n": 24,
+     "confusion": {
+      "tp": 17,
+      "fp": 0,
+      "tn": 7,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.7550179958343506,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1572864,
+    "anomalous_pixels": 99849,
+    "pixel_auroc": 0.969542696419792,
+    "undefined_reason": null,
+    "pixel_ap": 0.6636481259348557,
+    "pixel_f1_max": 0.6482261343825613,
+    "aupro_0_3": 0.8663093960042791,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 3.0
+  },
+  {
+   "category": "toothbrush",
+   "partition": "dev_confirm",
+   "bank_key": "0e00799d350ebacd",
+   "n": 8,
+   "n_anomalous": 6,
+   "n_normal": 2,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 1.0,
+    "at_frozen_threshold": {
+     "threshold": 0.7568220794200897,
+     "n": 8,
+     "confusion": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 2,
+      "fn": 1
+     },
+     "precision": 1.0,
+     "recall": 0.8333333333333334,
+     "specificity": 1.0,
+     "f1": 0.9090909090909091,
+     "accuracy": 0.875,
+     "balanced_accuracy": 0.9166666666666667
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.5622014999389648,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 524288,
+    "anomalous_pixels": 16172,
+    "pixel_auroc": 0.9864573716188763,
+    "undefined_reason": null,
+    "pixel_ap": 0.6910562414421115,
+    "pixel_f1_max": 0.6576968973747016,
+    "aupro_0_3": 0.8889815066248512,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 0.6
+  },
+  {
+   "category": "transistor",
+   "partition": "dev_confirm",
+   "bank_key": "c6b7de7dfd30b7ed",
+   "n": 20,
+   "n_anomalous": 8,
+   "n_normal": 12,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 1.0,
+    "at_frozen_threshold": {
+     "threshold": 0.6915456652641296,
+     "n": 20,
+     "confusion": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.8192218542098999,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1310720,
+    "anomalous_pixels": 60913,
+    "pixel_auroc": 0.9813074566421427,
+    "undefined_reason": null,
+    "pixel_ap": 0.6725267310254411,
+    "pixel_f1_max": 0.697010269434629,
+    "aupro_0_3": 0.9669999796423705,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 2.9
+  },
+  {
+   "category": "wood",
+   "partition": "dev_confirm",
+   "bank_key": "85c9b565fa6af7fc",
+   "n": 16,
+   "n_anomalous": 12,
+   "n_normal": 4,
+   "image": {
+    "auroc": 0.9791666666666666,
+    "aupr": 0.9935897435897435,
+    "at_frozen_threshold": {
+     "threshold": 0.7432223260402679,
+     "n": 16,
+     "confusion": {
+      "tp": 11,
+      "fp": 0,
+      "tn": 4,
+      "fn": 1
+     },
+     "precision": 1.0,
+     "recall": 0.9166666666666666,
+     "specificity": 1.0,
+     "f1": 0.9565217391304348,
+     "accuracy": 0.9375,
+     "balanced_accuracy": 0.9583333333333333
+    },
+    "f1_max": {
+     "f1_max": 0.9600000000000001,
+     "threshold": 0.7367181777954102,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1048576,
+    "anomalous_pixels": 62949,
+    "pixel_auroc": 0.8944210431452552,
+    "undefined_reason": null,
+    "pixel_ap": 0.4184127445832604,
+    "pixel_f1_max": 0.40819429850414757,
+    "aupro_0_3": 0.8551192439144758,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 2.9
+  },
+  {
+   "category": "zipper",
+   "partition": "dev_confirm",
+   "bank_key": "6051e2b3e3847d37",
+   "n": 29,
+   "n_anomalous": 23,
+   "n_normal": 6,
+   "image": {
+    "auroc": 1.0,
+    "aupr": 0.9999999999999999,
+    "at_frozen_threshold": {
+     "threshold": 0.49811984598636627,
+     "n": 29,
+     "confusion": {
+      "tp": 23,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0
+     },
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0,
+     "balanced_accuracy": 1.0
+    },
+    "f1_max": {
+     "f1_max": 1.0,
+     "threshold": 0.5863727331161499,
+     "undefined_reason": null
+    }
+   },
+   "pixel": {
+    "pixels": 1900544,
+    "anomalous_pixels": 36616,
+    "pixel_auroc": 0.9833831367106695,
+    "undefined_reason": null,
+    "pixel_ap": 0.5436756788353292,
+    "pixel_f1_max": 0.5834760958450399,
+    "aupro_0_3": 0.9389806317172227,
+    "resolution": 256,
+    "smoothing_sigma": 4.0,
+    "images_without_mask": 0
+   },
+   "seconds": 4.9
+  }
+ ],
+ "schema_version": "1.0",
+ "model": "v3.1 (PatchCore 256, pc256)",
+ "final_image": [
+  {
+   "category": "wood",
+   "run_id": "final_3460bce710",
+   "n": 31,
+   "n_anomalous": 23,
+   "n_normal": 8,
+   "auroc": 0.9945652173913043,
+   "aupr": 0.9981884057971013,
+   "at_frozen_threshold": {
+    "threshold": 0.7432223260402679,
+    "n": 31,
+    "confusion": {
+     "tp": 22,
+     "fp": 0,
+     "tn": 8,
+     "fn": 1
+    },
+    "precision": 1.0,
+    "recall": 0.9565217391304348,
+    "specificity": 1.0,
+    "f1": 0.9777777777777777,
+    "accuracy": 0.967741935483871,
+    "balanced_accuracy": 0.9782608695652174
+   },
+   "f1_max": {
+    "f1_max": 0.9787234042553191,
+    "threshold": 0.70279,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "leather",
+   "run_id": "final_d40cb876c2",
+   "n": 51,
+   "n_anomalous": 38,
+   "n_normal": 13,
+   "auroc": 1.0,
+   "aupr": 0.9999999999999999,
+   "at_frozen_threshold": {
+    "threshold": 0.595146656036377,
+    "n": 51,
+    "confusion": {
+     "tp": 38,
+     "fp": 0,
+     "tn": 13,
+     "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.6571,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "toothbrush",
+   "run_id": "final_d40cb876c2",
+   "n": 17,
+   "n_anomalous": 12,
+   "n_normal": 5,
+   "auroc": 0.8166666666666667,
+   "aupr": 0.9146536334036334,
+   "at_frozen_threshold": {
+    "threshold": 0.7568220794200897,
+    "n": 17,
+    "confusion": {
+     "tp": 5,
+     "fp": 1,
+     "tn": 4,
+     "fn": 7
+    },
+    "precision": 0.8333333333333334,
+    "recall": 0.4166666666666667,
+    "specificity": 0.8,
+    "f1": 0.5555555555555556,
+    "accuracy": 0.5294117647058824,
+    "balanced_accuracy": 0.6083333333333334
+   },
+   "f1_max": {
+    "f1_max": 0.923076923076923,
+    "threshold": 0.63066,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "hazelnut",
+   "run_id": "final_d40cb876c2",
+   "n": 44,
+   "n_anomalous": 28,
+   "n_normal": 16,
+   "auroc": 1.0,
+   "aupr": 1.0,
+   "at_frozen_threshold": {
+    "threshold": 0.8517227172851562,
+    "n": 44,
+    "confusion": {
+     "tp": 28,
+     "fp": 0,
+     "tn": 16,
+     "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.8741,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "carpet",
+   "run_id": "final_d40cb876c2",
+   "n": 48,
+   "n_anomalous": 37,
+   "n_normal": 11,
+   "auroc": 0.995085995085995,
+   "aupr": 0.9985583022567375,
+   "at_frozen_threshold": {
+    "threshold": 0.6150643229484558,
+    "n": 48,
+    "confusion": {
+     "tp": 36,
+     "fp": 1,
+     "tn": 10,
+     "fn": 1
+    },
+    "precision": 0.972972972972973,
+    "recall": 0.972972972972973,
+    "specificity": 0.9090909090909091,
+    "f1": 0.972972972972973,
+    "accuracy": 0.9583333333333334,
+    "balanced_accuracy": 0.941031941031941
+   },
+   "f1_max": {
+    "f1_max": 0.9866666666666666,
+    "threshold": 0.61503,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "pill",
+   "run_id": "final_3460bce710",
+   "n": 67,
+   "n_anomalous": 57,
+   "n_normal": 10,
+   "auroc": 0.9491228070175439,
+   "aupr": 0.9909200106132958,
+   "at_frozen_threshold": {
+    "threshold": 0.6307316720485687,
+    "n": 67,
+    "confusion": {
+     "tp": 52,
+     "fp": 1,
+     "tn": 9,
+     "fn": 5
+    },
+    "precision": 0.9811320754716981,
+    "recall": 0.9122807017543859,
+    "specificity": 0.9,
+    "f1": 0.9454545454545454,
+    "accuracy": 0.9104477611940298,
+    "balanced_accuracy": 0.906140350877193
+   },
+   "f1_max": {
+    "f1_max": 0.9642857142857142,
+    "threshold": 0.61857,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "grid",
+   "run_id": "final_d40cb876c2",
+   "n": 30,
+   "n_anomalous": 22,
+   "n_normal": 8,
+   "auroc": 0.9886363636363636,
+   "aupr": 0.9959575997125403,
+   "at_frozen_threshold": {
+    "threshold": 0.5955676138401031,
+    "n": 30,
+    "confusion": {
+     "tp": 22,
+     "fp": 1,
+     "tn": 7,
+     "fn": 0
+    },
+    "precision": 0.9565217391304348,
+    "recall": 1.0,
+    "specificity": 0.875,
+    "f1": 0.9777777777777777,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.9375
+   },
+   "f1_max": {
+    "f1_max": 0.9777777777777777,
+    "threshold": 0.61282,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "cable",
+   "run_id": "final_d40cb876c2",
+   "n": 60,
+   "n_anomalous": 37,
+   "n_normal": 23,
+   "auroc": 1.0,
+   "aupr": 0.9999999999999998,
+   "at_frozen_threshold": {
+    "threshold": 0.8247131109237671,
+    "n": 60,
+    "confusion": {
+     "tp": 35,
+     "fp": 0,
+     "tn": 23,
+     "fn": 2
+    },
+    "precision": 1.0,
+    "recall": 0.9459459459459459,
+    "specificity": 1.0,
+    "f1": 0.9722222222222222,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.972972972972973
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.78495,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "metal_nut",
+   "run_id": "final_d40cb876c2",
+   "n": 46,
+   "n_anomalous": 37,
+   "n_normal": 9,
+   "auroc": 1.0,
+   "aupr": 0.9999999999999998,
+   "at_frozen_threshold": {
+    "threshold": 0.7479054927825928,
+    "n": 46,
+    "confusion": {
+     "tp": 34,
+     "fp": 0,
+     "tn": 9,
+     "fn": 3
+    },
+    "precision": 1.0,
+    "recall": 0.918918918918919,
+    "specificity": 1.0,
+    "f1": 0.9577464788732395,
+    "accuracy": 0.9347826086956522,
+    "balanced_accuracy": 0.9594594594594594
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.72466,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "transistor",
+   "run_id": "final_d40cb876c2",
+   "n": 40,
+   "n_anomalous": 16,
+   "n_normal": 24,
+   "auroc": 1.0,
+   "aupr": 1.0,
+   "at_frozen_threshold": {
+    "threshold": 0.6915456652641296,
+    "n": 40,
+    "confusion": {
+     "tp": 16,
+     "fp": 1,
+     "tn": 23,
+     "fn": 0
+    },
+    "precision": 0.9411764705882353,
+    "recall": 1.0,
+    "specificity": 0.9583333333333334,
+    "f1": 0.9696969696969697,
+    "accuracy": 0.975,
+    "balanced_accuracy": 0.9791666666666667
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.76754,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "screw",
+   "run_id": "final_3460bce710",
+   "n": 64,
+   "n_anomalous": 48,
+   "n_normal": 16,
+   "auroc": 0.97265625,
+   "aupr": 0.9911083338239974,
+   "at_frozen_threshold": {
+    "threshold": 0.5461372435092926,
+    "n": 64,
+    "confusion": {
+     "tp": 43,
+     "fp": 1,
+     "tn": 15,
+     "fn": 5
+    },
+    "precision": 0.9772727272727273,
+    "recall": 0.8958333333333334,
+    "specificity": 0.9375,
+    "f1": 0.9347826086956522,
+    "accuracy": 0.90625,
+    "balanced_accuracy": 0.9166666666666667
+   },
+   "f1_max": {
+    "f1_max": 0.9600000000000001,
+    "threshold": 0.51635,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  },
+  {
+   "category": "bottle",
+   "run_id": "final_d40cb876c2",
+   "n": 33,
+   "n_anomalous": 25,
+   "n_normal": 8,
+   "auroc": 1.0,
+   "aupr": 1.0,
+   "at_frozen_threshold": {
+    "threshold": 0.6089659035205841,
+    "n": 33,
+    "confusion": {
+     "tp": 25,
+     "fp": 0,
+     "tn": 8,
+     "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0
+   },
+   "f1_max": {
+    "f1_max": 1.0,
+    "threshold": 0.74728,
+    "undefined_reason": null
+   },
+   "verified_against_final_record": true
+  }
+ ],
+ "updated_at": "2026-12-11T09:03:53+00:00",
+ "final_image_total": {
+  "n": 531,
+  "products": 12,
+  "at_frozen_threshold": {
+   "threshold": null,
+   "n": 531,
+   "confusion": {
+    "tp": 356,
+    "fp": 6,
+    "tn": 145,
+    "fn": 24
+   },
+   "precision": 0.9834254143646409,
+   "recall": 0.9368421052631579,
+   "specificity": 0.9602649006622517,
+   "f1": 0.9595687331536388,
+   "accuracy": 0.943502824858757,
+   "balanced_accuracy": 0.9485535029627048
+  },
+  "macro": {
+   "auroc": 0.9763944416498228,
+   "aupr": 0.9907821904672754,
+   "f1_max": 0.9825442071718667
+  }
+ }
+}
