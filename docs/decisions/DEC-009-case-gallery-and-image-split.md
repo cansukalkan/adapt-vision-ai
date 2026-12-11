@@ -42,3 +42,9 @@ Bulanıklık kuralı (`quality_rules_v1`) yalnız vaka zincirinde değil, deney 
 - Ürün sahibinin isteğiyle (Öncelik 2) kalan 11 ürün de galeriye eklendi: her birinden 1 sağlam + 1 kusurlu görüntü (kusur türü deterministik seçilir, seed `20261211`).
 - İlk 4 ürünün seçimi değişmedi (aynı seed `20261117`); eski 29 görüntünün hepsi korundu. Galeri 51 görüntü, sabit 6 demo görüntüsüyle 57.
 - Kural aynı: yalnız kilitli split'te `dev_search` olan resmî test görüntüleri; eğitim bankasında ve final testte yoklar. Deney hariç tutma listesi (`fixtures.json`) değişmedi.
+
+### Denge (11 Aralık 2026, aynı gün)
+
+- Ürün başına görüntü sayıları dengesizdi (ör. şişe 2, kapsül 9). Kalan 11 ürün her biri **7 görüntüye** tamamlandı: 2 sağlam + 5 kusurlu; kusurlularda önce henüz temsil edilmeyen kusur türleri seçilir (tamamlama seed'i `20261212`). Tek kusur türü olan diş fırçasında 5 kusurlu görüntü aynı türdendir.
+- Tamamlama yalnız ekler: önceki 51 görüntünün hepsi korundu. Galeri 106 görüntü, 6 demo görüntüsüyle 112; arayüzde her ürün 7–9 görüntü.
+- Rapor ızgarasının örnekleri (`docs/results/figures/category_grid_selection.json`) sabitlendi; galeri büyüse de değişmez, böylece örnek seçimi sonuca bağlı olmaz.

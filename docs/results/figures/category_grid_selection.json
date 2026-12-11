@@ -1,0 +1,65 @@
+{
+ "note": "Izgara örnekleri sabittir (11 Aralık 2026, ilk üretimdeki seçim: galerideki ilk sağlam ve ilk maskeli kusurlu görüntü). Galeri büyüse de değişmez; böylece sonuca göre örnek seçilmez.",
+ "rows": {
+  "wood": {
+   "good": "wood/test/good/017.png",
+   "defect": "wood/test/hole/006.png"
+  },
+  "leather": {
+   "good": "leather/test/good/029.png",
+   "defect": "leather/test/fold/013.png"
+  },
+  "toothbrush": {
+   "good": "toothbrush/test/good/004.png",
+   "defect": "toothbrush/test/defective/014.png"
+  },
+  "tile": {
+   "good": "tile/test/good/017.png",
+   "defect": "tile/test/crack/004.png"
+  },
+  "zipper": {
+   "good": "zipper/test/good/012.png",
+   "defect": "zipper/test/broken_teeth/004.png"
+  },
+  "hazelnut": {
+   "good": "hazelnut/test/good/018.png",
+   "defect": "hazelnut/test/print/002.png"
+  },
+  "carpet": {
+   "good": "carpet/test/good/023.png",
+   "defect": "carpet/test/metal_contamination/003.png"
+  },
+  "pill": {
+   "good": "pill/test/good/005.png",
+   "defect": "pill/test/crack/013.png"
+  },
+  "grid": {
+   "good": "grid/test/good/009.png",
+   "defect": "grid/test/metal_contamination/009.png"
+  },
+  "cable": {
+   "good": "cable/test/good/030.png",
+   "defect": "cable/test/cut_outer_insulation/009.png"
+  },
+  "capsule": {
+   "good": "capsule/test/good/001.png",
+   "defect": "capsule/test/crack/013.png"
+  },
+  "metal_nut": {
+   "good": "metal_nut/test/good/011.png",
+   "defect": "metal_nut/test/bent/023.png"
+  },
+  "transistor": {
+   "good": "transistor/test/good/005.png",
+   "defect": "transistor/test/damaged_case/004.png"
+  },
+  "screw": {
+   "good": "screw/test/good/012.png",
+   "defect": "screw/test/manipulated_front/009.png"
+  },
+  "bottle": {
+   "good": "bottle/test/good/019.png",
+   "defect": "bottle/test/broken_large/002.png"
+  }
+ }
+}

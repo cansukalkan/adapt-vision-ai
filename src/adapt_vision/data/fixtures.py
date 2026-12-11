@@ -102,6 +102,11 @@ GALLERY_SEED = 20261117
 GALLERY_EXTRA_CATEGORIES = ("bottle", "cable", "carpet", "grid", "hazelnut", "leather", "pill",
                             "screw", "toothbrush", "transistor", "wood")
 GALLERY_EXTRA_SEED = 20261211
+# Denge (11 Aralık 2026): 11 ürün her biri 7 görüntüye tamamlanır (2 sağlam + 5 kusurlu; önce
+# henüz seçilmemiş kusur türleri). İlk 1 + 1 seçim değişmez; tamamlama ayrı seed ile yapılır.
+GALLERY_EXTRA_TOPUP_SEED = 20261212
+GALLERY_EXTRA_GOOD_TARGET = 2
+GALLERY_EXTRA_ANOMALOUS_TARGET = 5
 
 
 def select_gallery(
@@ -133,3 +138,45 @@ def select_gallery(
             candidates = sorted(r for r in pool if r.defect_type == defect)
             chosen.append(rng.choice(candidates))
     return chosen
+
+
+def top_up_gallery(
+    records: list[MvtecRecord],
+    split_by_path: dict[str, dict[str, Any]],
+    categories: tuple[str, ...] | list[str],
+    seed: int,
+    already: list[MvtecRecord],
+    exclude: set[str] | frozenset[str] = frozenset(),
+    good_target: int = GALLERY_EXTRA_GOOD_TARGET,
+    anomalous_target: int = GALLERY_EXTRA_ANOMALOUS_TARGET,
+) -> list[MvtecRecord]:
+    """Seçili galeriyi her kategoride hedef sayıya tamamlar (deterministik, yalnız ekler).
+
+    Kusurlu görüntülerde önce henüz temsil edilmeyen kusur türleri seçilir; türler bitince
+    türler sırayla tekrar edilir (ör. tek kusur türü olan diş fırçası).
+    """
+    rng = random.Random(seed)
+    taken = {r.image_path for r in already}
+    added: list[MvtecRecord] = []
+    for category in categories:
+        pool = [r for r in records if r.category == category and r.official_split == "test"
+                and split_by_path.get(r.image_path, {}).get("split") == "dev_search"
+                and r.image_path not in exclude and r.image_path not in taken]
+        have = [r for r in already if r.category == category]
+        goods = sorted(r for r in pool if not r.is_anomaly)
+        need_good = max(0, good_target - sum(not r.is_anomaly for r in have))
+        added += rng.sample(goods, min(need_good, len(goods)))
+        need_bad = max(0, anomalous_target - sum(r.is_anomaly for r in have))
+        counts = {d: 0 for d in sorted({r.defect_type for r in pool if r.is_anomaly})}
+        for r in have:
+            if r.is_anomaly and r.defect_type in counts:
+                counts[r.defect_type] += 1
+        remaining = {d: sorted(r for r in pool if r.defect_type == d) for d in counts}
+        while need_bad > 0 and any(remaining.values()):
+            defect = min((d for d in counts if remaining[d]), key=lambda d: (counts[d], d))
+            pick = rng.choice(remaining[defect])
+            remaining[defect].remove(pick)
+            counts[defect] += 1
+            added.append(pick)
+            need_bad -= 1
+    return added

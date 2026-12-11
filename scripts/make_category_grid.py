@@ -38,9 +38,18 @@ COLUMNS = ("Sağlam örnek", "Kusurlu örnek", "Gerçek maske (GT)", "Isı harit
 BG, FG, MUTED, RED = (26, 26, 26), (242, 242, 242), (160, 160, 160), (255, 46, 46)
 
 
+SELECTION = ROOT / "docs/results/figures/category_grid_selection.json"
+
+
 def pick_examples() -> dict[str, dict]:
-    gallery = json.loads((ROOT / "demo/gallery/gallery.json").read_text(encoding="utf-8"))
+    """Sabit seçim dosyası varsa onu kullanır (galeri büyüse de örnekler değişmez);
+    yoksa galerideki ilk sağlam ve ilk maskeli kusurlu görüntüyü seçip dosyaya yazar."""
     raw_root = ROOT / "data" / "raw" / "mvtec_ad"
+    if SELECTION.is_file():
+        pinned = json.loads(SELECTION.read_text(encoding="utf-8"))["rows"]
+        return {c: {"good": raw_root / v["good"], "defect": raw_root / v["defect"],
+                    "defect_type": v["defect"].split("/")[2]} for c, v in pinned.items()}
+    gallery = json.loads((ROOT / "demo/gallery/gallery.json").read_text(encoding="utf-8"))
     rows: dict[str, dict] = {}
     for entry in sorted(gallery["fixtures"], key=lambda f: f["source_path"]):
         rel = entry["source_path"]

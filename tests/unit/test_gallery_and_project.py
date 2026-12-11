@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from adapt_vision.data.fixtures import select_gallery
+from adapt_vision.data.fixtures import select_gallery, top_up_gallery
 from adapt_vision.data.mvtec import MvtecRecord
 from adapt_vision.interfaces.routes_project import project_summary
 from adapt_vision.office.layout import load_layout
@@ -47,6 +47,29 @@ def test_gallery_is_deterministic_and_respects_exclusions():
     excluded = {r.image_path for r in first}
     again = select_gallery(records, split, ("nut",), seed=3, exclude=excluded)
     assert not excluded & {r.image_path for r in again}
+
+
+def test_top_up_only_adds_dev_search_images_and_prefers_new_defect_types():
+    records, split = _world()
+    base = select_gallery(records, split, ("nut",), seed=3, good_per_category=1,
+                          defect_types_per_category=1)
+    added = top_up_gallery(records, split, ("nut",), seed=4, already=base,
+                           good_target=2, anomalous_target=3)
+    assert not {r.image_path for r in base} & {r.image_path for r in added}  # yalnız ekler
+    assert all(split[r.image_path]["split"] == "dev_search" for r in added)
+    final = base + added
+    assert sum(not r.is_anomaly for r in final) == 2
+    # dev_search'te kusur başına 2 görüntü var: 3 kusurlu hedefinde iki tür de temsil edilir
+    assert {r.defect_type for r in final if r.is_anomaly} == {"crack", "bent"}
+    assert added == top_up_gallery(records, split, ("nut",), seed=4, already=base,
+                                   good_target=2, anomalous_target=3)  # deterministik
+
+
+def test_committed_gallery_is_balanced_across_all_15_products():
+    gallery = json.loads((ROOT / "demo" / "gallery" / "gallery.json").read_text(encoding="utf-8"))
+    from collections import Counter
+    counts = Counter(f["source_path"].split("/")[0] for f in gallery["fixtures"])
+    assert len(counts) == 15 and min(counts.values()) >= 6 and max(counts.values()) <= 9
 
 
 def test_committed_gallery_never_touches_final_test_or_fixtures():
