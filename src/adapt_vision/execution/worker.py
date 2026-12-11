@@ -31,7 +31,7 @@ from adapt_vision.experiments.cost import CostModel
 from adapt_vision.experiments.dbade import DbadeParams, Priors
 from adapt_vision.experiments.evaluate import CandidateEvaluator, ModelConfig
 from adapt_vision.experiments.policies import load_catalog, quality_signal
-from adapt_vision.experiments.protocol import PROTOCOL_PATH, load_protocol
+from adapt_vision.experiments.protocol import catalog_file, load_protocol, protocol_path
 from adapt_vision.experiments.selector import SelectionContext
 from adapt_vision.storage import jobs
 from adapt_vision.storage.campaigns_repo import CAMPAIGN_JOB
@@ -67,17 +67,27 @@ def make_case_tools(settings: Settings) -> RealCaseTools:
     return RealCaseTools(analyzer_paths(settings))
 
 
-def make_campaign_tools(settings: Settings, factory):
-    """Kampanya için gerçek değerlendirici ve kalite sinyali (kategori başına bir kez kurulur)."""
+def campaign_protocol_path():
+    """Ajan sürecinin kullandığı protokol: ``ADAPT_PROTOCOL`` (ör. ``protocol_v2``) ya da v1."""
+    return protocol_path(os.environ.get("ADAPT_PROTOCOL") or None)
+
+
+def make_campaign_tools(settings: Settings, factory, protocol_file=None):
+    """Kampanya için gerçek değerlendirici ve kalite sinyali (kategori başına bir kez kurulur).
+
+    Katalog ve D-BADE parametreleri protokolden gelir; v2 kataloğu v1'in üst kümesidir
+    (aynı eylemler, aynı başlangıç; yalnız ek koşullar)."""
     import json
 
-    catalog = load_catalog()
+    protocol_file = protocol_file or campaign_protocol_path()
+    protocol = load_protocol(protocol_file) if protocol_file.is_file() else {}
+    catalog = load_catalog(settings.project_root / catalog_file(protocol), protocol_file) \
+        if protocol else load_catalog()
     paths = analyzer_paths(settings)
     guard = SplitGuard(load_locked_split(paths.split_file), paths.raw_root)
     fixtures = json.loads(paths.fixtures_file.read_text(encoding="utf-8"))
     excluded = {paths.raw_root / f["source_path"] for f in fixtures["fixtures"]}
     evaluators: dict[tuple[str, int], CandidateEvaluator] = {}
-    protocol = load_protocol() if PROTOCOL_PATH.is_file() else {}
     root = settings.project_root
     calibration = root / protocol.get("cost_calibration_file", "yok")
     cost_model = CostModel.load(calibration) if calibration.is_file() else None

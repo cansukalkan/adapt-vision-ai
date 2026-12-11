@@ -1,0 +1,198 @@
+{
+ "schema_version": "1.0",
+ "catalog_id": "catalog_v2",
+ "decision_id": "DEC-015",
+ "seen_results": "catalog_v1 ile birebir aynı eylemler, temel model, bütçe ve korkuluklar; yalnız koşullar eklendi (şiddet eğrisi ve D-BADE genişletmesi için). Yeni koşullarda hiçbir aday deney çalıştırılmadan yazıldı.",
+ "baseline": {
+  "feature_layer": 9,
+  "input_size": 224,
+  "max_patches": 5000,
+  "k": 1,
+  "data_transform": null,
+  "bank_augment": null
+ },
+ "guardrails": {
+  "min_gain": 0.005,
+  "max_clean_drop": 0.01
+ },
+ "budget": {
+  "max_candidates": 4,
+  "wall_seconds": 900,
+  "cost_safety_factor": 1.5,
+  "patience": 3
+ },
+ "conditions": {
+  "clean": {
+   "label_tr": "Temiz",
+   "transform": null
+  },
+  "illumination_s1": {
+   "label_tr": "Aydınlatma kayması (şiddet 1)",
+   "transform": {
+    "kind": "illumination",
+    "brightness": 0.55,
+    "gamma": 1.4
+   }
+  },
+  "illumination_s2": {
+   "label_tr": "Aydınlatma kayması (şiddet 2)",
+   "transform": {
+    "kind": "illumination",
+    "brightness": 0.4,
+    "gamma": 1.7
+   }
+  },
+  "illumination_s3": {
+   "label_tr": "Aydınlatma kayması (şiddet 3)",
+   "transform": {
+    "kind": "illumination",
+    "brightness": 0.28,
+    "gamma": 2.0
+   }
+  },
+  "blur_s1": {
+   "label_tr": "Bulanıklık (şiddet 1)",
+   "transform": {
+    "kind": "blur",
+    "sigma": 2.0
+   }
+  },
+  "blur_s2": {
+   "label_tr": "Bulanıklık (şiddet 2)",
+   "transform": {
+    "kind": "blur",
+    "sigma": 3.5
+   }
+  },
+  "blur_s3": {
+   "label_tr": "Bulanıklık (şiddet 3)",
+   "transform": {
+    "kind": "blur",
+    "sigma": 5.0
+   }
+  },
+  "noise_s1": {
+   "label_tr": "Gauss gürültüsü (şiddet 1, σ=8)",
+   "transform": {
+    "kind": "noise",
+    "sigma": 8
+   }
+  },
+  "noise_s2": {
+   "label_tr": "Gauss gürültüsü (şiddet 2, σ=16)",
+   "transform": {
+    "kind": "noise",
+    "sigma": 16
+   }
+  },
+  "noise_s3": {
+   "label_tr": "Gauss gürültüsü (şiddet 3, σ=32)",
+   "transform": {
+    "kind": "noise",
+    "sigma": 32
+   }
+  },
+  "jpeg_s1": {
+   "label_tr": "JPEG sıkıştırma (şiddet 1, kalite 40)",
+   "transform": {
+    "kind": "jpeg",
+    "quality": 40
+   }
+  },
+  "jpeg_s2": {
+   "label_tr": "JPEG sıkıştırma (şiddet 2, kalite 20)",
+   "transform": {
+    "kind": "jpeg",
+    "quality": 20
+   }
+  },
+  "jpeg_s3": {
+   "label_tr": "JPEG sıkıştırma (şiddet 3, kalite 10)",
+   "transform": {
+    "kind": "jpeg",
+    "quality": 10
+   }
+  },
+  "contrast_s1": {
+   "label_tr": "Kontrast düşürme (şiddet 1, ×0.6)",
+   "transform": {
+    "kind": "contrast",
+    "factor": 0.6
+   }
+  },
+  "contrast_s2": {
+   "label_tr": "Kontrast düşürme (şiddet 2, ×0.4)",
+   "transform": {
+    "kind": "contrast",
+    "factor": 0.4
+   }
+  },
+  "contrast_s3": {
+   "label_tr": "Kontrast düşürme (şiddet 3, ×0.25)",
+   "transform": {
+    "kind": "contrast",
+    "factor": 0.25
+   }
+  }
+ },
+ "actions": [
+  {
+   "action_id": "d_illum_norm",
+   "family": "data",
+   "label_tr": "Işık normalizasyonu",
+   "changes": {
+    "data_transform": "illum_norm"
+   },
+   "prior_cost_seconds": 60
+  },
+  {
+   "action_id": "d_resolution_320",
+   "family": "data",
+   "label_tr": "Çözünürlük 320",
+   "changes": {
+    "input_size": 320
+   },
+   "prior_cost_seconds": 120
+  },
+  {
+   "action_id": "d_bank_brightness_aug",
+   "family": "data",
+   "label_tr": "Bankaya parlaklık çeşitlemesi",
+   "changes": {
+    "bank_augment": "brightness"
+   },
+   "prior_cost_seconds": 60
+  },
+  {
+   "action_id": "m_bank_10k",
+   "family": "model",
+   "label_tr": "Banka 10.000 patch",
+   "changes": {
+    "max_patches": 10000
+   },
+   "prior_cost_seconds": 60
+  },
+  {
+   "action_id": "m_knn_3",
+   "family": "model",
+   "label_tr": "3 komşu ortalaması",
+   "changes": {
+    "k": 3
+   },
+   "prior_cost_seconds": 60
+  },
+  {
+   "action_id": "m_layer_7",
+   "family": "model",
+   "label_tr": "Özellik katmanı 7",
+   "changes": {
+    "feature_layer": 7
+   },
+   "prior_cost_seconds": 120
+  }
+ ],
+ "rule_policy": {
+  "dark_ratio": 0.7,
+  "blur_ratio": 0.5
+ }
+}

@@ -28,11 +28,13 @@ STEP_ORDER = ("c_intake", "c_quality", "c_lineage", "c_failure", "c_plan", "c_fi
 
 
 def find_protocol_campaign(session: Session, protocol_id: str, policy: str, condition: str,
-                           seed: int) -> Campaign | None:
-    return session.scalars(select(Campaign).where(
+                           seed: int, category: str | None = None) -> Campaign | None:
+    query = select(Campaign).where(
         Campaign.protocol_id == protocol_id, Campaign.policy == policy,
         Campaign.condition == condition, Campaign.seed == seed)
-        .order_by(Campaign.created_at.desc()).limit(1)).first()
+    if category is not None:
+        query = query.where(Campaign.category == category)
+    return session.scalars(query.order_by(Campaign.created_at.desc()).limit(1)).first()
 
 
 def create_campaign(session: Session, *, policy: str, category: str, condition: str,

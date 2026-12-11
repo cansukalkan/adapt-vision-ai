@@ -18,8 +18,23 @@ from adapt_vision.config import PROJECT_ROOT
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.files import sha256_file, write_json_atomic
 
-PROTOCOL_PATH = PROJECT_ROOT / "configs" / "protocol" / "protocol_v1.json"
+PROTOCOL_DIR = PROJECT_ROOT / "configs" / "protocol"
+PROTOCOL_PATH = PROTOCOL_DIR / "protocol_v1.json"
 CATALOG_FILE = "configs/actions/catalog_v1.json"
+
+
+def protocol_path(protocol_id: str | None = None) -> Path:
+    """``protocol_v1`` (varsayılan) ya da ``protocol_v2`` gibi bir kimliğin dosya yolu."""
+    return PROTOCOL_PATH if not protocol_id else PROTOCOL_DIR / f"{protocol_id}.json"
+
+
+def categories(protocol: dict[str, Any]) -> list[str]:
+    """Protokolün ürünleri: v1 tek ``category``, v2 ``categories`` listesi."""
+    return list(protocol.get("categories") or [protocol.get("category", "")])
+
+
+def catalog_file(protocol: dict[str, Any]) -> str:
+    return protocol.get("catalog_file", CATALOG_FILE)
 
 
 def load_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
@@ -34,7 +49,7 @@ def _content_hash(protocol: dict[str, Any]) -> str:
 
 def linked_files(protocol: dict[str, Any], root: Path = PROJECT_ROOT) -> dict[str, Path]:
     return {"cost_calibration": root / protocol["cost_calibration_file"],
-            "priors": root / protocol["priors_file"], "catalog": root / CATALOG_FILE}
+            "priors": root / protocol["priors_file"], "catalog": root / catalog_file(protocol)}
 
 
 def freeze(path: Path = PROTOCOL_PATH, root: Path = PROJECT_ROOT,

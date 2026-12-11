@@ -57,11 +57,11 @@ class Catalog:
         raise KeyError(action_id)
 
 
-def load_catalog(path: Path = CATALOG_PATH) -> Catalog:
+def load_catalog(path: Path = CATALOG_PATH, protocol_file: Path = PROTOCOL_FILE) -> Catalog:
     data = json.loads(path.read_text(encoding="utf-8"))
     budget = dict(data["budget"])
-    if PROTOCOL_FILE.is_file():  # nominal bütçe protokolden gelir (DEC-007); yoksa süre bütçesi
-        protocol = json.loads(PROTOCOL_FILE.read_text(encoding="utf-8"))
+    if protocol_file.is_file():  # nominal bütçe protokolden gelir (DEC-007); yoksa süre bütçesi
+        protocol = json.loads(protocol_file.read_text(encoding="utf-8"))
         nominal = protocol.get("budget", {}).get("nominal_budget_seconds")
         if nominal:
             budget["nominal_seconds"] = float(nominal)

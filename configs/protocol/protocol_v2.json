@@ -1,0 +1,125 @@
+{
+ "protocol_id": "protocol_v2",
+ "status": "draft",
+ "decision": "DEC-015",
+ "decision_link": [
+  "DEC-015",
+  "../decisions/DEC-015-dbade-expanded-matrix-preregistration.md"
+ ],
+ "report_title": "D-BADE Genişletilmiş Matris (protocol_v2) Sonuçları",
+ "note": "Ön kayıt (DEC-015). protocol_v1'in yöntemi aynen; kapsam 4 ürün × 16 koşul × 5 seed. Bütçe, kabul kapısı, D-BADE parametreleri, prior ve maliyet kalibrasyonu v1 ile aynı dosyalardır.",
+ "reading_note": "Çıkarım birimi (ürün, koşul) kümesidir (64 küme; her kümede 5 seed'in ortalaması), çünkü seed'ler bağımsız veri tekrarı değildir. Hücre düzeyi sonuçlar yalnız duyarlılık analizidir. p ≥ 0,05 ise sonuç 'anlamlı fark bulunamadı' olarak raporlanır (DEC-015).",
+ "categories": [
+  "capsule",
+  "screw",
+  "pill",
+  "wood"
+ ],
+ "prior_categories": [
+  "tile",
+  "zipper"
+ ],
+ "conditions": [
+  "clean",
+  "illumination_s1",
+  "illumination_s2",
+  "illumination_s3",
+  "blur_s1",
+  "blur_s2",
+  "blur_s3",
+  "noise_s1",
+  "noise_s2",
+  "noise_s3",
+  "jpeg_s1",
+  "jpeg_s2",
+  "jpeg_s3",
+  "contrast_s1",
+  "contrast_s2",
+  "contrast_s3"
+ ],
+ "seeds": [
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "policies": [
+  "fixed_data",
+  "fixed_model",
+  "fixed",
+  "random",
+  "rule",
+  "dbade",
+  "dbade_noq",
+  "dbade_nocost"
+ ],
+ "not_run": {
+  "B2_tpe": "kapsam dışı",
+  "B3_single_llm": "LLM kullanılmıyor (DEC-005)",
+  "B4_static_multi_llm": "LLM kullanılmıyor (DEC-005)"
+ },
+ "catalog_id": "catalog_v2",
+ "catalog_file": "configs/actions/catalog_v2.json",
+ "split_id": "split_v1",
+ "search_partition": "dev_search",
+ "confirm_partition": "dev_confirm",
+ "final_test": "kapalı",
+ "database": "adapt_exp (ayrı veri tabanı; DEC-015 uygulama notları)",
+ "budget": {
+  "max_candidates": 4,
+  "patience": 3,
+  "nominal_budget_fraction": 0.6,
+  "nominal_budget_seconds": 22.1,
+  "single_action_nominal_seconds": {
+   "d_illum_norm": 14.704,
+   "d_resolution_320": 6.757,
+   "d_bank_brightness_aug": 8.179,
+   "m_bank_10k": 0.076,
+   "m_knn_3": 0.041,
+   "m_layer_7": 7.004
+  }
+ },
+ "guardrails": {
+  "min_gain": 0.005,
+  "max_clean_drop": 0.01
+ },
+ "dbade": {
+  "beta": 0.5,
+  "epsilon": 0.05,
+  "family_update_weight": 0.5,
+  "sigma_floor": 0.005,
+  "stop_optimistic_gain_below": 0.005,
+  "buckets": {
+   "dark_brightness_ratio_below": 0.7,
+   "blurry_sharpness_ratio_below": 0.5
+  }
+ },
+ "metrics": {
+  "primary": "auc_norm",
+  "practical_difference": 0.005,
+  "primary_comparison": [
+   "dbade",
+   "fixed"
+  ],
+  "secondary_comparisons": [
+   [
+    "dbade",
+    "random"
+   ],
+   [
+    "dbade",
+    "rule"
+   ]
+  ],
+  "multiple_comparison": "holm",
+  "ci": "bootstrap over (category, condition) clusters (seed-mean differences), 95%, 10000 resamples",
+  "everything_else": "exploratory",
+  "inference_unit": "cluster",
+  "p_value": "paired sign-flip; Monte Carlo 200000 draws, rng seed 20261211, (k+1)/(N+1)",
+  "sensitivity": "same tests with (category, condition, seed) cells as units; not decisive",
+  "alpha": 0.05
+ },
+ "cost_calibration_file": "configs/protocol/cost_calibration.json",
+ "priors_file": "configs/protocol/priors_v1.json"
+}

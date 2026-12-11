@@ -212,6 +212,8 @@ def experiment_report(
     typer.echo(f"Yazıldı: {target}")
 
 
+PROTOCOL_OPTION = typer.Option("", "--protocol",
+                               help="Protokol kimliği (boş = protocol_v1; ör. protocol_v2)")
 protocol_app = typer.Typer(help="Ön kayıt protokolü (DEC-007)", no_args_is_help=True)
 app.add_typer(protocol_app, name="protocol")
 
@@ -309,11 +311,11 @@ def experiment_priors() -> None:
 
 
 @protocol_app.command("status")
-def protocol_status() -> None:
+def protocol_status(protocol_id: str = PROTOCOL_OPTION) -> None:
     """Protokolün durumunu ve dondurulmuşsa bütünlüğünü gösterir."""
-    from adapt_vision.experiments.protocol import load_protocol, verify
+    from adapt_vision.experiments.protocol import load_protocol, protocol_path, verify
 
-    protocol = load_protocol()
+    protocol = load_protocol(protocol_path(protocol_id or None))
     typer.echo(f"{protocol['protocol_id']} · durum {protocol['status']} · nominal bütçe "
                f"{protocol['budget'].get('nominal_budget_seconds')} sn")
     if protocol.get("frozen"):
@@ -326,27 +328,28 @@ def protocol_status() -> None:
 
 
 @protocol_app.command("freeze")
-def protocol_freeze() -> None:
+def protocol_freeze(protocol_id: str = PROTOCOL_OPTION) -> None:
     """Protokolü dondurur. Bundan sonra protokol, kalibrasyon, prior ve katalog değiştirilemez."""
     from adapt_vision.data.split_lock import load_locked_split
-    from adapt_vision.experiments.protocol import freeze
+    from adapt_vision.experiments.protocol import freeze, protocol_path
 
     split = load_locked_split(get_settings().locked_split_file)
-    protocol = freeze(split_sha256=split.assignments_hash)
+    protocol = freeze(protocol_path(protocol_id or None), split_sha256=split.assignments_hash)
     typer.echo(f"Donduruldu: {protocol['frozen']['content_sha256']}")
 
 
 @experiment_app.command("confirm")
-def experiment_confirm() -> None:
+def experiment_confirm(protocol_id: str = PROTOCOL_OPTION) -> None:
     """Matrisin incumbent'larını dev_confirm üzerinde BİR KEZ ölçer (DEC-007 Karar 5)."""
     from adapt_vision.execution.worker import make_campaign_tools
     from adapt_vision.experiments.confirm import run_confirmation
-    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.experiments.protocol import protocol_path, require_frozen
     from adapt_vision.storage.db import session_scope
 
-    protocol = require_frozen()
+    path = protocol_path(protocol_id or None)
+    protocol = require_frozen(path)
     engine, factory = _db()
-    catalog, evaluator_for, _, _ = make_campaign_tools(get_settings(), factory)
+    catalog, evaluator_for, _, _ = make_campaign_tools(get_settings(), factory, path)
     with session_scope(factory) as session:
         rows = run_confirmation(session, protocol, catalog.baseline, evaluator_for)
         typer.echo(f"dev_confirm ölçüldü: {len(rows)} satır. Bu komut bir daha çalışmaz.")
@@ -355,19 +358,20 @@ def experiment_confirm() -> None:
 
 @experiment_app.command("analyze")
 def experiment_analyze(out: str = typer.Option("docs/results/s5_matrix", help="Çıktı öneki"),
+                       protocol_id: str = PROTOCOL_OPTION,
                        ) -> None:
     """Ön kayıtlı analizi üretir: <önek>.md ve <önek>.json."""
     from adapt_vision.experiments.analysis import analyze, render_markdown
     from adapt_vision.experiments.confirm import already_confirmed, confirmation_view
-    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.experiments.protocol import protocol_path, require_frozen
     from adapt_vision.files import write_json_atomic
     from adapt_vision.storage.campaigns_repo import campaign_view, list_campaigns
     from adapt_vision.storage.db import session_scope
 
-    protocol = require_frozen()
+    protocol = require_frozen(protocol_path(protocol_id or None))
     engine, factory = _db()
     with session_scope(factory) as session:
-        views = [campaign_view(session, c, True) for c in list_campaigns(session, 1000)
+        views = [campaign_view(session, c, True) for c in list_campaigns(session, 100_000)
                  if c.protocol_id == protocol["protocol_id"]]
         confirmation = (confirmation_view(session, protocol["protocol_id"])
                         if already_confirmed(session, protocol["protocol_id"]) else None)
@@ -435,32 +439,44 @@ def experiment_reproduce(out: str = typer.Option("releases/sprint-06/reproduce.j
 
 @experiment_app.command("matrix")
 def experiment_matrix(limit: int = typer.Option(0, help="En fazla bu kadar kampanya (0 = hepsi)"),
+                      protocol_id: str = PROTOCOL_OPTION,
                       ) -> None:
     """Ön kayıtlı matristeki eksik kampanyaları sıraya alır (dondurulmuş protokol şart)."""
     from adapt_vision.experiments.policies import load_catalog
-    from adapt_vision.experiments.protocol import require_frozen
+    from adapt_vision.experiments.protocol import (
+        catalog_file,
+        categories,
+        protocol_path,
+        require_frozen,
+    )
     from adapt_vision.storage.campaigns_repo import create_campaign, find_protocol_campaign
     from adapt_vision.storage.db import session_scope
 
-    protocol = require_frozen()
-    catalog = load_catalog()
+    path = protocol_path(protocol_id or None)
+    protocol = require_frozen(path)
+    catalog = load_catalog(get_settings().project_root / catalog_file(protocol), path)
+    products = categories(protocol)
+    multi = len(products) > 1
     engine, factory = _db()
     queued = skipped = 0
     with session_scope(factory) as session:
         for seed in protocol["seeds"]:
-            for condition in protocol["conditions"]:
-                for policy in protocol["policies"]:
-                    if find_protocol_campaign(session, protocol["protocol_id"], policy,
-                                              condition, seed) is not None:
-                        skipped += 1
-                        continue
-                    if limit and queued >= limit:
-                        continue
-                    create_campaign(session, policy=policy, category=protocol["category"],
-                                    condition=condition, seed=seed, catalog=catalog,
-                                    protocol_id=protocol["protocol_id"])
-                    queued += 1
-    cells = len(protocol["seeds"]) * len(protocol["conditions"]) * len(protocol["policies"])
+            for category in products:
+                for condition in protocol["conditions"]:
+                    for policy in protocol["policies"]:
+                        if find_protocol_campaign(session, protocol["protocol_id"], policy,
+                                                  condition, seed,
+                                                  category if multi else None) is not None:
+                            skipped += 1
+                            continue
+                        if limit and queued >= limit:
+                            continue
+                        create_campaign(session, policy=policy, category=category,
+                                        condition=condition, seed=seed, catalog=catalog,
+                                        protocol_id=protocol["protocol_id"])
+                        queued += 1
+    cells = (len(products) * len(protocol["seeds"]) * len(protocol["conditions"])
+             * len(protocol["policies"]))
     typer.echo(f"Sıraya alındı: {queued} · zaten var: {skipped} · toplam hücre: {cells}")
     engine.dispose()
 
