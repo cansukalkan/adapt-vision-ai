@@ -272,6 +272,38 @@ function visualCard(m: MetricsExtended | undefined): HTMLElement {
     el("p", { className: "small" }, el("a", { text: "Ayrıntılı yorum: docs/results/visual_analysis.md", attrs: { href: "https://github.com/cansukalkan/adapt-vision-ai/blob/main/docs/results/visual_analysis.md", target: "_blank", rel: "noopener" } })));
 }
 
+/** Ön işleme: veri hazır mı geldi, önce/sonra görseli, boyut ablasyonu (docs/results/preprocessing.md). */
+function preprocessingCard(): HTMLElement {
+  const rows: [string, string, string][] = [
+    ["Train / test ayrımı, kusur maskeleri", "Hazır (MVTec)", "Veri setinin resmî parçaları"],
+    ["Train / dev_search / dev_confirm / final_test bölmesi", "Bu proje", "Eşik, rapor ve final ayrı olsun; sızıntı olmasın"],
+    ["Veri sağlığı (bozuk dosya, tekrar, çakışma)", "Bu proje", "Bozuk ya da yinelenen görüntü deneye girmesin"],
+    ["RGB'ye çevirme", "Bu proje", "Gri görüntüler 3 kanala; omurga 3 kanal ister"],
+    ["Yeniden boyutlandırma (256 × 256)", "Bu proje", "Sabit girdi; çözünürlük–hız dengesi"],
+    ["ImageNet normalizasyonu", "Bu proje", "Omurga ImageNet istatistikleriyle eğitildi"],
+    ["Kenar doldurma, merkez kırpma", "Bu proje (kapalı)", "MVTec kare; kırpma kenardaki kusuru keser"],
+    ["Bellek bankası artırması", "Bu proje (ablasyon)", "Yalnız yönsüz ürünler; etkin modelde yok"],
+  ];
+  const sizes: [string, string, string, string][] = [
+    ["224", "0,970", "0,966", "194"], ["256 (etkin)", "0,975", "0,970", "250"],
+    ["320", "0,992", "0,967", "336"], ["448", "0,986", "0,963", "653"],
+  ];
+  return card("Ön işleme: veri hazır mı geldi?", true,
+    el("p", { className: "muted small", text: "MVTec AD ham PNG görüntüler olarak gelir; hazır bir ön işleme hattı yoktur. Hazır gelen yalnız train/test ayrımı ve kusur maskeleridir. Geri kalan her adım bu projede eklendi; tek modülde (vision/preprocessing.py) toplu ve her biri yapılandırmadan aç / kapa." }),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, ...["Adım", "Kim", "Neden"].map((t) => el("th", { text: t })))),
+      el("tbody", {}, ...rows.map(([a, b, c]) => el("tr", {}, el("td", { text: a }), el("td", { className: b.startsWith("Hazır") ? "win" : "", text: b }), el("td", { className: "small", text: c }))))),
+    el("figure", { className: "va-figure" },
+      el("a", { attrs: { href: "/figures/preprocessing_steps.jpg", target: "_blank", rel: "noopener" } },
+        el("img", { attrs: { src: "/figures/preprocessing_steps.jpg", alt: "Ön işleme: önce ve sonra", loading: "lazy" } })),
+      el("figcaption", { className: "muted small", text: "Ham görüntü → etkin ön işleme → kapalı seçenekler → normalizasyon; altta bellek bankası artırması örneği." })),
+    el("h3", { className: "sub", text: "Girdi boyutu ablasyonu (dev_confirm, 6 ürün)" }),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, ...["Boyut", "Ort. AUROC", "Ort. F1", "ms / görüntü"].map((t) => el("th", { text: t })))),
+      el("tbody", {}, ...sizes.map(([a, b, c, d]) => el("tr", {}, el("td", { text: a }), el("td", { text: b }), el("td", { text: c }), el("td", { text: d }))))),
+    el("p", { className: "muted small", text: "En yüksek AUROC 320'de; 448 daha iyi değil ve 2,6 kat yavaş. Etkin model DEC-010'un ön kayıtlı kuralıyla 256'da kalıyor. Bellek bankası artırması ahşap ve halıda yardım etti, ızgarada geriletti; etkin modele eklenmedi. Ayrıntı: docs/results/preprocessing.md." }));
+}
+
 function dbadeCard(s: ProjectSummary): HTMLElement {
   if (!s.final.available) return card("D-BADE", true, missing("Final değerlendirme henüz yapılmadı."));
   const main = (s.final.comparisons ?? []).find((c) => c.role === "ana");
@@ -347,6 +379,7 @@ async function load(): Promise<void> {
       withIcon(v3Card(summary), "target", "ok"),
       withIcon(metricsCard(summary.metrics_extended), "grid", "ok"),
       withIcon(visualCard(summary.metrics_extended), "image"),
+      withIcon(preprocessingCard(), "layers"),
       withIcon(dbadeCard(summary), "flask", "violet"),
       ...(arch ? [withIcon(architectureCard(arch, display), "layers", "teal")] : []),
       withIcon(dataCard(summary), "database"),

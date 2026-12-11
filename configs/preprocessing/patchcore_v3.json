@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "model": "v3 / pc256 (PatchCore, WideResNet-50-2)",
+  "note": "Her adım 'enabled' ile açılır / kapanır. Bu varsayılanlar etkin v3 modelinin ön işlemesini bit bit üretir (tests/unit/test_preprocessing.py). Değiştirilen her adım özellik önbelleğinde ayrı anahtar alır; etkin model değişmez.",
+  "steps": {
+    "to_rgb": {"enabled": true, "always": true, "why": "Gri görüntüler (ızgara, vida, fermuar) 3 kanala çoğaltılır; omurga 3 kanal ister."},
+    "pad_to_square": {"enabled": false, "why": "MVTec görüntüleri zaten kare; kapalı. Kare olmayan saha görüntüleri için açılabilir (en-boy oranını korur)."},
+    "center_crop": {"enabled": false, "fraction": 0.875, "why": "Kenardaki kusurları kesebilir (ör. ızgara kenarındaki yapışkan); kapalı."},
+    "resize": {"enabled": true, "always": true, "size": 256, "method": "bilinear", "why": "Omurga sabit boyutlu girdi ister; 256, DEC-010 aday aramasında seçildi."},
+    "imagenet_normalize": {"enabled": true, "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225], "why": "Omurga ImageNet istatistikleriyle eğitildi; özellikler bu ölçekte anlamlı."}
+  }
+}

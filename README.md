@@ -58,8 +58,9 @@ Uygulamanın dört bölümü (sekmesi) var:
 | **v3 final, 15 ürün (her biri v3 ile bir kez): ortalama AUROC 0,979 · dengeli doğruluk %94,0 · doğruluk %93,6** (final görüntüleri ilk kez açılan 12 ürün: 0,976 / %93,3; kapsül, fayans, fermuar DEC-014 ikinci değerlendirme) ([final_v3_all](docs/results/final_v3_all.md), [model kartı](docs/model_card.md)) | ✅ |
 | Genişletilmiş metrikler ([metrics_extended](docs/results/metrics_extended.md)): final 15 ürün toplamı kesinlik %98,3 · duyarlılık %94,8 · F1 0,966 · AUPR 0,992 (kayıtlı skorlardan, final yeniden açılmadan); piksel düzeyi dev_confirm P-AUROC 0,979 · AUPRO 0,924. Muayene ve Proje sekmelerinde karışıklık matrisi kartı | ✅ |
 | Görsel analiz ([visual_analysis](docs/results/visual_analysis.md)): 15 ürünlük sağlam / kusurlu / maske / ısı haritası ızgarası, kusur türüne göre yakalama oranı, en iyi 3 ve en kötü 3 vaka yorumu; Proje sekmesinde | ✅ |
+| Ön işleme ([preprocessing](docs/results/preprocessing.md)): veri ham geldi (hazır olan yalnız train/test ayrımı ve maskeler); RGB, yeniden boyutlandırma, ImageNet normalizasyonu, isteğe bağlı kenar doldurma ve merkez kırpma tek modülde, her adım aç/kapa. Boyut ablasyonu 224/256/320/448 (dev_confirm ort. AUROC 0,970 / 0,975 / 0,992 / 0,986; 448 2,6 kat yavaş). Bellek bankası artırması yalnız yönsüz ürünlerde (ahşap, halıda yardım; ızgarada gerileme; etkin modelde yok) | ✅ |
 | İnsan incelemesi: 18 vakada model 18/18 doğru, ürün sahibinin onayı ile uyum %83 ([human_review](docs/results/human_review.md), [rubrik](docs/report_rubric.md)) | ✅ |
-| Testler: 304 Python + 33 arayüz testi geçiyor (11 Aralık 2026) | ✅ |
+| Testler: 314 Python + 33 arayüz testi geçiyor (11 Aralık 2026) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).

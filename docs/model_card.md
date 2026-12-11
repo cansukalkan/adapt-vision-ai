@@ -8,6 +8,7 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 |---|---|
 | **Görev** | Görüntü düzeyinde genel anomali tespiti (kusurlu / sağlam) ve ısı haritasıyla yer gösterme. Kusur **türü** iddia edilmez. |
 | **Yöntem** | PatchCore tarzı (Roth vd., CVPR 2022). Dondurulmuş WideResNet-50-2 (ImageNet, torchvision `95faca4d…`). layer2 + layer3 özellikleri, 3×3 yerel ortalama, 512 boyut. Greedy k-center çekirdek küme: %10, en fazla 20.000 patch. Girdi 256×256. Skor, en uzak patch'in en yakın normal patch'e mesafesidir. |
+| **Ön işleme** | RGB → 256 × 256 bilineer → ImageNet normalizasyonu (kenar doldurma ve merkez kırpma kapalı). Tek modül `vision/preprocessing.py`, ayarlar `configs/preprocessing/patchcore_v3.json`; ayrıntı, boyut ablasyonu ve artırma: [preprocessing.md](results/preprocessing.md). |
 | **Eğitim** | Yalnız sağlam görüntüler: kilitli `split_v1`'in `train` bölmesi, %90'ı bankaya. Ayrılan %10 normal referans içindir. Etiketli kusur görülmez; gradyanla eğitim yoktur. |
 | **Karar eşiği** | Ürün başına, `dev_search`'te dengeli doğruluğu en yüksek yapan skor (Youden). Final açılmadan seçildi ve donduruldu. |
 | **Seçim** | Ön kayıtlı aday araması (DEC-010): v1, pc224, pc256, pc320. pc256, en yüksek ortalamaya 0,005'ten yakın olan en hızlı aday olarak seçildi. |

@@ -39,6 +39,7 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
   - **v1:** MobileNetV3 patch-NN.
   - **v3:** PatchCore 256. WideResNet-50-2, layer2+3, coreset %10, en fazla 20.000 patch.
   - Eşik ürün başına `dev_search`'te Youden ile seçildi ([model_card.md](model_card.md)).
+- **Ön işleme (veri hazır gelmedi):** MVTec ham PNG olarak gelir; hazır olan yalnız train/test ayrımı ve maskeler. Projede eklenenler: RGB'ye çevirme, (isteğe bağlı) kenar doldurma ve merkez kırpma, 256 × 256 bilineer yeniden boyutlandırma, ImageNet normalizasyonu. Tek modül (`vision/preprocessing.py`), her adım yapılandırmadan aç/kapa. Tablo, önce/sonra görseli, boyut ablasyonu (224/256/320/448) ve bellek bankası artırması: [preprocessing.md](results/preprocessing.md).
 - **D-BADE:** puanlama, nominal bütçe, kabul ve durma kuralları ([needs.md](../needs.md) §11, [DEC-007](decisions/DEC-007-dbade-protocol-preregistration.md)).
 - **Karşılaştırılan seçiciler:** sabit sıra, rastgele, kural. Ablation: maliyet terimsiz ve kalite sinyalsiz.
 - **Ön kayıt düzeni:** kural sonuçtan önce commit edilir, paket dondurulur, final bir kez açılır.
@@ -118,6 +119,8 @@ Kaynak: [model_v3_dev.md](results/model_v3_dev.md) §1, DEC-010.
 | PatchCore 320 | 0,985 | 336 |
 
 Seçim kuralı: en yüksek ortalamaya 0,005'ten yakın olan adaylar içinde en hızlısı.
+
+**Boyut ablasyonu (Öncelik 3, dev_confirm, aynı 6 ürün):** 224 / 256 / 320 / 448 → ort. AUROC 0,970 / 0,975 / 0,992 / 0,986; F1 0,966 / 0,970 / 0,967 / 0,963; ms/görüntü 194 / 250 / 336 / 653. 448 daha iyi değil ve 2,6 kat yavaş; çözünürlüğün etkisi ürüne bağlı ve tekdüze değil ([preprocessing.md](results/preprocessing.md)).
 
 ### Tablo 3. v3 final sonuçları, 15 ürün (her biri v3 ile bir kez)
 Kaynak: [final_v3_all.md](results/final_v3_all.md). Ayrıntılı tablo (kesinlik, F1, karışıklık matrisi) o dosyada.

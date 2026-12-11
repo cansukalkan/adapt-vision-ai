@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "scope": "Yalnız bellek bankası (train görüntüleri). Skorlanan test görüntüsüne artırma uygulanmaz. Etkin model (v3.2) artırmasızdır; bu politika geliştirme ablasyonu içindir.",
+  "rule": "Bir dönüşüm, ancak o dönüşümden geçmiş sağlam görüntü hâlâ gerçekçi bir sağlam görüntüyse ve hiçbir kusur türünü 'normal' gibi göstermiyorsa eklenir.",
+  "categories": {
+    "carpet":     {"transforms": ["hflip", "vflip", "rot90"], "why": "Dokuma halı dokusu yönsüz; döndürülmüş / çevrilmiş halı hâlâ sağlam halıdır."},
+    "leather":    {"transforms": ["hflip", "vflip", "rot90"], "why": "Deri gözenek dokusu yönsüz."},
+    "tile":       {"transforms": ["hflip", "vflip", "rot90"], "why": "Fayans benek deseni yönsüz."},
+    "grid":       {"transforms": ["hflip", "vflip", "rot180"], "why": "Izgara çapraz desenli: çevirme ve 180° desenin kendisini verir; 90° desen yönünü değiştirebileceği için eklenmez."},
+    "wood":       {"transforms": ["hflip", "vflip", "rot180"], "why": "Ahşabın lifi dikey: çevirme ve 180° lif yönünü korur; 90° yatay lif üretir, gerçek veride yok."},
+    "bottle":     {"transforms": ["hflip", "vflip", "rot90"], "why": "Şişe ağzı tepeden çekilmiş, dönel simetrik."},
+    "hazelnut":   {"transforms": ["rot90", "rot180", "rot270"], "why": "Fındık her yönde duruyor (veride zaten döner); çevirme ayna görüntüsü üretir, eklenmez."},
+    "metal_nut":  {"transforms": [], "why": "Kusur türlerinden biri 'flip' (ters dönmüş somun): çevirme bu kusuru normal gösterir. Artırma yok."},
+    "screw":      {"transforms": [], "why": "Vida yönlü bir nesne (baş, boyun, diş sırası); kusurlar konuma bağlı (üst diş, yan diş). Artırma yok."},
+    "transistor": {"transforms": [], "why": "Bacak yönü anlamlı; 'misplaced' (yanlış yerleşim / dönmüş) bir kusur türü. Artırma yok."},
+    "cable":      {"transforms": [], "why": "Üç telin renk sırası sabit; döndürme 'cable_swap' kusurunu taklit eder. Artırma yok."},
+    "capsule":    {"transforms": [], "why": "Kapsülün '500' baskısı ve renk yarıları yönlü; 'faulty_imprint' kusuru baskıya bağlı. Artırma yok."},
+    "pill":       {"transforms": [], "why": "'FF' baskısı yönlü; 'faulty_imprint' ve 'pill_type' baskı / görünüşe bağlı. Artırma yok."},
+    "toothbrush": {"transforms": [], "why": "Fırça hep dikey ve sap aşağıda çekilmiş; dönmüş fırça gerçek veride yok. Artırma yok."},
+    "zipper":     {"transforms": [], "why": "Fermuar hep dikey çekilmiş; dönmüş fermuar gerçek veride yok. Artırma yok."}
+  }
+}

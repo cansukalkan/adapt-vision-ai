@@ -62,6 +62,17 @@ def test_fit_is_cached_and_reproducible(tmp_path):
     assert first.meta["n_reference_images"] == 1 and first.meta["n_bank_images"] == 9
 
 
+def test_augmented_bank_uses_its_own_key_and_more_patches(tmp_path):
+    """Artırma yalnız bankaya girer: ayrı anahtar, (1 + k) kat patch; referans aynı kalır."""
+    train = _images(tmp_path, [100 + i for i in range(10)])
+    plain = fit("toy", train, FakeEncoder(), tmp_path / "cache")
+    augmented = fit("toy", train, FakeEncoder(), tmp_path / "cache", augment=("hflip", "rot90"))
+    assert augmented.meta["key"] != plain.meta["key"]
+    assert augmented.meta["patches_total"] == 3 * plain.meta["patches_total"]
+    assert augmented.meta["augment"] == ["hflip", "rot90"]
+    assert augmented.meta["n_reference_images"] == plain.meta["n_reference_images"]
+
+
 def _cell(candidate, category, auroc, ms):
     return {"candidate": candidate, "category": category, "dev_search": {"auroc": auroc},
             "ms_per_image": ms}

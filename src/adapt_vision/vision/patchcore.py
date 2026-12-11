@@ -29,6 +29,7 @@ import numpy as np
 from PIL import Image
 
 from adapt_vision.files import sha256_file
+from adapt_vision.vision.preprocessing import AUGMENTATIONS, PreprocessConfig, to_array
 
 WEIGHTS_SHA256_PREFIX = "95faca4d"  # torchvision wide_resnet50_2 IMAGENET1K_V1
 PATCHCORE_VERSION = "patchcore-v1"
@@ -57,6 +58,8 @@ CANDIDATES = {
     "pc224": PatchCoreConfig(input_size=224),
     "pc256": PatchCoreConfig(input_size=256),
     "pc320": PatchCoreConfig(input_size=320),
+    # Öncelik 3 boyut ablasyonu (yalnız geliştirme verisi; etkin model değildir):
+    "pc448": PatchCoreConfig(input_size=448),
 }
 
 
@@ -74,27 +77,30 @@ def _backbone():
 
 
 class PatchCoreEncoder:
-    def __init__(self, config: PatchCoreConfig, threads: int = 8):
+    def __init__(self, config: PatchCoreConfig, threads: int = 8,
+                 preprocess: PreprocessConfig | None = None):
         import torch
 
         torch.set_num_threads(threads)
         self.torch = torch
         self.config = config
+        # Ön işleme tek modülde (vision/preprocessing.py). Varsayılan = etkin v3 ön işlemesi.
+        self.preprocess = preprocess or PreprocessConfig(input_size=config.input_size)
+        if self.preprocess.input_size != config.input_size:
+            raise ValueError("Ön işleme boyutu ile model girdi boyutu aynı olmalı.")
         self.model, self.mean, self.std = _backbone()
         self.calls = 0
 
     @property
     def version(self) -> str:
-        return self.config.encoder_version
+        # Varsayılan ön işlemede sonek boştur: önbellekteki özellikler ve bankalar geçerli kalır.
+        return self.config.encoder_version + self.preprocess.suffix()
 
     def extract(self, image: Image.Image) -> np.ndarray:
         """Dönüş: [H*W, embed_dim] float32 patch özellikleri (H = W = girdi / 8)."""
         torch = self.torch
         F = torch.nn.functional
-        size = self.config.input_size
-        rgb = image.convert("RGB").resize((size, size), Image.BILINEAR)
-        x = torch.from_numpy(np.asarray(rgb, dtype=np.float32) / 255.0).permute(2, 0, 1)[None]
-        x = (x - self.mean) / self.std
+        x = torch.from_numpy(to_array(image, self.preprocess))[None]
         m = self.model
         with torch.inference_mode():
             x = m.maxpool(m.relu(m.bn1(m.conv1(x))))
@@ -205,11 +211,23 @@ def split_train(paths: list[Path], config: PatchCoreConfig) -> tuple[list[Path],
 
 
 def fit(name: str, train_paths: list[Path], encoder: PatchCoreEncoder, cache_dir: Path,
-        progress=None) -> PatchCoreModel:
+        progress=None, augment: tuple[str, ...] = ()) -> PatchCoreModel:
+    """``augment``: yalnız bellek bankasına eklenecek dönüşümler (ör. ("hflip", "rot90")).
+
+    Referans (eşik) görüntüleri ve skorlanan görüntüler artırılmaz. Artırma ya da varsayılan dışı
+    ön işleme banka anahtarına girer; varsayılanda anahtar eskisiyle aynıdır.
+    """
     config = encoder.config
     bank_paths, ref_paths = split_train(train_paths, config)
-    payload = json.dumps({"config": config.key(), "bank": [p.as_posix() for p in bank_paths],
-                          "reference": [p.as_posix() for p in ref_paths]}, sort_keys=True)
+    fields = {"config": config.key(), "bank": [p.as_posix() for p in bank_paths],
+              "reference": [p.as_posix() for p in ref_paths]}
+    if augment:
+        fields["augment"] = list(augment)
+    # Ön işleme bilgisi olmayan kodlayıcılar (ör. testteki sahte kodlayıcı) da çalışır.
+    preprocess = getattr(encoder, "preprocess", None)
+    if preprocess is not None and preprocess.suffix():
+        fields["preprocess"] = preprocess.suffix()
+    payload = json.dumps(fields, sort_keys=True)
     key = hashlib.sha256(payload.encode()).hexdigest()[:16]
     bank_file = cache_dir / "patchcore" / f"{name}_{key}.npz"
     if bank_file.is_file():
@@ -218,8 +236,11 @@ def fit(name: str, train_paths: list[Path], encoder: PatchCoreEncoder, cache_dir
                                   [float(v) for v in data["reference_scores"]],
                                   json.loads(str(data["meta"])))
     stacked = []
+    variants = [(f"aug-{t}", AUGMENTATIONS[t]) for t in augment]
     for i, path in enumerate(bank_paths):
         stacked.append(features_for(encoder, path, cache_dir))
+        for variant in variants:
+            stacked.append(features_for(encoder, path, cache_dir, variant))
         if progress and (i + 1) % 25 == 0:
             progress(i + 1, len(bank_paths))
     all_patches = np.concatenate(stacked)
@@ -233,7 +254,7 @@ def fit(name: str, train_paths: list[Path], encoder: PatchCoreEncoder, cache_dir
     meta = {"version": PATCHCORE_VERSION, "encoder": encoder.version, "key": key, "name": name,
             "config": asdict(config), "n_bank_images": len(bank_paths),
             "n_reference_images": len(ref_paths), "patches_total": int(len(all_patches)),
-            "memory_patches": int(len(memory))}
+            "memory_patches": int(len(memory)), "augment": list(augment)}
     _atomic_save(bank_file, memory=memory.astype(np.float16),
                  reference_scores=np.array(reference_scores), meta=np.array(json.dumps(meta)))
     return PatchCoreModel(memory, reference_scores, meta)
