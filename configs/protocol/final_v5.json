@@ -1,0 +1,71 @@
+{
+ "package_id": "final_v5",
+ "decision": "DEC-014",
+ "decision_commit": "a59ce8d",
+ "status": "frozen",
+ "split_sha256": "d3aec4edee3c6bc546cf898add4af344b0669999e3a295b2fe4aca6d228ba2d5",
+ "final_manifest_sha256": "c3961a96e0391136e5437b6986d14018b37209f3a4f2332c71cba98d09a1e138",
+ "model": {
+  "id": "pc256",
+  "selection": "DEC-010'da seçildi; değişiklik yok"
+ },
+ "metrics": {
+  "image": "AUROC + AUPRC, katmanlı bootstrap %95 GA (2.000 tekrar)",
+  "threshold_primary": "dev_search Youden eşiği (DEC-010): doğruluk, dengeli doğruluk (+%95 GA), kesinlik, duyarlılık, özgüllük, F1, karışıklık matrisi",
+  "threshold_secondary": "normal-referans eşiği (kusur görmeden)"
+ },
+ "items": [
+  {
+   "item_id": "pc256|capsule",
+   "model": "pc256",
+   "category": "capsule",
+   "role": "ana",
+   "bank_key": "e924591af59cc329",
+   "thresholds": {
+    "youden_dev_search": 0.44448500871658325,
+    "normal_max": 0.48453837633132935
+   },
+   "dev_confirm": {
+    "auroc": 0.9714285714285715,
+    "balanced_accuracy": 0.9
+   },
+   "prior_final_exposure": "DEC-008: bu ürünün final görüntüleri v1 ile bir kez ölçüldü"
+  },
+  {
+   "item_id": "pc256|tile",
+   "model": "pc256",
+   "category": "tile",
+   "role": "ana",
+   "bank_key": "5413968cd55ffa98",
+   "thresholds": {
+    "youden_dev_search": 0.7367668747901917,
+    "normal_max": 0.6333529353141785
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   },
+   "prior_final_exposure": "DEC-008: bu ürünün final görüntüleri v1 ile bir kez ölçüldü"
+  },
+  {
+   "item_id": "pc256|zipper",
+   "model": "pc256",
+   "category": "zipper",
+   "role": "ana",
+   "bank_key": "6051e2b3e3847d37",
+   "thresholds": {
+    "youden_dev_search": 0.49811984598636627,
+    "normal_max": 0.47635382413864136
+   },
+   "dev_confirm": {
+    "auroc": 1.0,
+    "balanced_accuracy": 1.0
+   },
+   "prior_final_exposure": "DEC-008: bu ürünün final görüntüleri v1 ile bir kez ölçüldü"
+  }
+ ],
+ "frozen": {
+  "frozen_at": "2026-12-11T09:15:49+00:00",
+  "content_sha256": "9198baea74153d22ac64fe3be2539ec98e90162a11a118e102430f8c3ad4d29d"
+ }
+}
