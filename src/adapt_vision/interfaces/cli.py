@@ -790,24 +790,18 @@ def final_v4_freeze() -> None:
                f"{package['frozen']['content_sha256'][:16]}… — commit etmeden çalıştırmayın.")
 
 
-@final_app.command("v4-run")
-def final_v4_run(once: bool = typer.Option(False, "--once",
-                                           help="Bunun tek seferlik olduğunu onaylıyorum")) -> None:
-    """DEC-013 paketini 9 ürünün final testinde BİR KEZ ölçer."""
+def _run_v3_final_package(package_path: Path, out_name: str, label: str) -> None:
+    """Dondurulmuş bir v3 final paketini final testte BİR KEZ ölçer (v4 ve v5 ortak)."""
     import json as _json
     import subprocess
 
     from adapt_vision.evaluation.final import load_frozen_package, run_once, verify_final_files
     from adapt_vision.evaluation.final_v3 import V3FinalScorer
-    from adapt_vision.evaluation.final_v4 import PACKAGE_V4_PATH
     from adapt_vision.files import sha256_file, write_json_atomic
     from adapt_vision.vision.patchcore import features_for, fit
 
-    if not once:
-        typer.echo("Final test yalnız bir kez açılır. Onaylıyorsanız: adapt final v4-run --once")
-        raise typer.Exit(code=2)
     settings, analyzer, encoder = _v3_context()
-    package = load_frozen_package(PACKAGE_V4_PATH)
+    package = load_frozen_package(package_path)
     dirty = subprocess.run(["git", "status", "--porcelain", "configs/protocol"],
                            cwd=settings.project_root, capture_output=True, text=True).stdout
     if dirty.strip():
@@ -838,9 +832,63 @@ def final_v4_run(once: bool = typer.Option(False, "--once",
     engine, factory = _db()
     report = run_once(factory, package, scorer, progress=typer.echo)
     engine.dispose()
-    out = settings.project_root / "docs" / "results" / "final_v4_raw.json"
+    out = settings.project_root / "docs" / "results" / out_name
     write_json_atomic(report, out)
-    typer.echo(f"v4 final değerlendirmesi bitti: {report['run_id']} → {out}")
+    typer.echo(f"{label} final değerlendirmesi bitti: {report['run_id']} → {out}")
+
+
+@final_app.command("v4-run")
+def final_v4_run(once: bool = typer.Option(False, "--once",
+                                           help="Bunun tek seferlik olduğunu onaylıyorum")) -> None:
+    """DEC-013 paketini 9 ürünün final testinde BİR KEZ ölçer."""
+    from adapt_vision.evaluation.final_v4 import PACKAGE_V4_PATH
+
+    if not once:
+        typer.echo("Final test yalnız bir kez açılır. Onaylıyorsanız: adapt final v4-run --once")
+        raise typer.Exit(code=2)
+    _run_v3_final_package(PACKAGE_V4_PATH, "final_v4_raw.json", "v4")
+
+
+@final_app.command("v5-freeze")
+def final_v5_freeze() -> None:
+    """DEC-014 final paketini (kapsül, fayans, fermuar; v3) final açılmadan dondurur."""
+    import json as _json
+    import subprocess
+
+    from adapt_vision.evaluation.final import freeze_package
+    from adapt_vision.evaluation.final_v5 import CATEGORIES_V5, PACKAGE_V5_PATH, build_package_v5
+    from adapt_vision.files import sha256_file
+    from adapt_vision.vision.patchcore import fit
+
+    settings, analyzer, encoder = _v3_context()
+    search = _json.loads((settings.project_root / "reports" / "model_search" /
+                          "v3_search.json").read_text(encoding="utf-8"))
+    keys = {c: fit(c, analyzer.train_paths(c), encoder, analyzer.paths.cache_dir).meta["key"]
+            for c in CATEGORIES_V5}
+    commit = subprocess.run(["git", "log", "-1", "--format=%h", "--",
+                             "docs/decisions/DEC-014-final-v5-capsule-tile-zipper-v3-preregistration.md"],
+                            cwd=settings.project_root, capture_output=True, text=True
+                            ).stdout.strip()
+    if not commit:
+        typer.echo("DEC-014 ön kaydı commit edilmemiş; önce commit edin.")
+        raise typer.Exit(code=1)
+    package = build_package_v5(search, keys, analyzer.guard.split.assignments_hash,
+                               sha256_file(_final_root() / "final_manifest.json"), commit)
+    package = freeze_package(package, PACKAGE_V5_PATH)
+    typer.echo(f"Donduruldu: {PACKAGE_V5_PATH} · {len(package['items'])} madde · özet "
+               f"{package['frozen']['content_sha256'][:16]}… — commit etmeden çalıştırmayın.")
+
+
+@final_app.command("v5-run")
+def final_v5_run(once: bool = typer.Option(False, "--once",
+                                           help="Bunun tek seferlik olduğunu onaylıyorum")) -> None:
+    """DEC-014 paketini kapsül, fayans ve fermuarın final testinde BİR KEZ ölçer."""
+    from adapt_vision.evaluation.final_v5 import PACKAGE_V5_PATH
+
+    if not once:
+        typer.echo("Final test yalnız bir kez açılır. Onaylıyorsanız: adapt final v5-run --once")
+        raise typer.Exit(code=2)
+    _run_v3_final_package(PACKAGE_V5_PATH, "final_v5_raw.json", "v5")
 
 
 @final_app.command("report")
