@@ -44,13 +44,21 @@ class PatchCoreConfig:
     projection_dim: int = 128
     reference_fraction: float = 0.10
     seed: int = 20261117
+    # DEC-016: omurga seçimi. Varsayılan (wrn50) anahtara ve sürüm adına girmez; v3 bankaları
+    # ve önbellekteki özellikler aynen geçerli kalır.
+    backbone: str = "wrn50"
 
     @property
     def encoder_version(self) -> str:
-        return f"wrn50_2-IMAGENET1K_V1-l2l3-avg3-d{self.embed_dim}-{self.input_size}-v1"
+        if self.backbone == "wrn50":
+            return f"wrn50_2-IMAGENET1K_V1-l2l3-avg3-d{self.embed_dim}-{self.input_size}-v1"
+        return f"{BACKBONES[self.backbone]['tag']}-avg3-d{self.embed_dim}-{self.input_size}-v1"
 
     def key(self) -> str:
-        return hashlib.sha256(json.dumps({"v": PATCHCORE_VERSION, **asdict(self)},
+        fields = asdict(self)
+        if fields["backbone"] == "wrn50":
+            fields.pop("backbone")
+        return hashlib.sha256(json.dumps({"v": PATCHCORE_VERSION, **fields},
                                          sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -63,13 +71,29 @@ CANDIDATES = {
 }
 
 
-@lru_cache(maxsize=1)
-def _backbone():
-    import torch
-    from torchvision.models import Wide_ResNet50_2_Weights, wide_resnet50_2
+# DEC-016 omurgaları (torchvision ImageNet ağırlıkları). ResNet türleri layer2 + layer3,
+# DenseNet denseblock2 + denseblock3 (aynı adımlar: 1/8 ve 1/16).
+BACKBONES = {
+    "wrn50": {"fn": "wide_resnet50_2", "weights": "Wide_ResNet50_2_Weights.IMAGENET1K_V1",
+              "tag": "wrn50_2-IMAGENET1K_V1-l2l3"},
+    "wrn101": {"fn": "wide_resnet101_2", "weights": "Wide_ResNet101_2_Weights.IMAGENET1K_V1",
+               "tag": "wrn101_2-IMAGENET1K_V1-l2l3"},
+    "resnext101": {"fn": "resnext101_32x8d", "weights": "ResNeXt101_32X8D_Weights.IMAGENET1K_V1",
+                   "tag": "resnext101_32x8d-IMAGENET1K_V1-l2l3"},
+    "densenet201": {"fn": "densenet201", "weights": "DenseNet201_Weights.IMAGENET1K_V1",
+                    "tag": "densenet201-IMAGENET1K_V1-db2db3"},
+}
 
-    weights = Wide_ResNet50_2_Weights.IMAGENET1K_V1
-    model = wide_resnet50_2(weights=weights).eval()
+
+@lru_cache(maxsize=4)
+def _backbone(name: str = "wrn50"):
+    import torch
+    import torchvision.models as tvm
+
+    spec = BACKBONES[name]
+    enum_name, member = spec["weights"].split(".")
+    weights = getattr(getattr(tvm, enum_name), member)
+    model = getattr(tvm, spec["fn"])(weights=weights).eval()
     transforms = weights.transforms()
     mean = torch.tensor(transforms.mean).view(1, 3, 1, 1)
     std = torch.tensor(transforms.std).view(1, 3, 1, 1)
@@ -88,7 +112,7 @@ class PatchCoreEncoder:
         self.preprocess = preprocess or PreprocessConfig(input_size=config.input_size)
         if self.preprocess.input_size != config.input_size:
             raise ValueError("Ön işleme boyutu ile model girdi boyutu aynı olmalı.")
-        self.model, self.mean, self.std = _backbone()
+        self.model, self.mean, self.std = _backbone(config.backbone)
         self.calls = 0
 
     @property
@@ -103,9 +127,15 @@ class PatchCoreEncoder:
         x = torch.from_numpy(to_array(image, self.preprocess))[None]
         m = self.model
         with torch.inference_mode():
-            x = m.maxpool(m.relu(m.bn1(m.conv1(x))))
-            l2 = m.layer2(m.layer1(x))
-            l3 = m.layer3(l2)
+            if self.config.backbone == "densenet201":
+                f = m.features
+                x = f.pool0(f.relu0(f.norm0(f.conv0(x))))
+                l2 = f.denseblock2(f.transition1(f.denseblock1(x)))
+                l3 = f.denseblock3(f.transition2(l2))
+            else:
+                x = m.maxpool(m.relu(m.bn1(m.conv1(x))))
+                l2 = m.layer2(m.layer1(x))
+                l3 = m.layer3(l2)
             l2 = F.avg_pool2d(l2, 3, stride=1, padding=1)
             l3 = F.avg_pool2d(l3, 3, stride=1, padding=1)
             l3 = F.interpolate(l3, size=l2.shape[-2:], mode="bilinear", align_corners=False)
@@ -188,17 +218,25 @@ class PatchCoreModel:
         self.reference_scores = reference_scores
         self.meta = meta
 
-    def patch_distances(self, features: np.ndarray) -> np.ndarray:
+    def patch_distances(self, features: np.ndarray, k: int = 1) -> np.ndarray:
+        """Patch başına bankadaki en yakın ``k`` komşuya ortalama uzaklık (k = 1: v3)."""
         torch = self.torch
         query = torch.from_numpy(features.astype(np.float32))
-        best = torch.full((len(query),), float("inf"))
+        if k == 1:
+            best = torch.full((len(query),), float("inf"))
+            for start in range(0, len(self.memory), 8192):
+                chunk = self.memory[start:start + 8192]
+                best = torch.minimum(best, torch.cdist(query, chunk).min(dim=1).values)
+            return best.numpy()
+        kept = None
         for start in range(0, len(self.memory), 8192):
-            chunk = self.memory[start:start + 8192]
-            best = torch.minimum(best, torch.cdist(query, chunk).min(dim=1).values)
-        return best.numpy()
+            chunk = torch.cdist(query, self.memory[start:start + 8192])
+            merged = chunk if kept is None else torch.cat([kept, chunk], dim=1)
+            kept = merged.topk(min(k, merged.shape[1]), dim=1, largest=False).values
+        return kept.mean(dim=1).numpy()
 
-    def score(self, features: np.ndarray) -> tuple[float, np.ndarray]:
-        distances = self.patch_distances(features)
+    def score(self, features: np.ndarray, k: int = 1) -> tuple[float, np.ndarray]:
+        distances = self.patch_distances(features, k)
         side = int(round(len(distances) ** 0.5))
         return float(distances.max()), distances.reshape(side, side).astype(np.float32)
 

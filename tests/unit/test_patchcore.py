@@ -90,3 +90,25 @@ def test_choose_prefers_faster_within_margin_and_excludes_v1_and_slow():
 def test_labelled_refuses_final_test():
     with pytest.raises(ValueError):
         labelled(None, "screw", "final_test")
+
+
+def test_default_backbone_keeps_v3_key_and_version():
+    from adapt_vision.vision.patchcore import CANDIDATES, PatchCoreConfig
+
+    config = CANDIDATES["pc256"]
+    assert config.key() == "fe2d3bd51305d1df"  # v3 anahtarı (DEC-016 öncesi)
+    assert config.encoder_version == "wrn50_2-IMAGENET1K_V1-l2l3-avg3-d512-256-v1"
+    other = PatchCoreConfig(input_size=256, backbone="densenet201")
+    assert other.key() != config.key() and "densenet201" in other.encoder_version
+
+
+def test_knn_score_averages_the_k_nearest_bank_patches():
+    import numpy as np
+
+    from adapt_vision.vision.patchcore import PatchCoreModel
+
+    memory = np.array([[0.0], [1.0], [3.0], [10.0]], dtype=np.float32)
+    model = PatchCoreModel(memory, [], {})
+    query = np.array([[0.0]], dtype=np.float32)
+    assert model.patch_distances(query, 1)[0] == 0.0
+    assert np.isclose(model.patch_distances(query, 3)[0], (0 + 1 + 3) / 3)
