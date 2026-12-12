@@ -199,10 +199,34 @@ LABELS = {"fixed": "B0 / E3 sabit sıra", "random": "B1 rastgele", "rule": "B6 k
           "dbade_nocost": "D-BADE (maliyet terimsiz)"}
 
 
+def confirm_comparisons(report: dict[str, Any], confirmation: dict[str, Any] | None,
+                        protocol: dict[str, Any]) -> list[dict[str, Any]]:
+    """Keşifsel: ön kayıtlı çiftlerin dev_confirm kazancında karşılaştırması (aynı birim).
+    Ön kayıtta hipotez değildir; yalnız yönün ayrı veride korunup korunmadığını gösterir."""
+    confirm = (confirmation or {}).get("campaigns", {})
+    if not confirm:
+        return []
+    cells = [{**c, "confirm_gain": confirm[c["campaign_id"]]["confirm_gain"]}
+             for c in report["cells"] if c["campaign_id"] in confirm
+             and confirm[c["campaign_id"]]["confirm_gain"] is not None]
+    metrics = protocol["metrics"]
+    unit = metrics.get("inference_unit", "cell")
+    planned = [metrics["primary_comparison"], *metrics["secondary_comparisons"]]
+    return [{**compare(cells, a, b, "confirm_gain", unit), "role": "keşifsel (dev_confirm)"}
+            for a, b in planned]
+
+
 def _f(value: float | None, digits: int = 3, signed: bool = False) -> str:
     if value is None or value != value:  # None veya NaN
         return "—"
     return f"{value:+.{digits}f}" if signed else f"{value:.{digits}f}"
+
+
+def _p(value: float | None) -> str:
+    """p-değeri; Monte Carlo alt sınırının altını 0.000 diye göstermez."""
+    if value is not None and value == value and value < 0.001:
+        return "< 0.001"
+    return _f(value)
 
 
 def _comparison_rows(rows: list[dict[str, Any]], with_holm: bool) -> list[str]:
@@ -214,8 +238,8 @@ def _comparison_rows(rows: list[dict[str, Any]], with_holm: bool) -> list[str]:
         line = (f"| {LABELS.get(r['a'], r['a'])} − {LABELS.get(r['b'], r['b'])} | {r['role']} | "
                 f"{r['n_cells']} | {_f(r['mean_difference'], 4, True)} | "
                 f"[{_f(r['ci95'][0], 4, True)}, {_f(r['ci95'][1], 4, True)}] | "
-                f"{r['wins']} / {r['ties']} / {r['losses']} | {_f(r['p_sign_flip'])} |")
-        lines.append(line + (f" {_f(r['p_holm'])} |" if with_holm else ""))
+                f"{r['wins']} / {r['ties']} / {r['losses']} | {_p(r['p_sign_flip'])} |")
+        lines.append(line + (f" {_p(r['p_holm'])} |" if with_holm else ""))
     return lines
 
 
@@ -331,6 +355,10 @@ def _confirm_section(lines: list[str], report: dict[str, Any],
                   f"aynı kampanyalarda ortalama dev_confirm kazancı "
                   f"{_f(mean(b for _, b in pairs), 3, True)}." if pairs else
                   "- Kazanç gösteren kampanya yok."]
+        if report.get("confirm_comparisons"):
+            lines += ["", "### Son incumbent'ın dev_confirm kazancı (keşifsel; ön kayıtta "
+                      "hipotez değil)", ""]
+            lines += _comparison_rows(report["confirm_comparisons"], False)
     lines += ["", "## Çalıştırılmayanlar", "",
               "| Kod | Neden |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in protocol.get("not_run", {}).items()]

@@ -409,8 +409,18 @@ export interface ProjectSummary {
     summary?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null;
     summary_first_opening?: { categories: number; auroc: number; balanced_accuracy: number; accuracy: number } | null };
   metrics_extended?: MetricsExtended;
+  dbade_v2?: DbadeV2;
   decisions: { id: string; title: string; status: string }[];
 }
+
+export interface DbadeComparison { a: string; b: string; role: string; unit?: string; n_cells: number;
+  mean_difference: number; ci95: [number, number] | null; wins: number; ties: number; losses: number;
+  p_sign_flip: number | null; p_holm?: number | null }
+export interface DbadeV2 { available: boolean; complete?: boolean; completed_campaigns?: number;
+  expected_campaigns?: number; confirmatory?: DbadeComparison[]; gain_comparisons?: DbadeComparison[];
+  summary?: { policy: string; n: number; auc_norm_mean: number; final_mean: number; gain_mean: number;
+    nominal_spent_mean: number }[];
+  confirmation?: { done: boolean; positive_gains: number; kept: number } }
 
 export interface Confusion { tp: number; fp: number; tn: number; fn: number }
 export interface AtThreshold { threshold: number; n: number; confusion: Confusion; precision: number | null;

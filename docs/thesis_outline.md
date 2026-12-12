@@ -69,6 +69,12 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
   - 3 koşul: temiz, aydınlatma kayması, bulanıklık;
   - 3 seed ve 8 seçici;
   - 72 kampanya.
+- **Genişletilmiş D-BADE matrisi (DEC-015, `protocol_v2`):**
+  - kapsül, vida, hap, ahşap;
+  - 16 koşul: temiz + aydınlatma, bulanıklık, Gauss gürültüsü, JPEG sıkıştırma, kontrast düşürme (her biri 3 şiddet);
+  - 5 seed ve aynı 8 seçici; 2.560 kampanya;
+  - çıkarım birimi (ürün, koşul) kümesi (64 küme); Monte Carlo işaret çevirme testi, Holm.
+- **Bozulma şiddeti eğrisi:** dondurulmuş v3, 15 ürünün dev_confirm görüntüleri, aynı 16 koşul; gürültüde 5 seed ortalaması ± ss ([robustness.md](results/robustness.md)).
 - **Metrikler:** AUC_norm (arama süreci) ve final kazancı (sonuç). Bootstrap güven aralığı ve Holm düzeltmesi kullanıldı.
 - **Muayene:** image AUROC, dengeli doğruluk, doğruluk, kesinlik, duyarlılık, özgüllük, F1, %95 GA, "hep kusurlu" taban çizgisi.
 - **İnsan incelemesi:** 18 vaka ([report_rubric.md](report_rubric.md)).
@@ -76,12 +82,16 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
 
 ### 6. Sonuçlar
 Hazır tablolar aşağıda, §2'de.
-- **RQ1 (D-BADE):** geliştirmede belirsiz, finalde sabit sıranın gerisinde. Fark anlamlı değil.
+- **RQ1 (D-BADE):**
+  - v1 (kapsül, 9 hücre): geliştirmede belirsiz, finalde sabit sıranın gerisinde; fark anlamlı değil.
+  - v2 (DEC-015, 2.560 kampanya): AUC_norm'da D-BADE sabit sıradan +0,022 [+0,017, +0,027], rastgeleden +0,013, kuraldan +0,010 iyi; üçü de Holm p < 0,001. Kazanç hız ve maliyetten geliyor (yarı bütçe); bütçe sonundaki AUROC farkı anlamlı değil ([dbade_v2_findings.md](results/dbade_v2_findings.md)).
+- **Sağlamlık:** AUROC temizde 0,988; en ağır şiddette aydınlatma 0,652, JPEG 0,836, bulanıklık 0,890, kontrast 0,916, gürültü 0,927. Sabit eşik ağır aydınlatmada çöker (dengeli doğruluk 0,50).
 - **Muayene doğruluğu:** v3, 12 üründe ortalama AUROC 0,976.
 - **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
 
 ### 7. Tartışma ve sınırlar
-- Neden D-BADE kazanamadı? Maliyet terimi pahalı ama güçlü eylemi engelledi; ablation bunu gösteriyor.
+- v1'de neden D-BADE kazanamadı? Maliyet terimi pahalı ama güçlü eylemi engelledi; ablation bunu gösteriyor.
+- v2'de aynı maliyet terimi avantaja döndü: 16 koşulun çoğunda ucuz eylemler yeterliydi, D-BADE bunları önce denedi. Küçük deneyin (9 hücre) sonuç veremeyeceği, büyük deneyin ise (64 küme) bunu gösterebildiği güç farkı tartışılmalı.
 - AUC_norm ile final kazancı farklı soruları cevaplıyor.
 - Olumsuz sonuçlar ve geçerlilik tehditleri §3'te.
 
@@ -89,7 +99,7 @@ Hazır tablolar aşağıda, §2'de.
 - Önerilen sonuç cümlesi: [final_findings.md](results/final_findings.md) §5.
 - **Gelecek çalışma:**
   - maliyet teriminin yeniden tasarımı;
-  - daha çok ürün ve hücreyle D-BADE;
+  - D-BADE'in son AUROC'u da artıracak bir sürümü (v2'de yalnız hız/maliyet üstünlüğü var);
   - gerçek aydınlatma verisi (MVTec AD 2);
   - LLM'li ajan karşılaştırması (B2–B4 hiç çalıştırılmadı).
 
@@ -107,6 +117,30 @@ Kaynak: [final_findings.md](results/final_findings.md) §2, `final_9483e5e964`.
 | D-BADE − kural | −0,041 | [−0,099, +0,000] | 0 / 7 / 2 | 1,00 |
 
 Geliştirmede AUC_norm farkı +0,0089 idi (GA [−0,0014, +0,0201]), yani belirsiz ([s5_findings.md](results/s5_findings.md) §1). D-BADE bütçenin yarısından azını harcadı: 9,4 saniye, sabit sırada 20,5 saniye.
+
+### Tablo 1b. Genişletilmiş D-BADE matrisi (DEC-015, dev_search, 64 küme)
+Kaynak: [dbade_v2.md](results/dbade_v2.md), yorum [dbade_v2_findings.md](results/dbade_v2_findings.md).
+
+| Karşılaştırma (AUC_norm) | Ortalama fark | %95 GA | Önde / eşit / geride | p (Holm) |
+|---|---:|---|---|---:|
+| D-BADE − sabit sıra (ana) | +0,022 | [+0,017, +0,027] | 63 / 1 / 0 | < 0,001 |
+| D-BADE − rastgele | +0,013 | [+0,010, +0,017] | 56 / 1 / 7 | < 0,001 |
+| D-BADE − kural | +0,010 | [+0,006, +0,014] | 48 / 0 / 16 | < 0,001 |
+
+Ortalama nominal harcama: D-BADE 9,8 sn, sabit sıra 19,0 sn, kural 17,1 sn. Bütçe sonundaki AUROC farkı (D-BADE − sabit) +0,002, p 0,47: anlamlı değil. dev_confirm'de (keşifsel) son ayarın kazancı D-BADE − sabit +0,011, p 0,027.
+
+### Tablo 1c. Bozulma şiddeti eğrisi (v3, 15 ürün, dev_confirm)
+Kaynak: [robustness.md](results/robustness.md).
+
+| Bozulma | Temiz | Şiddet 1 | Şiddet 2 | Şiddet 3 |
+|---|---:|---:|---:|---:|
+| Aydınlatma | 0,988 | 0,922 | 0,782 | 0,652 |
+| JPEG | 0,988 | 0,953 | 0,881 | 0,836 |
+| Bulanıklık | 0,988 | 0,974 | 0,931 | 0,890 |
+| Kontrast | 0,988 | 0,964 | 0,946 | 0,916 |
+| Gauss gürültüsü (5 seed) | 0,988 | 0,981 ± 0,004 | 0,972 ± 0,005 | 0,927 ± 0,010 |
+
+AUROC; sabit eşikte dengeli doğruluk ve özgüllük raporda. Ağır aydınlatmada model her görüntüye "kusurlu" der (özgüllük 0); F1 bu durumda yanıltıcıdır.
 
 ### Tablo 2. Muayene modeli seçimi (dev_search, ön kayıtlı)
 Kaynak: [model_v3_dev.md](results/model_v3_dev.md) §1, DEC-010.
@@ -205,9 +239,10 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 ## 3. Olumsuz sonuçlar ve geçerlilik tehditleri
 
 **Olumsuz sonuçlar.** Hepsi raporda olduğu gibi yazılmalı.
-1. **D-BADE ana hipotezi desteklenmedi.** Finalde ortalama fark −0,039 ve anlamlı değil. Geliştirmede de belirsizdi.
+1. **v1'de D-BADE ana hipotezi desteklenmedi.** Finalde ortalama fark −0,039 ve anlamlı değil. Geliştirmede de belirsizdi. Bu sonuç geri alınmaz; v2 (DEC-015) ayrı bir ön kayıtla, final açılmadan geliştirme verisinde yapıldı.
+1b. **v2'de de D-BADE daha iyi son sonuç bulmadı.** Üstünlüğü yalnız AUC_norm'da (erken ve ucuz iyileşme); bütçe sonundaki AUROC farkı anlamlı değil, kural seçicinin son kazancı biraz yüksek.
 2. **Maliyet terimi hata modu.** Karanlık görüntülerde en güçlü eylem ışık normalizasyonuydu, ama bütçenin %67–90'ını tutuyordu. D-BADE bu yüzden onu hiç denemedi. Maliyet terimsiz sürüm sabit sırayla aynı kazancı yakaladı.
-3. **Kalite sinyalinin katkısı görülmedi.** Kalite sinyalsiz ablation, D-BADE ile birebir aynı sonucu verdi (RQ3 desteklenmedi).
+3. **Kalite sinyalinin katkısı görülmedi.** Kalite sinyalsiz ablation, D-BADE ile birebir aynı sonucu verdi (RQ3 desteklenmedi). v2'de de 64 kümenin 58'inde birebir aynı.
 4. **Diş fırçası zayıf:** dengeli doğruluk %60,8, 12 kusurun 7'si kaçtı. Eşik 5 sağlam görüntülü küçük bir setten seçildi.
 5. **Fayansta v1 klasik referansın gerisinde:** final AUROC 0,909'a karşı 0,952. Geliştirmede sıralama tersti.
 6. **İkincil karşılaştırmalar (B2–B4) çalıştırılmadı.** RQ2 (tek ajan / statik / dinamik maliyet karşılaştırması) ve RQ4 (doğrulayıcı açık/kapalı) için ölçülmüş üstünlük yok. Bunlar yalnız işlevsel olarak gösterildi.
@@ -217,13 +252,13 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
   - tek veri seti (MVTec AD);
   - sabit kamera ve ışık;
   - sentetik bozulmalar;
-  - D-BADE yalnız kapsülde. Saha genellemesi yok (AC-20).
+  - D-BADE v1'de yalnız kapsülde, v2'de 4 üründe; saha genellemesi yok (AC-20).
 - **İç:**
   - D-BADE parametreleri Sprint 3 pilotundan sonra seçildi;
   - ön bilgi 2 kategori ve kova başına 2 gözleme dayanıyor;
   - v3'ü seçmek, kapsam kararından ([needs.md](../needs.md): "tam PatchCore çekirdekten çıkarıldı") sonra alınan ayrı bir karardır (DEC-010). Gerekçesi ve sırası commit'lerle kayıtlı.
 - **İstatistiksel güç:**
-  - 9 hücre;
+  - v1'de 9 hücre (v2'de 64 küme / 320 hücre);
   - v3 final kümelerinde ürün başına 5–24 sağlam görüntü;
   - geniş güven aralıkları (diş fırçası AUROC 0,55–1,00);
   - bootstrap görüntü düzeyinde yapıldı.
@@ -248,6 +283,8 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-008 | v1 + D-BADE final, bir kez | `final_9483e5e964` |
 | DEC-010 | v3 seçimi; vida, hap, ahşap finali | `final_3460bce710` |
 | DEC-013 | v3, 9 yeni ürün finali | `final_d40cb876c2` |
+| DEC-014 | v3, kapsül/fayans/fermuar finali (ikinci değerlendirme) | `final_6e7380c533` |
+| DEC-015 | Genişletilmiş D-BADE matrisi + bozulma eğrisi | — (geliştirme; final açılmadı) |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 

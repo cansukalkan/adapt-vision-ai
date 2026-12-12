@@ -55,6 +55,8 @@ Kalite sinyali ablation'ı (D-BADE kalite sinyalsiz) D-BADE ile birebir aynı ka
 
 > Bu prototipte, bütçeli veri ve model deney seçimi için önerilen D-BADE sezgiseli, eşit nominal bütçe altında sabit sıradan daha düşük maliyetle çalıştı. Ancak ne geliştirmede (kalite–maliyet alanı) ne final testte (final kazancı) üstünlüğü gösterilebildi. Final kazancında ortalama fark D-BADE'nin aleyhine olup istatistiksel olarak anlamlı değildir. Ablation, kaybın maliyet teriminden geldiğini gösteriyor: maliyet terimi, karanlık görüntülerde güçlü ama pahalı ışık normalizasyonunu engelledi. Kalite sinyalinin seçime ölçülebilir katkısı görülmedi. Sonuçlar tek kategori, 9 hücre ve küçük final kümeleriyle sınırlıdır.
 
+> **Güncelleme (DEC-015, 12 Aralık 2026).** Yukarıdaki sonuç v1 deneyine (kapsül, 9 hücre) aittir ve değiştirilmedi. Ayrı bir ön kayıtla, final açılmadan geliştirme verisinde yapılan genişletilmiş deney (4 ürün, 16 koşul, 5 seed, 2.560 kampanya) AUC_norm'da D-BADE'in sabit sıradan anlamlı olarak daha iyi olduğunu gösterdi (+0,022, Holm p < 0,001); bütçe sonundaki AUROC farkı orada da anlamlı değil. Ayrıntı: [dbade_v2_findings.md](dbade_v2_findings.md).
+
 ## 6. Geçerlilik tehditleri
 
 - **Dış geçerlilik:** tek kategori (capsule), tek veri seti (MVTec AD), sentetik bozulmalar.

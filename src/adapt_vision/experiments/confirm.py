@@ -29,7 +29,8 @@ def already_confirmed(session: Session, protocol_id: str) -> int:
 
 
 def run_confirmation(session: Session, protocol: dict[str, Any], baseline: dict[str, Any],
-                     evaluator_for: Callable[[str, int], Any]) -> list[Confirmation]:
+                     evaluator_for: Callable[[str, int], Any],
+                     progress: Callable[[int, int], None] | None = None) -> list[Confirmation]:
     protocol_id = protocol["protocol_id"]
     if already_confirmed(session, protocol_id):
         raise AppError(ErrorCode.IDEMPOTENCY_CONFLICT,
@@ -46,6 +47,7 @@ def run_confirmation(session: Session, protocol: dict[str, Any], baseline: dict[
                        f"Matris bitmeden doğrulama yapılmaz ({len(done)}/{expected} kampanya "
                        "tamamlandı).", 409)
     rows: list[Confirmation] = []
+    total = len(products) * len(protocol["seeds"]) * len(protocol["conditions"]) + len(done)
 
     def measure(kind: str, key: str, campaign_id: str | None, category: str, condition: str,
                 seed: int, config: dict[str, Any]) -> None:
@@ -58,6 +60,8 @@ def run_confirmation(session: Session, protocol: dict[str, Any], baseline: dict[
             result={"auroc": result["auroc"], "auroc_ci95": result["auroc_ci95"],
                     "n": result["n"], "n_anomalous": result["n_anomalous"],
                     "partition": result["partition"]}))
+        if progress is not None:
+            progress(len(rows), total)
 
     multi = len(products) > 1  # v1 anahtar biçimi (tek ürün) değişmez
     for category in products:

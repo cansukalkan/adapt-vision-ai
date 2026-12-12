@@ -14,7 +14,7 @@ import { categoryName, defectName } from "../shared/labels";
 import { type IconName, decorateHeading, icon } from "../shared/icons";
 import { confusionCard } from "../shared/confusion";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
-import type { Architecture, AurocCell, MetricsExtended, ProjectSummary, V3Cell } from "../shared/types";
+import type { Architecture, AurocCell, DbadeV2, MetricsExtended, ProjectSummary, V3Cell } from "../shared/types";
 
 const fmt = (value: number | null | undefined, digits = 3): string =>
   value === null || value === undefined ? "—" : value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -304,6 +304,70 @@ function preprocessingCard(): HTMLElement {
     el("p", { className: "muted small", text: "En yüksek AUROC 320'de; 448 daha iyi değil ve 2,6 kat yavaş. Etkin model DEC-010'un ön kayıtlı kuralıyla 256'da kalıyor. Bellek bankası artırması ahşap ve halıda yardım etti, ızgarada geriletti; etkin modele eklenmedi. Ayrıntı: docs/results/preprocessing.md." }));
 }
 
+const POLICY_TR: Record<string, string> = {
+  fixed: "Sabit sıra", random: "Rastgele", rule: "Kural", fixed_data: "Yalnız veri",
+  fixed_model: "Yalnız model", dbade: "D-BADE", dbade_noq: "D-BADE (kalite sinyalsiz)",
+  dbade_nocost: "D-BADE (maliyet terimsiz)" };
+const pText = (p: number | null | undefined): string =>
+  p == null ? "—" : p < 0.001 ? "< 0,001" : fmt(p, 3);
+
+/** DEC-015: 4 ürün × 16 koşul × 5 seed × 8 seçici (docs/results/dbade_v2.md). */
+function dbadeV2Card(d: DbadeV2 | undefined): HTMLElement {
+  const title = "D-BADE genişletilmiş deney (DEC-015, 2.560 kampanya)";
+  if (!d?.available) return card(title, true, missing("Genişletilmiş matris sonucu henüz yok."));
+  const main = d.confirmatory?.find((c) => c.role === "ana");
+  const significant = !!main && (main.p_holm ?? 1) < 0.05;
+  const practical = !!main && main.mean_difference >= 0.005;
+  const verdict = !main ? "Ana karşılaştırma bulunamadı."
+    : significant && practical
+      ? `Cevap: Evet, bu kapsamda. D-BADE, sabit sıradan ortalama ${signed(main.mean_difference)} AUC_norm daha iyi (güven aralığı ${main.ci95 ? `${signed(main.ci95[0])} … ${signed(main.ci95[1])}` : "—"}, düzeltilmiş p ${pText(main.p_holm)}); 64 ürün–koşul kümesinin ${main.wins}'ünde önde, ${main.losses}'ında geride.`
+      : `Cevap: Anlamlı fark bulunamadı (fark ${signed(main.mean_difference)}, düzeltilmiş p ${pText(main.p_holm)}). Sonuç olduğu gibi raporlandı.`;
+  const endGain = d.gain_comparisons?.find((c) => c.b === "fixed");
+  const summary = d.summary ?? [];
+  const max = Math.max(...summary.map((p) => p.nominal_spent_mean), 1);
+  const conf = d.confirmation;
+  return card(title, true,
+    el("div", { className: "verdict" },
+      el("strong", { text: "Soru: D-BADE, sınırlı bütçede bozulmuş görüntüleri sabit sıradan daha hızlı ve ucuza düzeltir mi?" }),
+      el("p", { text: verdict }),
+      el("p", { className: "small muted", text: `Kazancın kaynağı hız ve maliyet: aynı düzeyde iyileşmeye yaklaşık yarı bütçeyle ulaşıyor. Bütçe sonundaki AUROC'ta ise fark ${endGain ? `${signed(endGain.mean_difference)} (p ${pText(endGain.p_sign_flip)})` : "—"}: daha iyi son sonuç bulduğu gösterilemedi. İlk deneyden (v1) farklı olarak 4 ürün, 16 koşul ve 5 seed; çıkarım birimi ürün–koşul kümesi.` })),
+    el("table", { className: "table" },
+      el("thead", {}, el("tr", {}, ...["Karşılaştırma (AUC_norm)", "Fark", "%95 GA", "Önde / eşit / geride", "p (Holm)"].map((t) => el("th", { text: t })))),
+      el("tbody", {}, ...(d.confirmatory ?? []).map((c) => el("tr", {},
+        el("td", { text: `${POLICY_TR[c.a] ?? c.a} − ${POLICY_TR[c.b] ?? c.b}${c.role === "ana" ? " (ana)" : ""}` }),
+        el("td", { className: c.mean_difference > 0 ? "win" : "", text: signed(c.mean_difference) }),
+        el("td", { text: c.ci95 ? `${signed(c.ci95[0])} … ${signed(c.ci95[1])}` : "—" }),
+        el("td", { text: `${c.wins} / ${c.ties} / ${c.losses}` }),
+        el("td", { text: pText(c.p_holm) }))))),
+    el("h3", { className: "sub", text: "Seçici başına ortalama nominal harcama (sn, bütçe 22,1)" }),
+    el("div", { className: "bars" }, ...summary.map((p) => {
+      const bar = el("span", { className: `bar ${p.policy.startsWith("dbade") ? "bar-dbade" : ""}` });
+      bar.style.width = `${(p.nominal_spent_mean / max) * 100}%`;
+      return el("div", { className: "bar-row" },
+        el("span", { className: "bar-label", text: POLICY_TR[p.policy] ?? p.policy }),
+        el("span", { className: "bar-track" }, bar),
+        el("span", { className: "bar-value", text: p.nominal_spent_mean.toFixed(1).replace(".", ",") }));
+    })),
+    el("p", { className: "muted small", text: conf?.done
+      ? `dev_confirm doğrulaması (bir kez): geliştirmede kazanç bulan ${conf.positive_gains} kampanyanın ${conf.kept} tanesinde kazanç ayrı veride de pozitif.`
+      : "dev_confirm doğrulaması henüz yapılmadı." }),
+    el("p", { className: "small" }, el("a", { text: "Ayrıntılı rapor: docs/results/dbade_v2.md", attrs: { href: "https://github.com/cansukalkan/adapt-vision-ai/blob/main/docs/results/dbade_v2.md", target: "_blank", rel: "noopener" } })));
+}
+
+/** Bozulma şiddeti eğrisi (docs/results/robustness.md): dondurulmuş v3, 15 ürün, dev_confirm. */
+function robustnessCard(): HTMLElement {
+  return card("Bozulma şiddeti arttıkça başarı", true,
+    el("p", { className: "muted small", text: "Dondurulmuş v3 modeli, 15 ürünün dev_confirm görüntüleri; 5 bozulma türü × 3 şiddet. Gürültüde 5 seed ortalaması ± standart sapma. Mavi: AUROC; kırmızı: dengeli doğruluk (sabit eşik)." }),
+    el("figure", { className: "va-figure" },
+      el("a", { attrs: { href: "/figures/robustness_curve.jpg", target: "_blank", rel: "noopener" } },
+        el("img", { attrs: { src: "/figures/robustness_curve.jpg", alt: "Bozulma şiddeti eğrisi", loading: "lazy" } }))),
+    el("ul", { className: "small" },
+      el("li", {}, el("strong", { text: "En zararlı bozulma aydınlatma: " }), "AUROC temizde 0,988, en ağır şiddette 0,652. JPEG 0,836, bulanıklık 0,890, kontrast 0,916, gürültü 0,927."),
+      el("li", {}, el("strong", { text: "Sabit eşik çabuk bozulur: " }), "ağır aydınlatmada model her görüntüye \"kusurlu\" der (özgüllük 0, dengeli doğruluk 0,50). F1 bu durumda yanıltıcı biçimde 0,83 kalır; bu yüzden dengeli doğruluk gösteriliyor."),
+      el("li", {}, el("strong", { text: "En hassas ürünler: " }), "hap, kapsül ve vida. Ahşap, deri ve fayans neredeyse etkilenmiyor.")),
+    el("p", { className: "small" }, el("a", { text: "Ayrıntılı tablo: docs/results/robustness.md", attrs: { href: "https://github.com/cansukalkan/adapt-vision-ai/blob/main/docs/results/robustness.md", target: "_blank", rel: "noopener" } })));
+}
+
 function dbadeCard(s: ProjectSummary): HTMLElement {
   if (!s.final.available) return card("D-BADE", true, missing("Final değerlendirme henüz yapılmadı."));
   const main = (s.final.comparisons ?? []).find((c) => c.role === "ana");
@@ -313,7 +377,7 @@ function dbadeCard(s: ProjectSummary): HTMLElement {
   const answer = main
     ? `Cevap: Hayır. Final testte fark ${signed(main.mean_difference)} (güven aralığı ${main.ci95 ? `${signed(main.ci95[0])} … ${signed(main.ci95[1])}` : "—"}, düzeltilmiş p = ${fmt(main.p_holm, 2)}); ${main.wins} kazanç, ${main.ties} eşitlik, ${main.losses} kayıp. Anlamlı bir fark yok; sonuç olduğu gibi raporlandı.`
     : "Ana karşılaştırma bulunamadı.";
-  return card("D-BADE sonucu (önceden kaydedilmiş soru)", true,
+  return card("D-BADE ilk deney (v1: kapsül, 9 hücre, final test)", true,
     el("div", { className: "verdict" },
       el("strong", { text: "Soru: D-BADE, bozulmuş görüntülerde sabit sıradan daha iyi düzeltme bulur mu?" }),
       el("p", { text: answer }),
@@ -380,6 +444,8 @@ async function load(): Promise<void> {
       withIcon(metricsCard(summary.metrics_extended), "grid", "ok"),
       withIcon(visualCard(summary.metrics_extended), "image"),
       withIcon(preprocessingCard(), "layers"),
+      withIcon(robustnessCard(), "chart"),
+      withIcon(dbadeV2Card(summary.dbade_v2), "flask", "violet"),
       withIcon(dbadeCard(summary), "flask", "violet"),
       ...(arch ? [withIcon(architectureCard(arch, display), "layers", "teal")] : []),
       withIcon(dataCard(summary), "database"),

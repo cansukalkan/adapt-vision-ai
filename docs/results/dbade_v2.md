@@ -24,9 +24,9 @@
 
 | Karşılaştırma | Rol | Küme | Ortalama fark | %95 GA | Kazanan / eşit / kaybeden | p (işaret çevirme) | p (Holm) |
 |---|---|---:|---:|---|---|---:|---:|
-| B5 / E4 D-BADE − B0 / E3 sabit sıra | ana | 64 | +0.0217 | [+0.0172, +0.0267] | 63 / 1 / 0 | 0.000 | 0.000 |
-| B5 / E4 D-BADE − B1 rastgele | ikincil | 64 | +0.0130 | [+0.0096, +0.0166] | 56 / 1 / 7 | 0.000 | 0.000 |
-| B5 / E4 D-BADE − B6 kural | ikincil | 64 | +0.0097 | [+0.0061, +0.0137] | 48 / 0 / 16 | 0.000 | 0.000 |
+| B5 / E4 D-BADE − B0 / E3 sabit sıra | ana | 64 | +0.0217 | [+0.0172, +0.0267] | 63 / 1 / 0 | < 0.001 | < 0.001 |
+| B5 / E4 D-BADE − B1 rastgele | ikincil | 64 | +0.0130 | [+0.0096, +0.0166] | 56 / 1 / 7 | < 0.001 | < 0.001 |
+| B5 / E4 D-BADE − B6 kural | ikincil | 64 | +0.0097 | [+0.0061, +0.0137] | 48 / 0 / 16 | < 0.001 | < 0.001 |
 
 ## 3. Keşifsel karşılaştırmalar (düzeltme yok; hipotez üretir, kanıt değil)
 
@@ -35,11 +35,11 @@
 | Karşılaştırma | Rol | Küme | Ortalama fark | %95 GA | Kazanan / eşit / kaybeden | p (işaret çevirme) |
 |---|---|---:|---:|---|---|---:|
 | B5 / E4 D-BADE − D-BADE (kalite sinyalsiz) | keşifsel | 64 | +0.0000 | [-0.0000, +0.0001] | 2 / 58 / 4 | 0.751 |
-| B5 / E4 D-BADE − D-BADE (maliyet terimsiz) | keşifsel | 64 | +0.0072 | [+0.0046, +0.0099] | 37 / 22 / 5 | 0.000 |
-| B5 / E4 D-BADE − E1 yalnız veri | keşifsel | 64 | +0.0230 | [+0.0185, +0.0279] | 63 / 1 / 0 | 0.000 |
+| B5 / E4 D-BADE − D-BADE (maliyet terimsiz) | keşifsel | 64 | +0.0072 | [+0.0046, +0.0099] | 37 / 22 / 5 | < 0.001 |
+| B5 / E4 D-BADE − E1 yalnız veri | keşifsel | 64 | +0.0230 | [+0.0185, +0.0279] | 63 / 1 / 0 | < 0.001 |
 | B5 / E4 D-BADE − E2 yalnız model | keşifsel | 64 | +0.0023 | [+0.0005, +0.0042] | 38 / 4 / 22 | 0.017 |
-| B0 / E3 sabit sıra − B1 rastgele | keşifsel | 64 | -0.0087 | [-0.0110, -0.0067] | 4 / 1 / 59 | 0.000 |
-| B6 kural − B0 / E3 sabit sıra | keşifsel | 64 | +0.0121 | [+0.0082, +0.0163] | 48 / 16 / 0 | 0.000 |
+| B0 / E3 sabit sıra − B1 rastgele | keşifsel | 64 | -0.0087 | [-0.0110, -0.0067] | 4 / 1 / 59 | < 0.001 |
+| B6 kural − B0 / E3 sabit sıra | keşifsel | 64 | +0.0121 | [+0.0082, +0.0163] | 48 / 16 / 0 | < 0.001 |
 
 ### Son incumbent kazancı (dev_search)
 
@@ -53,9 +53,9 @@
 
 | Karşılaştırma | Rol | Hücre | Ortalama fark | %95 GA | Kazanan / eşit / kaybeden | p (işaret çevirme) |
 |---|---|---:|---:|---|---|---:|
-| B5 / E4 D-BADE − B0 / E3 sabit sıra | duyarlılık (cell) | 320 | +0.0217 | [+0.0181, +0.0256] | 183 / 105 / 32 | 0.000 |
-| B5 / E4 D-BADE − B1 rastgele | duyarlılık (cell) | 320 | +0.0130 | [+0.0100, +0.0161] | 141 / 125 / 54 | 0.000 |
-| B5 / E4 D-BADE − B6 kural | duyarlılık (cell) | 320 | +0.0097 | [+0.0069, +0.0126] | 127 / 140 / 53 | 0.000 |
+| B5 / E4 D-BADE − B0 / E3 sabit sıra | duyarlılık (cell) | 320 | +0.0217 | [+0.0181, +0.0256] | 183 / 105 / 32 | < 0.001 |
+| B5 / E4 D-BADE − B1 rastgele | duyarlılık (cell) | 320 | +0.0130 | [+0.0100, +0.0161] | 141 / 125 / 54 | < 0.001 |
+| B5 / E4 D-BADE − B6 kural | duyarlılık (cell) | 320 | +0.0097 | [+0.0069, +0.0126] | 127 / 140 / 53 | < 0.001 |
 
 ### Ana karşılaştırmanın kırılımı (B5 / E4 D-BADE − B0 / E3 sabit sıra, AUC_norm; keşifsel)
 
@@ -85,6 +85,20 @@
 ## 4. Hücre tablosu
 
 - 2560 hücre; tam tablo JSON dosyasındadır (`cells`).
+
+## 5. dev_confirm doğrulaması (tek seferlik)
+
+- `dev_confirm` küçüktür (ürün başına 16–33 görüntü); yalnız yön kontrolü için kullanılır.
+- dev_search'te kazanç gösteren 1389 kampanyanın 746 tanesinde dev_confirm kazancı da pozitif; 643 tanesinde sıfır veya negatif.
+- Ortalama dev_search kazancı +0.052; aynı kampanyalarda ortalama dev_confirm kazancı +0.031.
+
+### Son incumbent'ın dev_confirm kazancı (keşifsel; ön kayıtta hipotez değil)
+
+| Karşılaştırma | Rol | Küme | Ortalama fark | %95 GA | Kazanan / eşit / kaybeden | p (işaret çevirme) |
+|---|---|---:|---:|---|---|---:|
+| B5 / E4 D-BADE − B0 / E3 sabit sıra | keşifsel (dev_confirm) | 64 | +0.0105 | [+0.0017, +0.0196] | 36 / 9 / 19 | 0.027 |
+| B5 / E4 D-BADE − B1 rastgele | keşifsel (dev_confirm) | 64 | +0.0101 | [+0.0015, +0.0187] | 36 / 8 / 20 | 0.027 |
+| B5 / E4 D-BADE − B6 kural | keşifsel (dev_confirm) | 64 | +0.0062 | [-0.0029, +0.0159] | 35 / 7 / 22 | 0.207 |
 
 ## Çalıştırılmayanlar
 

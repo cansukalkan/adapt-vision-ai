@@ -273,11 +273,37 @@ def metrics_extended_view(root: Path) -> dict[str, Any]:
                             for cell in data.get("dev_confirm", [])]}
 
 
+def dbade_v2_view(root: Path) -> dict[str, Any]:
+    """DEC-015 genişletilmiş D-BADE matrisi (docs/results/dbade_v2.json): ön kayıtlı
+    karşılaştırmalar, seçici özeti ve dev_confirm doğrulamasının yön özeti."""
+    data = _read_json(root / "docs" / "results" / "dbade_v2.json")
+    if not data:
+        return {"available": False}
+    keep = ("a", "b", "role", "unit", "n_cells", "mean_difference", "ci95", "wins", "ties",
+            "losses", "p_sign_flip", "p_holm")
+    confirm = (data.get("confirmation") or {}).get("campaigns", {})
+    gains = [(c["gain"], confirm[c["campaign_id"]]["confirm_gain"]) for c in data["cells"]
+             if c["campaign_id"] in confirm and c["gain"] > 1e-9
+             and confirm[c["campaign_id"]]["confirm_gain"] is not None]
+    return {"available": True, "complete": data.get("complete"),
+            "completed_campaigns": data.get("completed_campaigns"),
+            "expected_campaigns": data.get("expected_campaigns"),
+            "confirmatory": [{k: r.get(k) for k in keep} for r in data.get("confirmatory", [])],
+            "gain_comparisons": [{k: r.get(k) for k in keep}
+                                 for r in data.get("gain_comparisons", [])],
+            "summary": [{k: r.get(k) for k in ("policy", "n", "auc_norm_mean", "final_mean",
+                                                 "gain_mean", "nominal_spent_mean")}
+                        for r in data.get("summary", [])],
+            "confirmation": {"done": bool(confirm), "positive_gains": len(gains),
+                             "kept": sum(1 for _, g in gains if g > 0)}}
+
+
 def project_summary(root: Path, layout: Any) -> dict[str, Any]:
     return {"split": _split_view(root), "gallery": _gallery_view(root),
             "agents": _agents_view(layout), "models": _models_view(root),
             "final": _final_view(root), "final_v3": _final_v3_view(root),
             "metrics_extended": metrics_extended_view(root),
+            "dbade_v2": dbade_v2_view(root),
             "decisions": _decisions_view(root),
             "current_sprint": getattr(layout, "current_sprint", None)}
 

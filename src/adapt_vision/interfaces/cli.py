@@ -351,7 +351,11 @@ def experiment_confirm(protocol_id: str = PROTOCOL_OPTION) -> None:
     engine, factory = _db()
     catalog, evaluator_for, _, _ = make_campaign_tools(get_settings(), factory, path)
     with session_scope(factory) as session:
-        rows = run_confirmation(session, protocol, catalog.baseline, evaluator_for)
+        def progress(done: int, total: int) -> None:
+            if done % 100 == 0 or done == total:
+                typer.echo(f"dev_confirm: {done}/{total} ölçüm")
+
+        rows = run_confirmation(session, protocol, catalog.baseline, evaluator_for, progress)
         typer.echo(f"dev_confirm ölçüldü: {len(rows)} satır. Bu komut bir daha çalışmaz.")
     engine.dispose()
 
@@ -361,7 +365,7 @@ def experiment_analyze(out: str = typer.Option("docs/results/s5_matrix", help="�
                        protocol_id: str = PROTOCOL_OPTION,
                        ) -> None:
     """Ön kayıtlı analizi üretir: <önek>.md ve <önek>.json."""
-    from adapt_vision.experiments.analysis import analyze, render_markdown
+    from adapt_vision.experiments.analysis import analyze, confirm_comparisons, render_markdown
     from adapt_vision.experiments.confirm import already_confirmed, confirmation_view
     from adapt_vision.experiments.protocol import protocol_path, require_frozen
     from adapt_vision.files import write_json_atomic
@@ -377,6 +381,7 @@ def experiment_analyze(out: str = typer.Option("docs/results/s5_matrix", help="�
                         if already_confirmed(session, protocol["protocol_id"]) else None)
     engine.dispose()
     report = analyze(views, protocol)
+    report["confirm_comparisons"] = confirm_comparisons(report, confirmation, protocol)
     target = get_settings().project_root / out
     target.parent.mkdir(parents=True, exist_ok=True)
     write_json_atomic({**report, "confirmation": confirmation}, target.with_suffix(".json"))

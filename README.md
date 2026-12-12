@@ -59,8 +59,10 @@ Uygulamanın dört bölümü (sekmesi) var:
 | Genişletilmiş metrikler ([metrics_extended](docs/results/metrics_extended.md)): final 15 ürün toplamı kesinlik %98,3 · duyarlılık %94,8 · F1 0,966 · AUPR 0,992 (kayıtlı skorlardan, final yeniden açılmadan); piksel düzeyi dev_confirm P-AUROC 0,979 · AUPRO 0,924. Muayene ve Proje sekmelerinde karışıklık matrisi kartı | ✅ |
 | Görsel analiz ([visual_analysis](docs/results/visual_analysis.md)): 15 ürünlük sağlam / kusurlu / maske / ısı haritası ızgarası, kusur türüne göre yakalama oranı, en iyi 3 ve en kötü 3 vaka yorumu; Proje sekmesinde | ✅ |
 | Ön işleme ([preprocessing](docs/results/preprocessing.md)): veri ham geldi (hazır olan yalnız train/test ayrımı ve maskeler); RGB, yeniden boyutlandırma, ImageNet normalizasyonu, isteğe bağlı kenar doldurma ve merkez kırpma tek modülde, her adım aç/kapa. Boyut ablasyonu 224/256/320/448 (dev_confirm ort. AUROC 0,970 / 0,975 / 0,992 / 0,986; 448 2,6 kat yavaş). Bellek bankası artırması yalnız yönsüz ürünlerde (ahşap, halıda yardım; ızgarada gerileme; etkin modelde yok) | ✅ |
+| **D-BADE genişletilmiş deney** ([bulgular](docs/results/dbade_v2_findings.md), [DEC-015](docs/decisions/DEC-015-dbade-expanded-matrix-preregistration.md)): ön kayıtlı, 4 ürün × 16 koşul × 5 seed × 8 seçici = 2.560 kampanya. AUC_norm'da D-BADE sabit sıradan +0,022 [+0,017, +0,027], rastgeleden +0,013, kuraldan +0,010 iyi (Holm p < 0,001); kazanç yarı bütçeyle iyileşmeden geliyor, bütçe sonundaki AUROC farkı anlamlı değil. İlk deneyin (v1, 9 hücre) olumsuz sonucu raporda duruyor | ✅ |
+| Bozulma şiddeti eğrisi ([robustness](docs/results/robustness.md)): v3, 15 ürün, 5 bozulma türü × 3 şiddet, gürültüde 5 seed ort. ± ss. En ağır şiddette AUROC: aydınlatma 0,652 · JPEG 0,836 · bulanıklık 0,890 · kontrast 0,916 · gürültü 0,927 (temiz 0,988); sabit eşik ağır aydınlatmada çöker | ✅ |
 | İnsan incelemesi: 18 vakada model 18/18 doğru, ürün sahibinin onayı ile uyum %83 ([human_review](docs/results/human_review.md), [rubrik](docs/report_rubric.md)) | ✅ |
-| Testler: 314 Python + 33 arayüz testi geçiyor (11 Aralık 2026) | ✅ |
+| Testler: 322 Python + 33 arayüz testi geçiyor (12 Aralık 2026) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
@@ -149,6 +151,11 @@ uv run adapt experiment start --policy rule --condition blur_s1 --seed 0
 uv run adapt experiment report                # pilot raporu → docs/results/
 uv run adapt protocol status                  # ön kayıtlı protokol dondurulmuş ve sağlam mı?
 uv run adapt experiment analyze               # ön kayıtlı matris analizi → docs/results/s5_matrix.md
+# Genişletilmiş matris (DEC-015) ayrı veri tabanında: ADAPT_DATABASE_URL=.../adapt_exp ADAPT_PROTOCOL=protocol_v2
+uv run adapt experiment matrix --protocol protocol_v2 && uv run python scripts/run_protocol_matrix.py
+uv run adapt experiment confirm --protocol protocol_v2   # dev_confirm, bir kez
+uv run adapt experiment analyze --protocol protocol_v2 --out docs/results/dbade_v2
+uv run python scripts/robustness_curve.py      # bozulma şiddeti eğrisi → docs/results/robustness.md
 uv run adapt experiment reproduce             # boş önbellekle yeniden üretim (3 kampanya)
 uv run adapt model list                       # muayene modeli sürümleri; promote / rollback
 uv run adapt final report                     # final sonuçları (final test bir kez açıldı)
