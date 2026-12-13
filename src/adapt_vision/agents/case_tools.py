@@ -188,6 +188,67 @@ class RealCaseTools:
         return {"heatmap_uri": heat_path.relative_to(root).as_posix(),
                 "overlay_uri": overlay_path.relative_to(root).as_posix()}
 
+    def _view_features(self, path: Path, view):
+        """Bir dönüşüm kopyasının özellikleri (özgün görüntü normal önbelleği kullanır)."""
+        from adapt_vision.vision import tta
+
+        if view.name == "original":
+            return self._features(path)
+        variant = (f"{tta.TTA_VERSION}_{view.name}", view.apply)
+        if self.patchcore:
+            return self.analyzer.features(path, variant)
+        return cached_features(self.analyzer.encoder, path, self.paths.cache_dir, variant)
+
+    def consistency_scores(self, path: Path, category: str) -> dict[str, Any]:
+        """Dönüşüm kopyalarının skorları (dosya yazmaz). İlk kopya özgün görüntüdür."""
+        from adapt_vision.vision import tta
+
+        self.analyzer.guard.assert_research_access(path)  # final test → hata
+        bank = self.analyzer.bank_for(category)
+        boundary, _, _ = self._boundary(category, bank)
+        views = tta.views_for(category)
+        scores = [float(bank.score(self._view_features(path, v))[0]) for v in views]
+        return {"views": [v.name for v in views], "labels": [v.label for v in views],
+                "scores": scores, "threshold": boundary}
+
+    def consistency_evidence(self, path: Path, category: str) -> dict[str, Any]:
+        """"Ek kanıt iste": dönüşüm altında tutarlılık (gerçek başka açı DEĞİL; vision/tta.py).
+        Her kopya için skor, karar ve kopyanın kendi ısı haritası bindirmesi üretilir."""
+        from adapt_vision.vision import tta
+
+        self.analyzer.guard.assert_research_access(path)
+        bank = self.analyzer.bank_for(category)
+        boundary, source, _ = self._boundary(category, bank)
+        out_dir = self.paths.artifacts_dir / "heatmaps"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        stem = uuid.uuid4().hex[:12]
+        root = self.paths.project_root
+        with Image.open(path) as image:
+            original = image.convert("RGB")
+        items, scores = [], []
+        for view in tta.views_for(category):
+            score, grid = bank.score(self._view_features(path, view))
+            shown = view.apply(original)
+            if self.patchcore:
+                _, overlay = self.analyzer.render(shown, grid, boundary * REFERENCE_SCALE)
+            else:
+                _, box = letterbox(shown)
+                _, overlay = render(shown, grid, box, boundary * REFERENCE_SCALE)
+            overlay_path = out_dir / f"{stem}_tta_{view.name}.png"
+            overlay.save(overlay_path)
+            scores.append(float(score))
+            items.append({"name": view.name, "label": view.label, "score": round(float(score), 4),
+                          "ratio": round(float(score) / max(boundary, 1e-9), 4),
+                          "defect": float(score) > boundary,
+                          "overlay_uri": overlay_path.relative_to(root).as_posix()})
+        summary = tta.summarize(scores, boundary)
+        return {"version": tta.TTA_VERSION, "category": category, "threshold_source": source,
+                "views": items, "orientation_note": tta.orientation_note(category),
+                "disclaimer": ("Bu kopyalar aynı fotoğrafın dönüştürülmüş hâlleridir; nesnenin "
+                               "başka açıdan çekilmiş görüntüsü değildir (MVTec AD tek görüntü)."),
+                **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in summary.items()},
+                "verdict_text": tta.verdict_text(summary)}
+
     def classic(self, path: Path, category: str) -> dict[str, Any]:
         if self._classic is None:
             self._classic = Analyzer(self.paths, encoder=ClassicEncoder())

@@ -67,6 +67,18 @@ def _analysis(prediction: Prediction | None, validate: AgentResult | None) -> An
     )
 
 
+def _consistency(result: AgentResult | None, case_id: str) -> dict | None:
+    """Ek kanıt sonucu; kopya görüntüleri API adresiyle (dosya yolu dışarı verilmez)."""
+    if result is None:
+        return None
+    out = {k: v for k, v in result.output.items() if k != "views"}
+    out["status"] = result.status
+    out["views"] = [{**{k: v for k, v in view.items() if k != "overlay_uri"},
+                     "image_url": f"/api/cases/{case_id}/consistency/{i}"}
+                    for i, view in enumerate(result.output.get("views", []))]
+    return out
+
+
 def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False) -> CaseOut:
     prediction = session.scalars(
         select(Prediction).where(Prediction.case_id == case.id)
@@ -115,6 +127,7 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
         judge=({k: latest["judge"].output.get(k) for k in
                 ("version", "passed", "score", "checks", "critical_failed")}
                if latest.get("judge") else None),
+        consistency=_consistency(latest.get("consistency"), case.id),
         reviews=reviews,
         created_at=case.created_at, asset=asset_out(asset),
     )
@@ -151,6 +164,19 @@ def build_case_router() -> APIRouter:
         path = safe_file(request.app.state.settings, uri or "", ("artifacts",))
         return FileResponse(path, media_type="image/png")
 
+    @router.get("/cases/{case_id}/consistency/{index}")
+    def consistency_image(case_id: str, index: int, request: Request,
+                          session: Session = SESSION) -> FileResponse:
+        result = session.scalars(select(AgentResult).where(
+            AgentResult.case_id == case_id, AgentResult.step == "consistency")
+            .order_by(AgentResult.created_at.desc()).limit(1)).first()
+        views = result.output.get("views", []) if result else []
+        if not 0 <= index < len(views):
+            raise AppError(ErrorCode.NOT_FOUND, "Ek kanıt görüntüsü bulunamadı.", 404)
+        path = safe_file(request.app.state.settings, views[index]["overlay_uri"],
+                         ("artifacts",))
+        return FileResponse(path, media_type="image/png")
+
     @router.post("/cases", response_model=CaseOut, status_code=201)
     def create_case(body: CaseCreate, request: Request,
                     session: Session = SESSION) -> JSONResponse:
@@ -184,6 +210,8 @@ def build_case_router() -> APIRouter:
                                 prediction_id=prediction.id if prediction else None,
                                 decision=body.decision, note=body.note))
         case.status = REVIEW_TO_STATUS[body.decision]
+        if body.decision == "needs_evidence":  # Öncelik 6: dönüşüm altında tutarlılık
+            repo.queue_evidence(session, case)
         case.updated_at = func.clock_timestamp()
         repo.append_event(session, event_type="review_completed", trace_id=case.id,
                           role_id="human_review", status="completed",

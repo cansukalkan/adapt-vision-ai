@@ -54,6 +54,7 @@ const STEP_TEXT: Record<string, string> = {
   maintenance: "İnceleme önceliği önerisi",
   report: "Vaka raporu",
   judge: "Hakem: tamamlanma kriterleri (DoD)",
+  consistency: "Ek kanıt: dönüşüm altında tutarlılık",
   finalize: "İnsan Onay Masası'na gönderim",
 };
 const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed", "approved", "rejected", "needs_evidence"]);
@@ -456,6 +457,36 @@ async function qualitySummary(category: string | null): Promise<HTMLElement> {
   return box;
 }
 
+function consistencySection(item: Case): HTMLElement | null {
+  const result = item.consistency;
+  if (!result && item.status !== "needs_evidence") return null;
+  const box = el("div", { className: "consistency-box panel panel-wide" },
+    el("h3", { text: "Ek kanıt: dönüşüm altında tutarlılık" }),
+    el("p", { className: "muted", text: "Dürüst not: MVTec AD'de her ürünün tek bir fotoğrafı var; aynı nesnenin başka açıdan çekilmiş hâli yok. Aşağıdaki kopyalar başka açı DEĞİL, aynı fotoğrafın döndürülmüş, aynalanmış ve hafifçe yakınlaştırılmış hâlleri. Soru şu: model kararı bu küçük değişikliklerde de aynı kalıyor mu?" }));
+  if (!result) {
+    box.append(el("p", { className: "muted", text: "Ek kanıt hazırlanıyor: Isı Haritası Uzmanı görüntünün kopyalarını skorluyor (birkaç saniye)." }));
+    return box;
+  }
+  if (result.status !== "completed") {
+    box.append(el("p", { className: "judge-fail", text: result.summary }));
+    return box;
+  }
+  const consistent = !!result.consistent;
+  const mean = result.mean ?? 0;
+  const threshold = result.threshold ?? 0;
+  box.append(
+    el("p", { className: consistent ? "judge-pass" : "judge-fail" }, el("strong", { text: result.verdict_text ?? result.summary })),
+    el("p", {}, `${result.n_views} kopya · ortalama skor ${num(mean)} (karar eşiği ${num(threshold)}) · yayılım (standart sapma) ${num(result.std)} · `,
+      el("strong", { text: `${result.defect_votes}/${result.n_views} kopya "kusurlu" diyor` })),
+    el("p", { className: "muted small", text: result.orientation_note ?? "" }),
+    el("div", { className: "consistency-grid" }, ...result.views.map((view) => el("figure", { className: view.defect ? "is-defect" : "is-normal" },
+      el("img", { attrs: { src: view.image_url, alt: `${view.label}: ısı haritası`, loading: "lazy" } }),
+      el("figcaption", {}, el("strong", { text: view.label }),
+        ` · skor ${num(view.score)} (eşiğin ${num(view.ratio)} katı) · ${view.defect ? "kusurlu" : "sağlam"}`)))),
+    el("p", { className: "muted small", text: "Tutarlı olmak kararın doğru olduğunu kanıtlamaz; yalnız küçük dönüşümlere dayanıklı olduğunu gösterir. Tutarsızsa skor eşiğe yakındır: gerçek yeni bir fotoğraf ya da senin kararın gerekir. Son karar yine sende." }));
+  return box;
+}
+
 async function showCase(caseId: string): Promise<void> {
   const [item, metrics] = await Promise.all([api.caseDetail(caseId), loadMetrics()]);
   // v3'te (kalibre eşik) ölçülmüş başarı skor bölümünde gösterilir; eski v1 kutusu gizlenir.
@@ -501,6 +532,7 @@ async function showCase(caseId: string): Promise<void> {
         ...[verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
         score,
         reviewSection(item))),
+    ...[consistencySection(item)].filter((x): x is HTMLElement => x !== null),
     ...wide,
     el("div", { className: "case-grid" },
       evidenceSection(item),

@@ -206,6 +206,22 @@ def queue_analysis(session: Session, case: Case) -> Case:
     return case
 
 
+def queue_evidence(session: Session, case: Case) -> None:
+    """"Ek kanıt iste" kararından sonra dönüşüm altında tutarlılık işini kuyruğa alır.
+    Vaka durumu değişmez; aynı vaka için sırada bekleyen iş varsa yenisi açılmaz."""
+    from sqlalchemy import func as sa_func
+
+    from adapt_vision.storage import jobs
+    from adapt_vision.storage.models import Job
+
+    if jobs.active_job_for_case(session, case.id) is not None:
+        return
+    n = session.scalar(select(sa_func.count()).select_from(Job).where(
+        Job.case_id == case.id, Job.kind == jobs.CASE_EVIDENCE)) or 0
+    jobs.enqueue(session, jobs.CASE_EVIDENCE, case.id, {"case_id": case.id},
+                 dedupe_key=f"{jobs.CASE_EVIDENCE}:{case.id}:{n + 1}")
+
+
 def list_cases(session: Session, limit: int = 50) -> list[Case]:
     query = select(Case).order_by(Case.created_at.desc()).limit(limit)
     return list(session.scalars(query))

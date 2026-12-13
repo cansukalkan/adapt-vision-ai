@@ -23,7 +23,8 @@ from sqlalchemy.exc import OperationalError
 
 from adapt_vision.agents.campaign_pipeline import CampaignPipeline
 from adapt_vision.agents.case_tools import RealCaseTools
-from adapt_vision.agents.pipeline import CasePipeline
+from adapt_vision.agents.consistency_runner import ConsistencyRunner
+from adapt_vision.agents.pipeline import ROLE_OF, CasePipeline
 from adapt_vision.config import Settings
 from adapt_vision.data.split_guard import SplitGuard
 from adapt_vision.data.split_lock import load_locked_split
@@ -125,8 +126,12 @@ class Worker:
         self.engine = make_engine(settings.database_url)
         self.factory = make_session_factory(self.engine)
         self._campaigns: CampaignPipeline | None = None
-        self.pipeline = CasePipeline(self.factory, settings.project_root,
-                                     make_case_tools(settings), self.worker_id)
+        tools = make_case_tools(settings)
+        self.pipeline = CasePipeline(self.factory, settings.project_root, tools,
+                                     self.worker_id)
+        # "Ek kanıt iste" işi aynı araçları (aynı model ve önbellek) kullanır.
+        self.evidence = ConsistencyRunner(self.factory, settings.project_root, tools,
+                                          self.worker_id, ROLE_OF["heatmap"])
         self.stopping = False
         self.reconnects = 0
         self._sleep = time.sleep
@@ -153,8 +158,8 @@ class Worker:
         Dönüş: (alınabilecek iş türleri, açık oturum kimliği)."""
         status = get_status(session)
         if status is not None and status.can_start_new_work:
-            return (jobs.CASE_PIPELINE, CAMPAIGN_JOB), status.session_id
-        return (jobs.CASE_PIPELINE,), status.session_id if status else None
+            return (jobs.CASE_PIPELINE, jobs.CASE_EVIDENCE, CAMPAIGN_JOB), status.session_id
+        return (jobs.CASE_PIPELINE, jobs.CASE_EVIDENCE), status.session_id if status else None
 
     def _request_stop(self, *_args) -> None:
         if not self.stopping:
@@ -209,7 +214,8 @@ class Worker:
                 if job is not None:
                     self._beat("busy", job.id)
                     self.log(f"İş alındı: {job.id} (vaka {job.case_id})")
-                    runner = self.campaigns if job.kind == CAMPAIGN_JOB else self.pipeline
+                    runner = (self.campaigns if job.kind == CAMPAIGN_JOB else self.evidence
+                              if job.kind == jobs.CASE_EVIDENCE else self.pipeline)
                     outcome = runner.run(job, should_stop=lambda: self.stopping)
                     self.log(f"İş bitti: {job.id} → {outcome}")
                     if once:

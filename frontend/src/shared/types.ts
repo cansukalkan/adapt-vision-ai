@@ -84,8 +84,29 @@ export interface Case {
   advice: { priority: string; advice: string; limits: string } | null;
   judge?: { version: string; passed: boolean; score: number; critical_failed: string[];
     checks: { id: string; title: string; ok: boolean; critical: boolean; detail: string }[] } | null;
+  consistency?: Consistency | null;
   created_at: string;
   asset: Asset;
+}
+
+/** "Ek kanıt iste": dönüşüm altında tutarlılık (gerçek başka açı değil; Öncelik 6). */
+export interface Consistency {
+  status: "completed" | "failed";
+  summary: string;
+  version?: string;
+  views: { name: string; label: string; score: number; ratio: number; defect: boolean; image_url: string }[];
+  n_views?: number;
+  mean?: number;
+  std?: number;
+  cv?: number | null;
+  threshold?: number;
+  original_defect?: boolean;
+  defect_votes?: number;
+  agreement?: number;
+  consistent?: boolean;
+  verdict_text?: string;
+  orientation_note?: string;
+  disclaimer?: string;
 }
 
 export interface EvidenceClaim {

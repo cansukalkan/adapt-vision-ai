@@ -22,8 +22,8 @@
    "file": "judge_report.schema.json"
   },
   "case": {
-   "version": "1.1",
-   "sha256": "1b7e0763b9d34920df609b7e7f4c4728d58d66fa8cfc3013ff8703dea90bd0ea",
+   "version": "1.2",
+   "sha256": "a212fa1b3700fca149df9b45d10b221034c22301fbcce5bbe8e864f3dcbae107",
    "file": "case.schema.json"
   },
   "analysis": {

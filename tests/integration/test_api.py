@@ -292,6 +292,52 @@ def test_human_review_is_recorded_and_changes_the_case_status(client, session_fa
     assert events[-1]["role_id"] == "human_review"
 
 
+class FakeConsistencyTools:
+    def consistency_evidence(self, path, category):
+        from tests.integration.test_pipeline import FakeTools
+
+        FakeTools().heatmap(path, category)  # artifacts/test_heatmaps/o.png
+        views = [{"name": n, "label": n, "score": s, "ratio": s, "defect": s > 1.0,
+                  "overlay_uri": "artifacts/test_heatmaps/o.png"}
+                 for n, s in (("original", 1.2), ("rot+5", 0.9))]
+        return {"version": "tta_v1", "views": views, "consistent": False, "agreement": 0.5,
+                "verdict_text": "Tutarsız: 2 kopyanın 1'i kusurlu, 1'i sağlam diyor."}
+
+
+def test_asking_for_more_evidence_queues_the_consistency_check(client, session_factory):
+    from adapt_vision.agents.consistency_runner import ConsistencyRunner
+    from adapt_vision.agents.pipeline import CasePipeline
+    from adapt_vision.storage import jobs
+    from tests.integration.test_pipeline import FakeTools
+
+    asset = next(a for a in client.get("/api/assets").json() if a["is_anomaly"])
+    case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, "api:test", 60)
+    CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
+    assert client.get(f"/api/cases/{case['id']}").json()["consistency"] is None
+
+    client.post(f"/api/cases/{case['id']}/review", json={"decision": "needs_evidence"})
+    with session_scope(session_factory) as session:
+        evidence_job = jobs.claim_next(session, "api:test", 60, (jobs.CASE_EVIDENCE,))
+    assert evidence_job is not None and evidence_job.case_id == case["id"]
+    runner = ConsistencyRunner(session_factory, PROJECT_ROOT, FakeConsistencyTools(),
+                               "api:test", "heatmap_specialist")
+    assert runner.run(evidence_job) == "completed"
+
+    detail = client.get(f"/api/cases/{case['id']}").json()
+    assert detail["status"] == "needs_evidence"  # karar yine insanın
+    found = detail["consistency"]
+    assert found["status"] == "completed" and found["consistent"] is False
+    assert [v["image_url"] for v in found["views"]] == [
+        f"/api/cases/{case['id']}/consistency/0", f"/api/cases/{case['id']}/consistency/1"]
+    assert all("overlay_uri" not in v for v in found["views"])  # dosya yolu dışarı verilmez
+    assert client.get(found["views"][1]["image_url"]).status_code == 200
+    assert client.get(f"/api/cases/{case['id']}/consistency/5").status_code == 404
+    done = client.post(f"/api/cases/{case['id']}/review", json={"decision": "approve"}).json()
+    assert done["status"] == "approved"
+
+
 GALLERY = json.loads((PROJECT_ROOT / "demo/gallery/gallery.json").read_text(encoding="utf-8"))
 
 

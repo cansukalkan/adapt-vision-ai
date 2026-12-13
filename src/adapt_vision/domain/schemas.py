@@ -118,6 +118,8 @@ class CaseOut(BaseModel):
     evidence: dict[str, Any] | None = None  # iddialar, dayanakları ve pasajlar (Sprint 5)
     advice: dict[str, Any] | None = None  # Bakım Danışmanı'nın inceleme önceliği önerisi
     judge: dict[str, Any] | None = None  # Hakem: tamamlanma kriterleri (DoD) denetimi (DEC-011)
+    # "Ek kanıt iste": dönüşüm altında tutarlılık (gerçek başka açı değil; Öncelik 6)
+    consistency: dict[str, Any] | None = None
     reviews: list[ReviewOut] = []  # İnsan Onay Masası kararları (en yeni önce)
     created_at: datetime
     asset: AssetOut

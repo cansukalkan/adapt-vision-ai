@@ -1,0 +1,32 @@
+dev_search  bottle       34 görüntü · 67 sn
+dev_search  cable        60 görüntü · 87 sn
+dev_search  capsule      54 görüntü · 76 sn
+dev_search  carpet       46 görüntü · 100 sn
+dev_search  grid         34 görüntü · 64 sn
+dev_search  hazelnut     44 görüntü · 94 sn
+dev_search  leather      48 görüntü · 101 sn
+dev_search  metal_nut    46 görüntü · 56 sn
+dev_search  pill         67 görüntü · 84 sn
+dev_search  screw        63 görüntü · 124 sn
+dev_search  tile         48 görüntü · 97 sn
+dev_search  toothbrush   17 görüntü · 21 sn
+dev_search  transistor   40 görüntü · 56 sn
+dev_search  wood         32 görüntü · 69 sn
+dev_search  zipper       62 görüntü · 89 sn
+dev_confirm bottle       16 görüntü · 31 sn
+dev_confirm cable        30 görüntü · 43 sn
+dev_confirm capsule      26 görüntü · 37 sn
+dev_confirm carpet       23 görüntü · 50 sn
+dev_confirm grid         14 görüntü · 27 sn
+dev_confirm hazelnut     22 görüntü · 47 sn
+dev_confirm leather      25 görüntü · 52 sn
+dev_confirm metal_nut    23 görüntü · 28 sn
+dev_confirm pill         33 görüntü · 42 sn
+dev_confirm screw        33 görüntü · 63 sn
+dev_confirm tile         24 görüntü · 48 sn
+dev_confirm toothbrush    8 görüntü · 10 sn
+dev_confirm transistor   20 görüntü · 28 sn
+dev_confirm wood         16 görüntü · 35 sn
+dev_confirm zipper       29 görüntü · 42 sn
+dev_search {"n": 695, "wrong": 20, "wrong_inconsistent": 17, "right": 675, "right_inconsistent": 133, "auroc_single_mean": 0.988533478415872, "auroc_mean_mean": 0.9812469287191002, "p_inconsistent_given_wrong": 0.85, "p_inconsistent_given_right": 0.19703703703703704}
+dev_confirm {"n": 342, "wrong": 14, "wrong_inconsistent": 7, "right": 328, "right_inconsistent": 62, "auroc_single_mean": 0.9880167548500882, "auroc_mean_mean": 0.9737865961199295, "p_inconsistent_given_wrong": 0.5, "p_inconsistent_given_right": 0.18902439024390244}
