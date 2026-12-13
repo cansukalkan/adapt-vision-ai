@@ -1,7 +1,7 @@
 # DEC-017: Gerçek Çok Açılı Ek Kanıt — Real-IAD (Plan)
 
 - **Tarih:** 13 Aralık 2026
-- **Durum:** **Önerildi; veri erişimi bekleniyor.** Veri indirilmedi, hiçbir ölçüm yapılmadı.
+- **Durum:** **Yapılmadı — gelecek çalışma** (ürün sahibinin kararı, 13 Aralık 2026). Teslime yakın yeni veri seti, bölme ve final ölçümü eklemenin riski, getireceği farktan büyük görüldü. Lisans kontrolü ve plan, gelecek çalışma için kayıtta duruyor. Veri indirilmedi, hiçbir ölçüm yapılmadı.
 - **Karar veren:** Ürün sahibi (Öncelik 6 / B: "çok açılı veri seti ekle; lisans koşullarını kontrol etmeden kullanma").
 - **İlgili:** Öncelik 6 / A ([tta_consistency.md](../results/tta_consistency.md)): MVTec AD'de "ek kanıt" yalnız dönüşüm altında tutarlılık olabilir, çünkü her örnek tek fotoğraftır.
 
@@ -34,7 +34,7 @@ MVTec AD'de aynı nesnenin başka açıdan çekilmiş görüntüsü yoktur. "Ek 
 - Real-IAD sonuçları MVTec sonuçlarıyla aynı tabloda "aynı deney" gibi sunulmaz.
 - Görüntüler, maskeler ya da veri türevleri depoya yüklenmez.
 
-## Ürün sahibinden beklenen
+## Ürün sahibinden beklenirdi (plan uygulanırsa)
 
 1. Hugging Face hesabıyla <https://huggingface.co/datasets/Real-IAD/Real-IAD> sayfasında koşulları kabul etmek.
 2. Yalnız okuma yetkili bir erişim anahtarı (token) oluşturup `secrets/hf_token.txt` dosyasına koymak (bu klasör git dışıdır). Anahtar sohbete yazılmaz.

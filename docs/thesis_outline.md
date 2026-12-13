@@ -88,7 +88,7 @@ Hazır tablolar aşağıda, §2'de.
 - **Sağlamlık:** AUROC temizde 0,988; en ağır şiddette aydınlatma 0,652, JPEG 0,836, bulanıklık 0,890, kontrast 0,916, gürültü 0,927. Sabit eşik ağır aydınlatmada çöker (dengeli doğruluk 0,50).
 - **Muayene doğruluğu:** v3, 15 üründe final ortalama AUROC 0,979 (ilk kez açılan 12 üründe 0,976).
   - Doğruluk araması (DEC-016, yalnız geliştirme verisi): 21 aday (girdi 256/320/448 × coreset %1/%10 × k 1/3/9 ve 3 omurgalı ensemble). En iyi `dev_search` ortalaması 0,9917, v3 0,9885. Kural gereği seçilen 320 / %1 / k=1, `dev_confirm`de AUROC'u 0,9880 → 0,9896 yaptı ama dengeli doğruluğu 0,955 → 0,932 düşürdü ve ızgarada AUROC 0,05 düştü. **Terfi kuralı sağlanmadı; v3 etkin kaldı, final açılmadı** ([accuracy_search.md](results/accuracy_search.md)).
-- **Ek kanıt (Öncelik 6):** MVTec AD'de her örnek tek fotoğraf olduğu için "ek kanıt" gerçek başka açı olamaz; bunun yerine **dönüşüm altında tutarlılık** kuruldu (döndürülmüş, aynalanmış, yakınlaştırılmış 5–8 kopya). `dev_confirm`de modelin yanıldığı görüntülerin %50'sinde (7/14) kopyalar tutarsız, doğru bildiklerinin %19'unda. Kopyaların ortalaması AUROC'u düşürdüğü için (0,988 → 0,974; en çok vida) karar için kullanılmadı ([tta_consistency.md](results/tta_consistency.md)). Gerçek çok açılı kanıt için Real-IAD planı: [DEC-017](decisions/DEC-017-real-iad-multiview-evidence-plan.md).
+- **Ek kanıt (Öncelik 6):** MVTec AD'de her örnek tek fotoğraf olduğu için "ek kanıt" gerçek başka açı olamaz; bunun yerine **dönüşüm altında tutarlılık** kuruldu (döndürülmüş, aynalanmış, yakınlaştırılmış 5–8 kopya). `dev_confirm`de modelin yanıldığı görüntülerin %50'sinde (7/14) kopyalar tutarsız, doğru bildiklerinin %19'unda. Kopyaların ortalaması AUROC'u düşürdüğü için (0,988 → 0,974; en çok vida) karar için kullanılmadı ([tta_consistency.md](results/tta_consistency.md)). Gerçek çok açılı kanıt (Real-IAD) gelecek çalışmaya bırakıldı: [DEC-017](decisions/DEC-017-real-iad-multiview-evidence-plan.md).
 - **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
 
 ### 7. Tartışma ve sınırlar
@@ -104,7 +104,7 @@ Hazır tablolar aşağıda, §2'de.
   - D-BADE'in son AUROC'u da artıracak bir sürümü (v2'de yalnız hız/maliyet üstünlüğü var);
   - gerçek aydınlatma verisi (MVTec AD 2);
   - LLM'li ajan karşılaştırması (B2–B4 hiç çalıştırılmadı);
-  - gerçek çok açılı ek kanıt (Real-IAD, CC BY-NC-SA 4.0; plan DEC-017, veri erişimi bekleniyor);
+  - gerçek çok açılı ek kanıt (Real-IAD, CC BY-NC-SA 4.0; lisansı kontrol edilmiş plan DEC-017, uygulanmadı);
   - EfficientAD (GPU ve eğitim gerekir; makaledeki 2 ms / 600+ görüntü/sn GPU ölçümü, burada ölçülmedi) ve daha büyük bir doğrulama kümesiyle model karşılaştırması.
 
 ---
@@ -310,7 +310,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-014 | v3, kapsül/fayans/fermuar finali (ikinci değerlendirme) | `final_6e7380c533` |
 | DEC-015 | Genişletilmiş D-BADE matrisi + bozulma eğrisi | — (geliştirme; final açılmadı) |
 | DEC-016 | Muayene doğruluğu araması (21 aday); terfi kuralı sağlanmadı | — (geliştirme; final açılmadı) |
-| DEC-017 | Real-IAD ile gerçek çok açılı ek kanıt (plan; lisans kontrol edildi, erişim bekleniyor) | — |
+| DEC-017 | Real-IAD ile gerçek çok açılı ek kanıt (plan; lisans kontrol edildi; uygulanmadı, gelecek çalışma) | — |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 
