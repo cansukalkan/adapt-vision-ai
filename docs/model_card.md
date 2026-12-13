@@ -54,6 +54,10 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 - **Kapsam:** Tek veri seti (MVTec AD), sabit kamera ve aydınlatma. Saha genellemesi iddia edilmez (AC-20).
 - **Anlam:** Skor bir arıza olasılığı değildir. Son kararı insan verir.
 
+### Doğruluk araması (DEC-016, 13 Aralık 2026)
+
+21 aday (girdi 256/320/448 × coreset %1/%10 × k 1/3/9; WRN-101 + ResNeXt-101 + DenseNet-201 ensemble'ı) 15 üründe yalnız geliştirme verisinde denendi. Kural gereği seçilen 320 / %1 / k=1 `dev_confirm`de ortalama AUROC'u 0,9880'den 0,9896'ya çıkardı, ama dengeli doğruluğu 0,955'ten 0,932'ye düşürdü ve ızgarada AUROC 0,05 geriledi. Ön kayıtlı terfi kuralı sağlanmadığı için **v3 etkin kaldı**; final açılmadı. Ayrıntı: [accuracy_search.md](results/accuracy_search.md).
+
 ## v1: MobileNetV3-Small + patch-NN (Sprint 2, kayıtta duruyor)
 
 | | |
@@ -68,6 +72,7 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 ```powershell
 uv run python scripts/model_search_v3.py     # aday araması (DEC-010)
 uv run python scripts/dev_eval_v4.py         # 9 ürünün geliştirme ölçümü (DEC-013)
+uv run python scripts/accuracy_search_v4.py  # doğruluk araması (DEC-016); --select, --confirm (bir kez)
 uv run adapt model list                      # sürümler ve banka özetleri
 ```
 

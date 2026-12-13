@@ -1,0 +1,57 @@
+v3        bottle      dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+v3        cable       dev_confirm AUROC 0.9954 · dengeli doğ. 0.917
+v3        capsule     dev_confirm AUROC 0.9714 · dengeli doğ. 0.900
+v3        carpet      dev_confirm AUROC 1.0000 · dengeli doğ. 0.917
+v3        grid        dev_confirm AUROC 0.9750 · dengeli doğ. 0.950
+v3        hazelnut    dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+v3        leather     dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+v3        metal_nut   dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+v3        pill        dev_confirm AUROC 0.9143 · dengeli doğ. 0.846
+v3        screw       dev_confirm AUROC 0.9850 · dengeli doğ. 0.917
+v3        tile        dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+v3        toothbrush  dev_confirm AUROC 1.0000 · dengeli doğ. 0.917
+v3        transistor  dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+v3        wood        dev_confirm AUROC 0.9792 · dengeli doğ. 0.958
+v3        zipper      dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+candidate bottle      dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+candidate cable       dev_confirm AUROC 0.9954 · dengeli doğ. 0.917
+candidate capsule     dev_confirm AUROC 1.0000 · dengeli doğ. 0.800
+candidate carpet      dev_confirm AUROC 0.9902 · dengeli doğ. 0.971
+candidate grid        dev_confirm AUROC 0.9250 · dengeli doğ. 0.950
+candidate hazelnut    dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+candidate leather     dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+candidate metal_nut   dev_confirm AUROC 1.0000 · dengeli doğ. 0.974
+candidate pill        dev_confirm AUROC 0.9786 · dengeli doğ. 0.846
+candidate screw       dev_confirm AUROC 0.9750 · dengeli doğ. 0.812
+candidate tile        dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+candidate toothbrush  dev_confirm AUROC 1.0000 · dengeli doğ. 0.917
+candidate transistor  dev_confirm AUROC 1.0000 · dengeli doğ. 0.958
+candidate wood        dev_confirm AUROC 0.9792 · dengeli doğ. 0.833
+candidate zipper      dev_confirm AUROC 1.0000 · dengeli doğ. 1.000
+{
+ "mean_auroc": {
+  "v3": 0.9880167548500882,
+  "candidate": 0.9895536362693226,
+  "diff": 0.0015368814192343594,
+  "diff_ci95": [
+   -0.009116713352007455,
+   0.013333333333333324
+  ]
+ },
+ "mean_balanced_accuracy": {
+  "v3": 0.9548174603174603,
+  "candidate": 0.9318800678166004,
+  "diff": -0.02293739250085991,
+  "diff_ci95": [
+   -0.04844444444444444,
+   8.599931200548768e-05
+  ]
+ },
+ "worst_category_drop": -0.04999999999999993,
+ "rules": {
+  "mean_auroc_higher": true,
+  "balanced_accuracy_not_lower": false,
+  "no_category_drop_over_0_02": false
+ },
+ "promote": false
+}

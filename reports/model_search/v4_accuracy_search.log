@@ -1,0 +1,159 @@
+10:44:49 wrn50-256-c01          bottle      dev_search AUROC(k=1) 1.000 · 142 ms/görüntü · 16 sn
+10:45:02 wrn50-256-c01          cable       dev_search AUROC(k=1) 0.999 · 133 ms/görüntü · 14 sn
+10:45:15 wrn50-256-c01          capsule     dev_search AUROC(k=1) 1.000 · 173 ms/görüntü · 13 sn
+10:45:36 wrn50-256-c01          carpet      dev_search AUROC(k=1) 0.969 · 164 ms/görüntü · 20 sn
+10:45:53 wrn50-256-c01          grid        dev_search AUROC(k=1) 1.000 · 142 ms/görüntü · 17 sn
+10:46:28 wrn50-256-c01          hazelnut    dev_search AUROC(k=1) 1.000 · 168 ms/görüntü · 35 sn
+10:46:44 wrn50-256-c01          leather     dev_search AUROC(k=1) 1.000 · 162 ms/görüntü · 16 sn
+10:46:56 wrn50-256-c01          metal_nut   dev_search AUROC(k=1) 1.000 · 119 ms/görüntü · 12 sn
+10:47:13 wrn50-256-c01          pill        dev_search AUROC(k=1) 0.964 · 144 ms/görüntü · 17 sn
+10:47:38 wrn50-256-c01          screw       dev_search AUROC(k=1) 0.891 · 135 ms/görüntü · 26 sn
+10:47:51 wrn50-256-c01          tile        dev_search AUROC(k=1) 0.996 · 147 ms/görüntü · 13 sn
+10:47:54 wrn50-256-c01          toothbrush  dev_search AUROC(k=1) 0.983 · 158 ms/görüntü · 3 sn
+10:48:07 wrn50-256-c01          transistor  dev_search AUROC(k=1) 1.000 · 160 ms/görüntü · 13 sn
+10:48:23 wrn50-256-c01          wood        dev_search AUROC(k=1) 0.989 · 170 ms/görüntü · 16 sn
+10:48:39 wrn50-256-c01          zipper      dev_search AUROC(k=1) 0.994 · 141 ms/görüntü · 16 sn
+10:49:17 wrn50-256-c10          bottle      dev_search AUROC(k=1) 1.000 · 373 ms/görüntü · 38 sn
+10:50:37 wrn50-256-c10          cable       dev_search AUROC(k=1) 0.996 · 397 ms/görüntü · 80 sn
+10:51:12 wrn50-256-c10          capsule     dev_search AUROC(k=1) 0.998 · 157 ms/görüntü · 35 sn
+10:51:40 wrn50-256-c10          carpet      dev_search AUROC(k=1) 0.971 · 174 ms/görüntü · 28 sn
+10:52:03 wrn50-256-c10          grid        dev_search AUROC(k=1) 1.000 · 132 ms/görüntü · 23 sn
+10:52:35 wrn50-256-c10          hazelnut    dev_search AUROC(k=1) 1.000 · 173 ms/görüntü · 32 sn
+10:53:03 wrn50-256-c10          leather     dev_search AUROC(k=1) 1.000 · 155 ms/görüntü · 29 sn
+10:53:29 wrn50-256-c10          metal_nut   dev_search AUROC(k=1) 1.000 · 136 ms/görüntü · 25 sn
+10:54:04 wrn50-256-c10          pill        dev_search AUROC(k=1) 0.969 · 142 ms/görüntü · 35 sn
+10:54:38 wrn50-256-c10          screw       dev_search AUROC(k=1) 0.949 · 136 ms/görüntü · 35 sn
+10:55:05 wrn50-256-c10          tile        dev_search AUROC(k=1) 0.996 · 148 ms/görüntü · 26 sn
+10:55:08 wrn50-256-c10          toothbrush  dev_search AUROC(k=1) 0.967 · 156 ms/görüntü · 4 sn
+10:55:31 wrn50-256-c10          transistor  dev_search AUROC(k=1) 1.000 · 158 ms/görüntü · 23 sn
+10:55:53 wrn50-256-c10          wood        dev_search AUROC(k=1) 0.989 · 160 ms/görüntü · 22 sn
+10:56:24 wrn50-256-c10          zipper      dev_search AUROC(k=1) 0.994 · 126 ms/görüntü · 32 sn
+10:57:41 wrn50-320-c01          bottle      dev_search AUROC(k=1) 1.000 · 200 ms/görüntü · 77 sn
+10:59:18 wrn50-320-c01          cable       dev_search AUROC(k=1) 0.994 · 214 ms/görüntü · 97 sn
+10:59:47 wrn50-320-c01          capsule     dev_search AUROC(k=1) 1.000 · 219 ms/görüntü · 29 sn
+11:01:44 wrn50-320-c01          carpet      dev_search AUROC(k=1) 0.997 · 215 ms/görüntü · 116 sn
+11:03:19 wrn50-320-c01          grid        dev_search AUROC(k=1) 1.000 · 189 ms/görüntü · 96 sn
+11:06:11 wrn50-320-c01          hazelnut    dev_search AUROC(k=1) 1.000 · 221 ms/görüntü · 172 sn
+11:07:51 wrn50-320-c01          leather     dev_search AUROC(k=1) 1.000 · 217 ms/görüntü · 100 sn
+11:09:12 wrn50-320-c01          metal_nut   dev_search AUROC(k=1) 1.000 · 193 ms/görüntü · 81 sn
+11:09:53 wrn50-320-c01          pill        dev_search AUROC(k=1) 0.963 · 196 ms/görüntü · 41 sn
+11:10:51 wrn50-320-c01          screw       dev_search AUROC(k=1) 0.974 · 195 ms/görüntü · 58 sn
+11:11:22 wrn50-320-c01          tile        dev_search AUROC(k=1) 0.998 · 195 ms/görüntü · 30 sn
+11:11:43 wrn50-320-c01          toothbrush  dev_search AUROC(k=1) 0.967 · 206 ms/görüntü · 21 sn
+11:13:07 wrn50-320-c01          transistor  dev_search AUROC(k=1) 0.992 · 212 ms/görüntü · 84 sn
+11:13:40 wrn50-320-c01          wood        dev_search AUROC(k=1) 0.977 · 212 ms/görüntü · 33 sn
+11:14:14 wrn50-320-c01          zipper      dev_search AUROC(k=1) 1.000 · 185 ms/görüntü · 34 sn
+11:16:41 wrn50-320-c10          bottle      dev_search AUROC(k=1) 1.000 · 197 ms/görüntü · 147 sn
+11:19:34 wrn50-320-c10          cable       dev_search AUROC(k=1) 0.995 · 230 ms/görüntü · 173 sn
+11:20:13 wrn50-320-c10          capsule     dev_search AUROC(k=1) 1.000 · 234 ms/görüntü · 39 sn
+11:23:32 wrn50-320-c10          carpet      dev_search AUROC(k=1) 1.000 · 213 ms/görüntü · 199 sn
+11:26:34 wrn50-320-c10          grid        dev_search AUROC(k=1) 1.000 · 200 ms/görüntü · 182 sn
+11:31:06 wrn50-320-c10          hazelnut    dev_search AUROC(k=1) 1.000 · 203 ms/görüntü · 272 sn
+11:34:05 wrn50-320-c10          leather     dev_search AUROC(k=1) 1.000 · 207 ms/görüntü · 179 sn
+11:36:38 wrn50-320-c10          metal_nut   dev_search AUROC(k=1) 1.000 · 157 ms/görüntü · 152 sn
+11:37:27 wrn50-320-c10          pill        dev_search AUROC(k=1) 0.948 · 194 ms/görüntü · 50 sn
+11:38:18 wrn50-320-c10          screw       dev_search AUROC(k=1) 0.982 · 208 ms/görüntü · 50 sn
+11:38:55 wrn50-320-c10          tile        dev_search AUROC(k=1) 0.998 · 206 ms/görüntü · 38 sn
+11:39:16 wrn50-320-c10          toothbrush  dev_search AUROC(k=1) 0.967 · 222 ms/görüntü · 20 sn
+11:41:47 wrn50-320-c10          transistor  dev_search AUROC(k=1) 1.000 · 226 ms/görüntü · 152 sn
+11:42:18 wrn50-320-c10          wood        dev_search AUROC(k=1) 0.983 · 223 ms/görüntü · 31 sn
+11:43:05 wrn50-320-c10          zipper      dev_search AUROC(k=1) 0.998 · 194 ms/görüntü · 46 sn
+11:46:12 wrn50-448-c01          bottle      dev_search AUROC(k=1) 1.000 · 397 ms/görüntü · 188 sn
+11:50:02 wrn50-448-c01          cable       dev_search AUROC(k=1) 0.995 · 415 ms/görüntü · 230 sn
+11:51:44 wrn50-448-c01          capsule     dev_search AUROC(k=1) 0.998 · 417 ms/görüntü · 102 sn
+11:56:45 wrn50-448-c01          carpet      dev_search AUROC(k=1) 0.997 · 352 ms/görüntü · 301 sn
+12:00:45 wrn50-448-c01          grid        dev_search AUROC(k=1) 1.000 · 307 ms/görüntü · 241 sn
+12:08:41 wrn50-448-c01          hazelnut    dev_search AUROC(k=1) 1.000 · 402 ms/görüntü · 476 sn
+12:12:45 wrn50-448-c01          leather     dev_search AUROC(k=1) 1.000 · 405 ms/görüntü · 244 sn
+12:16:09 wrn50-448-c01          metal_nut   dev_search AUROC(k=1) 1.000 · 379 ms/görüntü · 204 sn
+12:18:33 wrn50-448-c01          pill        dev_search AUROC(k=1) 0.959 · 396 ms/görüntü · 144 sn
+12:21:51 wrn50-448-c01          screw       dev_search AUROC(k=1) 0.968 · 387 ms/görüntü · 197 sn
+12:23:35 wrn50-448-c01          tile        dev_search AUROC(k=1) 1.000 · 416 ms/görüntü · 105 sn
+12:24:20 wrn50-448-c01          toothbrush  dev_search AUROC(k=1) 0.983 · 416 ms/görüntü · 45 sn
+12:27:43 wrn50-448-c01          transistor  dev_search AUROC(k=1) 0.953 · 415 ms/görüntü · 202 sn
+12:29:35 wrn50-448-c01          wood        dev_search AUROC(k=1) 0.989 · 415 ms/görüntü · 113 sn
+12:31:31 wrn50-448-c01          zipper      dev_search AUROC(k=1) 1.000 · 380 ms/görüntü · 116 sn
+05:19:44 wrn50-448-c10          bottle      dev_search AUROC(k=1) 1.000 · 401 ms/görüntü · 214 sn
+05:23:50 wrn50-448-c10          cable       dev_search AUROC(k=1) 0.984 · 314 ms/görüntü · 246 sn
+05:24:46 wrn50-448-c10          capsule     dev_search AUROC(k=1) 0.998 · 334 ms/görüntü · 56 sn
+05:29:28 wrn50-448-c10          carpet      dev_search AUROC(k=1) 1.000 · 348 ms/görüntü · 282 sn
+05:33:43 wrn50-448-c10          grid        dev_search AUROC(k=1) 1.000 · 413 ms/görüntü · 255 sn
+05:40:28 wrn50-448-c10          hazelnut    dev_search AUROC(k=1) 1.000 · 329 ms/görüntü · 405 sn
+05:46:45 wrn50-448-c10          leather     dev_search AUROC(k=1) 1.000 · 445 ms/görüntü · 377 sn
+05:51:45 wrn50-448-c10          metal_nut   dev_search AUROC(k=1) 1.000 · 391 ms/görüntü · 300 sn
+05:53:12 wrn50-448-c10          pill        dev_search AUROC(k=1) 0.971 · 334 ms/görüntü · 87 sn
+05:54:45 wrn50-448-c10          screw       dev_search AUROC(k=1) 0.985 · 330 ms/görüntü · 92 sn
+05:55:43 wrn50-448-c10          tile        dev_search AUROC(k=1) 1.000 · 334 ms/görüntü · 58 sn
+05:56:52 wrn50-448-c10          toothbrush  dev_search AUROC(k=1) 0.983 · 420 ms/görüntü · 69 sn
+06:01:29 wrn50-448-c10          transistor  dev_search AUROC(k=1) 0.969 · 422 ms/görüntü · 277 sn
+06:02:28 wrn50-448-c10          wood        dev_search AUROC(k=1) 0.989 · 400 ms/görüntü · 59 sn
+06:03:52 wrn50-448-c10          zipper      dev_search AUROC(k=1) 0.998 · 388 ms/görüntü · 84 sn
+06:03:53 Downloading: "https://download.pytorch.org/models/wide_resnet101_2-32ee1156.pth" to C:\Users\cansu/.cache\torch\hub\checkpoints\wide_resnet101_2-32ee1156.pth
+06:06:13 wrn101-320-c01         bottle      dev_search AUROC(k=1) 1.000 · 374 ms/görüntü · 140 sn
+06:08:31 wrn101-320-c01         cable       dev_search AUROC(k=1) 1.000 · 323 ms/görüntü · 138 sn
+06:10:33 wrn101-320-c01         capsule     dev_search AUROC(k=1) 1.000 · 362 ms/görüntü · 122 sn
+06:13:27 wrn101-320-c01         carpet      dev_search AUROC(k=1) 0.984 · 365 ms/görüntü · 174 sn
+06:16:00 wrn101-320-c01         grid        dev_search AUROC(k=1) 1.000 · 373 ms/görüntü · 154 sn
+06:20:17 wrn101-320-c01         hazelnut    dev_search AUROC(k=1) 1.000 · 312 ms/görüntü · 257 sn
+06:22:48 wrn101-320-c01         leather     dev_search AUROC(k=1) 1.000 · 386 ms/görüntü · 151 sn
+06:25:00 wrn101-320-c01         metal_nut   dev_search AUROC(k=1) 1.000 · 365 ms/görüntü · 132 sn
+06:27:55 wrn101-320-c01         pill        dev_search AUROC(k=1) 0.951 · 383 ms/görüntü · 175 sn
+06:31:18 wrn101-320-c01         screw       dev_search AUROC(k=1) 0.969 · 362 ms/görüntü · 203 sn
+06:33:40 wrn101-320-c01         tile        dev_search AUROC(k=1) 1.000 · 369 ms/görüntü · 141 sn
+06:34:16 wrn101-320-c01         toothbrush  dev_search AUROC(k=1) 0.950 · 377 ms/görüntü · 36 sn
+06:36:27 wrn101-320-c01         transistor  dev_search AUROC(k=1) 1.000 · 386 ms/görüntü · 131 sn
+06:38:45 wrn101-320-c01         wood        dev_search AUROC(k=1) 0.989 · 396 ms/görüntü · 138 sn
+06:41:16 wrn101-320-c01         zipper      dev_search AUROC(k=1) 0.998 · 362 ms/görüntü · 151 sn
+06:41:17 Downloading: "https://download.pytorch.org/models/resnext101_32x8d-8ba56ff5.pth" to C:\Users\cansu/.cache\torch\hub\checkpoints\resnext101_32x8d-8ba56ff5.pth
+06:43:26 resnext101-320-c01     bottle      dev_search AUROC(k=1) 1.000 · 290 ms/görüntü · 130 sn
+06:45:33 resnext101-320-c01     cable       dev_search AUROC(k=1) 1.000 · 255 ms/görüntü · 127 sn
+06:47:23 resnext101-320-c01     capsule     dev_search AUROC(k=1) 0.995 · 304 ms/görüntü · 110 sn
+06:49:57 resnext101-320-c01     carpet      dev_search AUROC(k=1) 0.997 · 313 ms/görüntü · 154 sn
+06:52:08 resnext101-320-c01     grid        dev_search AUROC(k=1) 1.000 · 290 ms/görüntü · 131 sn
+06:55:53 resnext101-320-c01     hazelnut    dev_search AUROC(k=1) 1.000 · 300 ms/görüntü · 225 sn
+06:58:01 resnext101-320-c01     leather     dev_search AUROC(k=1) 1.000 · 321 ms/görüntü · 128 sn
+06:59:52 resnext101-320-c01     metal_nut   dev_search AUROC(k=1) 1.000 · 291 ms/görüntü · 111 sn
+07:02:13 resnext101-320-c01     pill        dev_search AUROC(k=1) 0.956 · 292 ms/görüntü · 141 sn
+07:05:09 resnext101-320-c01     screw       dev_search AUROC(k=1) 0.916 · 289 ms/görüntü · 177 sn
+07:07:11 resnext101-320-c01     tile        dev_search AUROC(k=1) 1.000 · 306 ms/görüntü · 121 sn
+07:07:41 resnext101-320-c01     toothbrush  dev_search AUROC(k=1) 0.983 · 306 ms/görüntü · 30 sn
+07:09:31 resnext101-320-c01     transistor  dev_search AUROC(k=1) 1.000 · 262 ms/görüntü · 110 sn
+07:11:37 resnext101-320-c01     wood        dev_search AUROC(k=1) 1.000 · 312 ms/görüntü · 126 sn
+07:13:46 resnext101-320-c01     zipper      dev_search AUROC(k=1) 0.997 · 294 ms/görüntü · 130 sn
+07:13:47 Downloading: "https://download.pytorch.org/models/densenet201-c1103571.pth" to C:\Users\cansu/.cache\torch\hub\checkpoints\densenet201-c1103571.pth
+07:14:59 densenet201-320-c01    bottle      dev_search AUROC(k=1) 1.000 · 157 ms/görüntü · 73 sn
+07:16:25 densenet201-320-c01    cable       dev_search AUROC(k=1) 1.000 · 183 ms/görüntü · 86 sn
+07:17:46 densenet201-320-c01    capsule     dev_search AUROC(k=1) 1.000 · 181 ms/görüntü · 81 sn
+07:19:32 densenet201-320-c01    carpet      dev_search AUROC(k=1) 0.974 · 179 ms/görüntü · 107 sn
+07:20:50 densenet201-320-c01    grid        dev_search AUROC(k=1) 1.000 · 150 ms/görüntü · 78 sn
+07:23:35 densenet201-320-c01    hazelnut    dev_search AUROC(k=1) 1.000 · 181 ms/görüntü · 165 sn
+07:25:05 densenet201-320-c01    leather     dev_search AUROC(k=1) 1.000 · 169 ms/görüntü · 90 sn
+07:26:10 densenet201-320-c01    metal_nut   dev_search AUROC(k=1) 1.000 · 161 ms/görüntü · 64 sn
+07:27:51 densenet201-320-c01    pill        dev_search AUROC(k=1) 0.971 · 160 ms/görüntü · 101 sn
+07:29:32 densenet201-320-c01    screw       dev_search AUROC(k=1) 0.941 · 134 ms/görüntü · 101 sn
+07:30:39 densenet201-320-c01    tile        dev_search AUROC(k=1) 1.000 · 142 ms/görüntü · 67 sn
+07:30:55 densenet201-320-c01    toothbrush  dev_search AUROC(k=1) 0.933 · 147 ms/görüntü · 16 sn
+07:31:57 densenet201-320-c01    transistor  dev_search AUROC(k=1) 1.000 · 158 ms/görüntü · 62 sn
+07:35:09 densenet201-320-c01    wood        dev_search AUROC(k=1) 0.989 · 138 ms/görüntü · 192 sn
+07:36:34 densenet201-320-c01    zipper      dev_search AUROC(k=1) 1.000 · 160 ms/görüntü · 85 sn
+07:36:35 wrn50-448-c10-k1       15 ürün · ort. dev_search AUROC 0.9917
+07:36:35 ens320-c01-k3          15 ürün · ort. dev_search AUROC 0.9917
+07:36:35 wrn50-320-c10-k1       15 ürün · ort. dev_search AUROC 0.9914
+07:36:35 ens320-c01-k1          15 ürün · ort. dev_search AUROC 0.9909
+07:36:35 wrn50-320-c01-k1       15 ürün · ort. dev_search AUROC 0.9908
+07:36:35 wrn50-320-c10-k3       15 ürün · ort. dev_search AUROC 0.9907
+07:36:35 wrn50-320-c01-k3       15 ürün · ort. dev_search AUROC 0.9903
+07:36:35 wrn50-448-c01-k3       15 ürün · ort. dev_search AUROC 0.9902
+07:36:35 wrn50-448-c10-k3       15 ürün · ort. dev_search AUROC 0.9899
+07:36:35 wrn50-320-c10-k9       15 ürün · ort. dev_search AUROC 0.9896
+07:36:35 wrn50-320-c01-k9       15 ürün · ort. dev_search AUROC 0.9895
+07:36:35 wrn50-448-c01-k1       15 ürün · ort. dev_search AUROC 0.9895
+07:36:35 wrn50-448-c10-k9       15 ürün · ort. dev_search AUROC 0.9888
+07:36:35 wrn50-256-c10-k1       15 ürün · ort. dev_search AUROC 0.9885
+07:36:35 ens320-c01-k9          15 ürün · ort. dev_search AUROC 0.9884
+07:36:35 wrn50-256-c10-k3       15 ürün · ort. dev_search AUROC 0.9880
+07:36:35 wrn50-256-c01-k1       15 ürün · ort. dev_search AUROC 0.9856
+07:36:35 wrn50-448-c01-k9       15 ürün · ort. dev_search AUROC 0.9852
+07:36:35 wrn50-256-c10-k9       15 ürün · ort. dev_search AUROC 0.9852
+07:36:35 wrn50-256-c01-k3       15 ürün · ort. dev_search AUROC 0.9837
+07:36:35 wrn50-256-c01-k9       15 ürün · ort. dev_search AUROC 0.9733

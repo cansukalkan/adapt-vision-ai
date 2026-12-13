@@ -86,7 +86,8 @@ Hazır tablolar aşağıda, §2'de.
   - v1 (kapsül, 9 hücre): geliştirmede belirsiz, finalde sabit sıranın gerisinde; fark anlamlı değil.
   - v2 (DEC-015, 2.560 kampanya): AUC_norm'da D-BADE sabit sıradan +0,022 [+0,017, +0,027], rastgeleden +0,013, kuraldan +0,010 iyi; üçü de Holm p < 0,001. Kazanç hız ve maliyetten geliyor (yarı bütçe); bütçe sonundaki AUROC farkı anlamlı değil ([dbade_v2_findings.md](results/dbade_v2_findings.md)).
 - **Sağlamlık:** AUROC temizde 0,988; en ağır şiddette aydınlatma 0,652, JPEG 0,836, bulanıklık 0,890, kontrast 0,916, gürültü 0,927. Sabit eşik ağır aydınlatmada çöker (dengeli doğruluk 0,50).
-- **Muayene doğruluğu:** v3, 12 üründe ortalama AUROC 0,976.
+- **Muayene doğruluğu:** v3, 15 üründe final ortalama AUROC 0,979 (ilk kez açılan 12 üründe 0,976).
+  - Doğruluk araması (DEC-016, yalnız geliştirme verisi): 21 aday (girdi 256/320/448 × coreset %1/%10 × k 1/3/9 ve 3 omurgalı ensemble). En iyi `dev_search` ortalaması 0,9917, v3 0,9885. Kural gereği seçilen 320 / %1 / k=1, `dev_confirm`de AUROC'u 0,9880 → 0,9896 yaptı ama dengeli doğruluğu 0,955 → 0,932 düşürdü ve ızgarada AUROC 0,05 düştü. **Terfi kuralı sağlanmadı; v3 etkin kaldı, final açılmadı** ([accuracy_search.md](results/accuracy_search.md)).
 - **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
 
 ### 7. Tartışma ve sınırlar
@@ -101,7 +102,8 @@ Hazır tablolar aşağıda, §2'de.
   - maliyet teriminin yeniden tasarımı;
   - D-BADE'in son AUROC'u da artıracak bir sürümü (v2'de yalnız hız/maliyet üstünlüğü var);
   - gerçek aydınlatma verisi (MVTec AD 2);
-  - LLM'li ajan karşılaştırması (B2–B4 hiç çalıştırılmadı).
+  - LLM'li ajan karşılaştırması (B2–B4 hiç çalıştırılmadı);
+  - EfficientAD (GPU ve eğitim gerekir; makaledeki 2 ms / 600+ görüntü/sn GPU ölçümü, burada ölçülmedi) ve daha büyük bir doğrulama kümesiyle model karşılaştırması.
 
 ---
 
@@ -155,6 +157,24 @@ Kaynak: [model_v3_dev.md](results/model_v3_dev.md) §1, DEC-010.
 Seçim kuralı: en yüksek ortalamaya 0,005'ten yakın olan adaylar içinde en hızlısı.
 
 **Boyut ablasyonu (Öncelik 3, dev_confirm, aynı 6 ürün):** 224 / 256 / 320 / 448 → ort. AUROC 0,970 / 0,975 / 0,992 / 0,986; F1 0,966 / 0,970 / 0,967 / 0,963; ms/görüntü 194 / 250 / 336 / 653. 448 daha iyi değil ve 2,6 kat yavaş; çözünürlüğün etkisi ürüne bağlı ve tekdüze değil ([preprocessing.md](results/preprocessing.md)).
+
+### Tablo 2b. Doğruluk araması (DEC-016, 15 ürün, dev_search → dev_confirm bir kez)
+Kaynak: [accuracy_search.md](results/accuracy_search.md). 21 adayın tamamı orada.
+
+| Aday | dev_search ort. AUROC | ms / görüntü (CPU) | Not |
+|---|---:|---:|---|
+| WRN-50, 448, %10, k=1 | 0,9917 | 590 | en yüksek (eşit) |
+| Ensemble (WRN-101 + ResNeXt-101 + DenseNet-201), 320, %1, k=3 | 0,9917 | 912 | eşit, 4 kat yavaş |
+| **WRN-50, 320, %1, k=1** | **0,9908** | **229** | **seçilen (eşitlerin en hızlısı)** |
+| WRN-50, 256, %10, k=1 (v3) | 0,9885 | 286 | etkin model |
+
+| dev_confirm (15 ürün) | v3 | Seçilen | Terfi koşulu |
+|---|---:|---:|---|
+| Ortalama AUROC | 0,9880 | 0,9896 | ✅ yüksek (GA [−0,009, +0,013]) |
+| Ortalama dengeli doğruluk | 0,955 | 0,932 | ❌ düştü |
+| En büyük ürün düşüşü | — | ızgara −0,050 | ❌ sınır 0,02 |
+
+Sonuç: terfi yok, v3 etkin. Fark, ürün başına 2–12 sağlam görüntülük doğrulama kümesinin gürültüsünden küçük.
 
 ### Tablo 3. v3 final sonuçları, 15 ürün (her biri v3 ile bir kez)
 Kaynak: [final_v3_all.md](results/final_v3_all.md). Ayrıntılı tablo (kesinlik, F1, karışıklık matrisi) o dosyada.
@@ -246,6 +266,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 4. **Diş fırçası zayıf:** dengeli doğruluk %60,8, 12 kusurun 7'si kaçtı. Eşik 5 sağlam görüntülü küçük bir setten seçildi.
 5. **Fayansta v1 klasik referansın gerisinde:** final AUROC 0,909'a karşı 0,952. Geliştirmede sıralama tersti.
 6. **İkincil karşılaştırmalar (B2–B4) çalıştırılmadı.** RQ2 (tek ajan / statik / dinamik maliyet karşılaştırması) ve RQ4 (doğrulayıcı açık/kapalı) için ölçülmüş üstünlük yok. Bunlar yalnız işlevsel olarak gösterildi.
+7. **Doğruluk araması kazanç getirmedi (DEC-016).** Daha büyük girdi, farklı coreset/k ve 3 omurgalı ensemble geliştirme verisinde v3'ü en çok 0,003 geçti; seçilen aday doğrulamada terfi kuralını geçemedi. Literatürdeki ensemble kazancı bu veride görülmedi.
 
 **Geçerlilik tehditleri**
 - **Dış:**
@@ -285,6 +306,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-013 | v3, 9 yeni ürün finali | `final_d40cb876c2` |
 | DEC-014 | v3, kapsül/fayans/fermuar finali (ikinci değerlendirme) | `final_6e7380c533` |
 | DEC-015 | Genişletilmiş D-BADE matrisi + bozulma eğrisi | — (geliştirme; final açılmadı) |
+| DEC-016 | Muayene doğruluğu araması (21 aday); terfi kuralı sağlanmadı | — (geliştirme; final açılmadı) |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 

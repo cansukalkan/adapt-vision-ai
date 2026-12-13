@@ -127,10 +127,164 @@ def candidate_rows(state: dict) -> list[dict]:
     return rows
 
 
+TIE_MARGIN = 0.002
+V3_CANDIDATE = "wrn50-256-c10-k1"
+SELECT_OUT = ROOT / "reports" / "model_search" / "v4_selection.json"
+CONFIRM_OUT = ROOT / "reports" / "model_search" / "v4_confirm.json"
+REPORT_MD = ROOT / "docs" / "results" / "accuracy_search.md"
+
+
+def summarize(rows: list[dict]) -> list[dict]:
+    """Aday başına 15 ürün ortalaması; ortalamaya göre azalan sıra."""
+    by: dict[str, list[dict]] = {}
+    for row in rows:
+        by.setdefault(row["candidate"], []).append(row)
+    out = []
+    for name, items in by.items():
+        aurocs = [r["auroc"] for r in items]
+        out.append({"candidate": name, "group": items[0]["group"], "size": items[0]["size"],
+                    "coreset": items[0]["coreset"], "k": items[0]["k"],
+                    "backbone": items[0]["backbone"], "n_categories": len(items),
+                    "mean_auroc": statistics.mean(aurocs), "min_auroc": min(aurocs),
+                    "ms_per_image": statistics.mean(r["ms_per_image"] for r in items),
+                    "per_category": {r["category"]: r["auroc"] for r in items}})
+    return sorted(out, key=lambda c: -c["mean_auroc"])
+
+
+def select(summary: list[dict]) -> dict:
+    """DEC-016 §3: tam kapsamlı adaylar arasında en yüksek ortalama; 0,002 içindekiler eşit,
+    eşitlerden en hızlısı."""
+    full = [c for c in summary if c["n_categories"] == len(CATEGORIES)]
+    best = max(c["mean_auroc"] for c in full)
+    tied = [c for c in full if c["mean_auroc"] >= best - TIE_MARGIN]
+    chosen = min(tied, key=lambda c: c["ms_per_image"])
+    return {"best_mean_auroc": best, "tie_margin": TIE_MARGIN,
+            "tied": [c["candidate"] for c in tied], "chosen": chosen["candidate"],
+            "is_v3": chosen["candidate"] == V3_CANDIDATE}
+
+
+def parse_candidate(name: str) -> tuple[list[tuple[str, str, int, float]], int]:
+    """Aday adından (banka listesi, k)."""
+    base, k = name.rsplit("-k", 1)
+    if base.startswith("ens"):
+        return ensemble_banks(), int(k)
+    backbone, size, cs = base.split("-")
+    return [(backbone, base, int(size), int(cs[1:]) / 100)], int(k)
+
+
+def bank_scores(state: dict, category: str, banks, k: int, partition_scores: list[list[float]]) -> list[float]:
+    """Tek banka: ham skor; ensemble: bankanın referans skorlarıyla z-normalize ortalama."""
+    if len(banks) == 1:
+        return partition_scores[0]
+    z = []
+    for (_, name, _, _), scores in zip(banks, partition_scores, strict=True):
+        ref = state["banks"][category][name]["reference"][str(k)]
+        mu, sd = statistics.mean(ref), statistics.pstdev(ref) or 1e-6
+        z.append([(s - mu) / sd for s in scores])
+    return [float(v) for v in np.mean(np.array(z), axis=0)]
+
+
+def score_confirm(analyzer, paths, category: str, backbone: str, size: int, coreset: float, k: int):
+    """dev_confirm skorları (banka önbellekten; dev_search ile aynı anahtar)."""
+    from adapt_vision.vision.patchcore import PatchCoreConfig, PatchCoreEncoder, features_for, fit
+
+    config = replace(PatchCoreConfig(input_size=size), coreset_ratio=coreset, backbone=backbone)
+    encoder = PatchCoreEncoder(config)
+    model = fit(category, analyzer.train_paths(category), encoder, paths.cache_dir)
+    rows = labelled(analyzer.guard, category, "dev_confirm")
+    scores = []
+    for path, _, _ in rows:
+        analyzer.guard.assert_research_access(path)
+        scores.append(model.score(features_for(encoder, path, paths.cache_dir), k)[0])
+    return model.meta["key"], [r[1] for r in rows], [r[2] for r in rows], scores
+
+
+def run_select(state: dict) -> dict:
+    summary = summarize(candidate_rows(state))
+    decision = select(summary)
+    result = {"decision": "DEC-016", "selected_at": datetime.now(UTC).isoformat(timespec="seconds"),
+              "selection": decision, "candidates": summary}
+    write_json_atomic(result, SELECT_OUT)
+    for c in summary:
+        flag = " ← seçilen" if c["candidate"] == decision["chosen"] else (" (eşit)" if c["candidate"] in decision["tied"] else "")
+        print(f"{c['candidate']:20} {c['n_categories']:2} ürün · ort {c['mean_auroc']:.4f} · en düşük {c['min_auroc']:.3f} · {c['ms_per_image']:.0f} ms{flag}")
+    return result
+
+
+def run_confirm(state: dict) -> dict:
+    """DEC-016 §4: seçilen aday dev_confirm'de BİR KEZ; v3 ile eşleştirilmiş karşılaştırma."""
+    from adapt_vision.evaluation.thresholds import threshold_metrics, youden_threshold
+    from adapt_vision.execution.worker import analyzer_paths
+    from adapt_vision.experiments.analysis import bootstrap_ci
+    from adapt_vision.vision.analyzer import Analyzer
+
+    if CONFIRM_OUT.is_file():
+        raise SystemExit("dev_confirm doğrulaması zaten yapıldı (DEC-016: bir kez). Dosya: " + str(CONFIRM_OUT))
+    selection = json.loads(SELECT_OUT.read_text(encoding="utf-8"))["selection"]
+    chosen = selection["chosen"]
+    if selection["is_v3"]:
+        raise SystemExit("Seçilen aday v3; DEC-016 §3.4 gereği değişiklik yok, doğrulama gerekmez.")
+    paths = analyzer_paths(get_settings())
+    analyzer = Analyzer(paths)
+    per_category = {}
+    for name in (V3_CANDIDATE, chosen):
+        banks, k = parse_candidate(name)
+        for category in CATEGORIES:
+            search_parts, confirm_parts, labels, defects = [], [], None, None
+            for backbone, bank, size, coreset in banks:
+                stored = state["banks"][category][bank]
+                key, labels, defects, scores = score_confirm(analyzer, paths, category, backbone, size, coreset, k)
+                if key != stored["bank_key"]:
+                    raise SystemExit(f"Banka anahtarı değişmiş: {category} {bank}")
+                search_parts.append(stored["scores"][str(k)])
+                confirm_parts.append(scores)
+            s_labels = state["banks"][category][banks[0][1]]["labels"]
+            s_scores = bank_scores(state, category, banks, k, search_parts)
+            c_scores = bank_scores(state, category, banks, k, confirm_parts)
+            threshold = youden_threshold(s_labels, s_scores)
+            role = "v3" if name == V3_CANDIDATE else "candidate"
+            per_category.setdefault(category, {})[role] = {
+                "candidate": name, "threshold_dev_search_youden": threshold,
+                "dev_confirm_auroc": image_metrics(labels, c_scores)["auroc"],
+                "dev_confirm_at_youden": threshold_metrics(labels, c_scores, threshold),
+                "scores": [{"y": y, "defect": d, "s": round(s, 6)} for y, d, s in zip(labels, defects, c_scores, strict=True)]}
+            m = per_category[category][role]
+            print(f"{role:9} {category:11} dev_confirm AUROC {m['dev_confirm_auroc']:.4f} · "
+                  f"dengeli doğ. {m['dev_confirm_at_youden']['balanced_accuracy']:.3f}", flush=True)
+    d_auc = [per_category[c]["candidate"]["dev_confirm_auroc"] - per_category[c]["v3"]["dev_confirm_auroc"] for c in CATEGORIES]
+    d_bal = [per_category[c]["candidate"]["dev_confirm_at_youden"]["balanced_accuracy"]
+             - per_category[c]["v3"]["dev_confirm_at_youden"]["balanced_accuracy"] for c in CATEGORIES]
+    mean_v3 = statistics.mean(per_category[c]["v3"]["dev_confirm_auroc"] for c in CATEGORIES)
+    mean_new = statistics.mean(per_category[c]["candidate"]["dev_confirm_auroc"] for c in CATEGORIES)
+    bal_v3 = statistics.mean(per_category[c]["v3"]["dev_confirm_at_youden"]["balanced_accuracy"] for c in CATEGORIES)
+    bal_new = statistics.mean(per_category[c]["candidate"]["dev_confirm_at_youden"]["balanced_accuracy"] for c in CATEGORIES)
+    worst_drop = min(d_auc)
+    rules = {"mean_auroc_higher": mean_new > mean_v3, "balanced_accuracy_not_lower": bal_new >= bal_v3,
+             "no_category_drop_over_0_02": worst_drop >= -0.02}
+    result = {"decision": "DEC-016", "measured_at": datetime.now(UTC).isoformat(timespec="seconds"),
+              "chosen": chosen, "v3": V3_CANDIDATE,
+              "mean_auroc": {"v3": mean_v3, "candidate": mean_new, "diff": mean_new - mean_v3,
+                             "diff_ci95": list(bootstrap_ci(d_auc))},
+              "mean_balanced_accuracy": {"v3": bal_v3, "candidate": bal_new, "diff": bal_new - bal_v3,
+                                         "diff_ci95": list(bootstrap_ci(d_bal))},
+              "worst_category_drop": worst_drop, "rules": rules, "promote": all(rules.values()),
+              "per_category": per_category}
+    write_json_atomic(result, CONFIRM_OUT)
+    print(json.dumps({k: result[k] for k in ("mean_auroc", "mean_balanced_accuracy", "worst_category_drop", "rules", "promote")},
+                     ensure_ascii=False, indent=1))
+    return result
+
+
 def main() -> None:
     from adapt_vision.execution.worker import analyzer_paths
     from adapt_vision.vision.analyzer import Analyzer
 
+    if "--select" in sys.argv:
+        run_select(json.loads(OUT.read_text(encoding="utf-8")))
+        return
+    if "--confirm" in sys.argv:
+        run_confirm(json.loads(OUT.read_text(encoding="utf-8")))
+        return
     stage = sys.argv[sys.argv.index("--stage") + 1] if "--stage" in sys.argv else "AD"
     state = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {"banks": {}}
     paths = analyzer_paths(get_settings())
