@@ -95,3 +95,8 @@
 .va-figure figcaption { margin-top: 6px; }
 .table tr.va-weak td { color: var(--bad); }
 .va-notes { margin: 6px 0 10px; padding-left: 20px; display: grid; gap: 6px; font-size: 13px; }
+
+.candidate-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.candidate-list li { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; }
+.candidate-list img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.candidate-actions { display: flex; gap: 6px; flex-wrap: wrap; }

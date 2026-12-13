@@ -222,6 +222,57 @@ def queue_evidence(session: Session, case: Case) -> None:
                  dedupe_key=f"{jobs.CASE_EVIDENCE}:{case.id}:{n + 1}")
 
 
+def add_bank_candidate(session: Session, case: Case, note: str | None) -> None:
+    """Modelin "kusurlu" dediği vaka insan tarafından reddedildiyse ("aslında sağlam") görüntü
+    aday kuyruğuna girer (DEC-018 §2). Model zaten "sağlam" dediyse ya da aday varsa bir şey
+    yapılmaz."""
+    from adapt_vision.storage.models import BankCandidate, Prediction
+
+    prediction = session.scalars(select(Prediction).where(Prediction.case_id == case.id)
+                                 .order_by(Prediction.created_at.desc()).limit(1)).first()
+    if prediction is None:
+        return
+    threshold = (prediction.details or {}).get("decision_threshold")
+    threshold = float(threshold if threshold is not None else prediction.normal_reference_max)
+    if prediction.score <= threshold:
+        return
+    if session.scalars(select(BankCandidate).where(BankCandidate.case_id == case.id)).first():
+        return
+    asset = session.get(Asset, case.asset_id)
+    session.add(BankCandidate(id=f"bc_{uuid.uuid4().hex[:12]}", case_id=case.id,
+                              category=asset.category, image_path=asset.raw_uri,
+                              score=prediction.score, threshold=threshold, note=note))
+
+
+def list_bank_candidates(session: Session, limit: int = 100) -> list:
+    from adapt_vision.storage.models import BankCandidate
+
+    return list(session.scalars(select(BankCandidate)
+                                .order_by(BankCandidate.created_at.desc()).limit(limit)))
+
+
+def decide_bank_candidate(session: Session, candidate_id: str, approve: bool):
+    """Aday kuyruğu kararı (ikinci insan onayı). Onay → banka güncelleme işi kuyruğa girer."""
+    from sqlalchemy import func as sa_func
+
+    from adapt_vision.storage import jobs
+    from adapt_vision.storage.models import BankCandidate
+
+    candidate = session.get(BankCandidate, candidate_id)
+    if candidate is None:
+        raise not_found("Aday", candidate_id)
+    if candidate.status != "pending":
+        raise AppError(ErrorCode.INVALID_SCHEMA,
+                       f"Bu aday karar beklemiyor (durum: {candidate.status}).", 409)
+    candidate.status = "approved" if approve else "declined"
+    candidate.decided_at = sa_func.clock_timestamp()
+    if approve:
+        jobs.enqueue(session, jobs.BANK_UPDATE, candidate.case_id,
+                     {"candidate_id": candidate.id},
+                     dedupe_key=f"{jobs.BANK_UPDATE}:{candidate.id}")
+    return candidate
+
+
 def list_cases(session: Session, limit: int = 50) -> list[Case]:
     query = select(Case).order_by(Case.created_at.desc()).limit(limit)
     return list(session.scalars(query))

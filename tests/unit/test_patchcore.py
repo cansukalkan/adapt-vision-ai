@@ -73,6 +73,26 @@ def test_augmented_bank_uses_its_own_key_and_more_patches(tmp_path):
     assert augmented.meta["n_reference_images"] == plain.meta["n_reference_images"]
 
 
+def test_extra_bank_images_join_only_the_bank_with_their_own_key(tmp_path):
+    """DEC-018 §2: insan onaylı sağlam görüntü yalnız bankaya girer; boş hâlde
+    anahtar değişmez; referans görüntüleri aynı kalır; benzer görüntünün skoru düşer."""
+    train = _images(tmp_path, [100 + i for i in range(10)])
+    (tmp_path / "extra").mkdir()
+    extra = _images(tmp_path / "extra", [250])[0]
+    (tmp_path / "probe").mkdir()
+    probe = _images(tmp_path / "probe", [250])[0]
+    encoder = FakeEncoder()
+    plain = fit("toy", train, encoder, tmp_path / "cache")
+    same = fit("toy", train, encoder, tmp_path / "cache", extra_bank=())
+    fed = fit("toy", train, encoder, tmp_path / "cache", extra_bank=(extra,))
+    assert same.meta["key"] == plain.meta["key"] and fed.meta["key"] != plain.meta["key"]
+    assert fed.meta["n_bank_images"] == plain.meta["n_bank_images"] + 1
+    assert fed.meta["n_extra_bank_images"] == 1
+    assert fed.meta["n_reference_images"] == plain.meta["n_reference_images"]
+    feats = features_for(encoder, probe, tmp_path / "cache")
+    assert fed.score(feats)[0] < plain.score(feats)[0]
+
+
 def _cell(candidate, category, auroc, ms):
     return {"candidate": candidate, "category": category, "dev_search": {"auroc": auroc},
             "ms_per_image": ms}

@@ -89,6 +89,11 @@ Hazır tablolar aşağıda, §2'de.
 - **Muayene doğruluğu:** v3, 15 üründe final ortalama AUROC 0,979 (ilk kez açılan 12 üründe 0,976).
   - Doğruluk araması (DEC-016, yalnız geliştirme verisi): 21 aday (girdi 256/320/448 × coreset %1/%10 × k 1/3/9 ve 3 omurgalı ensemble). En iyi `dev_search` ortalaması 0,9917, v3 0,9885. Kural gereği seçilen 320 / %1 / k=1, `dev_confirm`de AUROC'u 0,9880 → 0,9896 yaptı ama dengeli doğruluğu 0,955 → 0,932 düşürdü ve ızgarada AUROC 0,05 düştü. **Terfi kuralı sağlanmadı; v3 etkin kaldı, final açılmadı** ([accuracy_search.md](results/accuracy_search.md)).
 - **Ek kanıt (Öncelik 6):** MVTec AD'de her örnek tek fotoğraf olduğu için "ek kanıt" gerçek başka açı olamaz; bunun yerine **dönüşüm altında tutarlılık** kuruldu (döndürülmüş, aynalanmış, yakınlaştırılmış 5–8 kopya). `dev_confirm`de modelin yanıldığı görüntülerin %50'sinde (7/14) kopyalar tutarsız, doğru bildiklerinin %19'unda. Kopyaların ortalaması AUROC'u düşürdüğü için (0,988 → 0,974; en çok vida) karar için kullanılmadı ([tta_consistency.md](results/tta_consistency.md)). Gerçek çok açılı kanıt (Real-IAD) gelecek çalışmaya bırakıldı: [DEC-017](decisions/DEC-017-real-iad-multiview-evidence-plan.md).
+- **İnsan döngüde (Öncelik 7, [DEC-018](decisions/DEC-018-human-in-the-loop-preregistration.md), ön kayıtlı):**
+  - **Belirsizliğe göre yönlendirme:** oran 0,85–1,15 bandında ya da v3 ile klasik model çelişiyorsa vaka insana gider, net vaka otomatik karar alır. `dev_confirm`de **insan iş yükü %40,9 azaldı** (140/342 vaka otomatik), **otomatik kararların doğruluğu %99,3** (139/140), v3'ün 14 hatasından 13'ü insana gitti. Yalnız bant kuralı aynı hataları %72,2 iş yükü azaltımıyla yakaladı; çelişki sinyali bu veride ek hata yakalamadı ([hitl_routing.md](results/hitl_routing.md)).
+  - **Geri besleme döngüsü:** "reddet: aslında sağlam" → aday kuyruğu → ikinci insan onayı → bankaya ekleme + `dev_search` eşiği + `dev_confirm` güvenlik kapısı. Simülasyonda 11 üründe 47 görüntü eklendi; dengeli doğruluk −0,013, AUROC +0,0007: **ölçülebilir kazanç yok** ([feedback_loop.md](results/feedback_loop.md)).
+  - **Değerlendirici çalışması:** 60 vakalık set (15 ürün × 2 sağlam + 2 kusurlu, `dev_confirm`) ve iki aşamalı (önce yalnız görüntü, sonra model önerisi) değerlendirme sayfası hazır; kappa hesabı otomatik. Kararlar bekleniyor, uydurulmadı ([rater_study.md](results/rater_study.md)).
+  - **HITL haritası:** insanın karar verdiği 7 nokta tek şemada ([hitl_map.md](results/hitl_map.md)).
 - **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
 
 ### 7. Tartışma ve sınırlar
@@ -270,6 +275,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 6. **İkincil karşılaştırmalar (B2–B4) çalıştırılmadı.** RQ2 (tek ajan / statik / dinamik maliyet karşılaştırması) ve RQ4 (doğrulayıcı açık/kapalı) için ölçülmüş üstünlük yok. Bunlar yalnız işlevsel olarak gösterildi.
 7. **Doğruluk araması kazanç getirmedi (DEC-016).** Daha büyük girdi, farklı coreset/k ve 3 omurgalı ensemble geliştirme verisinde v3'ü en çok 0,003 geçti; seçilen aday doğrulamada terfi kuralını geçemedi. Literatürdeki ensemble kazancı bu veride görülmedi.
 8. **"Ek kanıt" gerçek başka açı değil.** MVTec AD'de aynı nesnenin ikinci fotoğrafı yok; dönüşüm kopyaları yalnız kararın kırılgan olup olmadığını gösterir. Tutarsızlık özgül de değil: doğru kararların ~%19'unda da kopyalar tutarsız (en çok transistörde, ±5° döndürme normali de "farklı" gösteriyor).
+9. **Geri besleme döngüsü doğruluğu artırmadı (DEC-018).** İnsan onaylı 47 sağlam görüntü bankaya eklenince AUROC değişmedi, dengeli doğruluk 0,013 düştü; az sayıda sağlamla yeniden seçilen eşik tek tek görüntüleri sınırın öbür yanına itiyor. Yönlendirmede de klasik modelle çelişki sinyali ek hata yakalamadan iş yükünü artırdı.
 
 **Geçerlilik tehditleri**
 - **Dış:**
@@ -294,7 +300,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
   - tek inceleyici (ürün sahibi);
   - 18 vaka;
   - geliştirme görüntüleri;
-  - model hiç yanılmadığı için κ hesaplanamadı;
+  - model hiç yanılmadığı için κ hesaplanamadı (60 vakalık, 2–3 değerlendiricili çalışma DEC-018 ile hazırlandı; kararlar bekleniyor);
   - düğme anlamı karışıklığı.
 
 ---
@@ -311,6 +317,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-015 | Genişletilmiş D-BADE matrisi + bozulma eğrisi | — (geliştirme; final açılmadı) |
 | DEC-016 | Muayene doğruluğu araması (21 aday); terfi kuralı sağlanmadı | — (geliştirme; final açılmadı) |
 | DEC-017 | Real-IAD ile gerçek çok açılı ek kanıt (plan; lisans kontrol edildi; uygulanmadı, gelecek çalışma) | — |
+| DEC-018 | İnsan döngüde: belirsizliğe göre yönlendirme, geri besleme döngüsü, 60 vakalık değerlendirici çalışması, HITL haritası (ön kayıt) | — |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 

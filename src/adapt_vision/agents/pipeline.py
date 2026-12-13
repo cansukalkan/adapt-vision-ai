@@ -92,7 +92,8 @@ BEFORE_GATES = [(s, ROLE_OF[s]) for s in (
     "features", "match", "heatmap", "lineage", "vision", "route_review", "schema",
     "permission")]
 AFTER = [(s, ROLE_OF[s]) for s in (
-    "validate", "evidence", "claim_check", "maintenance", "report", "judge", "finalize")]
+    "validate", "triage", "evidence", "claim_check", "maintenance", "report", "judge",
+    "finalize")]
 STEPS = tuple(s for s, _ in BEFORE_GATES + AFTER)  # standart rota
 STEP_TITLES = {
     "claim": "İş kuyruktan sahipleniliyor",
@@ -118,6 +119,7 @@ STEP_TITLES = {
     "reanalysis": "İki analiz karşılaştırılıyor",
     "second_opinion": "Klasik modelle ikinci görüş alınıyor",
     "validate": "Sonucun iddia sınırları ve son karar denetleniyor",
+    "triage": "Vaka insana mı gidecek, otomatik mi geçecek karar veriliyor",
     "evidence": "Rapor iddiaları için onaylı koleksiyonda kanıt aranıyor",
     "claim_check": "Her iddianın dayanağı (araç sonucu veya pasaj) denetleniyor",
     "maintenance": "İnceleme önceliği önerisi hazırlanıyor",
@@ -134,7 +136,8 @@ STEP_ACTIONS = {  # adımın mesajındaki eylem (izin kapısı bunlara bakar)
     "permission": "accept_action", "budget": "allow_activation",
     "reanalysis_features": "extract_features", "reanalysis_match": "score_patches",
     "reanalysis": "report_finding", "second_opinion": "second_opinion_classic",
-    "validate": "accept_result", "evidence": "search_evidence", "claim_check": "check_claims",
+    "validate": "accept_result", "triage": "call_role", "evidence": "search_evidence",
+    "claim_check": "check_claims",
     "maintenance": "recommend_inspection", "report": "write_report", "judge": "judge_case",
     "finalize": "close_case",
 }
@@ -152,8 +155,9 @@ class CasePipeline:
     def __init__(self, session_factory: sessionmaker[Session], project_root: Path,
                  tools: CaseTools, worker_id: str,
                  evidence_search: Callable[[str], list[dict[str, Any]]] | None = None,
-                 keystore: KeyStore | None = None):
+                 keystore: KeyStore | None = None, auto_route: bool = True):
         self.factory = session_factory
+        self.auto_route = auto_route  # DEC-018 §1
         if evidence_search is None:
             # RAG + CAG (DEC-011 §4–5): karma dizin, iki katmanlı bağlam önbelleğiyle
             index = default_index()
@@ -422,6 +426,16 @@ class CasePipeline:
             return self._call(opinion, _opinion_summary), None
         if step == "validate":
             return self._validate(done), None
+        if step == "triage":
+            def decide() -> dict[str, Any]:
+                classic = done.get("second_opinion", {}).get("classic")
+                if classic is None:  # çelişki için klasik model her vakada (ucuz) çağrılır
+                    classic = self.tools.classic(path, category)
+                return router.triage(done["vision"], classic,
+                                     done["validate"].get("verdict", {}),
+                                     done["quality"].get("flags", []), self.auto_route)
+
+            return self._call(decide, _triage_summary), None
         if step == "evidence":
             return self._evidence(job, done), None
         if step == "claim_check":
@@ -454,6 +468,21 @@ class CasePipeline:
             insufficient = verdict.get("status") == "insufficient_evidence"
             judged = done.get("judge", {})
             dod_failed = judged.get("passed") is False
+            triaged = done.get("triage", {})
+            auto = triaged.get("route") == "auto" and not dod_failed and not insufficient
+
+            def auto_close(session: Session) -> None:
+                self._set_case(session, job.case_id, "auto_decided")
+                word = "kusurlu" if triaged.get("decision") == "defect" else "sağlam"
+                self._event(session, job, event_type="auto_decided", role_id="router",
+                            status="completed",
+                            summary=f"Net vaka: otomatik karar \"{word}\". İnsan kuyruğuna "
+                                    "girmedi; istersen açıp düzeltebilirsin.")
+                jobs.finish(session, job.id, self.worker_id, "completed")
+
+            if auto:
+                return ToolResult(True, "Sonuç toplandı; net vaka otomatik karar aldı "
+                                  "(İnsan Onay Masası kuyruğuna girmedi)."), auto_close
 
             def to_review(session: Session) -> None:
                 self._set_case(session, job.case_id,
@@ -699,6 +728,13 @@ def _duplicate_summary(output: dict[str, Any]) -> str:
                 f"(mesafe {output['nearest_distance']} ≤ eşik {output['threshold']}).")
     return (f"Yakın tekrar yok: {output['compared']} eğitim görüntüsünün en yakını "
             f"{output['nearest_distance']} (eşik {output['threshold']}).")
+
+
+def _triage_summary(output: dict[str, Any]) -> str:
+    if output["route"] == "auto":
+        word = "kusurlu" if output["decision"] == "defect" else "sağlam"
+        return f"Otomatik karar ({word}): " + " ".join(output["reasons"])
+    return "İnsana gidiyor: " + " ".join(output["reasons"])
 
 
 def _opinion_summary(output: dict[str, Any]) -> str:

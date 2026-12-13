@@ -14,7 +14,7 @@ import { categoryName, defectName } from "../shared/labels";
 import { type IconName, decorateHeading, icon } from "../shared/icons";
 import { confusionCard } from "../shared/confusion";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
-import type { Architecture, AurocCell, DbadeV2, MetricsExtended, ProjectSummary, V3Cell } from "../shared/types";
+import type { Architecture, AurocCell, BankCandidate, DbadeV2, HitlSummary, MetricsExtended, ProjectSummary, V3Cell } from "../shared/types";
 
 const fmt = (value: number | null | undefined, digits = 3): string =>
   value === null || value === undefined ? "—" : value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -368,6 +368,77 @@ function robustnessCard(): HTMLElement {
     el("p", { className: "small" }, el("a", { text: "Ayrıntılı tablo: docs/results/robustness.md", attrs: { href: "https://github.com/cansukalkan/adapt-vision-ai/blob/main/docs/results/robustness.md", target: "_blank", rel: "noopener" } })));
 }
 
+const pct = (x: number | null | undefined): string => (x === null || x === undefined ? "—" : `%${(100 * x).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`);
+
+function hitlCard(h: HitlSummary | null | undefined): HTMLElement {
+  const box = card("İnsan döngüde: insan nerede karar veriyor", true);
+  if (!h) {
+    box.append(el("p", { className: "muted", text: "Ölçüm dosyası yok (reports/hitl/routing.json). 'uv run python scripts/hitl_routing.py' ile üretilir." }));
+    return box;
+  }
+  const c = h.routing.dev_confirm?.R1;
+  const rows: [string, string, string][] = [];
+  for (const part of ["dev_confirm", "dev_search"]) {
+    for (const [rule, label] of [["R1", "bant + model çelişkisi (ürünün kuralı)"], ["R0", "yalnız bant"]] as const) {
+      const x = h.routing[part]?.[rule];
+      if (x) rows.push([`${part} · ${label}`, `${pct(x.auto_share)} (${x.n_auto}/${x.n})`, `${pct(x.auto_accuracy)} · ${x.errors_routed_to_human}/${x.v3_errors} hata insana`]);
+    }
+  }
+  box.append(
+    el("p", { className: "muted small", text: "Net vakalar otomatik karar alır; skor/eşik oranı 0,85–1,15 bandındaysa ya da v3 ile klasik model çelişiyorsa vaka insana gider (DEC-018, ölçümden önce yazıldı). Geliştirme verisi; final test kullanılmadı." }),
+    ...(c ? [el("p", {}, el("strong", { text: `İnsan iş yükü ${pct(c.auto_share)} azaldı, otomatik kararların doğruluğu ${pct(c.auto_accuracy)}. ` }),
+      `v3'ün ${c.v3_errors} hatasından ${c.errors_routed_to_human}'i insana gitti (dev_confirm, ${c.n} vaka).`)] : []),
+    el("table", { className: "small" }, el("thead", {}, el("tr", {}, ...["Bölüm · kural", "Otomatik geçen (iş yükü azalması)", "Otomatik doğruluk · yakalanan hata"].map((t) => el("th", { text: t })))),
+      el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((t) => el("td", { text: t })))))));
+  if (h.feedback) {
+    const f = h.feedback;
+    box.append(el("p", { className: "small" }, el("strong", { text: "Geri besleme simülasyonu: " }),
+      `${f.n_candidates} "insan onaylı sağlam" görüntü ${f.n_categories_with_candidates} ürünün bankasına eklendi. dev_confirm dengeli doğruluk ortalaması ${fmt(f.B_balanced_accuracy)} → ${fmt(f.C_balanced_accuracy)} (${signed(f.c_minus_b_balanced)}); ${f.improved} üründe arttı, ${f.worsened} üründe düştü. Yanlış alarm ${f.B_fp} → ${f.C_fp}.`));
+  }
+  const r = h.raters;
+  box.append(el("p", { className: "small" }, el("strong", { text: "Değerlendirici çalışması: " }),
+    r && r.n_raters > 0 ? `${r.n_raters} değerlendirici, ${r.n_items} vaka. ` + r.pairs.map((p) => `${p.a}–${p.b} kappa ${fmt(p.kappa2)}`).join(" · ")
+      : `${r?.n_items ?? 60} vakalık set hazır (demo/rater_study/index.html); değerlendirici kararları bekleniyor. Sonuç uydurulmaz.`));
+  box.append(el("figure", { className: "va-figure" },
+    el("a", { attrs: { href: "/figures/hitl_map.jpg", target: "_blank", rel: "noopener" } },
+      el("img", { attrs: { src: "/figures/hitl_map.jpg", alt: "HITL haritası: insanın karar verdiği her nokta", loading: "lazy" } }))));
+  return box;
+}
+
+function candidatesCard(): HTMLElement {
+  const box = card("Aday kuyruğu: \"aslında sağlam\" görüntüler", false);
+  const list = el("ul", { className: "candidate-list" });
+  const message = el("p", { className: "form-message small", attrs: { role: "status", "aria-live": "polite" } });
+  box.append(el("p", { className: "muted small", text: "Onay Masası'nda modelin \"kusurlu\" dediği bir vakayı reddedersen görüntü buraya gelir. Onaylarsan modelin sağlam örneklerine eklenir, eşik geliştirme verisinde yeniden ayarlanır; yeni sürüm yalnız güvenlik kapısını geçerse etkin olur. Final test görüntüsü hiçbir zaman eklenmez." }), list, message);
+  const render = (items: BankCandidate[]): void => {
+    if (!items.length) { list.replaceChildren(el("li", { className: "muted", text: "Kuyruk boş." })); return; }
+    list.replaceChildren(...items.map((c) => {
+      const li = el("li", {},
+        el("img", { attrs: { src: c.image_url, alt: `${categoryName(c.category)} görüntüsü`, loading: "lazy", width: "64", height: "64" } }),
+        el("div", {}, el("strong", { text: categoryName(c.category) }),
+          el("div", { className: "muted small", text: `${c.status_label} · skor/eşik ${c.score && c.threshold ? fmt(c.score / c.threshold, 2) : "—"}${c.note ? ` · “${c.note}”` : ""}` }),
+          ...(c.result?.summary ? [el("div", { className: "small", text: c.result.summary })] : [])));
+      if (c.status === "pending") {
+        const buttons = ([["approve", "Bankaya ekle", "primary"], ["decline", "Geri çevir", "secondary"]] as const).map(([d, text, cls]) => {
+          const b = el("button", { className: cls, text, attrs: { type: "button" } });
+          b.addEventListener("click", async () => {
+            buttons.forEach((x) => { x.disabled = true; });
+            message.textContent = "Kaydediliyor…";
+            try { await api.decideCandidate(c.id, d); message.textContent = d === "approve" ? "Onaylandı: banka güncelleme işi kuyruğa alındı." : "Geri çevrildi."; await refresh(); }
+            catch (error) { message.textContent = error instanceof ApiError ? error.message : "Kaydedilemedi."; buttons.forEach((x) => { x.disabled = false; }); }
+          });
+          return b;
+        });
+        li.append(el("div", { className: "candidate-actions" }, ...buttons));
+      }
+      return li;
+    }));
+  };
+  const refresh = async (): Promise<void> => { render(await api.bankCandidates().catch(() => [])); };
+  void refresh();
+  return box;
+}
+
 function dbadeCard(s: ProjectSummary): HTMLElement {
   if (!s.final.available) return card("D-BADE", true, missing("Final değerlendirme henüz yapılmadı."));
   const main = (s.final.comparisons ?? []).find((c) => c.role === "ana");
@@ -445,6 +516,8 @@ async function load(): Promise<void> {
       withIcon(visualCard(summary.metrics_extended), "image"),
       withIcon(preprocessingCard(), "layers"),
       withIcon(robustnessCard(), "chart"),
+      withIcon(hitlCard(summary.hitl), "users", "amber"),
+      withIcon(candidatesCard(), "database", "amber"),
       withIcon(dbadeV2Card(summary.dbade_v2), "flask", "violet"),
       withIcon(dbadeCard(summary), "flask", "violet"),
       ...(arch ? [withIcon(architectureCard(arch, display), "layers", "teal")] : []),

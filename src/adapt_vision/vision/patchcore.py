@@ -249,18 +249,26 @@ def split_train(paths: list[Path], config: PatchCoreConfig) -> tuple[list[Path],
 
 
 def fit(name: str, train_paths: list[Path], encoder: PatchCoreEncoder, cache_dir: Path,
-        progress=None, augment: tuple[str, ...] = ()) -> PatchCoreModel:
+        progress=None, augment: tuple[str, ...] = (),
+        extra_bank: tuple[Path, ...] = ()) -> PatchCoreModel:
     """``augment``: yalnız bellek bankasına eklenecek dönüşümler (ör. ("hflip", "rot90")).
+
+    ``extra_bank``: insanın "aslında sağlam" diye onayladığı ek görüntüler (DEC-018 §2). Yalnız
+    bankaya eklenir; train'in banka / referans ayrımı değişmez. Boşsa anahtar eskisiyle aynıdır.
 
     Referans (eşik) görüntüleri ve skorlanan görüntüler artırılmaz. Artırma ya da varsayılan dışı
     ön işleme banka anahtarına girer; varsayılanda anahtar eskisiyle aynıdır.
     """
     config = encoder.config
     bank_paths, ref_paths = split_train(train_paths, config)
+    extras = sorted({p.as_posix() for p in extra_bank} - {p.as_posix() for p in bank_paths})
+    bank_paths = bank_paths + [Path(p) for p in extras]
     fields = {"config": config.key(), "bank": [p.as_posix() for p in bank_paths],
               "reference": [p.as_posix() for p in ref_paths]}
     if augment:
         fields["augment"] = list(augment)
+    if extras:
+        fields["extra_bank"] = extras
     # Ön işleme bilgisi olmayan kodlayıcılar (ör. testteki sahte kodlayıcı) da çalışır.
     preprocess = getattr(encoder, "preprocess", None)
     if preprocess is not None and preprocess.suffix():
@@ -292,7 +300,8 @@ def fit(name: str, train_paths: list[Path], encoder: PatchCoreEncoder, cache_dir
     meta = {"version": PATCHCORE_VERSION, "encoder": encoder.version, "key": key, "name": name,
             "config": asdict(config), "n_bank_images": len(bank_paths),
             "n_reference_images": len(ref_paths), "patches_total": int(len(all_patches)),
-            "memory_patches": int(len(memory)), "augment": list(augment)}
+            "memory_patches": int(len(memory)), "augment": list(augment),
+            "n_extra_bank_images": len(extras)}
     _atomic_save(bank_file, memory=memory.astype(np.float16),
                  reference_scores=np.array(reference_scores), meta=np.array(json.dumps(meta)))
     return PatchCoreModel(memory, reference_scores, meta)

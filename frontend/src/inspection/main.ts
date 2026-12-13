@@ -48,6 +48,9 @@ const STEP_TEXT: Record<string, string> = {
   reanalysis_match: "Yeniden analiz: skor",
   reanalysis: "İki analizin karşılaştırılması",
   second_opinion: "Klasik modelle ikinci görüş",
+  triage: "Yönlendirme: insana mı, otomatik mi",
+  bank_update: "Geri besleme: bankaya ekleme",
+  consistency_check: "Ek kanıt",
   validate: "Denetim ve son karar",
   evidence: "Kanıt araması",
   claim_check: "İddia–kaynak denetimi",
@@ -57,8 +60,8 @@ const STEP_TEXT: Record<string, string> = {
   consistency: "Ek kanıt: dönüşüm altında tutarlılık",
   finalize: "İnsan Onay Masası'na gönderim",
 };
-const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed", "approved", "rejected", "needs_evidence"]);
-const REVIEWABLE = new Set(["awaiting_review", "needs_evidence"]);
+const RERUNNABLE = new Set(["created", "failed", "awaiting_review", "analyzed", "approved", "rejected", "needs_evidence", "auto_decided"]);
+const REVIEWABLE = new Set(["awaiting_review", "needs_evidence", "auto_decided"]);
 const ROUTE_TEXT: Record<string, string> = {
   standart: "Standart: temiz ve açık vaka, ek uzman çağrılmadı",
   kalite: "Kalite: görüntü kalitesi sorunu, Veri Uzmanı yeniden analiz istedi",
@@ -371,6 +374,20 @@ function evidenceSection(item: Case): HTMLElement {
   return box;
 }
 
+function triageBanner(item: Case): HTMLElement | null {
+  const t = item.triage;
+  if (!t) return null;
+  const word = t.decision === "defect" ? "kusurlu" : "sağlam";
+  if (t.route === "auto") {
+    return el("div", { className: "triage triage-auto" },
+      el("strong", { text: `✓ Otomatik karar: ${word}` }),
+      el("p", { text: `${t.reasons.join(" ")} Bu yüzden vaka insan kuyruğuna girmedi. Kararı yanlış buluyorsan aşağıdan düzeltebilirsin.` }));
+  }
+  return el("div", { className: "triage triage-human" },
+    el("strong", { text: "İnsana yönlendirildi: kararı sen ver" }),
+    el("ul", {}, ...t.reasons.map((r) => el("li", { text: r }))));
+}
+
 function verdictBanner(item: Case): HTMLElement | null {
   if (!item.verdict || item.verdict.status !== "insufficient_evidence") return null;
   return el("div", { className: "insufficient", attrs: { role: "alert" } },
@@ -380,7 +397,8 @@ function verdictBanner(item: Case): HTMLElement | null {
 }
 
 function reviewSection(item: Case): HTMLElement {
-  const box = el("div", { className: "review-box" }, el("h3", { text: "İnsan Onay Masası: kararı sen ver" }));
+  const auto = item.status === "auto_decided";
+  const box = el("div", { className: "review-box" }, el("h3", { text: auto ? "Otomatik karar verildi: istersen düzelt" : "İnsan Onay Masası: kararı sen ver" }));
   if (REVIEWABLE.has(item.status)) {
     const note = el("input", { attrs: { maxlength: "1000", placeholder: "Not (isteğe bağlı), ör. yakın çekim fotoğraf gerekli", "aria-label": "Karar notu" } });
     const message = el("p", { className: "form-message", attrs: { role: "status", "aria-live": "polite" } });
@@ -404,7 +422,9 @@ function reviewSection(item: Case): HTMLElement {
       });
       return button;
     });
+    const flagged = item.analysis?.reference_position === "above";
     box.append(el("p", { className: "muted", text: "Görüntüdeki kusur durumunu değil, MODELİN KARARINI değerlendir: model \"sağlam\" dediyse ve görüntü gerçekten sağlamsa Onayla. Sistem senin kararın olmadan \"onaylandı\" demez; kararın notuyla ve zamanıyla kaydedilir." }),
+      ...(flagged ? [el("p", { className: "muted small", text: "Model \"kusurlu\" dedi. Reddedersen (\"bu aslında sağlam\") görüntü Proje ekranındaki aday kuyruğuna girer; orada ayrıca onaylarsan modelin sağlam örneklerine eklenir ve eşik yeniden ayarlanır." })] : []),
       note, el("div", { className: "review-buttons" }, ...buttons), message);
   } else if (!item.reviews.length) {
     box.append(el("p", { className: "muted", text: "Ajanlar işini bitirince karar burada verilir." }));
@@ -529,7 +549,7 @@ async function showCase(caseId: string): Promise<void> {
     el("div", { className: "case-hero" },
       el("div", { className: "images" }, original, heat),
       el("div", { className: "case-side" },
-        ...[verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
+        ...[triageBanner(item), verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
         score,
         reviewSection(item))),
     ...[consistencySection(item)].filter((x): x is HTMLElement => x !== null),

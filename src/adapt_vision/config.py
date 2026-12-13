@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     final_root: Path | None = None
     api_host: str = "127.0.0.1"
     api_port: int = 8000
+    # DEC-018 §1: net vakalar otomatik karar alır; sınıra yakın / çelişkili vakalar insana gider.
+    auto_route: bool = True
 
     @model_validator(mode="after")
     def _resolve_paths(self) -> Settings:

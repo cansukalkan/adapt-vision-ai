@@ -115,6 +115,40 @@ def plan_after_vision(flags: list[str], ratio: float | None) -> Plan:
     return plan
 
 
+TRIAGE_RULE = "DEC-018 R1: 0,85–1,15 bandı veya model çelişkisi → insan"
+
+
+def triage(analysis: dict[str, Any], classic: dict[str, Any] | None, verdict: dict[str, Any],
+           flags: list[str], enabled: bool = True) -> dict[str, Any]:
+    """Vaka insana mı gider, otomatik karar mı alır (DEC-018 §1, kural R1)?
+
+    İnsana gider: oran sınıra yakın (0,85–1,15), etkin model ile klasik model çelişiyor,
+    Denetçinin hükmü "yetersiz kanıt" ya da görüntü bulanık. Diğerleri otomatik karar alır.
+    """
+    limit = boundary(analysis)
+    ratio = analysis["score"] / max(limit, 1e-9)
+    above = analysis["score"] > limit
+    reasons = []
+    if not enabled:
+        reasons.append("Otomatik yönlendirme kapalı: her vaka insana gider.")
+    if is_ambiguous(ratio):
+        reasons.append(f"Oran {ratio:.2f}, sınıra yakın ({AMBIGUOUS_BAND[0]}–{AMBIGUOUS_BAND[1]}).")
+    classic_above = None if classic is None else bool(classic["above_reference"])
+    if classic_above is not None and classic_above != above:
+        reasons.append("Modeller çelişiyor: etkin model "
+                       + ("kusurlu" if above else "sağlam") + ", klasik model "
+                       + ("kusurlu" if classic_above else "sağlam") + " diyor.")
+    if verdict.get("status") == "insufficient_evidence":
+        reasons.append("Denetçi: yetersiz kanıt (analizler birbirini tutmuyor).")
+    if "blur_warning" in flags:
+        reasons.append("Görüntü bulanık.")
+    route = "human" if reasons else "auto"
+    return {"route": route, "rule": TRIAGE_RULE, "ratio": round(ratio, 4),
+            "decision": "defect" if above else "normal", "classic_above": classic_above,
+            "reasons": reasons or [f"Oran {ratio:.2f}, sınırdan uzak ve modeller aynı tarafta."],
+            "proposed_action": "call_role"}
+
+
 def within_budget(plan: Plan, reanalyses_done: int = 0) -> tuple[bool, str]:
     activations = len(plan.optional_steps)
     reanalyses = reanalyses_done + (1 if any(s == "reanalysis" for s, _ in plan.optional_steps)

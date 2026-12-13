@@ -79,7 +79,7 @@ def _patchcore_hashes(entry: dict[str, Any], paths, project_root: Path,
                       categories) -> dict[str, dict[str, str]]:
     from adapt_vision.vision.patchcore_case import PatchCoreAnalyzer
 
-    analyzer = PatchCoreAnalyzer(paths, entry["candidate"], {})
+    analyzer = PatchCoreAnalyzer(paths, entry["candidate"], {}, entry.get("bank_extras"))
     hashes = {}
     for category in categories:
         bank = analyzer.bank_for(category)
@@ -92,12 +92,18 @@ def _patchcore_hashes(entry: dict[str, Any], paths, project_root: Path,
 
 def register_patchcore(version: str, candidate: str, thresholds: dict[str, Any], note: str,
                        paths, project_root: Path = PROJECT_ROOT,
-                       path: Path = REGISTRY_PATH) -> dict[str, Any]:
+                       path: Path = REGISTRY_PATH,
+                       bank_extras: dict[str, list[str]] | None = None,
+                       parent: str | None = None) -> dict[str, Any]:
     data = load(path)
     if version in data["versions"]:
         raise AppError(ErrorCode.IDEMPOTENCY_CONFLICT, f"Sürüm zaten kayıtlı: {version}", 409)
     entry = {"type": "patchcore", "candidate": candidate, "note": note,
              "registered_at": _now(), "thresholds": thresholds}
+    if bank_extras:  # DEC-018 §2: insan onaylı ek sağlam görüntüler
+        entry["bank_extras"] = bank_extras
+    if parent:
+        entry["parent"] = parent
     entry["banks"] = _patchcore_hashes(entry, paths, project_root, tuple(thresholds))
     data["versions"][version] = entry
     data["history"].append({"at": entry["registered_at"], "action": "register",

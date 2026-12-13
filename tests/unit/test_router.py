@@ -49,3 +49,37 @@ def test_disagreeing_analyses_give_insufficient_evidence_not_a_verdict():
     assert clear["status"] == "clear" and clear["reference_position"] == "above"
     conflict = verdict(primary, None, {"above_reference": False}, [])
     assert conflict["status"] == "insufficient_evidence" and conflict["request"]
+
+
+# ---- DEC-018 §1: belirsizliğe göre yönlendirme -------------------------------------------------
+
+def _analysis(score, threshold=1.0):
+    return {"score": score, "decision_threshold": threshold,
+            "threshold_source": "dev_search_youden",
+            "normal_reference_max": 0.5}
+
+
+def _classic(above):
+    return {"above_reference": above}
+
+
+def test_clear_case_far_from_the_boundary_with_agreeing_models_is_auto_decided():
+    from adapt_vision.agents.router import triage
+
+    out = triage(_analysis(2.0), _classic(True), {"status": "clear"}, [])
+    assert out["route"] == "auto" and out["decision"] == "defect"
+    out = triage(_analysis(0.4), _classic(False), {"status": "clear"}, [])
+    assert out["route"] == "auto" and out["decision"] == "normal"
+
+
+def test_near_boundary_disagreement_blur_and_insufficient_evidence_go_to_the_human():
+    from adapt_vision.agents.router import triage
+
+    assert triage(_analysis(1.10), _classic(True), {}, [])["route"] == "human"  # bant
+    assert triage(_analysis(0.85), _classic(False), {}, [])["route"] == "human"  # bant ucu
+    disagree = triage(_analysis(2.0), _classic(False), {}, [])
+    assert disagree["route"] == "human" and "çelişiyor" in disagree["reasons"][0]
+    assert triage(_analysis(2.0), _classic(True), {"status": "insufficient_evidence"},
+                  [])["route"] == "human"
+    assert triage(_analysis(2.0), _classic(True), {}, ["blur_warning"])["route"] == "human"
+    assert triage(_analysis(2.0), _classic(True), {}, [], enabled=False)["route"] == "human"

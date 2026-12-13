@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>ADAPT-Vision · Değerlendirici çalışması</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f1720;--card:#17212c;--line:#2a3846;--ink:#e8eef4;--mute:#9fb0c0;--ok:#2fae6b;--bad:#d9534f;--acc:#3b82f6}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:24px}h1{font-size:20px;margin:0 0 4px}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics img{width:100%;border-radius:8px;background:#000}
+.pics figure{margin:0}.pics figcaption{color:var(--mute);font-size:13px;margin-top:4px}
+button{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#223040;color:var(--ink);cursor:pointer}
+button.ok{background:var(--ok);border-color:var(--ok)}button.bad{background:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.4;cursor:default}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0b1118;color:var(--ink)}
+.ai{border-left:3px solid var(--acc);padding-left:12px}.hidden{display:none}
+</style></head><body><main>
+<h1>Değerlendirici çalışması</h1>
+<div class="mute">60 ürün görüntüsü. Her görüntüde önce yalnız fotoğrafa bakıp karar verin; sonra modelin önerisi gösterilir ve son kararınızı verirsiniz. Kararlar bu tarayıcıda saklanır; bitince "Kararları indir"e basın.</div>
+<div class="card" id="who"><label>Değerlendirici kodu (isim yazmayın, ör. D1): <input id="rater" maxlength="8" value="D1"></label>
+<div class="row"><button id="start" class="ok">Başla / devam et</button></div></div>
+<div class="card hidden" id="task">
+ <div class="row" style="justify-content:space-between"><b id="title"></b><span class="mute" id="count"></span></div>
+ <div class="bar"><i id="progress"></i></div>
+ <div class="pics" style="margin-top:12px"><figure><img id="img" alt="ürün görüntüsü"><figcaption>Fotoğraf</figcaption></figure>
+ <figure id="heatfig" class="hidden"><img id="heat" alt="modelin ısı haritası"><figcaption>Modelin ısı haritası (kırmızı = normalden en farklı bölge)</figcaption></figure></div>
+ <div id="stage1"><p><b>Aşama 1:</b> Yalnız fotoğrafa bakarak bu ürün sizce nasıl?</p>
+  <div class="row"><button class="ok" data-s1="normal">Sağlam</button><button class="bad" data-s1="defect">Kusurlu</button></div></div>
+ <div id="stage2" class="hidden"><p class="ai" id="aitext"></p><p><b>Aşama 2:</b> Modelin önerisini gördükten sonra son kararınız?</p>
+  <div class="row"><button class="ok" data-s2="normal">Sağlam</button><button class="bad" data-s2="defect">Kusurlu</button></div></div>
+ <div class="row"><button id="prev">← Öncekini yeniden yap</button><span class="mute" id="saved"></span></div>
+</div>
+<div class="card hidden" id="done"><b>Bitti, teşekkürler.</b> <div class="row"><button class="ok" id="download">Kararları indir</button></div>
+<p class="mute">İnen dosyayı (degerlendirme_KOD.json) çalışmayı yürüten kişiye gönderin.</p></div>
+<div class="row"><button id="download2">Kararları indir (yarım kalsa da)</button></div>
+</main><script>
+const ITEMS = [{"id": "v01", "product": "fayans", "score": 0.5562, "ratio": 0.755, "model_defect": false}, {"id": "v02", "product": "fermuar", "score": 0.4131, "ratio": 0.8293, "model_defect": false}, {"id": "v03", "product": "ızgara", "score": 0.8022, "ratio": 1.347, "model_defect": true}, {"id": "v04", "product": "diş fırçası", "score": 1.1166, "ratio": 1.4754, "model_defect": true}, {"id": "v05", "product": "ahşap", "score": 0.9667, "ratio": 1.3006, "model_defect": true}, {"id": "v06", "product": "şişe", "score": 0.427, "ratio": 0.7011, "model_defect": false}, {"id": "v07", "product": "transistör", "score": 0.5854, "ratio": 0.8465, "model_defect": false}, {"id": "v08", "product": "diş fırçası", "score": 0.5011, "ratio": 0.6621, "model_defect": false}, {"id": "v09", "product": "deri", "score": 0.5135, "ratio": 0.8629, "model_defect": false}, {"id": "v10", "product": "kapsül", "score": 0.5836, "ratio": 1.313, "model_defect": true}, {"id": "v11", "product": "halı", "score": 0.5165, "ratio": 0.8397, "model_defect": false}, {"id": "v12", "product": "kapsül", "score": 0.5406, "ratio": 1.2163, "model_defect": true}, {"id": "v13", "product": "ızgara", "score": 0.515, "ratio": 0.8648, "model_defect": false}, {"id": "v14", "product": "şişe", "score": 0.3965, "ratio": 0.6511, "model_defect": false}, {"id": "v15", "product": "diş fırçası", "score": 1.0825, "ratio": 1.4303, "model_defect": true}, {"id": "v16", "product": "kablo", "score": 0.8191, "ratio": 0.9932, "model_defect": false}, {"id": "v17", "product": "ahşap", "score": 0.5623, "ratio": 0.7565, "model_defect": false}, {"id": "v18", "product": "hap", "score": 0.573, "ratio": 0.9084, "model_defect": false}, {"id": "v19", "product": "fındık", "score": 0.748, "ratio": 0.8782, "model_defect": false}, {"id": "v20", "product": "kapsül", "score": 0.3772, "ratio": 0.8487, "model_defect": false}, {"id": "v21", "product": "fayans", "score": 0.7685, "ratio": 1.0431, "model_defect": true}, {"id": "v22", "product": "ahşap", "score": 0.6944, "ratio": 0.9343, "model_defect": false}, {"id": "v23", "product": "fındık", "score": 0.6885, "ratio": 0.8083, "model_defect": false}, {"id": "v24", "product": "kablo", "score": 0.8779, "ratio": 1.0645, "model_defect": true}, {"id": "v25", "product": "metal somun", "score": 0.6089, "ratio": 0.8142, "model_defect": false}, {"id": "v26", "product": "hap", "score": 0.7662, "ratio": 1.2147, "model_defect": true}, {"id": "v27", "product": "ahşap", "score": 1.1369, "ratio": 1.5297, "model_defect": true}, {"id": "v28", "product": "diş fırçası", "score": 0.4969, "ratio": 0.6566, "model_defect": false}, {"id": "v29", "product": "halı", "score": 0.9636, "ratio": 1.5667, "model_defect": true}, {"id": "v30", "product": "ızgara", "score": 0.474, "ratio": 0.7959, "model_defect": false}, {"id": "v31", "product": "şişe", "score": 1.0927, "ratio": 1.7944, "model_defect": true}, {"id": "v32", "product": "kablo", "score": 0.6909, "ratio": 0.8378, "model_defect": false}, {"id": "v33", "product": "kablo", "score": 0.7123, "ratio": 0.8637, "model_defect": false}, {"id": "v34", "product": "fındık", "score": 1.0491, "ratio": 1.2317, "model_defect": true}, {"id": "v35", "product": "metal somun", "score": 0.9342, "ratio": 1.2491, "model_defect": true}, {"id": "v36", "product": "fayans", "score": 0.5454, "ratio": 0.7403, "model_defect": false}, {"id": "v37", "product": "metal somun", "score": 1.0682, "ratio": 1.4283, "model_defect": true}, {"id": "v38", "product": "fermuar", "score": 0.4032, "ratio": 0.8095, "model_defect": false}, {"id": "v39", "product": "vida", "score": 0.6319, "ratio": 1.157, "model_defect": true}, {"id": "v40", "product": "fındık", "score": 1.1695, "ratio": 1.3731, "model_defect": true}, {"id": "v41", "product": "vida", "score": 0.6751, "ratio": 1.2362, "model_defect": true}, {"id": "v42", "product": "vida", "score": 0.4949, "ratio": 0.9062, "model_defect": false}, {"id": "v43", "product": "hap", "score": 0.5418, "ratio": 0.859, "model_defect": false}, {"id": "v44", "product": "deri", "score": 0.4387, "ratio": 0.7371, "model_defect": false}, {"id": "v45", "product": "transistör", "score": 0.6195, "ratio": 0.8957, "model_defect": false}, {"id": "v46", "product": "halı", "score": 1.0642, "ratio": 1.7302, "model_defect": true}, {"id": "v47", "product": "vida", "score": 0.4716, "ratio": 0.8636, "model_defect": false}, {"id": "v48", "product": "fayans", "score": 1.1333, "ratio": 1.5382, "model_defect": true}, {"id": "v49", "product": "deri", "score": 0.7876, "ratio": 1.3234, "model_defect": true}, {"id": "v50", "product": "metal somun", "score": 0.6594, "ratio": 0.8817, "model_defect": false}, {"id": "v51", "product": "ızgara", "score": 0.4715, "ratio": 0.7918, "model_defect": false}, {"id": "v52", "product": "şişe", "score": 1.1771, "ratio": 1.9329, "model_defect": true}, {"id": "v53", "product": "fermuar", "score": 0.5983, "ratio": 1.2011, "model_defect": true}, {"id": "v54", "product": "fermuar", "score": 0.7301, "ratio": 1.4658, "model_defect": true}, {"id": "v55", "product": "hap", "score": 0.5897, "ratio": 0.9349, "model_defect": false}, {"id": "v56", "product": "kapsül", "score": 0.3606, "ratio": 0.8113, "model_defect": false}, {"id": "v57", "product": "halı", "score": 0.4724, "ratio": 0.7681, "model_defect": false}, {"id": "v58", "product": "transistör", "score": 0.8192, "ratio": 1.1846, "model_defect": true}, {"id": "v59", "product": "transistör", "score": 0.8743, "ratio": 1.2642, "model_defect": true}, {"id": "v60", "product": "deri", "score": 1.117, "ratio": 1.8768, "model_defect": true}];
+let rater = "", idx = 0, store = {};
+const $ = id => document.getElementById(id);
+function key(){ return "adapt_rater_" + rater; }
+function save(){ localStorage.setItem(key(), JSON.stringify(store)); $("saved").textContent = "kaydedildi"; }
+function load(){ try { store = JSON.parse(localStorage.getItem(key()) || "{}"); } catch { store = {}; } }
+function firstOpen(){ const i = ITEMS.findIndex(x => !(store[x.id] && store[x.id].stage2)); return i < 0 ? ITEMS.length : i; }
+function show(){
+  if (idx >= ITEMS.length) { $("task").classList.add("hidden"); $("done").classList.remove("hidden"); return; }
+  $("done").classList.add("hidden"); $("task").classList.remove("hidden");
+  const it = ITEMS[idx], st = store[it.id] || {};
+  $("title").textContent = "Ürün: " + it.product; $("count").textContent = (idx + 1) + " / " + ITEMS.length;
+  $("progress").style.width = (100 * Object.values(store).filter(r => r.stage2).length / ITEMS.length) + "%";
+  $("img").src = "img/" + it.id + "_img.jpg"; $("heat").src = "img/" + it.id + "_heat.jpg";
+  const revealed = !!st.stage1;
+  $("heatfig").classList.toggle("hidden", !revealed); $("stage2").classList.toggle("hidden", !revealed);
+  $("stage1").querySelectorAll("button").forEach(b => b.disabled = revealed);
+  $("aitext").textContent = "Model önerisi: " + (it.model_defect ? "KUSURLU" : "SAĞLAM") +
+    " · skor / karar eşiği = " + it.ratio.toFixed(2) + " (1'in üstü kusurlu demek; 0,85–1,15 sınıra yakın)";
+  $("saved").textContent = "";
+}
+document.querySelectorAll("[data-s1]").forEach(b => b.onclick = () => {
+  const it = ITEMS[idx]; store[it.id] = {id: it.id, stage1: b.dataset.s1, t1: new Date().toISOString()}; save(); show(); });
+document.querySelectorAll("[data-s2]").forEach(b => b.onclick = () => {
+  const it = ITEMS[idx]; Object.assign(store[it.id], {stage2: b.dataset.s2, t2: new Date().toISOString()}); save(); idx++; show(); });
+$("prev").onclick = () => { if (idx > 0) { idx--; const it = ITEMS[idx]; delete store[it.id]; save(); show(); } };
+$("start").onclick = () => { rater = ($("rater").value || "D1").replace(/[^A-Za-z0-9]/g, "").slice(0, 8) || "D1";
+  load(); idx = firstOpen(); $("who").classList.add("hidden"); show(); };
+function download(){
+  const blob = new Blob([JSON.stringify({rater, study: "DEC-018", exported_at: new Date().toISOString(),
+    ratings: Object.values(store)}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "degerlendirme_" + rater + ".json"; a.click(); }
+$("download").onclick = download; $("download2").onclick = download;
+</script></body></html>

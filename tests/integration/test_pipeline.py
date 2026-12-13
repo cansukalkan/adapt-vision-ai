@@ -127,10 +127,11 @@ def test_standard_chain_hands_off_through_every_sub_role_in_order(setup):
         "quality_inspector", "duplicate_detector", "data_reliability", "bank_keeper",
         "feature_extractor", "patch_matcher", "heatmap_artist", "lineage_keeper",
         "vision_analyst", "router", "schema_gatekeeper", "permission_gatekeeper", "validator",
-        "evidence_researcher", "validator", "maintenance_advisor", "reporter",
+        "router", "evidence_researcher", "validator", "maintenance_advisor", "reporter",
             "acceptance_judge", "supervisor"]
     events = _live_events(factory)
-    assert events[-1] == ("review_requested", "human_review", None, "waiting_human")
+    # DEC-018 §1: net vaka (oran sınırdan uzak, modeller aynı tarafta) otomatik karar alır
+    assert events[-1] == ("auto_decided", "router", None, "completed")
     assert any(t == "tool_progress" and r == "bank_keeper" for t, r, _, _ in events)
     assert _steps(factory) == list(STEPS)
 
@@ -142,11 +143,15 @@ def test_every_role_that_works_exists_in_the_thirty_agent_office(setup):
     assert roles <= set(load_layout().role_ids())
 
 
-def test_case_ends_awaiting_review_with_a_prediction(setup):
+def test_clear_case_is_auto_decided_with_a_prediction(setup):
     factory, case, tools, pipeline = setup
     pipeline.run(_claim(factory))
     with session_scope(factory) as session:
-        assert session.get(Case, case.id).status == "awaiting_review"
+        assert session.get(Case, case.id).status == "auto_decided"
+        triage = session.scalars(select(AgentResult).where(
+            AgentResult.step == "triage")).one()
+        assert triage.role_id == "router" and triage.output["route"] == "auto"
+        assert triage.output["decision"] == "defect"
         prediction = session.scalars(select(Prediction)).one()
         assert prediction.score == 9.5 and prediction.case_id == case.id
         assert session.scalars(select(Job)).one().status == "completed"
@@ -172,7 +177,19 @@ def test_clear_case_calls_no_extra_expert_and_records_why(setup):
     assert review["route"] == "standart" and review["optional_steps"] == []
     skipped = {n["role_id"] for n in review["not_called"]}
     assert {"failure_analyst", "dbade_decision"} <= skipped
-    assert "classic" not in tools.calls
+    # İkinci görüş adımı çağrılmadı; klasik model yalnız Yönlendirme'de bir kez (çelişki denetimi)
+    assert tools.calls.get("classic") == 1
+
+
+def test_with_auto_routing_off_every_case_goes_to_the_human(session_factory):
+    case, pipeline = _setup(session_factory, FakeTools())
+    pipeline.auto_route = False
+    pipeline.run(_claim(session_factory))
+    with session_scope(session_factory) as session:
+        assert session.get(Case, case.id).status == "awaiting_review"
+        triage = session.scalars(select(AgentResult).where(
+            AgentResult.step == "triage")).one().output
+        assert triage["route"] == "human" and "kapalı" in triage["reasons"][0]
 
 
 def test_score_near_reference_routes_to_failure_analyst_second_opinion(session_factory):
@@ -310,7 +327,7 @@ def test_worker_processes_one_queued_case_end_to_end(setup, database_url, monkey
     settings = Settings(_env_file=None, database_url=database_url)
     worker_module.Worker(settings, worker_id="test:w2", log=lambda m: None).run(once=True)
     with session_scope(factory) as session:
-        assert session.get(Case, case.id).status == "awaiting_review"
+        assert session.get(Case, case.id).status == "auto_decided"
         assert session.get(WorkerRow, "test:w2").status == "stopped"
 
 
@@ -366,4 +383,4 @@ def test_worker_survives_a_lost_database_connection_and_resumes(setup, database_
     assert worker.reconnects == 2
     assert sum("bağlantısı koptu" in m for m in logs) == 2
     with session_scope(factory) as session:
-        assert session.get(Case, case.id).status == "awaiting_review"
+        assert session.get(Case, case.id).status == "auto_decided"

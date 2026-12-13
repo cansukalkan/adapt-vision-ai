@@ -1,0 +1,36 @@
+dev_confirm bottle       16 görüntü · 3 sn
+dev_confirm cable        30 görüntü · 6 sn
+dev_confirm capsule      26 görüntü · 1 sn
+dev_confirm carpet       23 görüntü · 5 sn
+dev_confirm grid         14 görüntü · 0 sn
+dev_confirm hazelnut     22 görüntü · 5 sn
+dev_confirm leather      25 görüntü · 5 sn
+dev_confirm metal_nut    23 görüntü · 1 sn
+dev_confirm pill         33 görüntü · 4 sn
+dev_confirm screw        33 görüntü · 4 sn
+dev_confirm tile         24 görüntü · 1 sn
+dev_confirm toothbrush    8 görüntü · 3 sn
+dev_confirm transistor   20 görüntü · 5 sn
+dev_confirm wood         16 görüntü · 5 sn
+dev_confirm zipper       29 görüntü · 1 sn
+dev_search  bottle       34 görüntü · 1 sn
+dev_search  cable        60 görüntü · 3 sn
+dev_search  capsule      54 görüntü · 307 sn
+dev_search  carpet       46 görüntü · 2 sn
+dev_search  grid         34 görüntü · 1 sn
+dev_search  hazelnut     44 görüntü · 2 sn
+dev_search  leather      48 görüntü · 2 sn
+dev_search  metal_nut    46 görüntü · 1 sn
+dev_search  pill         67 görüntü · 2 sn
+dev_search  screw        63 görüntü · 2 sn
+dev_search  tile         48 görüntü · 2 sn
+dev_search  toothbrush   17 görüntü · 1 sn
+dev_search  transistor   40 görüntü · 2 sn
+dev_search  wood         32 görüntü · 2 sn
+dev_search  zipper       62 görüntü · 3 sn
+dev_confirm R0 auto 247/342 acc 0.996 caught 13/14
+dev_confirm R1 auto 140/342 acc 0.993 caught 13/14
+dev_confirm R2 auto 219/342 acc 0.995 caught 13/14
+dev_search R0 auto 474/695 acc 0.998 caught 19/20
+dev_search R1 auto 299/695 acc 0.997 caught 19/20
+dev_search R2 auto 417/695 acc 1.000 caught 20/20

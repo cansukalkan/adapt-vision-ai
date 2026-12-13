@@ -53,6 +53,7 @@ class CaseTools(Protocol):
     def heatmap(self, path: Path, category: str) -> dict[str, Any]: ...
     def classic(self, path: Path, category: str) -> dict[str, Any]: ...
     def error_profile(self, category: str) -> dict[str, Any]: ...
+    def apply_feedback(self, category: str, image: str) -> dict[str, Any]: ...
 
 
 class RealCaseTools:
@@ -67,12 +68,14 @@ class RealCaseTools:
             from adapt_vision.vision.patchcore_case import PatchCoreAnalyzer
 
             self.model_config = None
-            self.analyzer = PatchCoreAnalyzer(paths, entry["candidate"], entry["thresholds"])
+            self.analyzer = PatchCoreAnalyzer(paths, entry["candidate"], entry["thresholds"],
+                                              entry.get("bank_extras"))
         else:
             self.model_config = config or registry.active_config()
             self.analyzer = Analyzer(paths, registry.bank_config(self.model_config),
                                      registry.encoder_for(self.model_config))
         self._classic: Analyzer | None = None
+        self.registry_path = registry.REGISTRY_PATH
         self._train_vectors: dict[str, list[tuple[str, Any]]] = {}
 
     def _variant(self, name: str | None):
@@ -258,6 +261,77 @@ class RealCaseTools:
                 "normal_reference_max": round(reference, 4),
                 "above_reference": score > reference,
                 "ratio_to_reference": round(score / max(reference, 1e-9), 4)}
+
+    def apply_feedback(self, category: str, image: str) -> dict[str, Any]:
+        """Geri besleme (DEC-018 §2): insan onaylı sağlam görüntüyü bankaya ekler, eşiği
+        ``dev_search``'te yeniden seçer, yeni sürüm açar; ``dev_confirm`` güvenlik kapısını
+        geçerse etkinleştirir. Final test görüntüsü hiçbir aşamada kullanılmaz."""
+        from adapt_vision.domain.errors import AppError, ErrorCode
+        from adapt_vision.evaluation.model_search import labelled
+        from adapt_vision.evaluation.thresholds import threshold_metrics, youden_threshold
+        from adapt_vision.vision import registry
+        from adapt_vision.vision.patchcore_case import PatchCoreAnalyzer
+
+        if not self.patchcore:
+            raise AppError(ErrorCode.INVALID_SCHEMA,
+                           "Geri besleme yalnız PatchCore (v3) modelinde çalışır.", 409)
+        root = self.paths.project_root
+        source = self._fixture_sources().get(image)  # demo kopyası → ham veri kaynağı
+        target = self.paths.raw_root / source if source else root / image
+        partition = self.analyzer.guard.assert_research_access(target)  # final test → hata
+        relative = target.resolve().relative_to(root.resolve()).as_posix()
+        data = registry.load(self.registry_path)
+        base = data["active"]
+        entry = data["versions"][base]
+        extras = {k: list(v) for k, v in entry.get("bank_extras", {}).items()}
+        if relative in extras.get(category, []):
+            raise AppError(ErrorCode.IDEMPOTENCY_CONFLICT, "Bu görüntü zaten bankada.", 409)
+        extras[category] = sorted({*extras.get(category, []), relative})
+        new = PatchCoreAnalyzer(self.paths, entry["candidate"], entry["thresholds"], extras)
+        excluded = {(root / p).resolve() for p in extras[category]}
+
+        def rows(part: str) -> list[tuple[Path, int]]:
+            return [(p, y) for p, y, _ in labelled(new.guard, category, part)
+                    if p.resolve() not in excluded]
+
+        def scores(analyzer, items) -> list[float]:
+            bank = analyzer.bank_for(category)
+            return [bank.score(analyzer.features(p))[0] for p, _ in items]
+
+        search, confirm = rows("dev_search"), rows("dev_confirm")
+        threshold = youden_threshold([y for _, y in search], scores(new, search))
+        old = entry["thresholds"][category]
+        labels = [y for _, y in confirm]
+        before = threshold_metrics(labels, scores(self.analyzer, confirm), float(old["value"]))
+        after = threshold_metrics(labels, scores(new, confirm), threshold)
+        promoted = after["balanced_accuracy"] >= before["balanced_accuracy"]
+        family = base.split("-gb")[0]
+        version = f"{family}-gb{sum(v.startswith(family + '-gb') for v in data['versions']) + 1}"
+        thresholds = {k: dict(v) for k, v in entry["thresholds"].items()}
+        thresholds[category] = {
+            "value": threshold, "source": "dev_search_youden_feedback", "preregistered": "DEC-018",
+            "previous": float(old["value"]), "n_bank_extras": len(extras[category]),
+            "dev_confirm": {"balanced_accuracy": after["balanced_accuracy"],
+                            "specificity": after["specificity"], "recall": after["recall"],
+                            "n": len(labels)}}
+        registry.register_patchcore(
+            version, entry["candidate"], thresholds,
+            f"{base} + insan onaylı {len(extras[category])} sağlam görüntü ({category}); "
+            "DEC-018 geri besleme", self.paths, root, self.registry_path, extras, base)
+        if promoted:
+            registry.promote(version, None, root, self.registry_path)
+            self.analyzer = new
+            self.model_entry = registry.active_entry(self.registry_path)
+        gate = (f"dev_confirm dengeli doğruluk {before['balanced_accuracy']:.3f} → "
+                f"{after['balanced_accuracy']:.3f}")
+        return {"version": version, "parent": base, "promoted": promoted,
+                "category": category, "image": relative, "partition": partition,
+                "threshold_before": float(old["value"]), "threshold_after": threshold,
+                "dev_confirm_before": before, "dev_confirm_after": after,
+                "n_bank_extras": len(extras[category]),
+                "summary": (f"{version} kaydedildi ve etkinleştirildi ({gate})." if promoted else
+                            f"{version} kaydedildi ama etkinleştirilmedi: güvenlik kapısı "
+                            f"geçilemedi ({gate}).")}
 
     def _patchcore_error_profile(self, category: str) -> dict[str, Any]:
         """Hata Analisti için v3'ün dev_search'teki en zayıf kusur türleri (DEC-010 araması)."""

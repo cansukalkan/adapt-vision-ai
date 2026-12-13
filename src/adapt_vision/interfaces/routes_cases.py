@@ -29,8 +29,9 @@ from adapt_vision.storage import repositories as repo
 from adapt_vision.storage.models import AgentResult, Asset, Case, HumanReview, Prediction
 
 REANALYZABLE = ("created", "failed", "awaiting_review", "analyzed", "approved", "rejected",
-                "needs_evidence")
-REVIEWABLE = ("awaiting_review", "needs_evidence")
+                "needs_evidence", "auto_decided")
+# Otomatik karar alan vaka da insan tarafından açılıp düzeltilebilir (DEC-018 §1).
+REVIEWABLE = ("awaiting_review", "needs_evidence", "auto_decided")
 
 
 def asset_out(asset: Asset) -> AssetOut:
@@ -65,6 +66,22 @@ def _analysis(prediction: Prediction | None, validate: AgentResult | None) -> An
         overlay_url=f"/api/predictions/{prediction.id}/overlay" if prediction.overlay_uri else None,
         model_version=prediction.model_version, notes=notes, created_at=prediction.created_at,
     )
+
+
+CANDIDATE_LABELS = {"pending": "Onay bekliyor", "approved": "Onaylandı, bankaya ekleniyor",
+                    "declined": "Geri çevrildi", "applied": "Bankaya eklendi",
+                    "failed": "Eklenemedi"}
+
+
+def _candidate_out(session: Session, c) -> dict:
+    """Aday kuyruğu satırı (DEC-018 §2)."""
+    return {"id": c.id, "case_id": c.case_id, "category": c.category, "status": c.status,
+            "status_label": CANDIDATE_LABELS.get(c.status, c.status),
+            "score": c.score, "threshold": c.threshold, "note": c.note,
+            "image_url": f"/api/assets/{session.get(Case, c.case_id).asset_id}/image",
+            "result": c.result or {},
+            "created_at": c.created_at.isoformat() if c.created_at else None,
+            "decided_at": c.decided_at.isoformat() if c.decided_at else None}
 
 
 def _consistency(result: AgentResult | None, case_id: str) -> dict | None:
@@ -128,6 +145,9 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
                 ("version", "passed", "score", "checks", "critical_failed")}
                if latest.get("judge") else None),
         consistency=_consistency(latest.get("consistency"), case.id),
+        triage=({k: latest["triage"].output.get(k) for k in
+                 ("route", "reasons", "decision", "rule", "ratio", "classic_above")}
+                if "triage" in latest else None),
         reviews=reviews,
         created_at=case.created_at, asset=asset_out(asset),
     )
@@ -212,6 +232,8 @@ def build_case_router() -> APIRouter:
         case.status = REVIEW_TO_STATUS[body.decision]
         if body.decision == "needs_evidence":  # Öncelik 6: dönüşüm altında tutarlılık
             repo.queue_evidence(session, case)
+        if body.decision == "reject":  # DEC-018 §2: "aslında sağlam" → aday kuyruğu
+            repo.add_bank_candidate(session, case, body.note)
         case.updated_at = func.clock_timestamp()
         repo.append_event(session, event_type="review_completed", trace_id=case.id,
                           role_id="human_review", status="completed",
@@ -219,6 +241,25 @@ def build_case_router() -> APIRouter:
                                   + (f" — {body.note}" if body.note else ""))
         session.flush()
         return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+
+    @router.get("/bank-candidates")
+    def bank_candidates(session: Session = SESSION) -> list[dict]:
+        """Geri besleme aday kuyruğu (DEC-018 §2)."""
+        return [_candidate_out(session, c) for c in repo.list_bank_candidates(session)]
+
+    @router.post("/bank-candidates/{candidate_id}/decision")
+    def decide_candidate(candidate_id: str, body: dict, session: Session = SESSION) -> dict:
+        decision = body.get("decision")
+        if decision not in ("approve", "decline"):
+            raise AppError(ErrorCode.INVALID_SCHEMA, "Karar 'approve' ya da 'decline' olmalı.", 422)
+        candidate = repo.decide_bank_candidate(session, candidate_id, decision == "approve")
+        repo.append_event(session, event_type="review_completed", trace_id=candidate.case_id,
+                          role_id="human_review", status="completed",
+                          summary=("Aday kuyruğu: görüntü bankaya eklenecek (onaylandı)"
+                                   if decision == "approve" else
+                                   "Aday kuyruğu: görüntü bankaya eklenmeyecek (geri çevrildi)"))
+        session.flush()
+        return _candidate_out(session, candidate)
 
     @router.get("/models/quality/{category}")
     def model_quality(category: str, request: Request) -> dict:

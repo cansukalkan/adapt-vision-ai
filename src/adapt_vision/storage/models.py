@@ -30,7 +30,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 CASE_STATUSES = (
     "created", "queued", "analyzing", "awaiting_review", "analyzed", "failed", "cancelled",
-    "approved", "rejected", "needs_evidence",
+    "approved", "rejected", "needs_evidence", "auto_decided",
 )
 REVIEW_DECISIONS = ("approve", "reject", "needs_evidence")
 MESSAGE_GATES = ("accepted", "corrected", "rejected", "fallback")
@@ -375,6 +375,38 @@ class AgentMessageRow(Base):
     gate_notes: Mapped[list[Any]] = mapped_column(JSONB, nullable=False,
                                                   server_default=text("'[]'::jsonb"))
     created_at: Mapped[datetime] = _created()
+
+
+BANK_CANDIDATE_STATUSES = ("pending", "approved", "declined", "applied", "failed")
+
+
+class BankCandidate(Base):
+    """Geri besleme döngüsü (DEC-018 §2): insanın "aslında sağlam" dediği görüntü.
+
+    İkinci bir insan onayından sonra banka güncelleme işi onu bellek bankasına ekler.
+    """
+
+    __tablename__ = "bank_candidates"
+    __table_args__ = (
+        CheckConstraint(_in("status", BANK_CANDIDATE_STATUSES), name="ck_bank_candidates_status"),
+        UniqueConstraint("case_id", name="uq_bank_candidates_case"),
+        Index("ix_bank_candidates_status", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.id", ondelete="CASCADE"),
+                                         nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    image_path: Mapped[str] = mapped_column(Text, nullable=False)
+    partition: Mapped[str | None] = mapped_column(String(32))
+    score: Mapped[float | None] = mapped_column(Float)
+    threshold: Mapped[float | None] = mapped_column(Float)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="pending")
+    note: Mapped[str | None] = mapped_column(Text)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False,
+                                                   server_default=text("'{}'::jsonb"))
+    created_at: Mapped[datetime] = _created()
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class HumanReview(Base):

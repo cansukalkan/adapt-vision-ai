@@ -47,13 +47,13 @@ def _rejudge(session_factory, job_id, case_id, pipeline):
                           PROJECT_ROOT)
 
 
-def test_clean_case_passes_dod_and_goes_to_review(client, session_factory):
+def test_clean_case_passes_dod_and_is_auto_decided(client, session_factory):
     case_id, job_id, pipeline = _run(client, session_factory)
     with session_scope(session_factory) as session:
         judged = session.scalars(select(AgentResult).where(
             AgentResult.job_id == job_id, AgentResult.step == "judge")).one()
         assert judged.output["passed"] is True and judged.role_id == "acceptance_judge"
-        assert session.get(Case, case_id).status == "awaiting_review"
+        assert session.get(Case, case_id).status == "auto_decided"  # DEC-018 §1
     assert all(c["ok"] for c in _rejudge(session_factory, job_id, case_id, pipeline)["checks"])
 
 

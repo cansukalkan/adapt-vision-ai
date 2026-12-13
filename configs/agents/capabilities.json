@@ -3,7 +3,7 @@
  "note": "Ajan yetenek etiketleri ve görev dağıtım grafı (TAG, DEC-011 §8). Her adım bir etiket ister; o etiketi taşıyan TEK rol adımı alır. Vaka zinciri rol atamasını çalışırken buradan yapar.",
  "roles": {
   "supervisor": ["case.intake", "case.finalize"],
-  "router": ["routing.rules", "routing.review"],
+  "router": ["routing.rules", "routing.review", "routing.triage"],
   "session_manager": ["session.control"],
   "queue_manager": ["queue.claim"],
   "budget_keeper": ["budget.control"],
@@ -58,7 +58,8 @@
    {"step": "reanalysis", "requires": "vision.compare", "after": ["reanalysis_match"], "optional": true},
    {"step": "second_opinion", "requires": "vision.second_opinion", "after": ["budget"], "optional": true},
    {"step": "validate", "requires": "verify.result", "after": ["permission"]},
-   {"step": "evidence", "requires": "evidence.search", "after": ["validate"]},
+   {"step": "triage", "requires": "routing.triage", "after": ["validate"]},
+   {"step": "evidence", "requires": "evidence.search", "after": ["triage"]},
    {"step": "claim_check", "requires": "verify.claims", "after": ["evidence"]},
    {"step": "maintenance", "requires": "advice.maintenance", "after": ["claim_check"]},
    {"step": "report", "requires": "report.write", "after": ["maintenance"]},

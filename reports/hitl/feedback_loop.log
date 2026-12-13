@@ -1,0 +1,47 @@
+bottle      aday  0 · dengeli doğruluk A 1.000 B 1.000 C 1.000 · AUROC A 1.000 C 1.000 · 0 sn
+cable       aday  8 · dengeli doğruluk A 0.917 B 0.917 C 0.972 · AUROC A 0.995 C 0.977 · 89 sn
+capsule     aday  1 · dengeli doğruluk A 0.900 B 0.900 C 0.900 · AUROC A 0.971 C 1.000 · 85 sn
+carpet      aday  3 · dengeli doğruluk A 0.917 B 0.917 C 0.917 · AUROC A 1.000 C 1.000 · 107 sn
+grid        aday  0 · dengeli doğruluk A 0.950 B 0.950 C 0.950 · AUROC A 0.975 C 0.975 · 0 sn
+hazelnut    aday  7 · dengeli doğruluk A 1.000 B 1.000 C 1.000 · AUROC A 1.000 C 1.000 · 161 sn
+leather     aday  1 · dengeli doğruluk A 1.000 B 1.000 C 1.000 · AUROC A 1.000 C 1.000 · 102 sn
+metal_nut   aday  3 · dengeli doğruluk A 1.000 B 1.000 C 1.000 · AUROC A 1.000 C 1.000 · 93 sn
+pill        aday  5 · dengeli doğruluk A 0.846 B 0.846 C 0.829 · AUROC A 0.914 C 0.914 · 121 sn
+screw       aday  8 · dengeli doğruluk A 0.917 B 0.917 C 0.875 · AUROC A 0.985 C 0.985 · 130 sn
+tile        aday  1 · dengeli doğruluk A 1.000 B 1.000 C 0.929 · AUROC A 1.000 C 1.000 · 91 sn
+toothbrush  aday  0 · dengeli doğruluk A 0.917 B 0.917 C 0.917 · AUROC A 1.000 C 1.000 · 0 sn
+transistor  aday  9 · dengeli doğruluk A 1.000 B 1.000 C 1.000 · AUROC A 1.000 C 1.000 · 75 sn
+wood        aday  1 · dengeli doğruluk A 0.958 B 0.958 C 0.833 · AUROC A 0.979 C 0.979 · 91 sn
+zipper      aday  0 · dengeli doğruluk A 1.000 B 1.000 C 1.000 · AUROC A 1.000 C 1.000 · 0 sn
+{
+ "A": {
+  "auroc": 0.9880167548500882,
+  "balanced_accuracy": 0.9548174603174604,
+  "specificity": 0.9538888888888889,
+  "recall": 0.9557460317460317,
+  "fp": 4,
+  "fn": 10
+ },
+ "B": {
+  "auroc": 0.9880167548500882,
+  "balanced_accuracy": 0.9548174603174604,
+  "specificity": 0.9538888888888889,
+  "recall": 0.9557460317460317,
+  "fp": 4,
+  "fn": 10
+ },
+ "C": {
+  "auroc": 0.9886869488536155,
+  "balanced_accuracy": 0.9414021164021165,
+  "specificity": 0.9193650793650794,
+  "recall": 0.9634391534391534,
+  "fp": 7,
+  "fn": 8
+ },
+ "n_candidates": 47,
+ "n_categories_with_candidates": 11,
+ "c_minus_b_balanced": -0.013415343915343929,
+ "c_minus_b_auroc": 0.000670194003527332,
+ "improved": 1,
+ "worsened": 4
+}

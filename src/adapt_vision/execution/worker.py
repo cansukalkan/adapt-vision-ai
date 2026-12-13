@@ -21,6 +21,7 @@ from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import OperationalError
 
+from adapt_vision.agents.bank_update_runner import BankUpdateRunner
 from adapt_vision.agents.campaign_pipeline import CampaignPipeline
 from adapt_vision.agents.case_tools import RealCaseTools
 from adapt_vision.agents.consistency_runner import ConsistencyRunner
@@ -128,10 +129,13 @@ class Worker:
         self._campaigns: CampaignPipeline | None = None
         tools = make_case_tools(settings)
         self.pipeline = CasePipeline(self.factory, settings.project_root, tools,
-                                     self.worker_id)
+                                     self.worker_id, auto_route=settings.auto_route)
         # "Ek kanıt iste" işi aynı araçları (aynı model ve önbellek) kullanır.
         self.evidence = ConsistencyRunner(self.factory, settings.project_root, tools,
                                           self.worker_id, ROLE_OF["heatmap"])
+        # DEC-018 §2: onaylı adayı bankaya ekleyen iş (Banka Sorumlusu)
+        self.bank_update = BankUpdateRunner(self.factory, settings.project_root, tools,
+                                            self.worker_id, ROLE_OF["bank"])
         self.stopping = False
         self.reconnects = 0
         self._sleep = time.sleep
@@ -158,8 +162,10 @@ class Worker:
         Dönüş: (alınabilecek iş türleri, açık oturum kimliği)."""
         status = get_status(session)
         if status is not None and status.can_start_new_work:
-            return (jobs.CASE_PIPELINE, jobs.CASE_EVIDENCE, CAMPAIGN_JOB), status.session_id
-        return (jobs.CASE_PIPELINE, jobs.CASE_EVIDENCE), status.session_id if status else None
+            return (jobs.CASE_PIPELINE, jobs.CASE_EVIDENCE, jobs.BANK_UPDATE,
+                    CAMPAIGN_JOB), status.session_id
+        return ((jobs.CASE_PIPELINE, jobs.CASE_EVIDENCE, jobs.BANK_UPDATE),
+                status.session_id if status else None)
 
     def _request_stop(self, *_args) -> None:
         if not self.stopping:
@@ -215,7 +221,8 @@ class Worker:
                     self._beat("busy", job.id)
                     self.log(f"İş alındı: {job.id} (vaka {job.case_id})")
                     runner = (self.campaigns if job.kind == CAMPAIGN_JOB else self.evidence
-                              if job.kind == jobs.CASE_EVIDENCE else self.pipeline)
+                              if job.kind == jobs.CASE_EVIDENCE else self.bank_update
+                              if job.kind == jobs.BANK_UPDATE else self.pipeline)
                     outcome = runner.run(job, should_stop=lambda: self.stopping)
                     self.log(f"İş bitti: {job.id} → {outcome}")
                     if once:

@@ -24,6 +24,7 @@ from adapt_vision.storage.models import Job
 MAX_ATTEMPTS = 3
 CASE_PIPELINE = "case_pipeline"
 CASE_EVIDENCE = "case_evidence"  # "Ek kanıt iste": dönüşüm altında tutarlılık (Öncelik 6)
+BANK_UPDATE = "bank_update"  # geri besleme: onaylı sağlamı bankaya ekle (DEC-018 §2)
 
 
 def _lease_until(seconds: int):

@@ -43,6 +43,30 @@ export interface TrailStep {
   created_at: string;
 }
 
+export interface Triage {
+  route: "auto" | "human";
+  reasons: string[];
+  decision: "defect" | "normal";
+  rule: string;
+  ratio: number;
+  classic_above: boolean | null;
+}
+
+export interface BankCandidate {
+  id: string;
+  case_id: string;
+  category: string;
+  status: "pending" | "approved" | "declined" | "applied" | "failed";
+  status_label: string;
+  score: number | null;
+  threshold: number | null;
+  note: string | null;
+  image_url: string;
+  result: { version?: string; promoted?: boolean; summary?: string };
+  created_at: string | null;
+  decided_at: string | null;
+}
+
 export interface Case {
   id: string;
   asset_id: string;
@@ -85,6 +109,7 @@ export interface Case {
   judge?: { version: string; passed: boolean; score: number; critical_failed: string[];
     checks: { id: string; title: string; ok: boolean; critical: boolean; detail: string }[] } | null;
   consistency?: Consistency | null;
+  triage?: Triage | null;
   created_at: string;
   asset: Asset;
 }
@@ -432,6 +457,7 @@ export interface ProjectSummary {
   metrics_extended?: MetricsExtended;
   dbade_v2?: DbadeV2;
   decisions: { id: string; title: string; status: string }[];
+  hitl?: HitlSummary | null;
 }
 
 export interface DbadeComparison { a: string; b: string; role: string; unit?: string; n_cells: number;
@@ -469,4 +495,16 @@ export interface Architecture {
   components: { id: string; name: string; ok: boolean | null; detail: string }[];
   case_graph: { chain: string; nodes: { step: string; requires: string; role: string; optional: boolean }[];
     edges: { from: string; to: string }[] };
+}
+
+export interface HitlRoutingCell {
+  n: number; n_auto: number; auto_share: number; auto_accuracy: number | null; auto_errors: number;
+  v3_errors: number; errors_routed_to_human: number; v3_accuracy: number; system_accuracy_upper: number;
+}
+
+export interface HitlSummary {
+  routing: Record<string, Record<string, HitlRoutingCell>>;
+  feedback?: Record<string, number>;
+  raters?: { n_items: number; n_raters: number; pairs: { a: string; b: string; n: number; kappa1: number | null; kappa2: number | null }[];
+    fleiss: Record<string, number | null> };
 }

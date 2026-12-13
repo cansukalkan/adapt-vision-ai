@@ -160,6 +160,7 @@ input::placeholder { color: var(--text-muted); }
 /* ---------- Durum etiketleri ---------- */
 .pill { background: var(--border); color: var(--text); }
 .pill-queued, .pill-analyzing, .pill-c-queued, .pill-c-completed { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); }
+.pill-auto_decided { background: var(--ok-soft, rgba(47, 174, 107, .12)); color: var(--ok, #2fae6b); border-color: var(--ok-line, rgba(47, 174, 107, .45)); }
 .pill-awaiting_review, .pill-needs_evidence, .pill-s-paused, .pill-c-paused { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
 .pill-approved, .pill-s-active, .pill-c-running { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
 .pill-failed, .pill-rejected, .pill-c-failed, .sev-blocking, .flag.bad { background: var(--accent); color: var(--bg); border-color: var(--accent); }

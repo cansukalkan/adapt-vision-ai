@@ -2,7 +2,7 @@
 
 import type {
   Asset, Campaign, Case, EventPage, ExperimentCatalog, HealthReport, Layout, ModelQuality,
-  Architecture, MatrixResponse, MetricsExtended, OfficeState, ProjectSummary, WorkSession,
+  Architecture, BankCandidate, MatrixResponse, MetricsExtended, OfficeState, ProjectSummary, WorkSession,
 } from "./types";
 
 export class ApiError extends Error {
@@ -51,6 +51,11 @@ export const api = {
   review: (id: string, decision: "approve" | "reject" | "needs_evidence", note?: string) =>
     request<Case>(`/api/cases/${encodeURIComponent(id)}/review`, {
       method: "POST", body: JSON.stringify({ decision, note: note || null }),
+    }),
+  bankCandidates: () => request<BankCandidate[]>("/api/bank-candidates"),
+  decideCandidate: (id: string, decision: "approve" | "decline") =>
+    request<BankCandidate>(`/api/bank-candidates/${encodeURIComponent(id)}/decision`, {
+      method: "POST", body: JSON.stringify({ decision }),
     }),
   modelQuality: (category: string) =>
     request<ModelQuality>(`/api/models/quality/${encodeURIComponent(category)}`),

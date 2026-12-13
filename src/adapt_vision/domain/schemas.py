@@ -20,6 +20,7 @@ CASE_STATUS_LABELS = {
     "approved": "İnsan onayladı",
     "rejected": "İnsan reddetti",
     "needs_evidence": "Ek kanıt istendi",
+    "auto_decided": "Otomatik karar (net vaka)",
 }
 
 
@@ -120,6 +121,7 @@ class CaseOut(BaseModel):
     judge: dict[str, Any] | None = None  # Hakem: tamamlanma kriterleri (DoD) denetimi (DEC-011)
     # "Ek kanıt iste": dönüşüm altında tutarlılık (gerçek başka açı değil; Öncelik 6)
     consistency: dict[str, Any] | None = None
+    triage: dict[str, Any] | None = None  # DEC-018 §1: insana mı, otomatik mi
     reviews: list[ReviewOut] = []  # İnsan Onay Masası kararları (en yeni önce)
     created_at: datetime
     asset: AssetOut

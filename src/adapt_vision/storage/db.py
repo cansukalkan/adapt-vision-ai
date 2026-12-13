@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from adapt_vision.config import PROJECT_ROOT
 
-EXPECTED_REVISION = "0008"
+EXPECTED_REVISION = "0009"
 MIGRATIONS_DIR = PROJECT_ROOT / "migrations"
 
 

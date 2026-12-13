@@ -51,11 +51,14 @@ class _Bank:
 
 
 class PatchCoreAnalyzer:
-    def __init__(self, paths, candidate: str, thresholds: dict[str, dict[str, Any]]):
+    def __init__(self, paths, candidate: str, thresholds: dict[str, dict[str, Any]],
+                 bank_extras: dict[str, list[str]] | None = None):
         self.paths = paths
         self.candidate = candidate
         self.encoder = PatchCoreEncoder(CANDIDATES[candidate])
         self.thresholds = thresholds  # kategori → {"value", "source", ...}
+        # DEC-018 §2: insan onaylı ek sağlam görüntüler (kategori → proje köküne göre yollar)
+        self.bank_extras = bank_extras or {}
         self.guard = SplitGuard(load_locked_split(paths.split_file), paths.raw_root)
         self._banks: dict[str, _Bank] = {}
 
@@ -68,13 +71,20 @@ class PatchCoreAnalyzer:
                  progress: Callable[[int, int], None] | None = None) -> _Bank:
         if category not in self._banks:
             model = fit(category, self.train_paths(category), self.encoder,
-                        self.paths.cache_dir, progress)
+                        self.paths.cache_dir, progress, extra_bank=self.extra_paths(category))
             self._banks[category] = _Bank(model, self.encoder.version)
         if progress:
             meta = self._banks[category].meta
             total = meta["n_bank_images"] + meta["n_reference_images"]
             progress(total, total)
         return self._banks[category]
+
+    def extra_paths(self, category: str) -> tuple[Path, ...]:
+        root = Path(self.paths.project_root)
+        paths = tuple(root / p for p in self.bank_extras.get(category, []))
+        for path in paths:  # final test görüntüsü bankaya asla girmez
+            self.guard.assert_research_access(path)
+        return paths
 
     def features(self, path: Path, variant: tuple[str, Callable] | None = None) -> np.ndarray:
         return features_for(self.encoder, path, self.paths.cache_dir, variant)

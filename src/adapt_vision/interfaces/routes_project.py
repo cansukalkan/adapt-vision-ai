@@ -298,6 +298,35 @@ def dbade_v2_view(root: Path) -> dict[str, Any]:
                              "kept": sum(1 for _, g in gains if g > 0)}}
 
 
+def _hitl_view(root: Path) -> dict[str, Any] | None:
+    """İnsan döngüde (DEC-018): yönlendirme, geri besleme simülasyonu, değerlendiriciler."""
+    def read(rel: str) -> dict[str, Any] | None:
+        file = root / rel
+        return json.loads(file.read_text(encoding="utf-8")) if file.is_file() else None
+
+    routing, feedback, raters = (read("reports/hitl/routing.json"),
+                                 read("reports/hitl/feedback_loop.json"),
+                                 read("docs/results/rater_study.json"))
+    if routing is None:
+        return None
+    pooled = routing["analysis"]["pooled"]
+    keep = ("n", "n_auto", "auto_share", "auto_accuracy", "auto_errors", "v3_errors",
+            "errors_routed_to_human", "v3_accuracy", "system_accuracy_upper")
+    out: dict[str, Any] = {"routing": {part: {rule: {k: pooled[part][rule][k] for k in keep}
+                                              for rule in pooled[part]} for part in pooled}}
+    if feedback and "pooled" in feedback:
+        f = feedback["pooled"]
+        out["feedback"] = {k: f[k] for k in ("n_candidates", "n_categories_with_candidates",
+                                             "c_minus_b_balanced", "c_minus_b_auroc",
+                                             "improved", "worsened")}
+        out["feedback"].update({f"{s}_{m}": f[s][m] for s in "ABC"
+                                for m in ("balanced_accuracy", "auroc", "fp", "fn")})
+    if raters:
+        out["raters"] = {"n_items": raters["n_items"], "n_raters": len(raters["raters"]),
+                         "pairs": raters["pairs"], "fleiss": raters.get("fleiss", {})}
+    return out
+
+
 def project_summary(root: Path, layout: Any) -> dict[str, Any]:
     return {"split": _split_view(root), "gallery": _gallery_view(root),
             "agents": _agents_view(layout), "models": _models_view(root),
@@ -305,6 +334,7 @@ def project_summary(root: Path, layout: Any) -> dict[str, Any]:
             "metrics_extended": metrics_extended_view(root),
             "dbade_v2": dbade_v2_view(root),
             "decisions": _decisions_view(root),
+            "hitl": _hitl_view(root),
             "current_sprint": getattr(layout, "current_sprint", None)}
 
 

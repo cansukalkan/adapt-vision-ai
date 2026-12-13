@@ -191,8 +191,8 @@ def test_case_detail_shows_analysis_quality_and_agent_trail(client, session_fact
     CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
 
     detail = client.get(f"/api/cases/{case['id']}").json()
-    assert detail["status"] == "awaiting_review"
-    assert detail["status_label"] == "İnsan incelemesi bekliyor"
+    assert detail["status"] == "auto_decided"  # net vaka (DEC-018 §1)
+    assert detail["status_label"] == "Otomatik karar (net vaka)"
     analysis = detail["analysis"]
     assert analysis["score"] == 9.5 and analysis["reference_position"] == "above"
     assert any("olasılığı değildir" in note for note in analysis["notes"])
@@ -369,3 +369,74 @@ def test_architecture_endpoint_reports_all_ten_components(client):
         assert components[key]["ok"] is True, components[key]
     assert body["case_graph"]["nodes"][0] == {"step": "claim", "requires": "queue.claim",
                                               "role": "queue_manager", "optional": False}
+
+
+class FakeFeedbackTools:
+    def __init__(self):
+        self.applied = []
+
+    def apply_feedback(self, category, image):
+        self.applied.append((category, image))
+        return {"version": "v3.2-gb1", "promoted": True, "category": category,
+                "summary": "v3.2-gb1 kaydedildi ve etkinleştirildi."}
+
+
+def test_reject_on_a_defect_verdict_feeds_the_candidate_queue_and_the_bank(client,
+                                                                             session_factory):
+    """DEC-018 §2: "reddet: aslında sağlam" → aday kuyruğu → ikinci insan onayı → banka işi."""
+    from adapt_vision.agents.bank_update_runner import BankUpdateRunner
+    from adapt_vision.agents.pipeline import CasePipeline
+    from adapt_vision.storage import jobs
+    from tests.integration.test_pipeline import FakeTools
+
+    asset = next(a for a in client.get("/api/assets").json() if a["is_anomaly"])
+    case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, "api:test", 60)
+    CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
+    assert client.get("/api/bank-candidates").json() == []
+
+    # otomatik karar alan vaka da insan tarafından düzeltilebilir
+    done = client.post(f"/api/cases/{case['id']}/review",
+                       json={"decision": "reject", "note": "aslında sağlam"}).json()
+    assert done["status"] == "rejected"
+    queue = client.get("/api/bank-candidates").json()
+    assert len(queue) == 1 and queue[0]["status"] == "pending"
+    assert queue[0]["case_id"] == case["id"] and queue[0]["score"] == 9.5
+
+    decided = client.post(f"/api/bank-candidates/{queue[0]['id']}/decision",
+                          json={"decision": "approve"}).json()
+    assert decided["status"] == "approved"
+    again = client.post(f"/api/bank-candidates/{queue[0]['id']}/decision",
+                        json={"decision": "approve"})
+    assert again.status_code == 409  # tek karar
+    with session_scope(session_factory) as session:
+        update = jobs.claim_next(session, "api:test", 60, (jobs.BANK_UPDATE,))
+    assert update is not None and update.payload["candidate_id"] == queue[0]["id"]
+    tools = FakeFeedbackTools()
+    runner = BankUpdateRunner(session_factory, PROJECT_ROOT, tools, "api:test", "bank_keeper")
+    assert runner.run(update) == "completed"
+    assert len(tools.applied) == 1 and tools.applied[0][0] == asset["category"]
+    final = client.get("/api/bank-candidates").json()[0]
+    assert final["status"] == "applied" and final["result"]["version"] == "v3.2-gb1"
+
+
+def test_declined_candidate_queues_no_bank_update(client, session_factory):
+    from adapt_vision.agents.pipeline import CasePipeline
+    from adapt_vision.storage import jobs
+    from tests.integration.test_pipeline import FakeTools
+
+    asset = next(a for a in client.get("/api/assets").json() if a["is_anomaly"])
+    case = client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+    with session_scope(session_factory) as session:
+        job = jobs.claim_next(session, "api:test", 60)
+    CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
+    client.post(f"/api/cases/{case['id']}/review", json={"decision": "reject"})
+    candidate = client.get("/api/bank-candidates").json()[0]
+    out = client.post(f"/api/bank-candidates/{candidate['id']}/decision",
+                      json={"decision": "decline"}).json()
+    assert out["status"] == "declined"
+    with session_scope(session_factory) as session:
+        assert jobs.claim_next(session, "api:test", 60, (jobs.BANK_UPDATE,)) is None
+    bad = client.post(f"/api/bank-candidates/{candidate['id']}/decision", json={"decision": "x"})
+    assert bad.status_code == 422
