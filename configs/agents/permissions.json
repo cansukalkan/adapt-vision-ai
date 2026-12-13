@@ -3,6 +3,8 @@
  "note": "Rol → önerebileceği eylemler (DEC-005 Karar 3). Listede olmayan eylem İzin Kapısı tarafından reddedilir ve yürütülmez. 'none' = eylem önermeyen rol.",
  "permissions": {
   "supervisor": [
+   "claim_job",
+   "release_job",
    "route_case",
    "close_case",
    "none"
@@ -10,11 +12,6 @@
   "router": [
    "call_role",
    "skip_role",
-   "none"
-  ],
-  "queue_manager": [
-   "claim_job",
-   "release_job",
    "none"
   ],
   "session_manager": [
@@ -29,6 +26,7 @@
   ],
   "reporter": [
    "write_report",
+   "recommend_inspection",
    "none"
   ],
   "data_reliability": [
@@ -127,10 +125,6 @@
   ],
   "evidence_researcher": [
    "search_evidence",
-   "none"
-  ],
-  "maintenance_advisor": [
-   "recommend_inspection",
    "none"
   ],
   "dbade_decision": [

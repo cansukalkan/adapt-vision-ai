@@ -163,7 +163,8 @@ class RealCaseTools:
                   "predicted_defect": score > boundary, "variant": variant,
                   "model_name": "PatchCore (v3)" if self.patchcore else "MobileNetV3",
                   "grid_max_position": [int(i) for i in divmod(int(grid.argmax()),
-                                                               grid.shape[1])]}
+                                                               grid.shape[1])],
+                  "grid_shape": [int(grid.shape[0]), int(grid.shape[1])]}
         if calibrated:
             result["model_metrics"] = {k: v for k, v in calibrated.items()
                                        if k not in ("value", "source")}

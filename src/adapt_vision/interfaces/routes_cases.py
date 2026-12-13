@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from adapt_vision.agents import explainer
 from adapt_vision.agents.validator import STANDARD_NOTES
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.schemas import (
@@ -96,7 +97,22 @@ def _consistency(result: AgentResult | None, case_id: str) -> dict | None:
     return out
 
 
-def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False) -> CaseOut:
+def _explanation_facts(prediction: Prediction | None, asset: Asset, quality: dict | None,
+                       triage: AgentResult | None, verdict: AgentResult | None) -> dict | None:
+    """Açıklama ajanının girdisi (DEC-019 §3): yalnız sayılar ve etiketler."""
+    if prediction is None:
+        return None
+    details = prediction.details or {}
+    threshold = details.get("decision_threshold") or prediction.normal_reference_max
+    status = ((verdict.output or {}).get("verdict") or {}) if verdict else {}
+    return explainer.facts_for(
+        asset.category, prediction.score, threshold, details,
+        (quality or {}).get("flags", []), triage.output if triage else None,
+        status.get("status") if isinstance(status, dict) else None)
+
+
+def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False,
+             llm_available: bool = False) -> CaseOut:
     prediction = session.scalars(
         select(Prediction).where(Prediction.case_id == case.id)
         .order_by(Prediction.created_at.desc()).limit(1)
@@ -148,9 +164,18 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False)
         triage=({k: latest["triage"].output.get(k) for k in
                  ("route", "reasons", "decision", "rule", "ratio", "classic_above")}
                 if "triage" in latest else None),
+        explanation=(_template_explanation(_explanation_facts(
+            prediction, asset, quality, latest.get("triage"), verdict_step), llm_available)
+            if detailed else None),
         reviews=reviews,
         created_at=case.created_at, asset=asset_out(asset),
     )
+
+
+def _template_explanation(facts: dict | None, llm_available: bool) -> dict | None:
+    if facts is None:
+        return None
+    return {**explainer.explain(facts), "llm_available": llm_available}
 
 
 def build_case_router() -> APIRouter:
@@ -287,8 +312,22 @@ def build_case_router() -> APIRouter:
         return [case_out(session, c, assets[c.asset_id]) for c in cases]
 
     @router.get("/cases/{case_id}", response_model=CaseOut)
-    def get_case(case_id: str, session: Session = SESSION) -> CaseOut:
+    def get_case(case_id: str, request: Request, session: Session = SESSION) -> CaseOut:
         case = repo.get_case(session, case_id)
-        return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+        return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True,
+                        llm_available=request.app.state.settings.explain_llm)
+
+    @router.post("/cases/{case_id}/explanation")
+    def llm_explanation(case_id: str, request: Request, session: Session = SESSION) -> dict:
+        """İsteğe bağlı LLM açıklaması (DEC-019 §3). Karar, durum ve yönlendirme değişmez."""
+        if not request.app.state.settings.explain_llm:
+            raise AppError(ErrorCode.INVALID_SCHEMA, "LLM açıklaması kapalı "
+                           "(ADAPT_EXPLAIN_LLM=1 ile açılır).", 409)
+        case = repo.get_case(session, case_id)
+        out = case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+        if out.explanation is None:
+            raise AppError(ErrorCode.NOT_FOUND, "Bu vakada henüz analiz yok.", 404)
+        client = getattr(request.app.state, "explain_client", None)  # testler için
+        return explainer.explain(out.explanation["facts"], use_llm=True, client=client)
 
     return router

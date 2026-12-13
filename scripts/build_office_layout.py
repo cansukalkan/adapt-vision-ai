@@ -1,4 +1,4 @@
-"""configs/office/layout.json'ı 30 ajanlık kadrodan üretir (DEC-006).
+"""configs/office/layout.json'ı 28 ajanlık kadrodan üretir (DEC-006; DEC-019 §4 ile 30 → 28).
 
 Masa konumları hesapla yerleştirilir: her departmanda 3 (veya 4) sütun × 2 sıra. Sütunlar
 arasında yürüme koridoru, sıralar arasında geçiş boşluğu vardır. Çalıştırma:
@@ -35,19 +35,19 @@ DEPARTMENTS = [
 ROSTER = {
     "coordination": [
         ("supervisor", "Koordinatör", "Supervisor",
-         "Vakayı kabul eder, zinciri başlatır ve kapatır.", 2, "#4c6ef5"),
+         "İşi kuyruktan sahiplenir, vakayı kabul eder, zinciri başlatır ve kapatır "
+         "(Kuyruk Sorumlusu DEC-019 ile birleşti).", 2, "#4c6ef5"),
         ("router", "Yönlendirici", "Supervisor · rule_router_v2",
          "Her adımdan sonra hangi uzmanın çağrılacağına kuralla karar verir; çağrılmayanları "
          "gerekçeleriyle yazar.", 4, "#5c7cfa"),
         ("session_manager", "Oturum Yöneticisi", "Supervisor · oturum kapısı",
          "60 dakikalık oturumu izler; 55. dakikadan sonra yeni deneyi durdurur.", 4, "#3b5bdb"),
-        ("queue_manager", "Kuyruk Sorumlusu", "Supervisor · iş kuyruğu",
-         "İşleri sahiplenir, kirasını yeniler, yarım kalan işi kuyruğa geri alır.", 4, "#748ffc"),
         ("budget_keeper", "Bütçe Sorumlusu", "Supervisor · bütçe",
          "Rol aktivasyonu, yeniden analiz ve deney bütçesini sayar; sınırda durdurur.", 4,
          "#364fc7"),
         ("reporter", "Raporlayıcı", "Supervisor · rapor",
-         "Adım sonuçlarını toplayıp vaka ve kampanya özetini yazar.", 4, "#91a7ff"),
+         "Adım sonuçlarını toplayıp vaka ve kampanya özetini yazar; inceleme önceliği önerir "
+         "(Bakım Danışmanı DEC-019 ile birleşti).", 4, "#91a7ff"),
     ],
     "data": [
         ("data_reliability", "Veri Uzmanı", "Data Reliability",
@@ -107,9 +107,6 @@ ROSTER = {
         ("evidence_researcher", "Kanıt Araştırmacısı", "Evidence Research",
          "Onaylı teknik belgelerde bulguyu destekleyen veya çürüten pasajları arar.", 5,
          "#e03131"),
-        ("maintenance_advisor", "Bakım Danışmanı", "Maintenance Support",
-         "Doğrulanmış bulgu ve kanıttan inceleme önceliği önerir; komut göndermez.", 5,
-         "#c92a2a"),
     ],
 }
 
@@ -138,7 +135,9 @@ def build() -> dict:
             order = [1, 0, 2, 4, 3, 5]
         else:
             order = [1, 0, 2, 5, 4, 6]   # 4 sütun: ön sıranın 4. yeri Deney Sunucusu'na
-        for (role, display, backend, duty, sprint, shirt), slot in zip(ROSTER[dep_id], order,
+        roster = ROSTER[dep_id]
+        for (role, display, backend, duty, sprint, shirt), slot in zip(roster,
+                                                                       order[:len(roster)],
                                                                        strict=True):
             x, z = slots[slot]
             agents.append({"role_id": role, "display_name": display, "department_id": dep_id,

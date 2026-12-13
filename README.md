@@ -27,14 +27,14 @@ Uygulamanın dört bölümü (sekmesi) var:
 | **Muayene** | http://127.0.0.1:8000 | 112 görüntülük galeriden (15 ürün, her üründe 7–9 görüntü; ilk 4 üründe her kusur türü, diğerlerinde 2 sağlam + 5 kusurlu; ürün/durum filtresiyle) görüntü seç, vaka aç. Sonuç gelince büyük orijinal görüntü ve ısı haritası, altında model kararı + skor ve İnsan Onay Masası; sonra ölçülmüş başarı, kanıt, hakem, rota, kalite ve ajan izi kartları |
 | **Ajanlar** | http://127.0.0.1:8000/ajanlar/ | 5 departman × 6 ajanlık 3D modern açık ofiste (beton zemin, şehir manzaralı pencereler, saksı bitkileri, siyah ayaklı ahşap masalarda oturan ajanlar ve bilgisayarları) hangi ajanın çalıştığını ve kime iş devrettiğini canlı izle (3D / düşük güç / 2D liste); kontroller sahnenin üstünde ayrı çubukta |
 | **Deneyler** | http://127.0.0.1:8000/deneyler/ | Üstte matris özeti (kampanya, seçici × koşul × seed, D-BADE harcaması, ana sonuç). Çalışma oturumu aç, deney kampanyası başlat, veri sağlığını ve denenen adayları (kalite–maliyet eğrisiyle) gör |
-| **Proje** | http://127.0.0.1:8000/proje/ | Bütün çalışma tek sayfada: üstte ana sonuç kutuları, 12 ürünün final dengeli doğruluk grafiği, D-BADE cevabı, mimari, veri bölümleri, 30 ajan, model sürümleri, kararlar |
+| **Proje** | http://127.0.0.1:8000/proje/ | Bütün çalışma tek sayfada: üstte ana sonuç kutuları, 12 ürünün final dengeli doğruluk grafiği, D-BADE cevabı, mimari, veri bölümleri, 28 ajan, model sürümleri, kararlar |
 
 **Arayüz teması** (Muayene, Deneyler, Proje): siyah #222222 zemin, powder blue #B0E0E6 ana etkileşim, kırmızı #FF2E2E vurgu; Poppins yazı tipi. Renkler tek dosyada değişken olarak tanımlı ([frontend/src/shared/theme.css](frontend/src/shared/theme.css)); metin/zemin çiftleri WCAG AA kontrastını sağlar. Ajanlar sayfası kendi aydınlık ofis temasında kalır.
 
 | Özellik | Durum |
 |---|---|
 | Vaka açılınca 20'den fazla gerçek ajan adımı çalışır; Yönlendirici duruma göre ek uzman çağırır (standart / kalite / belirsiz / yetersiz kanıt) | ✅ (Sprint 4) |
-| 30 ajanlık ofis: her departmanda 6 ajan, 30'u da gerçek işte ([DEC-006](docs/decisions/DEC-006-thirty-agent-roster.md)) | ✅ (Sprint 5) |
+| Ajan ofisi: 30 rolle başladı, ölçümle 28 role sadeleşti; her rolün ölçülmüş bir işi var ([DEC-006](docs/decisions/DEC-006-thirty-agent-roster.md), [DEC-019](docs/decisions/DEC-019-agent-ablation-preregistration.md)) | ✅ (Sprint 5) |
 | Her ajan mesajı şema ve izin kapısından geçer; katalog dışı eylem reddedilir | ✅ (Sprint 4) |
 | İnsan Onay Masası: onayla / reddet / ek kanıt iste; karar notuyla kaydedilir | ✅ (Sprint 4) |
 | Tarayıcı bağlantısı koparsa kaçırılan olaylar tamamlanır (otomatik testli) | ✅ (Sprint 4) |
@@ -65,7 +65,8 @@ Uygulamanın dört bölümü (sekmesi) var:
 | **Ek kanıt iste → dönüşüm altında tutarlılık** ([tta_consistency](docs/results/tta_consistency.md)): MVTec AD'de her örnek tek fotoğraf; aynı nesnenin başka açısı yok ve bu açıkça yazılıyor. Ek kanıt istenince ajan görüntünün döndürülmüş, aynalanmış ve yakınlaştırılmış 5–8 kopyasını skorlar, ısı haritalarıyla yan yana gösterir; skor ortalaması, yayılımı ve kaç kopyanın aynı kararı verdiği yazılır. dev_confirm'de hatalı kararların %50'sinde, doğru kararların %19'unda kopyalar tutarsız. Gerçek çok açılı kanıt (Real-IAD, lisans CC BY-NC-SA 4.0) gelecek çalışma ([DEC-017](docs/decisions/DEC-017-real-iad-multiview-evidence-plan.md)) | ✅ |
 | İnsan incelemesi: 18 vakada model 18/18 doğru, ürün sahibinin onayı ile uyum %83 ([human_review](docs/results/human_review.md), [rubrik](docs/report_rubric.md)) | ✅ |
 | **İnsan döngüde** ([DEC-018](docs/decisions/DEC-018-human-in-the-loop-preregistration.md), [HITL haritası](docs/results/hitl_map.md)): net vaka otomatik karar alır, sınıra yakın (0,85–1,15) ya da modellerin çeliştiği vaka insana gider. dev_confirm'de insan iş yükü %40,9 azaldı, otomatik kararların doğruluğu %99,3, v3'ün 14 hatasından 13'ü insana gitti ([hitl_routing](docs/results/hitl_routing.md)). "Reddet: aslında sağlam" → aday kuyruğu → ikinci onay → bankaya ekleme + eşik + güvenlik kapısı; simülasyonda ölçülebilir kazanç çıkmadı ([feedback_loop](docs/results/feedback_loop.md)). 60 vakalık, 2–3 değerlendiricili kappa çalışması hazır, kararlar bekleniyor ([rater_study](docs/results/rater_study.md)) | ✅ |
-| Testler: 337 Python + 33 arayüz testi geçiyor (13 Aralık 2026) | ✅ |
+| **Ajanların ölçülmüş katkısı** ([DEC-019](docs/decisions/DEC-019-agent-ablation-preregistration.md)): aynı 90 vaka düz hatla ve ajan zinciriyle çalıştırıldı. Doğruluk aynı (%97,5); katkı güvenlikte: 50 kasıtlı hatalı vakanın 41'ini ajanlar yakaladı (bozuk/değiştirilmiş dosya, final test sızıntısı, aşırı karanlık/parlak, bulanık, eğitim kopyası), düz hat hiçbirini ([agent_ablation](docs/results/agent_ablation.md)). Öğrenen yönlendirici (lojistik regresyon / karar ağacı) kurallı yönlendiriciyi geçemedi ([learned_router](docs/results/learned_router.md)). Vaka ekranında kararı değiştirmeyen Türkçe açıklama; LLM'li sürüm isteğe bağlı ve kapalı. Ölçümde iş yapmayan 2 rol birleşti: 30 → 28 ajan | ✅ |
+| Testler: 344 Python + 33 arayüz testi geçiyor (13 Aralık 2026) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).

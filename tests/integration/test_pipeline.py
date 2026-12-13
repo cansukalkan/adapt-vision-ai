@@ -123,11 +123,11 @@ def test_standard_chain_hands_off_through_every_sub_role_in_order(setup):
     assert pipeline.run(_claim(factory)) == "completed"
     started = [r for t, r, _, _ in _live_events(factory) if t == "tool_started"]
     assert started == [
-        "queue_manager", "supervisor", "router", "integrity_checker", "split_guardian",
+        "supervisor", "supervisor", "router", "integrity_checker", "split_guardian",
         "quality_inspector", "duplicate_detector", "data_reliability", "bank_keeper",
         "feature_extractor", "patch_matcher", "heatmap_artist", "lineage_keeper",
         "vision_analyst", "router", "schema_gatekeeper", "permission_gatekeeper", "validator",
-        "router", "evidence_researcher", "validator", "maintenance_advisor", "reporter",
+        "router", "evidence_researcher", "validator", "reporter", "reporter",
             "acceptance_judge", "supervisor"]
     events = _live_events(factory)
     # DEC-018 §1: net vaka (oran sınırdan uzak, modeller aynı tarafta) otomatik karar alır
@@ -136,7 +136,7 @@ def test_standard_chain_hands_off_through_every_sub_role_in_order(setup):
     assert _steps(factory) == list(STEPS)
 
 
-def test_every_role_that_works_exists_in_the_thirty_agent_office(setup):
+def test_every_role_that_works_exists_in_the_agent_office(setup):
     factory, case, tools, pipeline = setup
     pipeline.run(_claim(factory))
     roles = {r for _, r, _, _ in _live_events(factory) if r}

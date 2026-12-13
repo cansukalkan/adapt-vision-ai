@@ -45,7 +45,7 @@ Karar kaydı: [DEC-011](decisions/DEC-011-architecture-components-no-llm.md). Si
 
 - **gRPC:** Bütün süreçler aynı makinede ve aynı veri tabanında buluşuyor. Ek bir RPC katmanı yalnız karmaşıklık ekler.
 - **mTLS ve sertifika otoritesi:** Süreçler arasında ağ bağlantısı yok; sunucu yalnız `127.0.0.1`'de. Ajan kimliği mesaj imzasıyla sağlanıyor.
-- **Sınır:** 30 ajan tek bir worker sürecinde çalışıyor; kimlik ayrımı mantıksal. İmza, gönderimden sonra (veri tabanında ya da yolda) yapılan değişikliği yakalar.
+- **Sınır:** 28 ajan tek bir worker sürecinde çalışıyor; kimlik ayrımı mantıksal. İmza, gönderimden sonra (veri tabanında ya da yolda) yapılan değişikliği yakalar.
 
 ## MCP'yi bir istemciye bağlamak
 

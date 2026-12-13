@@ -201,7 +201,7 @@ export class Avatar {
       chip.className = `status status-${this.status}`;
       chip.textContent = icon + (STATUS_LABELS[this.status] ?? this.status);
     }
-    // 30 ajanlık ofiste boştaki ajanın etiketi küçük kalır; çalışan veya seçili olan tam görünür.
+    // 28 ajanlık ofiste boştaki ajanın etiketi küçük kalır; çalışan veya seçili olan tam görünür.
     this.label.classList.toggle("compact", !this.isActive && !this.ring.visible && this.hop <= 0);
     this.label.append(name, chip);
     if (this.summary && ["assigned", "running", "waiting_tool", "waiting_human"].includes(this.status)) {

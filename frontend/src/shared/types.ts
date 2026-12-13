@@ -52,6 +52,15 @@ export interface Triage {
   classic_above: boolean | null;
 }
 
+/** DEC-019 §3: açıklama ajanı (kararı vermez). */
+export interface Explanation {
+  text: string;
+  source: "template" | "llm";
+  llm_available?: boolean;
+  note?: string;
+  model?: string;
+}
+
 export interface BankCandidate {
   id: string;
   case_id: string;
@@ -110,6 +119,7 @@ export interface Case {
     checks: { id: string; title: string; ok: boolean; critical: boolean; detail: string }[] } | null;
   consistency?: Consistency | null;
   triage?: Triage | null;
+  explanation?: Explanation | null;
   created_at: string;
   asset: Asset;
 }

@@ -12,7 +12,7 @@ Her ajan rolünün bir Ed25519 anahtar çifti vardır:
 - Hakem (Judge) saklanan mesajların imzasını sonradan yeniden doğrular. Böylece veri tabanında
   sonradan yapılan değişiklik de yakalanır.
 
-Sınır: 30 rol tek worker sürecinde çalışır; kimlik ayrımı mantıksaldır. İmza, gönderimden
+Sınır: 28 rol tek worker sürecinde çalışır; kimlik ayrımı mantıksaldır. İmza, gönderimden
 sonra (veri tabanında ya da yolda) yapılan değişikliği ve yanlış rol adına yazılmış mesajı yakalar.
 """
 

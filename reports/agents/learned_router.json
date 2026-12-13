@@ -1,0 +1,124 @@
+{
+ "measured_at": "2026-12-13T10:09:45+00:00",
+ "seed": 20261214,
+ "decision": "DEC-019",
+ "analysis": {
+  "rules": {
+   "dev_search": {
+    "R1": {
+     "n": 695,
+     "n_auto": 298,
+     "auto_share": 0.4287769784172662,
+     "auto_accuracy": 0.9966442953020134,
+     "auto_errors": 1,
+     "v3_errors": 20,
+     "errors_routed_to_human": 19
+    },
+    "R1b": {
+     "n": 695,
+     "n_auto": 298,
+     "auto_share": 0.4287769784172662,
+     "auto_accuracy": 0.9966442953020134,
+     "auto_errors": 1,
+     "v3_errors": 20,
+     "errors_routed_to_human": 19
+    }
+   },
+   "dev_confirm": {
+    "R1": {
+     "n": 342,
+     "n_auto": 140,
+     "auto_share": 0.4093567251461988,
+     "auto_accuracy": 0.9928571428571429,
+     "auto_errors": 1,
+     "v3_errors": 14,
+     "errors_routed_to_human": 13
+    },
+    "R1b": {
+     "n": 342,
+     "n_auto": 140,
+     "auto_share": 0.4093567251461988,
+     "auto_accuracy": 0.9928571428571429,
+     "auto_errors": 1,
+     "v3_errors": 14,
+     "errors_routed_to_human": 13
+    }
+   }
+  },
+  "floor_auto_accuracy": 0.9966442953020134,
+  "learned": {
+   "logistic": {
+    "threshold": 0.374629,
+    "dev_search_oof": {
+     "n": 695,
+     "n_auto": 510,
+     "auto_share": 0.7338129496402878,
+     "auto_accuracy": 0.9980392156862745,
+     "auto_errors": 1,
+     "v3_errors": 20,
+     "errors_routed_to_human": 19
+    },
+    "dev_confirm": {
+     "n": 342,
+     "n_auto": 265,
+     "auto_share": 0.7748538011695907,
+     "auto_accuracy": 0.9886792452830189,
+     "auto_errors": 3,
+     "v3_errors": 14,
+     "errors_routed_to_human": 11
+    },
+    "coefficients": {
+     "ratio": -3.0271,
+     "abs_log_ratio": -3.4136,
+     "classic_ratio": 0.8761,
+     "models_disagree": 0.3715,
+     "tta_inconsistent": 0.734,
+     "brightness": 0.4907,
+     "contrast": 0.1532,
+     "norm_sharpness": 0.2374
+    },
+    "adopt": false
+   },
+   "tree": {
+    "threshold": 0.0,
+    "dev_search_oof": {
+     "n": 695,
+     "n_auto": 0,
+     "auto_share": 0.0,
+     "auto_accuracy": null,
+     "auto_errors": 0,
+     "v3_errors": 20,
+     "errors_routed_to_human": 20
+    },
+    "dev_confirm": {
+     "n": 342,
+     "n_auto": 0,
+     "auto_share": 0.0,
+     "auto_accuracy": null,
+     "auto_errors": 0,
+     "v3_errors": 14,
+     "errors_routed_to_human": 14
+    },
+    "tree": "|--- ratio <= 1.06\n|   |--- ratio <= 0.84\n|   |   |--- class: 0\n|   |--- ratio >  0.84\n|   |   |--- ratio <= 1.00\n|   |   |   |--- class: 1\n|   |   |--- ratio >  1.00\n|   |   |   |--- class: 0\n|--- ratio >  1.06\n|   |--- class: 0\n",
+    "importances": {
+     "ratio": 1.0,
+     "abs_log_ratio": 0.0,
+     "classic_ratio": 0.0,
+     "models_disagree": 0.0,
+     "tta_inconsistent": 0.0,
+     "brightness": 0.0,
+     "contrast": 0.0,
+     "norm_sharpness": 0.0
+    },
+    "adopt": false
+   }
+  },
+  "r1b_adopt": true,
+  "counts": {
+   "dev_search": 695,
+   "dev_confirm": 342,
+   "dev_search_errors": 20,
+   "dev_confirm_errors": 14
+  }
+ }
+}

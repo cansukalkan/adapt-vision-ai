@@ -388,6 +388,33 @@ function triageBanner(item: Case): HTMLElement | null {
     el("ul", {}, ...t.reasons.map((r) => el("li", { text: r }))));
 }
 
+/** Açıklama ajanı (DEC-019 §3): kararı anlatır, değiştirmez. LLM yalnız açıkça açılırsa. */
+function explanationBox(item: Case): HTMLElement | null {
+  const ex = item.explanation;
+  if (!ex) return null;
+  const text = el("p", { text: ex.text.replaceAll("**", "") });
+  const source = el("p", { className: "muted small", text: "Kaynak: şablon (LLM yok). Bu metin kararı değiştirmez." });
+  const box = el("div", { className: "explanation", attrs: { "aria-live": "polite" } },
+    el("strong", { text: "Açıklama" }), text, source);
+  if (ex.llm_available) {
+    const button = el("button", { className: "chip", text: "LLM ile açıkla", attrs: { type: "button" } });
+    button.addEventListener("click", async () => {
+      button.setAttribute("disabled", "true");
+      try {
+        const out = await api.explain(item.id);
+        text.textContent = out.text.replaceAll("**", "");
+        source.textContent = out.source === "llm"
+          ? `Kaynak: LLM (${out.model ?? "?"}), yalnız sayılar gönderildi. Bu metin kararı değiştirmez.`
+          : `Kaynak: şablon. ${out.note ?? ""}`;
+      } finally {
+        button.removeAttribute("disabled");
+      }
+    });
+    box.append(button);
+  }
+  return box;
+}
+
 function verdictBanner(item: Case): HTMLElement | null {
   if (!item.verdict || item.verdict.status !== "insufficient_evidence") return null;
   return el("div", { className: "insufficient", attrs: { role: "alert" } },
@@ -549,7 +576,7 @@ async function showCase(caseId: string): Promise<void> {
     el("div", { className: "case-hero" },
       el("div", { className: "images" }, original, heat),
       el("div", { className: "case-side" },
-        ...[triageBanner(item), verdictBanner(item)].filter((x): x is HTMLElement => x !== null),
+        ...[triageBanner(item), verdictBanner(item), explanationBox(item)].filter((x): x is HTMLElement => x !== null),
         score,
         reviewSection(item))),
     ...[consistencySection(item)].filter((x): x is HTMLElement => x !== null),

@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     api_port: int = 8000
     # DEC-018 §1: net vakalar otomatik karar alır; sınıra yakın / çelişkili vakalar insana gider.
     auto_route: bool = True
+    # DEC-019 §3: isteğe bağlı LLM açıklaması (karar vermez). Varsayılan kapalı.
+    explain_llm: bool = False
 
     @model_validator(mode="after")
     def _resolve_paths(self) -> Settings:

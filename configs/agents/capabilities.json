@@ -1,13 +1,12 @@
 {
  "schema_version": "1.0",
- "note": "Ajan yetenek etiketleri ve görev dağıtım grafı (TAG, DEC-011 §8). Her adım bir etiket ister; o etiketi taşıyan TEK rol adımı alır. Vaka zinciri rol atamasını çalışırken buradan yapar.",
+ "note": "Ajan yetenek etiketleri ve görev dağıtım grafı (TAG, DEC-011 §8). Her adım bir etiket ister; o etiketi taşıyan TEK rol adımı alır. Vaka zinciri rol atamasını çalışırken buradan yapar. DEC-019 §4: Kuyruk Sorumlusu → Koordinatör, Bakım Danışmanı → Raporlayıcı (30 → 28 rol).",
  "roles": {
-  "supervisor": ["case.intake", "case.finalize"],
+  "supervisor": ["queue.claim", "case.intake", "case.finalize"],
   "router": ["routing.rules", "routing.review", "routing.triage"],
   "session_manager": ["session.control"],
-  "queue_manager": ["queue.claim"],
   "budget_keeper": ["budget.control"],
-  "reporter": ["report.write"],
+  "reporter": ["report.write", "advice.maintenance"],
   "data_reliability": ["data.interpret"],
   "integrity_checker": ["data.integrity"],
   "quality_inspector": ["data.quality"],
@@ -30,8 +29,7 @@
   "schema_gatekeeper": ["gate.schema"],
   "permission_gatekeeper": ["gate.permission"],
   "acceptance_judge": ["verify.acceptance", "verify.judge"],
-  "evidence_researcher": ["evidence.search"],
-  "maintenance_advisor": ["advice.maintenance"]
+  "evidence_researcher": ["evidence.search"]
  },
  "graphs": {
   "case": [

@@ -40,7 +40,7 @@ def test_read_tools_go_through_api(server):
     assets = call(server, "list_assets", {"defect_only": True})
     assert assets["count"] == 3 and all(a["is_anomaly"] for a in assets["assets"])
     cards = call(server, "agent_cards")
-    assert len(cards["agents"]) == 30
+    assert len(cards["agents"]) == 28
     hits = call(server, "search_evidence", {"query": "memory bank nominal patch features"})
     assert hits["results"] and hits["index_version"].startswith("hybrid")
 

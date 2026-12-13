@@ -58,9 +58,9 @@ describe("planPath", () => {
     for (let i = 1; i < path.length; i += 1) expect(path[i]).not.toEqual(path[i - 1]);
   });
 
-  it("gerçek 30 ajanlık yerleşimde hiçbir yol başka bir masanın üstünden geçmez", () => {
+  it("gerçek 28 ajanlık yerleşimde hiçbir yol başka bir masanın üstünden geçmez", () => {
     const roles = [...LAYOUT.agents.map((a) => a.role_id), ...LAYOUT.stations.map((s) => s.role_id)];
-    expect(LAYOUT.agents).toHaveLength(30);
+    expect(LAYOUT.agents).toHaveLength(28);
     for (const from of roles) {
       for (const to of roles) {
         if (from === to) continue;

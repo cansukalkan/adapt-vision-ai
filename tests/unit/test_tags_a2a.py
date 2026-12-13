@@ -66,4 +66,4 @@ def test_agent_cards_carry_tags_actions_and_key():
                       {"patch_matcher": {"key_id": "ed25519:abc"}})
     matcher = next(c for c in cards if c.role_id == "patch_matcher")
     assert matcher.capabilities == ["vision.match"] and "score_patches" in matcher.allowed_actions
-    assert matcher.key_id == "ed25519:abc" and len(cards) == 30
+    assert matcher.key_id == "ed25519:abc" and len(cards) == 28

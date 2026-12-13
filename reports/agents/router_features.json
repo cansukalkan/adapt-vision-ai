@@ -1,0 +1,8362 @@
+{
+ "rows": {
+  "dev_confirm:bottle": [
+   {
+    "brightness": 139.588,
+    "contrast": 91.149,
+    "norm_sharpness": 0.00947010980755114,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.88,
+    "contrast": 91.695,
+    "norm_sharpness": 0.00832471747850309,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 135.972,
+    "contrast": 92.142,
+    "norm_sharpness": 0.008643783192285879,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.408,
+    "contrast": 93.419,
+    "norm_sharpness": 0.008441741161269237,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.848,
+    "contrast": 91.976,
+    "norm_sharpness": 0.011073002362994522,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 139.099,
+    "contrast": 91.821,
+    "norm_sharpness": 0.010562446396878852,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.349,
+    "contrast": 92.384,
+    "norm_sharpness": 0.008318176319583662,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.111,
+    "contrast": 92.946,
+    "norm_sharpness": 0.010280173903306477,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.533,
+    "contrast": 92.454,
+    "norm_sharpness": 0.009154932254392782,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 139.96,
+    "contrast": 89.656,
+    "norm_sharpness": 0.00761762741356672,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 134.912,
+    "contrast": 92.006,
+    "norm_sharpness": 0.0061934265399499686,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 139.535,
+    "contrast": 92.315,
+    "norm_sharpness": 0.010835057298020598,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.948,
+    "contrast": 93.291,
+    "norm_sharpness": 0.009667466764154278,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.681,
+    "contrast": 93.079,
+    "norm_sharpness": 0.006907556625377017,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 140.628,
+    "contrast": 91.269,
+    "norm_sharpness": 0.010627572309276965,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.213,
+    "contrast": 92.045,
+    "norm_sharpness": 0.008411783246792943,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:cable": [
+   {
+    "brightness": 101.36,
+    "contrast": 48.823,
+    "norm_sharpness": 0.06112887394458599,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.197,
+    "contrast": 49.589,
+    "norm_sharpness": 0.05992471326914875,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.632,
+    "contrast": 47.803,
+    "norm_sharpness": 0.06369274537709037,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.611,
+    "contrast": 48.727,
+    "norm_sharpness": 0.058783133235504284,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.25,
+    "contrast": 47.509,
+    "norm_sharpness": 0.05906016566182193,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 85.267,
+    "contrast": 45.59,
+    "norm_sharpness": 0.09055025237339338,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.771,
+    "contrast": 48.303,
+    "norm_sharpness": 0.0909904153897982,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.935,
+    "contrast": 49.905,
+    "norm_sharpness": 0.036973967600860226,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.147,
+    "contrast": 49.239,
+    "norm_sharpness": 0.06283287766040531,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.735,
+    "contrast": 47.857,
+    "norm_sharpness": 0.0801456600357503,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 109.133,
+    "contrast": 53.292,
+    "norm_sharpness": 0.061932990186286514,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.96,
+    "contrast": 52.562,
+    "norm_sharpness": 0.09003483976388683,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.281,
+    "contrast": 46.18,
+    "norm_sharpness": 0.06482298258213806,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.026,
+    "contrast": 49.503,
+    "norm_sharpness": 0.10759883366106036,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.294,
+    "contrast": 48.88,
+    "norm_sharpness": 0.07630204636224588,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.992,
+    "contrast": 49.41,
+    "norm_sharpness": 0.06596724162359315,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.199,
+    "contrast": 48.377,
+    "norm_sharpness": 0.08210793391373902,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.49,
+    "contrast": 48.993,
+    "norm_sharpness": 0.07117443655807223,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.985,
+    "contrast": 49.528,
+    "norm_sharpness": 0.07958752004808121,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.981,
+    "contrast": 49.731,
+    "norm_sharpness": 0.07136825673105603,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.934,
+    "contrast": 46.89,
+    "norm_sharpness": 0.05881959388123403,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.652,
+    "contrast": 46.339,
+    "norm_sharpness": 0.07073943713971226,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.4,
+    "contrast": 47.698,
+    "norm_sharpness": 0.08834120272497797,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.93,
+    "contrast": 48.858,
+    "norm_sharpness": 0.06984990538519291,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.601,
+    "contrast": 58.835,
+    "norm_sharpness": 0.040277537228927365,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.522,
+    "contrast": 56.369,
+    "norm_sharpness": 0.05586687717167929,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.164,
+    "contrast": 52.907,
+    "norm_sharpness": 0.029427855206516973,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.004,
+    "contrast": 46.593,
+    "norm_sharpness": 0.07711428907494718,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.993,
+    "contrast": 50.415,
+    "norm_sharpness": 0.04994428422020467,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.557,
+    "contrast": 48.48,
+    "norm_sharpness": 0.07153225378230893,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:capsule": [
+   {
+    "brightness": 175.122,
+    "contrast": 65.081,
+    "norm_sharpness": 0.006974795182272066,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.167,
+    "contrast": 64.859,
+    "norm_sharpness": 0.006332532407563039,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 174.476,
+    "contrast": 62.931,
+    "norm_sharpness": 0.0063585919185900975,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 178.426,
+    "contrast": 65.992,
+    "norm_sharpness": 0.007104339239568244,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.658,
+    "contrast": 64.629,
+    "norm_sharpness": 0.006086560246257548,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 175.009,
+    "contrast": 64.517,
+    "norm_sharpness": 0.0064454932205083556,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 164.691,
+    "contrast": 60.79,
+    "norm_sharpness": 0.0052548772412887605,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 170.232,
+    "contrast": 62.59,
+    "norm_sharpness": 0.00581594202702478,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 161.769,
+    "contrast": 60.731,
+    "norm_sharpness": 0.005393337349598269,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 178.894,
+    "contrast": 65.248,
+    "norm_sharpness": 0.006948533001998065,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 159.188,
+    "contrast": 59.517,
+    "norm_sharpness": 0.005425329564401093,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 168.891,
+    "contrast": 63.215,
+    "norm_sharpness": 0.0059167152140815705,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.228,
+    "contrast": 63.988,
+    "norm_sharpness": 0.0065102536162299825,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.754,
+    "contrast": 63.946,
+    "norm_sharpness": 0.005845064463223102,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.4,
+    "contrast": 64.497,
+    "norm_sharpness": 0.005869183659937202,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.533,
+    "contrast": 62.34,
+    "norm_sharpness": 0.006093237443067599,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.025,
+    "contrast": 62.824,
+    "norm_sharpness": 0.0057139165581542774,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.842,
+    "contrast": 64.387,
+    "norm_sharpness": 0.0062691678646616695,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 175.272,
+    "contrast": 63.945,
+    "norm_sharpness": 0.006625640739316785,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 164.845,
+    "contrast": 60.651,
+    "norm_sharpness": 0.005539420244081524,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.728,
+    "contrast": 61.419,
+    "norm_sharpness": 0.006280264146176296,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.658,
+    "contrast": 61.971,
+    "norm_sharpness": 0.006069932979755871,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.092,
+    "contrast": 66.086,
+    "norm_sharpness": 0.005836707650702351,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.318,
+    "contrast": 60.027,
+    "norm_sharpness": 0.006228282173705414,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 168.116,
+    "contrast": 59.24,
+    "norm_sharpness": 0.005970004481706386,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 165.844,
+    "contrast": 60.029,
+    "norm_sharpness": 0.005636772025784721,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:carpet": [
+   {
+    "brightness": 84.856,
+    "contrast": 32.554,
+    "norm_sharpness": 0.7617666062963085,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.555,
+    "contrast": 35.745,
+    "norm_sharpness": 0.7771441612667996,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.429,
+    "contrast": 36.354,
+    "norm_sharpness": 0.7781012702810872,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 96.274,
+    "contrast": 36.309,
+    "norm_sharpness": 0.8718016333104621,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.935,
+    "contrast": 34.144,
+    "norm_sharpness": 0.8392642915851625,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.558,
+    "contrast": 33.284,
+    "norm_sharpness": 0.8516726856456606,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.485,
+    "contrast": 35.507,
+    "norm_sharpness": 0.8193729272016722,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.804,
+    "contrast": 33.67,
+    "norm_sharpness": 0.781984934049086,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.155,
+    "contrast": 34.61,
+    "norm_sharpness": 0.7960198091233467,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.939,
+    "contrast": 35.316,
+    "norm_sharpness": 0.8143343734578901,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.975,
+    "contrast": 33.858,
+    "norm_sharpness": 0.7870047131026682,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.598,
+    "contrast": 34.176,
+    "norm_sharpness": 0.7808953764014258,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.243,
+    "contrast": 35.354,
+    "norm_sharpness": 0.8530358150744917,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.745,
+    "contrast": 34.661,
+    "norm_sharpness": 0.8123549604631669,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.737,
+    "contrast": 34.882,
+    "norm_sharpness": 0.7942230396291701,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.778,
+    "contrast": 34.576,
+    "norm_sharpness": 0.7857333132616162,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.612,
+    "contrast": 33.36,
+    "norm_sharpness": 0.8308317374877077,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.411,
+    "contrast": 33.721,
+    "norm_sharpness": 0.7822745851148962,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.17,
+    "contrast": 33.607,
+    "norm_sharpness": 0.7735066827474916,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.175,
+    "contrast": 34.62,
+    "norm_sharpness": 0.7256727410348754,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.15,
+    "contrast": 35.968,
+    "norm_sharpness": 0.79884005360439,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.251,
+    "contrast": 33.94,
+    "norm_sharpness": 0.7372650408412503,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.122,
+    "contrast": 33.972,
+    "norm_sharpness": 0.8589340285346466,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:grid": [
+   {
+    "brightness": 121.042,
+    "contrast": 42.808,
+    "norm_sharpness": 0.08564085709453162,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 121.227,
+    "contrast": 45.454,
+    "norm_sharpness": 0.06663049112219215,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 117.405,
+    "contrast": 38.477,
+    "norm_sharpness": 0.1227663040520164,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 118.969,
+    "contrast": 37.04,
+    "norm_sharpness": 0.134505951186972,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 125.559,
+    "contrast": 33.015,
+    "norm_sharpness": 0.23675533420494663,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 115.347,
+    "contrast": 38.039,
+    "norm_sharpness": 0.07759272655122236,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 105.475,
+    "contrast": 32.252,
+    "norm_sharpness": 0.1077157423120041,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.001,
+    "contrast": 31.21,
+    "norm_sharpness": 0.14397409780321438,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.784,
+    "contrast": 32.148,
+    "norm_sharpness": 0.378925311977457,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.246,
+    "contrast": 32.502,
+    "norm_sharpness": 0.3238541043039281,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 118.409,
+    "contrast": 44.58,
+    "norm_sharpness": 0.05102858220516255,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 112.89,
+    "contrast": 33.593,
+    "norm_sharpness": 0.19426319080043233,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.319,
+    "contrast": 37.58,
+    "norm_sharpness": 0.1436538011086372,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.561,
+    "contrast": 33.038,
+    "norm_sharpness": 0.142652911393408,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:hazelnut": [
+   {
+    "brightness": 56.15,
+    "contrast": 30.56,
+    "norm_sharpness": 0.05849684596091116,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.779,
+    "contrast": 23.877,
+    "norm_sharpness": 0.07152465181924209,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 49.938,
+    "contrast": 18.988,
+    "norm_sharpness": 0.05521376600142479,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.582,
+    "contrast": 19.577,
+    "norm_sharpness": 0.060984880537512526,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.189,
+    "contrast": 27.603,
+    "norm_sharpness": 0.028219290369068034,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.625,
+    "contrast": 22.201,
+    "norm_sharpness": 0.04678176049641303,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.356,
+    "contrast": 22.362,
+    "norm_sharpness": 0.048982215788102024,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.972,
+    "contrast": 22.858,
+    "norm_sharpness": 0.05006620590165178,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.051,
+    "contrast": 21.318,
+    "norm_sharpness": 0.06344932993062728,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.065,
+    "contrast": 25.293,
+    "norm_sharpness": 0.0519401875820156,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.303,
+    "contrast": 23.76,
+    "norm_sharpness": 0.0480322302712875,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.603,
+    "contrast": 23.408,
+    "norm_sharpness": 0.02792487241685896,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.807,
+    "contrast": 24.412,
+    "norm_sharpness": 0.03917638515763945,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.558,
+    "contrast": 22.933,
+    "norm_sharpness": 0.037589189307323946,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.187,
+    "contrast": 21.03,
+    "norm_sharpness": 0.04017538064070326,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.614,
+    "contrast": 23.397,
+    "norm_sharpness": 0.0531731043635304,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.021,
+    "contrast": 21.942,
+    "norm_sharpness": 0.061534772181058774,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.501,
+    "contrast": 21.126,
+    "norm_sharpness": 0.08087018388176506,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.092,
+    "contrast": 23.643,
+    "norm_sharpness": 0.07943413102192194,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.604,
+    "contrast": 30.07,
+    "norm_sharpness": 0.13339896742430835,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.031,
+    "contrast": 26.868,
+    "norm_sharpness": 0.057379979014625375,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 50.876,
+    "contrast": 23.501,
+    "norm_sharpness": 0.09584698070812084,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:leather": [
+   {
+    "brightness": 84.857,
+    "contrast": 12.508,
+    "norm_sharpness": 1.7954355071404768,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 87.177,
+    "contrast": 14.271,
+    "norm_sharpness": 1.3716538517470274,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.653,
+    "contrast": 13.185,
+    "norm_sharpness": 1.4426363602242178,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 87.99,
+    "contrast": 13.622,
+    "norm_sharpness": 1.5803878191032878,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.655,
+    "contrast": 13.363,
+    "norm_sharpness": 1.012797412534033,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 73.426,
+    "contrast": 11.009,
+    "norm_sharpness": 1.2295986765665043,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 73.668,
+    "contrast": 10.331,
+    "norm_sharpness": 1.234681364425363,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.917,
+    "contrast": 11.849,
+    "norm_sharpness": 0.9842106842493619,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 81.926,
+    "contrast": 14.413,
+    "norm_sharpness": 1.0590726476535546,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 83.506,
+    "contrast": 13.192,
+    "norm_sharpness": 1.3863160079008503,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.404,
+    "contrast": 17.181,
+    "norm_sharpness": 1.0057192232953833,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.451,
+    "contrast": 12.243,
+    "norm_sharpness": 0.8905868688663324,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.16,
+    "contrast": 10.639,
+    "norm_sharpness": 1.4406610024721545,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.403,
+    "contrast": 11.355,
+    "norm_sharpness": 1.3045461887009469,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.115,
+    "contrast": 14.826,
+    "norm_sharpness": 1.2404015178980987,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 82.124,
+    "contrast": 12.56,
+    "norm_sharpness": 1.8987902653251651,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 82.763,
+    "contrast": 13.33,
+    "norm_sharpness": 1.3343602217133428,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 84.108,
+    "contrast": 13.569,
+    "norm_sharpness": 1.6488631968536698,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 85.895,
+    "contrast": 14.137,
+    "norm_sharpness": 1.787242815306549,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.549,
+    "contrast": 12.876,
+    "norm_sharpness": 1.4442126350407998,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.358,
+    "contrast": 13.199,
+    "norm_sharpness": 1.6381671600944638,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.151,
+    "contrast": 13.165,
+    "norm_sharpness": 1.4484019115814946,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.593,
+    "contrast": 13.841,
+    "norm_sharpness": 1.257236910819521,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.157,
+    "contrast": 14.955,
+    "norm_sharpness": 1.0885794573065009,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.031,
+    "contrast": 14.253,
+    "norm_sharpness": 1.2589638523112476,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:metal_nut": [
+   {
+    "brightness": 56.688,
+    "contrast": 39.476,
+    "norm_sharpness": 0.032785221532278544,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.874,
+    "contrast": 40.683,
+    "norm_sharpness": 0.03408964944248974,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.547,
+    "contrast": 40.948,
+    "norm_sharpness": 0.02911604526306682,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.573,
+    "contrast": 40.417,
+    "norm_sharpness": 0.03513303298233563,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.722,
+    "contrast": 39.083,
+    "norm_sharpness": 0.037479355985579214,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.065,
+    "contrast": 45.979,
+    "norm_sharpness": 0.03133957194340427,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 59.827,
+    "contrast": 45.842,
+    "norm_sharpness": 0.03324452385751382,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.045,
+    "contrast": 43.831,
+    "norm_sharpness": 0.02557782171299052,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.079,
+    "contrast": 40.889,
+    "norm_sharpness": 0.028932173808860644,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 60.529,
+    "contrast": 42.217,
+    "norm_sharpness": 0.012000392157195214,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.432,
+    "contrast": 44.884,
+    "norm_sharpness": 0.012673154172641893,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.06,
+    "contrast": 43.148,
+    "norm_sharpness": 0.012913120042787442,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.189,
+    "contrast": 38.518,
+    "norm_sharpness": 0.013824816545810048,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.651,
+    "contrast": 38.952,
+    "norm_sharpness": 0.01376891459082764,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.582,
+    "contrast": 39.654,
+    "norm_sharpness": 0.03936430717831092,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.576,
+    "contrast": 39.303,
+    "norm_sharpness": 0.03813427577683465,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 63.252,
+    "contrast": 48.698,
+    "norm_sharpness": 0.03663722357669166,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 63.49,
+    "contrast": 45.084,
+    "norm_sharpness": 0.02191760408026607,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.65,
+    "contrast": 40.913,
+    "norm_sharpness": 0.033044311723641306,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 63.6,
+    "contrast": 46.362,
+    "norm_sharpness": 0.021408881430705844,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.7,
+    "contrast": 40.269,
+    "norm_sharpness": 0.030508283826332114,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.837,
+    "contrast": 38.358,
+    "norm_sharpness": 0.03813268603924562,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.962,
+    "contrast": 39.878,
+    "norm_sharpness": 0.032594146084068874,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:pill": [
+   {
+    "brightness": 78.406,
+    "contrast": 76.076,
+    "norm_sharpness": 0.002454057574837073,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.383,
+    "contrast": 76.136,
+    "norm_sharpness": 0.0023413359759961905,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.0,
+    "contrast": 76.424,
+    "norm_sharpness": 0.002452989738341442,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.486,
+    "contrast": 76.438,
+    "norm_sharpness": 0.002588499218830164,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.863,
+    "contrast": 76.518,
+    "norm_sharpness": 0.002348076831240953,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.978,
+    "contrast": 75.446,
+    "norm_sharpness": 0.002454981933065198,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.899,
+    "contrast": 75.626,
+    "norm_sharpness": 0.002508002793176558,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.939,
+    "contrast": 75.31,
+    "norm_sharpness": 0.002410256259256543,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.716,
+    "contrast": 77.164,
+    "norm_sharpness": 0.0021470259682468402,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.573,
+    "contrast": 76.631,
+    "norm_sharpness": 0.0022057758607549813,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.913,
+    "contrast": 76.166,
+    "norm_sharpness": 0.00255254912438536,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.503,
+    "contrast": 75.745,
+    "norm_sharpness": 0.0023355913519692985,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.793,
+    "contrast": 77.197,
+    "norm_sharpness": 0.0022596322453823205,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.553,
+    "contrast": 76.13,
+    "norm_sharpness": 0.002281661324817386,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.058,
+    "contrast": 75.952,
+    "norm_sharpness": 0.0025114816453654563,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.979,
+    "contrast": 75.532,
+    "norm_sharpness": 0.002508114244754241,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.205,
+    "contrast": 75.727,
+    "norm_sharpness": 0.00259652909532944,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.122,
+    "contrast": 76.524,
+    "norm_sharpness": 0.0024295061649735857,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.848,
+    "contrast": 76.509,
+    "norm_sharpness": 0.0023404292433435257,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.003,
+    "contrast": 76.473,
+    "norm_sharpness": 0.0025249141064567285,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.349,
+    "contrast": 75.682,
+    "norm_sharpness": 0.002487532168576401,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.172,
+    "contrast": 75.629,
+    "norm_sharpness": 0.002639802702373352,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.798,
+    "contrast": 75.248,
+    "norm_sharpness": 0.002542623647782693,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.251,
+    "contrast": 77.851,
+    "norm_sharpness": 0.002136029330006495,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 76.992,
+    "contrast": 77.277,
+    "norm_sharpness": 0.002231344928181588,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 76.705,
+    "contrast": 77.803,
+    "norm_sharpness": 0.002036572800451952,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.804,
+    "contrast": 75.852,
+    "norm_sharpness": 0.0024645756770021133,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 72.965,
+    "contrast": 80.191,
+    "norm_sharpness": 0.002644233711482355,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.232,
+    "contrast": 75.528,
+    "norm_sharpness": 0.002463152293494444,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.383,
+    "contrast": 76.842,
+    "norm_sharpness": 0.0022560021462955104,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.277,
+    "contrast": 76.638,
+    "norm_sharpness": 0.0023557121843320386,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.698,
+    "contrast": 75.665,
+    "norm_sharpness": 0.002409875416890478,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.673,
+    "contrast": 75.644,
+    "norm_sharpness": 0.0023788823741330537,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_confirm:screw": [
+   {
+    "brightness": 173.294,
+    "contrast": 31.855,
+    "norm_sharpness": 0.030190954386613074,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 172.941,
+    "contrast": 29.197,
+    "norm_sharpness": 0.03947494329938962,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 168.899,
+    "contrast": 29.395,
+    "norm_sharpness": 0.044461880097646476,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 168.557,
+    "contrast": 30.075,
+    "norm_sharpness": 0.037124147237890315,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 171.712,
+    "contrast": 30.749,
+    "norm_sharpness": 0.037985152804719244,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.981,
+    "contrast": 29.415,
+    "norm_sharpness": 0.037917705645953655,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 171.588,
+    "contrast": 30.835,
+    "norm_sharpness": 0.03170497263493801,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.023,
+    "contrast": 31.523,
+    "norm_sharpness": 0.03527424435359675,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 180.72,
+    "contrast": 34.416,
+    "norm_sharpness": 0.03550897666659967,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.733,
+    "contrast": 34.606,
+    "norm_sharpness": 0.039817957625169195,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.414,
+    "contrast": 34.282,
+    "norm_sharpness": 0.03751269328218024,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.369,
+    "contrast": 34.23,
+    "norm_sharpness": 0.04312819510982785,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 178.025,
+    "contrast": 36.585,
+    "norm_sharpness": 0.02917601951747275,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 188.213,
+    "contrast": 32.085,
+    "norm_sharpness": 0.048450273883636916,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 191.985,
+    "contrast": 36.661,
+    "norm_sharpness": 0.03627823720022465,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 191.946,
+    "contrast": 33.734,
+    "norm_sharpness": 0.047213369198012695,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.107,
+    "contrast": 33.987,
+    "norm_sharpness": 0.04775017567951643,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.291,
+    "contrast": 34.593,
+    "norm_sharpness": 0.041010277129822324,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.249,
+    "contrast": 33.286,
+    "norm_sharpness": 0.04043294804344695,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.682,
+    "contrast": 31.84,
+    "norm_sharpness": 0.04313535327390722,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.075,
+    "contrast": 33.544,
+    "norm_sharpness": 0.0426075388614313,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.658,
+    "contrast": 33.782,
+    "norm_sharpness": 0.037881273116834216,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 190.961,
+    "contrast": 33.83,
+    "norm_sharpness": 0.03776249402670532,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.296,
+    "contrast": 33.121,
+    "norm_sharpness": 0.03834546528765428,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.545,
+    "contrast": 32.496,
+    "norm_sharpness": 0.04722014341468924,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.287,
+    "contrast": 32.29,
+    "norm_sharpness": 0.04541722338427849,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 182.243,
+    "contrast": 36.281,
+    "norm_sharpness": 0.03681045090074275,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 184.725,
+    "contrast": 33.645,
+    "norm_sharpness": 0.04305530185321854,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.462,
+    "contrast": 33.24,
+    "norm_sharpness": 0.039888764352461255,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.034,
+    "contrast": 32.092,
+    "norm_sharpness": 0.047862092669540425,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 188.167,
+    "contrast": 32.792,
+    "norm_sharpness": 0.04338448598456796,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.956,
+    "contrast": 33.871,
+    "norm_sharpness": 0.03852099057222791,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.667,
+    "contrast": 33.035,
+    "norm_sharpness": 0.04447585518054212,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_confirm:tile": [
+   {
+    "brightness": 122.688,
+    "contrast": 29.489,
+    "norm_sharpness": 0.13820934345368674,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 113.333,
+    "contrast": 31.281,
+    "norm_sharpness": 0.13782101947266254,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 106.003,
+    "contrast": 28.208,
+    "norm_sharpness": 0.16839068877850594,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.996,
+    "contrast": 28.932,
+    "norm_sharpness": 0.11826264091476366,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 124.516,
+    "contrast": 34.329,
+    "norm_sharpness": 0.08022281300174977,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.304,
+    "contrast": 30.207,
+    "norm_sharpness": 0.13215661342503598,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 108.851,
+    "contrast": 34.957,
+    "norm_sharpness": 0.08815934417906253,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 115.151,
+    "contrast": 28.369,
+    "norm_sharpness": 0.13780812352496535,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.258,
+    "contrast": 29.947,
+    "norm_sharpness": 0.10306829740767666,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 113.792,
+    "contrast": 30.19,
+    "norm_sharpness": 0.1054851788293222,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 97.625,
+    "contrast": 26.872,
+    "norm_sharpness": 0.1280659722459184,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 134.219,
+    "contrast": 32.132,
+    "norm_sharpness": 0.1000498395382585,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 125.355,
+    "contrast": 30.449,
+    "norm_sharpness": 0.1271262122990423,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 120.373,
+    "contrast": 31.713,
+    "norm_sharpness": 0.09858962251736507,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 113.367,
+    "contrast": 32.956,
+    "norm_sharpness": 0.11365273416742779,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 122.446,
+    "contrast": 33.178,
+    "norm_sharpness": 0.10148443110256386,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 109.666,
+    "contrast": 29.452,
+    "norm_sharpness": 0.13985722888958335,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 107.69,
+    "contrast": 29.252,
+    "norm_sharpness": 0.1207695165268327,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 108.954,
+    "contrast": 30.598,
+    "norm_sharpness": 0.10562276026674101,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 105.958,
+    "contrast": 27.015,
+    "norm_sharpness": 0.15253965508636166,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 105.434,
+    "contrast": 30.691,
+    "norm_sharpness": 0.10935651471331569,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 115.778,
+    "contrast": 30.158,
+    "norm_sharpness": 0.13314605724350942,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 121.043,
+    "contrast": 30.907,
+    "norm_sharpness": 0.18296712378050448,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 115.872,
+    "contrast": 28.51,
+    "norm_sharpness": 0.2764240205181933,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_confirm:toothbrush": [
+   {
+    "brightness": 48.592,
+    "contrast": 53.446,
+    "norm_sharpness": 0.01638102954725894,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 49.654,
+    "contrast": 54.057,
+    "norm_sharpness": 0.018507547122391617,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 39.858,
+    "contrast": 47.873,
+    "norm_sharpness": 0.023658447135582978,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 41.102,
+    "contrast": 51.413,
+    "norm_sharpness": 0.01960733449580625,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.07,
+    "contrast": 56.794,
+    "norm_sharpness": 0.019912210947152717,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.848,
+    "contrast": 53.818,
+    "norm_sharpness": 0.027702538918409163,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 48.563,
+    "contrast": 55.438,
+    "norm_sharpness": 0.018408771496508835,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.742,
+    "contrast": 56.306,
+    "norm_sharpness": 0.01922207309718645,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:transistor": [
+   {
+    "brightness": 80.301,
+    "contrast": 42.392,
+    "norm_sharpness": 0.04399299240749473,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.771,
+    "contrast": 42.071,
+    "norm_sharpness": 0.03790461779043061,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.689,
+    "contrast": 41.71,
+    "norm_sharpness": 0.04211932225345386,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.11,
+    "contrast": 41.001,
+    "norm_sharpness": 0.0410420193416847,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.803,
+    "contrast": 40.143,
+    "norm_sharpness": 0.0344736974677062,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 85.617,
+    "contrast": 41.143,
+    "norm_sharpness": 0.04998267758882772,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 82.26,
+    "contrast": 41.629,
+    "norm_sharpness": 0.04231628125496688,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 72.473,
+    "contrast": 39.007,
+    "norm_sharpness": 0.04821674641277979,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.973,
+    "contrast": 40.905,
+    "norm_sharpness": 0.057903357870318264,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.185,
+    "contrast": 40.769,
+    "norm_sharpness": 0.04892812955148317,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 84.574,
+    "contrast": 43.554,
+    "norm_sharpness": 0.04580719472870114,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 83.924,
+    "contrast": 42.208,
+    "norm_sharpness": 0.048682715075518995,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 75.901,
+    "contrast": 39.953,
+    "norm_sharpness": 0.038441534532808484,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.627,
+    "contrast": 40.904,
+    "norm_sharpness": 0.04172222058803334,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.028,
+    "contrast": 41.031,
+    "norm_sharpness": 0.04180707093936761,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 80.317,
+    "contrast": 40.787,
+    "norm_sharpness": 0.049376063162754946,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.438,
+    "contrast": 40.008,
+    "norm_sharpness": 0.04172205950731469,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.318,
+    "contrast": 40.68,
+    "norm_sharpness": 0.05336214056226065,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.206,
+    "contrast": 38.902,
+    "norm_sharpness": 0.06238743615584381,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.526,
+    "contrast": 38.224,
+    "norm_sharpness": 0.06220697175610063,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_confirm:wood": [
+   {
+    "brightness": 142.023,
+    "contrast": 21.077,
+    "norm_sharpness": 0.6178620652534814,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 126.02,
+    "contrast": 17.902,
+    "norm_sharpness": 0.469343631967094,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 136.135,
+    "contrast": 20.092,
+    "norm_sharpness": 0.4367600655539169,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 127.877,
+    "contrast": 18.802,
+    "norm_sharpness": 0.4645712493881876,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 129.661,
+    "contrast": 13.684,
+    "norm_sharpness": 0.9717073244924207,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 127.266,
+    "contrast": 12.333,
+    "norm_sharpness": 0.905446312725855,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 131.106,
+    "contrast": 11.065,
+    "norm_sharpness": 0.8204405263315876,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 135.524,
+    "contrast": 15.094,
+    "norm_sharpness": 0.9109338556248429,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 144.316,
+    "contrast": 17.063,
+    "norm_sharpness": 0.5063954706513557,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 144.005,
+    "contrast": 17.394,
+    "norm_sharpness": 0.63907853280097,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 125.012,
+    "contrast": 14.768,
+    "norm_sharpness": 0.6931145377138235,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 139.125,
+    "contrast": 14.981,
+    "norm_sharpness": 0.6710411164022501,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 137.644,
+    "contrast": 20.027,
+    "norm_sharpness": 0.664913521686553,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 144.172,
+    "contrast": 16.135,
+    "norm_sharpness": 1.1368902895454556,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 143.251,
+    "contrast": 18.166,
+    "norm_sharpness": 1.159842047277818,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 129.832,
+    "contrast": 21.966,
+    "norm_sharpness": 0.7301352029490021,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_confirm:zipper": [
+   {
+    "brightness": 103.543,
+    "contrast": 82.697,
+    "norm_sharpness": 0.03663745493690172,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.932,
+    "contrast": 81.598,
+    "norm_sharpness": 0.046329855386071254,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.177,
+    "contrast": 81.144,
+    "norm_sharpness": 0.045902793445234666,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.017,
+    "contrast": 81.417,
+    "norm_sharpness": 0.041785543868777746,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.39,
+    "contrast": 82.015,
+    "norm_sharpness": 0.041546220545740316,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.701,
+    "contrast": 81.822,
+    "norm_sharpness": 0.04253933080438494,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 92.748,
+    "contrast": 79.685,
+    "norm_sharpness": 0.041862612791710614,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.035,
+    "contrast": 82.338,
+    "norm_sharpness": 0.035941490953859775,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.464,
+    "contrast": 80.949,
+    "norm_sharpness": 0.040608505082498074,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.591,
+    "contrast": 83.616,
+    "norm_sharpness": 0.041405333819509706,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.222,
+    "contrast": 81.632,
+    "norm_sharpness": 0.04586343531202973,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.561,
+    "contrast": 80.787,
+    "norm_sharpness": 0.04476507127003894,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.906,
+    "contrast": 82.043,
+    "norm_sharpness": 0.04277472836482725,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.595,
+    "contrast": 83.179,
+    "norm_sharpness": 0.04218018673768517,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.397,
+    "contrast": 81.568,
+    "norm_sharpness": 0.04343458469971301,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.009,
+    "contrast": 82.609,
+    "norm_sharpness": 0.042098857941361756,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.999,
+    "contrast": 82.801,
+    "norm_sharpness": 0.045622191433796054,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.196,
+    "contrast": 83.117,
+    "norm_sharpness": 0.03856343345921245,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.667,
+    "contrast": 82.543,
+    "norm_sharpness": 0.040512395173381247,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.599,
+    "contrast": 82.004,
+    "norm_sharpness": 0.04474801376963101,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.068,
+    "contrast": 82.293,
+    "norm_sharpness": 0.041960900137607345,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.14,
+    "contrast": 83.983,
+    "norm_sharpness": 0.0397062626999945,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.535,
+    "contrast": 81.46,
+    "norm_sharpness": 0.04286641129366957,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.043,
+    "contrast": 83.871,
+    "norm_sharpness": 0.03627132490962637,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.385,
+    "contrast": 82.853,
+    "norm_sharpness": 0.03715879604830118,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 97.121,
+    "contrast": 83.481,
+    "norm_sharpness": 0.03615557511386909,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.975,
+    "contrast": 81.641,
+    "norm_sharpness": 0.04724621940416966,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.705,
+    "contrast": 81.925,
+    "norm_sharpness": 0.04463887672367931,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.748,
+    "contrast": 82.679,
+    "norm_sharpness": 0.042758604896371157,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_search:bottle": [
+   {
+    "brightness": 138.371,
+    "contrast": 92.065,
+    "norm_sharpness": 0.007566808719039868,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 135.792,
+    "contrast": 92.177,
+    "norm_sharpness": 0.005909776141687239,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.74,
+    "contrast": 92.509,
+    "norm_sharpness": 0.00724265190917942,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.752,
+    "contrast": 92.86,
+    "norm_sharpness": 0.005012072625105132,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.518,
+    "contrast": 93.056,
+    "norm_sharpness": 0.007696590146898279,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 139.359,
+    "contrast": 91.781,
+    "norm_sharpness": 0.006136814122654102,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.495,
+    "contrast": 91.972,
+    "norm_sharpness": 0.007322154773254072,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.581,
+    "contrast": 91.549,
+    "norm_sharpness": 0.009784017823255641,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.285,
+    "contrast": 92.594,
+    "norm_sharpness": 0.009174506852871998,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.748,
+    "contrast": 91.583,
+    "norm_sharpness": 0.014267633029614408,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.975,
+    "contrast": 91.986,
+    "norm_sharpness": 0.011424081544770717,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.192,
+    "contrast": 92.652,
+    "norm_sharpness": 0.008937032480985973,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 135.551,
+    "contrast": 92.09,
+    "norm_sharpness": 0.008313004408277789,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 137.11,
+    "contrast": 92.723,
+    "norm_sharpness": 0.007523069295718584,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 135.337,
+    "contrast": 93.149,
+    "norm_sharpness": 0.007635244228396013,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.099,
+    "contrast": 91.746,
+    "norm_sharpness": 0.010087880001189679,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.54,
+    "contrast": 91.128,
+    "norm_sharpness": 0.010140394063480355,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.012,
+    "contrast": 92.374,
+    "norm_sharpness": 0.0073928660732242605,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.503,
+    "contrast": 93.301,
+    "norm_sharpness": 0.008370517956341646,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.517,
+    "contrast": 93.231,
+    "norm_sharpness": 0.007010338733643786,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 141.402,
+    "contrast": 89.377,
+    "norm_sharpness": 0.010184961544276037,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.998,
+    "contrast": 91.661,
+    "norm_sharpness": 0.00897433266005672,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 135.755,
+    "contrast": 92.243,
+    "norm_sharpness": 0.006197722291070192,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 135.595,
+    "contrast": 92.912,
+    "norm_sharpness": 0.0062797709168483035,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 141.372,
+    "contrast": 89.66,
+    "norm_sharpness": 0.010231852664307112,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 139.005,
+    "contrast": 92.108,
+    "norm_sharpness": 0.009619651003267221,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.7,
+    "contrast": 92.939,
+    "norm_sharpness": 0.0071072508292089115,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.899,
+    "contrast": 92.418,
+    "norm_sharpness": 0.010831408577089632,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.417,
+    "contrast": 92.898,
+    "norm_sharpness": 0.008164274213118555,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.42,
+    "contrast": 91.847,
+    "norm_sharpness": 0.007939784374681428,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.033,
+    "contrast": 93.329,
+    "norm_sharpness": 0.007900644328514065,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 138.211,
+    "contrast": 92.491,
+    "norm_sharpness": 0.008995526874928746,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 136.745,
+    "contrast": 92.794,
+    "norm_sharpness": 0.008763139853628024,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 139.437,
+    "contrast": 92.501,
+    "norm_sharpness": 0.008419511162251623,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:cable": [
+   {
+    "brightness": 102.004,
+    "contrast": 51.581,
+    "norm_sharpness": 0.04809780542544409,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 106.386,
+    "contrast": 51.4,
+    "norm_sharpness": 0.0691940831806689,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.911,
+    "contrast": 49.166,
+    "norm_sharpness": 0.0867403241111986,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.533,
+    "contrast": 51.391,
+    "norm_sharpness": 0.06899454502130827,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 97.078,
+    "contrast": 47.138,
+    "norm_sharpness": 0.12082136907118876,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.998,
+    "contrast": 49.444,
+    "norm_sharpness": 0.0754707368999663,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 105.001,
+    "contrast": 47.903,
+    "norm_sharpness": 0.08278564278450362,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 108.015,
+    "contrast": 52.697,
+    "norm_sharpness": 0.110200175100031,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.762,
+    "contrast": 50.83,
+    "norm_sharpness": 0.07028942222881401,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.173,
+    "contrast": 48.402,
+    "norm_sharpness": 0.07236953972049039,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.011,
+    "contrast": 44.879,
+    "norm_sharpness": 0.11425807286968195,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 96.761,
+    "contrast": 45.18,
+    "norm_sharpness": 0.06355376291303236,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.72,
+    "contrast": 49.255,
+    "norm_sharpness": 0.06145985909779601,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.443,
+    "contrast": 51.753,
+    "norm_sharpness": 0.05915718216528667,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 97.316,
+    "contrast": 41.952,
+    "norm_sharpness": 0.0630402682067072,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 97.814,
+    "contrast": 46.543,
+    "norm_sharpness": 0.08623101063583241,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.561,
+    "contrast": 50.372,
+    "norm_sharpness": 0.06763938191383148,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.229,
+    "contrast": 50.125,
+    "norm_sharpness": 0.08170576053631508,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.658,
+    "contrast": 49.868,
+    "norm_sharpness": 0.08290878052010946,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.599,
+    "contrast": 50.602,
+    "norm_sharpness": 0.09839205621641238,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 111.979,
+    "contrast": 53.956,
+    "norm_sharpness": 0.08665624922146842,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 109.481,
+    "contrast": 54.72,
+    "norm_sharpness": 0.06898824103997812,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 108.32,
+    "contrast": 51.822,
+    "norm_sharpness": 0.057098073387273664,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 111.515,
+    "contrast": 53.557,
+    "norm_sharpness": 0.09173629218368709,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.368,
+    "contrast": 46.138,
+    "norm_sharpness": 0.0920188921256104,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.688,
+    "contrast": 49.242,
+    "norm_sharpness": 0.10130261330141535,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.5,
+    "contrast": 47.909,
+    "norm_sharpness": 0.05619507588171845,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.779,
+    "contrast": 46.518,
+    "norm_sharpness": 0.05805609678982471,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.766,
+    "contrast": 50.841,
+    "norm_sharpness": 0.0598172254993737,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.885,
+    "contrast": 48.583,
+    "norm_sharpness": 0.06482755945235076,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.432,
+    "contrast": 50.176,
+    "norm_sharpness": 0.09794127985816456,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.133,
+    "contrast": 48.908,
+    "norm_sharpness": 0.08559140677961602,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.459,
+    "contrast": 49.285,
+    "norm_sharpness": 0.0834722367328706,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.241,
+    "contrast": 45.479,
+    "norm_sharpness": 0.07463668532345122,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.008,
+    "contrast": 54.969,
+    "norm_sharpness": 0.09540305214065008,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 105.681,
+    "contrast": 53.873,
+    "norm_sharpness": 0.04908692887288915,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 108.65,
+    "contrast": 54.469,
+    "norm_sharpness": 0.07140988987222424,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.966,
+    "contrast": 52.532,
+    "norm_sharpness": 0.047293259399589935,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 111.835,
+    "contrast": 55.147,
+    "norm_sharpness": 0.09948107153283942,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.89,
+    "contrast": 49.803,
+    "norm_sharpness": 0.08400545894937855,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 104.016,
+    "contrast": 49.568,
+    "norm_sharpness": 0.07739806075558026,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.33,
+    "contrast": 48.419,
+    "norm_sharpness": 0.0663112221082693,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.588,
+    "contrast": 47.291,
+    "norm_sharpness": 0.057600506150429984,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 85.929,
+    "contrast": 43.076,
+    "norm_sharpness": 0.06281831080692413,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.804,
+    "contrast": 50.12,
+    "norm_sharpness": 0.11142889945216876,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.137,
+    "contrast": 49.258,
+    "norm_sharpness": 0.0948032833395628,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.861,
+    "contrast": 51.014,
+    "norm_sharpness": 0.12566802054430243,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.984,
+    "contrast": 55.571,
+    "norm_sharpness": 0.05749455258535354,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.353,
+    "contrast": 53.654,
+    "norm_sharpness": 0.03463619298803051,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.064,
+    "contrast": 54.191,
+    "norm_sharpness": 0.05455849690579616,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.336,
+    "contrast": 61.027,
+    "norm_sharpness": 0.006359861859364675,
+    "flags": [
+     "blur_warning"
+    ],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.442,
+    "contrast": 58.071,
+    "norm_sharpness": 0.01821251780441753,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 109.647,
+    "contrast": 53.525,
+    "norm_sharpness": 0.03524803545292734,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.904,
+    "contrast": 50.176,
+    "norm_sharpness": 0.04666490090086975,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.876,
+    "contrast": 45.905,
+    "norm_sharpness": 0.031368562445414395,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.52,
+    "contrast": 49.269,
+    "norm_sharpness": 0.051727866267935727,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 96.3,
+    "contrast": 42.773,
+    "norm_sharpness": 0.06778463973073154,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 101.791,
+    "contrast": 48.202,
+    "norm_sharpness": 0.0414481537121312,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.23,
+    "contrast": 47.035,
+    "norm_sharpness": 0.06839877060037611,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 102.011,
+    "contrast": 49.521,
+    "norm_sharpness": 0.06969455128765467,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:capsule": [
+   {
+    "brightness": 172.657,
+    "contrast": 62.48,
+    "norm_sharpness": 0.007877040499310612,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.473,
+    "contrast": 64.597,
+    "norm_sharpness": 0.005970850446159573,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.812,
+    "contrast": 64.055,
+    "norm_sharpness": 0.006921935701612584,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.438,
+    "contrast": 64.458,
+    "norm_sharpness": 0.006138633083467933,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.181,
+    "contrast": 64.958,
+    "norm_sharpness": 0.005860351996269518,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.866,
+    "contrast": 64.963,
+    "norm_sharpness": 0.006208960141589258,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.557,
+    "contrast": 64.504,
+    "norm_sharpness": 0.006078207691263742,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 165.728,
+    "contrast": 61.045,
+    "norm_sharpness": 0.005518863280003933,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 166.217,
+    "contrast": 60.17,
+    "norm_sharpness": 0.005842125500655461,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.435,
+    "contrast": 64.446,
+    "norm_sharpness": 0.005976952833277363,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.557,
+    "contrast": 65.114,
+    "norm_sharpness": 0.0058525890107960265,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 174.001,
+    "contrast": 65.553,
+    "norm_sharpness": 0.00572629246925713,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 164.738,
+    "contrast": 60.544,
+    "norm_sharpness": 0.005876293487321715,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.995,
+    "contrast": 61.973,
+    "norm_sharpness": 0.00624763593407406,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 170.079,
+    "contrast": 61.544,
+    "norm_sharpness": 0.006085281162599956,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.329,
+    "contrast": 62.127,
+    "norm_sharpness": 0.006396763940701414,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 170.211,
+    "contrast": 62.385,
+    "norm_sharpness": 0.0058629638573445934,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.971,
+    "contrast": 61.997,
+    "norm_sharpness": 0.006261011716963997,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 165.721,
+    "contrast": 60.84,
+    "norm_sharpness": 0.005614472121830641,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.645,
+    "contrast": 64.372,
+    "norm_sharpness": 0.005891517145481469,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.909,
+    "contrast": 64.572,
+    "norm_sharpness": 0.00639590449676465,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 177.154,
+    "contrast": 65.497,
+    "norm_sharpness": 0.006075027663002461,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 182.056,
+    "contrast": 65.702,
+    "norm_sharpness": 0.007377536181939781,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 165.542,
+    "contrast": 62.911,
+    "norm_sharpness": 0.005576844181524023,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.237,
+    "contrast": 62.044,
+    "norm_sharpness": 0.00578652900495027,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 166.31,
+    "contrast": 60.091,
+    "norm_sharpness": 0.005879651532187272,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.604,
+    "contrast": 63.882,
+    "norm_sharpness": 0.006298105196795812,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.293,
+    "contrast": 63.651,
+    "norm_sharpness": 0.006072640957794259,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.245,
+    "contrast": 64.572,
+    "norm_sharpness": 0.00621458967002271,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.747,
+    "contrast": 64.425,
+    "norm_sharpness": 0.006135527122786587,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 174.692,
+    "contrast": 65.259,
+    "norm_sharpness": 0.006073396762480252,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 174.828,
+    "contrast": 65.48,
+    "norm_sharpness": 0.006440387212479881,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.484,
+    "contrast": 62.859,
+    "norm_sharpness": 0.005661747048847757,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 171.191,
+    "contrast": 62.642,
+    "norm_sharpness": 0.005995127195274014,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.656,
+    "contrast": 61.829,
+    "norm_sharpness": 0.006345045475752628,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 165.491,
+    "contrast": 60.806,
+    "norm_sharpness": 0.005917990937923092,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 164.561,
+    "contrast": 60.701,
+    "norm_sharpness": 0.005713764006235837,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 172.519,
+    "contrast": 64.938,
+    "norm_sharpness": 0.006145682977702939,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.514,
+    "contrast": 63.966,
+    "norm_sharpness": 0.006509355759631508,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.976,
+    "contrast": 64.399,
+    "norm_sharpness": 0.006474440101995171,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.803,
+    "contrast": 64.508,
+    "norm_sharpness": 0.006487423727785064,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.756,
+    "contrast": 65.177,
+    "norm_sharpness": 0.006104460383417328,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 174.535,
+    "contrast": 64.718,
+    "norm_sharpness": 0.006272533075891562,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 164.558,
+    "contrast": 60.075,
+    "norm_sharpness": 0.0056140117542764975,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 170.83,
+    "contrast": 61.555,
+    "norm_sharpness": 0.006331191839605989,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 170.885,
+    "contrast": 61.361,
+    "norm_sharpness": 0.006192279665385335,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 173.617,
+    "contrast": 63.222,
+    "norm_sharpness": 0.006073773011212216,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 175.515,
+    "contrast": 62.344,
+    "norm_sharpness": 0.0067107060367293725,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 174.792,
+    "contrast": 64.812,
+    "norm_sharpness": 0.006010814642278002,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.973,
+    "contrast": 64.791,
+    "norm_sharpness": 0.005585446771808187,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 166.671,
+    "contrast": 65.01,
+    "norm_sharpness": 0.005565861260065275,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 175.542,
+    "contrast": 58.676,
+    "norm_sharpness": 0.00705457336628733,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 169.232,
+    "contrast": 65.391,
+    "norm_sharpness": 0.006565741908076642,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 177.541,
+    "contrast": 63.835,
+    "norm_sharpness": 0.0064985528596911805,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:carpet": [
+   {
+    "brightness": 89.711,
+    "contrast": 33.243,
+    "norm_sharpness": 0.8122209726396616,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.453,
+    "contrast": 36.011,
+    "norm_sharpness": 0.8126900086247516,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.577,
+    "contrast": 34.556,
+    "norm_sharpness": 0.8599725848000895,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.089,
+    "contrast": 33.979,
+    "norm_sharpness": 0.8207938855523055,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.421,
+    "contrast": 34.43,
+    "norm_sharpness": 0.8206416112906013,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.908,
+    "contrast": 35.356,
+    "norm_sharpness": 0.8173190414218241,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.105,
+    "contrast": 34.646,
+    "norm_sharpness": 0.7368546269230412,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.329,
+    "contrast": 33.417,
+    "norm_sharpness": 0.8101408887697624,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.344,
+    "contrast": 33.539,
+    "norm_sharpness": 0.8378777909735495,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.253,
+    "contrast": 33.884,
+    "norm_sharpness": 0.8036221086975011,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.042,
+    "contrast": 33.842,
+    "norm_sharpness": 0.8608219563492197,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.668,
+    "contrast": 33.394,
+    "norm_sharpness": 0.8391025871394029,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.063,
+    "contrast": 33.772,
+    "norm_sharpness": 0.8735520240944112,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.68,
+    "contrast": 34.489,
+    "norm_sharpness": 0.8410638653266586,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.492,
+    "contrast": 33.644,
+    "norm_sharpness": 0.8004134671378036,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.435,
+    "contrast": 33.915,
+    "norm_sharpness": 0.8099538767220539,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.297,
+    "contrast": 34.012,
+    "norm_sharpness": 0.7858387909911464,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.568,
+    "contrast": 34.302,
+    "norm_sharpness": 0.780656776315704,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 97.47,
+    "contrast": 36.139,
+    "norm_sharpness": 0.8526812434117523,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.985,
+    "contrast": 37.005,
+    "norm_sharpness": 0.8999254967626443,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 96.648,
+    "contrast": 36.069,
+    "norm_sharpness": 0.8196681990331078,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.532,
+    "contrast": 35.531,
+    "norm_sharpness": 0.8242935431584316,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.912,
+    "contrast": 34.845,
+    "norm_sharpness": 0.8018232806454577,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.246,
+    "contrast": 35.148,
+    "norm_sharpness": 0.7806946150637477,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 94.91,
+    "contrast": 34.893,
+    "norm_sharpness": 0.7870358265860825,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.636,
+    "contrast": 35.427,
+    "norm_sharpness": 0.8678591463074158,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.104,
+    "contrast": 35.543,
+    "norm_sharpness": 0.7955783600415833,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 95.413,
+    "contrast": 36.084,
+    "norm_sharpness": 0.8260902601955719,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.569,
+    "contrast": 35.367,
+    "norm_sharpness": 0.8881484429989533,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.784,
+    "contrast": 34.565,
+    "norm_sharpness": 0.8398460341837359,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.477,
+    "contrast": 35.747,
+    "norm_sharpness": 0.8950415009802626,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 93.947,
+    "contrast": 35.597,
+    "norm_sharpness": 0.8481174648540554,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.755,
+    "contrast": 33.721,
+    "norm_sharpness": 0.8202807217837518,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.703,
+    "contrast": 34.479,
+    "norm_sharpness": 0.794816499553688,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.334,
+    "contrast": 33.313,
+    "norm_sharpness": 0.7825747499989342,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.963,
+    "contrast": 33.141,
+    "norm_sharpness": 0.8179148061066221,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.651,
+    "contrast": 32.962,
+    "norm_sharpness": 0.7810134563499491,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.193,
+    "contrast": 33.567,
+    "norm_sharpness": 0.8073771971004485,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.31,
+    "contrast": 33.574,
+    "norm_sharpness": 0.7496051262609285,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.292,
+    "contrast": 33.611,
+    "norm_sharpness": 0.7199287322577758,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.152,
+    "contrast": 33.466,
+    "norm_sharpness": 0.7694112982829385,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.194,
+    "contrast": 34.372,
+    "norm_sharpness": 0.7568122378263202,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.929,
+    "contrast": 35.293,
+    "norm_sharpness": 0.7068030940427451,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.033,
+    "contrast": 34.489,
+    "norm_sharpness": 0.8278825983771259,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.486,
+    "contrast": 32.869,
+    "norm_sharpness": 0.9050361906133849,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.251,
+    "contrast": 33.25,
+    "norm_sharpness": 0.8585439538696364,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:grid": [
+   {
+    "brightness": 113.923,
+    "contrast": 31.463,
+    "norm_sharpness": 0.3264585820437846,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 125.83,
+    "contrast": 48.735,
+    "norm_sharpness": 0.07556691633928837,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 124.687,
+    "contrast": 46.862,
+    "norm_sharpness": 0.08051740079207519,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 116.988,
+    "contrast": 41.108,
+    "norm_sharpness": 0.0886749910613119,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 117.496,
+    "contrast": 36.685,
+    "norm_sharpness": 0.16191094114310506,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 115.388,
+    "contrast": 32.673,
+    "norm_sharpness": 0.2566553647198247,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 116.138,
+    "contrast": 33.29,
+    "norm_sharpness": 0.27374066310234546,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 113.049,
+    "contrast": 34.823,
+    "norm_sharpness": 0.17974647143170228,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 118.803,
+    "contrast": 47.436,
+    "norm_sharpness": 0.061428580235509025,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 108.012,
+    "contrast": 33.546,
+    "norm_sharpness": 0.23832655225392635,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 127.282,
+    "contrast": 43.731,
+    "norm_sharpness": 0.09442740321674724,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 114.577,
+    "contrast": 31.084,
+    "norm_sharpness": 0.28353625654949427,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 116.825,
+    "contrast": 31.674,
+    "norm_sharpness": 0.20872027127373569,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 124.803,
+    "contrast": 33.492,
+    "norm_sharpness": 0.4424790737044731,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 128.616,
+    "contrast": 33.774,
+    "norm_sharpness": 0.2614459759022496,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 117.843,
+    "contrast": 46.309,
+    "norm_sharpness": 0.04994256344074043,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.9,
+    "contrast": 33.913,
+    "norm_sharpness": 0.10123367837678673,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 117.645,
+    "contrast": 47.507,
+    "norm_sharpness": 0.05488022247664139,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 103.407,
+    "contrast": 35.612,
+    "norm_sharpness": 0.11487488508095835,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.803,
+    "contrast": 23.409,
+    "norm_sharpness": 0.4096691032772706,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 100.295,
+    "contrast": 33.853,
+    "norm_sharpness": 0.1915594191577965,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 106.872,
+    "contrast": 34.543,
+    "norm_sharpness": 0.13246186995157,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 108.642,
+    "contrast": 39.188,
+    "norm_sharpness": 0.11438632222271758,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 98.477,
+    "contrast": 25.946,
+    "norm_sharpness": 0.390377279676307,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 115.054,
+    "contrast": 42.6,
+    "norm_sharpness": 0.09259240891357533,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 114.61,
+    "contrast": 40.584,
+    "norm_sharpness": 0.1172931624460678,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 117.296,
+    "contrast": 40.21,
+    "norm_sharpness": 0.20758649519765077,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 125.595,
+    "contrast": 44.812,
+    "norm_sharpness": 0.1121559081120193,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 124.26,
+    "contrast": 44.487,
+    "norm_sharpness": 0.11940620264957318,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 105.65,
+    "contrast": 29.642,
+    "norm_sharpness": 0.14582173530837766,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 107.741,
+    "contrast": 28.284,
+    "norm_sharpness": 0.1754896158908328,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 111.481,
+    "contrast": 31.664,
+    "norm_sharpness": 0.1478173598810757,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 111.175,
+    "contrast": 30.843,
+    "norm_sharpness": 0.1466144969958598,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 113.385,
+    "contrast": 32.52,
+    "norm_sharpness": 0.13365982368310764,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:hazelnut": [
+   {
+    "brightness": 50.035,
+    "contrast": 19.888,
+    "norm_sharpness": 0.07308627428644657,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.562,
+    "contrast": 26.538,
+    "norm_sharpness": 0.09791478566425303,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.133,
+    "contrast": 33.161,
+    "norm_sharpness": 0.04394117727367658,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.129,
+    "contrast": 31.282,
+    "norm_sharpness": 0.0894198463910862,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.761,
+    "contrast": 23.489,
+    "norm_sharpness": 0.05716713171548025,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 50.375,
+    "contrast": 19.666,
+    "norm_sharpness": 0.059050829002999544,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 48.49,
+    "contrast": 20.41,
+    "norm_sharpness": 0.10842164822510413,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.709,
+    "contrast": 24.36,
+    "norm_sharpness": 0.05484238879856342,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.892,
+    "contrast": 23.794,
+    "norm_sharpness": 0.044964762936168176,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.51,
+    "contrast": 22.323,
+    "norm_sharpness": 0.04705043490557582,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 50.546,
+    "contrast": 18.723,
+    "norm_sharpness": 0.077489497960793,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.767,
+    "contrast": 21.782,
+    "norm_sharpness": 0.07018782228363306,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.325,
+    "contrast": 25.66,
+    "norm_sharpness": 0.04637507449475697,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.901,
+    "contrast": 25.028,
+    "norm_sharpness": 0.039910550303525805,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.979,
+    "contrast": 20.874,
+    "norm_sharpness": 0.06813259872864989,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.902,
+    "contrast": 24.814,
+    "norm_sharpness": 0.04933131936604712,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.641,
+    "contrast": 24.71,
+    "norm_sharpness": 0.04295886512603259,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.946,
+    "contrast": 23.202,
+    "norm_sharpness": 0.054026059314787725,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.002,
+    "contrast": 24.662,
+    "norm_sharpness": 0.08187411013675634,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.113,
+    "contrast": 22.505,
+    "norm_sharpness": 0.06298829838648017,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.844,
+    "contrast": 24.131,
+    "norm_sharpness": 0.06332418544372133,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.315,
+    "contrast": 23.87,
+    "norm_sharpness": 0.039111799723716416,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.797,
+    "contrast": 19.33,
+    "norm_sharpness": 0.059646903817996,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.832,
+    "contrast": 29.614,
+    "norm_sharpness": 0.05594026860514906,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.646,
+    "contrast": 24.036,
+    "norm_sharpness": 0.062120789526311296,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.768,
+    "contrast": 23.803,
+    "norm_sharpness": 0.05829156740263893,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.105,
+    "contrast": 22.987,
+    "norm_sharpness": 0.03144006776399133,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.504,
+    "contrast": 22.422,
+    "norm_sharpness": 0.06850376580954133,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.782,
+    "contrast": 24.104,
+    "norm_sharpness": 0.05596014185239336,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.385,
+    "contrast": 24.739,
+    "norm_sharpness": 0.04634013116092031,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.973,
+    "contrast": 23.1,
+    "norm_sharpness": 0.07680515732463784,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 50.05,
+    "contrast": 20.74,
+    "norm_sharpness": 0.07495566638056332,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.373,
+    "contrast": 29.391,
+    "norm_sharpness": 0.029715307202591204,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.678,
+    "contrast": 25.661,
+    "norm_sharpness": 0.062294327634792916,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.969,
+    "contrast": 21.989,
+    "norm_sharpness": 0.06769577802763684,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.814,
+    "contrast": 23.006,
+    "norm_sharpness": 0.05591600221250145,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.643,
+    "contrast": 22.087,
+    "norm_sharpness": 0.06596279985480108,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.072,
+    "contrast": 34.662,
+    "norm_sharpness": 0.058124560588759304,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.473,
+    "contrast": 36.378,
+    "norm_sharpness": 0.0352663216035054,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.191,
+    "contrast": 31.32,
+    "norm_sharpness": 0.03763625672618494,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.074,
+    "contrast": 38.582,
+    "norm_sharpness": 0.057953578294342424,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 43.5,
+    "contrast": 27.524,
+    "norm_sharpness": 0.046053794993220536,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.182,
+    "contrast": 29.098,
+    "norm_sharpness": 0.06995564832446757,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.318,
+    "contrast": 31.233,
+    "norm_sharpness": 0.05646846097448977,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:leather": [
+   {
+    "brightness": 80.019,
+    "contrast": 12.739,
+    "norm_sharpness": 1.4269470880282615,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.022,
+    "contrast": 13.378,
+    "norm_sharpness": 1.687000663191673,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 87.639,
+    "contrast": 13.257,
+    "norm_sharpness": 1.6067262288641397,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.084,
+    "contrast": 13.582,
+    "norm_sharpness": 1.459440252427263,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 87.131,
+    "contrast": 13.692,
+    "norm_sharpness": 1.4587066713470738,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.096,
+    "contrast": 13.994,
+    "norm_sharpness": 1.400710555856142,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.878,
+    "contrast": 12.23,
+    "norm_sharpness": 1.3801564320809452,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.483,
+    "contrast": 12.144,
+    "norm_sharpness": 2.6523844411636555,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.058,
+    "contrast": 14.383,
+    "norm_sharpness": 2.2267871887834243,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.729,
+    "contrast": 9.645,
+    "norm_sharpness": 1.3820971066967551,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 72.482,
+    "contrast": 9.562,
+    "norm_sharpness": 1.5172831907447917,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.61,
+    "contrast": 10.892,
+    "norm_sharpness": 1.4968433101196283,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.149,
+    "contrast": 11.366,
+    "norm_sharpness": 1.309399297242496,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.371,
+    "contrast": 14.411,
+    "norm_sharpness": 1.3339132661736641,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 83.885,
+    "contrast": 14.414,
+    "norm_sharpness": 1.505298844845605,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 80.546,
+    "contrast": 12.274,
+    "norm_sharpness": 1.426813572841657,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 85.015,
+    "contrast": 13.134,
+    "norm_sharpness": 1.3701525796032132,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.378,
+    "contrast": 15.389,
+    "norm_sharpness": 1.1283190165128756,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 85.752,
+    "contrast": 14.916,
+    "norm_sharpness": 1.079433582868749,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 84.894,
+    "contrast": 13.671,
+    "norm_sharpness": 1.5004903175125925,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 81.755,
+    "contrast": 18.118,
+    "norm_sharpness": 1.1223263286545533,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.289,
+    "contrast": 10.282,
+    "norm_sharpness": 1.2849565989343652,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.16,
+    "contrast": 11.448,
+    "norm_sharpness": 1.2464223119787905,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.053,
+    "contrast": 11.025,
+    "norm_sharpness": 1.2175173924445062,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.319,
+    "contrast": 10.436,
+    "norm_sharpness": 1.3506094053943356,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.091,
+    "contrast": 12.815,
+    "norm_sharpness": 1.1556151353431567,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.53,
+    "contrast": 14.101,
+    "norm_sharpness": 1.0852793825065836,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 92.114,
+    "contrast": 16.195,
+    "norm_sharpness": 1.1901759592707013,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 83.325,
+    "contrast": 13.433,
+    "norm_sharpness": 1.5655198784160238,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 84.336,
+    "contrast": 13.862,
+    "norm_sharpness": 1.559568740750828,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 83.812,
+    "contrast": 12.995,
+    "norm_sharpness": 1.722484496582505,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.621,
+    "contrast": 14.779,
+    "norm_sharpness": 1.2684162168958675,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 86.568,
+    "contrast": 11.586,
+    "norm_sharpness": 1.3807014060583542,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.174,
+    "contrast": 12.731,
+    "norm_sharpness": 1.2710765257553414,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.93,
+    "contrast": 12.717,
+    "norm_sharpness": 1.3852714949780298,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.75,
+    "contrast": 11.966,
+    "norm_sharpness": 1.6095453358307619,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.41,
+    "contrast": 13.314,
+    "norm_sharpness": 1.832670892397401,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.841,
+    "contrast": 13.491,
+    "norm_sharpness": 1.6326342819596125,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.403,
+    "contrast": 13.345,
+    "norm_sharpness": 1.6095377017196877,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.295,
+    "contrast": 13.718,
+    "norm_sharpness": 1.6555328191218268,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.379,
+    "contrast": 14.265,
+    "norm_sharpness": 1.771402041547696,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.223,
+    "contrast": 13.704,
+    "norm_sharpness": 1.2465094710310802,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.007,
+    "contrast": 14.012,
+    "norm_sharpness": 1.192027077805908,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 89.91,
+    "contrast": 13.455,
+    "norm_sharpness": 1.4743669147236595,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.955,
+    "contrast": 14.786,
+    "norm_sharpness": 1.411814185001298,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 88.819,
+    "contrast": 13.769,
+    "norm_sharpness": 1.2825832053562405,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 91.679,
+    "contrast": 13.935,
+    "norm_sharpness": 1.3084842499435778,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 90.053,
+    "contrast": 13.864,
+    "norm_sharpness": 1.1848468462409043,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:metal_nut": [
+   {
+    "brightness": 54.506,
+    "contrast": 39.262,
+    "norm_sharpness": 0.03652210858989796,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.096,
+    "contrast": 39.288,
+    "norm_sharpness": 0.0386363370623861,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.914,
+    "contrast": 42.014,
+    "norm_sharpness": 0.042931125046737253,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.635,
+    "contrast": 40.48,
+    "norm_sharpness": 0.032231185263009894,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 57.091,
+    "contrast": 39.732,
+    "norm_sharpness": 0.03262255278086931,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 59.126,
+    "contrast": 41.696,
+    "norm_sharpness": 0.03164004313795015,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.054,
+    "contrast": 39.219,
+    "norm_sharpness": 0.029224448609515122,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.947,
+    "contrast": 38.045,
+    "norm_sharpness": 0.03425953118269014,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.104,
+    "contrast": 37.25,
+    "norm_sharpness": 0.04762956623575514,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.552,
+    "contrast": 39.724,
+    "norm_sharpness": 0.032768773959310285,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.46,
+    "contrast": 38.659,
+    "norm_sharpness": 0.03850806024366055,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.696,
+    "contrast": 37.621,
+    "norm_sharpness": 0.041060109048411786,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.373,
+    "contrast": 45.75,
+    "norm_sharpness": 0.031215981367016036,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 59.548,
+    "contrast": 43.739,
+    "norm_sharpness": 0.022929275639306704,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 60.86,
+    "contrast": 43.796,
+    "norm_sharpness": 0.022588099971237216,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.668,
+    "contrast": 36.394,
+    "norm_sharpness": 0.035452756677799804,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 60.49,
+    "contrast": 45.859,
+    "norm_sharpness": 0.029383068525580563,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.967,
+    "contrast": 36.309,
+    "norm_sharpness": 0.033794682980648805,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 60.185,
+    "contrast": 42.302,
+    "norm_sharpness": 0.02749825192438419,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.715,
+    "contrast": 45.794,
+    "norm_sharpness": 0.011311386286823925,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 63.782,
+    "contrast": 47.158,
+    "norm_sharpness": 0.012000214234873472,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.118,
+    "contrast": 44.239,
+    "norm_sharpness": 0.014036662768818285,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 59.18,
+    "contrast": 41.379,
+    "norm_sharpness": 0.012887934290511634,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.572,
+    "contrast": 45.457,
+    "norm_sharpness": 0.010942542173536804,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.89,
+    "contrast": 38.944,
+    "norm_sharpness": 0.011971897240814022,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.984,
+    "contrast": 32.736,
+    "norm_sharpness": 0.01748339033127606,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 59.052,
+    "contrast": 40.361,
+    "norm_sharpness": 0.013228277146072179,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 60.072,
+    "contrast": 40.59,
+    "norm_sharpness": 0.013150450660590727,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.676,
+    "contrast": 40.506,
+    "norm_sharpness": 0.04160571749641269,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.486,
+    "contrast": 39.404,
+    "norm_sharpness": 0.036573006005912824,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.67,
+    "contrast": 48.787,
+    "norm_sharpness": 0.029561316851551462,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.41,
+    "contrast": 46.622,
+    "norm_sharpness": 0.035976540500245305,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 63.223,
+    "contrast": 49.89,
+    "norm_sharpness": 0.03149161066754155,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.721,
+    "contrast": 46.377,
+    "norm_sharpness": 0.030740746129367853,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.01,
+    "contrast": 38.167,
+    "norm_sharpness": 0.030306444178713345,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 64.687,
+    "contrast": 45.887,
+    "norm_sharpness": 0.025952490882731945,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 64.228,
+    "contrast": 44.897,
+    "norm_sharpness": 0.024889611181117998,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.638,
+    "contrast": 40.494,
+    "norm_sharpness": 0.029424965385690408,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 55.833,
+    "contrast": 38.352,
+    "norm_sharpness": 0.03487853724470287,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 59.838,
+    "contrast": 40.964,
+    "norm_sharpness": 0.03749413092331467,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 61.076,
+    "contrast": 42.334,
+    "norm_sharpness": 0.028746754078612494,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 56.912,
+    "contrast": 38.864,
+    "norm_sharpness": 0.02768717518234196,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.149,
+    "contrast": 43.172,
+    "norm_sharpness": 0.020345295024762417,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 58.865,
+    "contrast": 40.455,
+    "norm_sharpness": 0.02714823981645808,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 62.108,
+    "contrast": 43.494,
+    "norm_sharpness": 0.02005890872148601,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 63.893,
+    "contrast": 45.079,
+    "norm_sharpness": 0.02169462509600601,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:pill": [
+   {
+    "brightness": 78.868,
+    "contrast": 76.361,
+    "norm_sharpness": 0.0022105976452071454,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.521,
+    "contrast": 76.136,
+    "norm_sharpness": 0.0025060851549732286,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.399,
+    "contrast": 76.215,
+    "norm_sharpness": 0.002477995939634769,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.429,
+    "contrast": 76.454,
+    "norm_sharpness": 0.0026079455256006576,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.46,
+    "contrast": 76.668,
+    "norm_sharpness": 0.002401674496795824,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.513,
+    "contrast": 76.392,
+    "norm_sharpness": 0.0023400640649497164,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.624,
+    "contrast": 76.121,
+    "norm_sharpness": 0.002593017875840171,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.581,
+    "contrast": 76.129,
+    "norm_sharpness": 0.0024297639809831156,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.057,
+    "contrast": 76.259,
+    "norm_sharpness": 0.002366460945452346,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.06,
+    "contrast": 76.162,
+    "norm_sharpness": 0.0023623213646045845,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.641,
+    "contrast": 75.464,
+    "norm_sharpness": 0.0025832268889094453,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.367,
+    "contrast": 75.708,
+    "norm_sharpness": 0.0023383982141885755,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 80.171,
+    "contrast": 75.648,
+    "norm_sharpness": 0.002468275062288673,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.881,
+    "contrast": 75.489,
+    "norm_sharpness": 0.0025062343848180025,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.9,
+    "contrast": 75.642,
+    "norm_sharpness": 0.002343529282085711,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.815,
+    "contrast": 75.507,
+    "norm_sharpness": 0.002495392701660471,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 80.761,
+    "contrast": 75.203,
+    "norm_sharpness": 0.0026842938020735234,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.86,
+    "contrast": 77.373,
+    "norm_sharpness": 0.002128593887798626,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.441,
+    "contrast": 76.855,
+    "norm_sharpness": 0.002240002049201481,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.943,
+    "contrast": 76.983,
+    "norm_sharpness": 0.002202186656811534,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.902,
+    "contrast": 76.921,
+    "norm_sharpness": 0.002275031850061405,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.19,
+    "contrast": 76.439,
+    "norm_sharpness": 0.0023308548327640407,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.048,
+    "contrast": 75.956,
+    "norm_sharpness": 0.00244743138554005,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.658,
+    "contrast": 76.194,
+    "norm_sharpness": 0.00237515099657722,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.902,
+    "contrast": 76.272,
+    "norm_sharpness": 0.0023532776977092658,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.349,
+    "contrast": 75.635,
+    "norm_sharpness": 0.0024768150493862523,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.452,
+    "contrast": 77.531,
+    "norm_sharpness": 0.002057541982680603,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.303,
+    "contrast": 77.295,
+    "norm_sharpness": 0.0021913068362207906,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.802,
+    "contrast": 76.779,
+    "norm_sharpness": 0.0022164490425241328,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.808,
+    "contrast": 75.678,
+    "norm_sharpness": 0.002268663825857453,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.978,
+    "contrast": 76.124,
+    "norm_sharpness": 0.002410238014902252,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.046,
+    "contrast": 75.885,
+    "norm_sharpness": 0.0022061173398890996,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.969,
+    "contrast": 75.683,
+    "norm_sharpness": 0.002406285082275402,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.381,
+    "contrast": 75.922,
+    "norm_sharpness": 0.002406772862925337,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.43,
+    "contrast": 76.027,
+    "norm_sharpness": 0.0024838650289445295,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.814,
+    "contrast": 77.978,
+    "norm_sharpness": 0.0023020873848939288,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.528,
+    "contrast": 77.965,
+    "norm_sharpness": 0.002153806236627111,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.168,
+    "contrast": 77.142,
+    "norm_sharpness": 0.002289910283045945,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.084,
+    "contrast": 76.497,
+    "norm_sharpness": 0.0025940776040452064,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.257,
+    "contrast": 76.34,
+    "norm_sharpness": 0.002537837806116604,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.4,
+    "contrast": 76.631,
+    "norm_sharpness": 0.002412168228795979,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.377,
+    "contrast": 76.6,
+    "norm_sharpness": 0.0022745400132252592,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.327,
+    "contrast": 75.672,
+    "norm_sharpness": 0.0024654872027362186,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.135,
+    "contrast": 75.55,
+    "norm_sharpness": 0.002581378735511609,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.815,
+    "contrast": 75.971,
+    "norm_sharpness": 0.002282039007747809,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.159,
+    "contrast": 76.199,
+    "norm_sharpness": 0.0023574443673170025,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.971,
+    "contrast": 75.892,
+    "norm_sharpness": 0.002346866132372309,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.908,
+    "contrast": 75.961,
+    "norm_sharpness": 0.002333765757228382,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.008,
+    "contrast": 75.616,
+    "norm_sharpness": 0.002491526668635468,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.029,
+    "contrast": 75.757,
+    "norm_sharpness": 0.0024028061225142756,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.08,
+    "contrast": 75.923,
+    "norm_sharpness": 0.002349634034931552,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.911,
+    "contrast": 75.768,
+    "norm_sharpness": 0.0024771852717107934,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 74.35,
+    "contrast": 80.392,
+    "norm_sharpness": 0.002192987320632236,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 75.776,
+    "contrast": 79.495,
+    "norm_sharpness": 0.0023574817671876695,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.518,
+    "contrast": 77.257,
+    "norm_sharpness": 0.0022993497161720253,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 83.014,
+    "contrast": 72.795,
+    "norm_sharpness": 0.0091690833805311,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 83.022,
+    "contrast": 73.083,
+    "norm_sharpness": 0.008272976370764656,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 73.15,
+    "contrast": 80.282,
+    "norm_sharpness": 0.002621641104682735,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.885,
+    "contrast": 77.225,
+    "norm_sharpness": 0.00219343673040261,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 77.514,
+    "contrast": 77.408,
+    "norm_sharpness": 0.0022479979060288356,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.325,
+    "contrast": 76.5,
+    "norm_sharpness": 0.002299115724721261,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.416,
+    "contrast": 76.488,
+    "norm_sharpness": 0.0023728234716916476,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 78.507,
+    "contrast": 76.625,
+    "norm_sharpness": 0.002286681445249608,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 80.054,
+    "contrast": 75.408,
+    "norm_sharpness": 0.002377616723367057,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 80.198,
+    "contrast": 75.614,
+    "norm_sharpness": 0.002453704669002572,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 79.985,
+    "contrast": 75.488,
+    "norm_sharpness": 0.0024011842638683558,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 80.296,
+    "contrast": 75.615,
+    "norm_sharpness": 0.0023950490415105647,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_search:screw": [
+   {
+    "brightness": 171.79,
+    "contrast": 31.924,
+    "norm_sharpness": 0.03628445116354449,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.487,
+    "contrast": 29.533,
+    "norm_sharpness": 0.04788476439782706,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 170.096,
+    "contrast": 30.648,
+    "norm_sharpness": 0.03861918844612167,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.395,
+    "contrast": 30.889,
+    "norm_sharpness": 0.03274814699028939,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 173.305,
+    "contrast": 29.738,
+    "norm_sharpness": 0.03484711624661009,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.439,
+    "contrast": 28.101,
+    "norm_sharpness": 0.04613848225219911,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.474,
+    "contrast": 26.926,
+    "norm_sharpness": 0.05747373155713071,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.47,
+    "contrast": 31.159,
+    "norm_sharpness": 0.037919079173019565,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.377,
+    "contrast": 30.306,
+    "norm_sharpness": 0.040980838362101056,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 173.01,
+    "contrast": 29.978,
+    "norm_sharpness": 0.03606176007712213,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 168.371,
+    "contrast": 31.001,
+    "norm_sharpness": 0.0355075946863911,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 168.939,
+    "contrast": 33.172,
+    "norm_sharpness": 0.036473711104928856,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 169.854,
+    "contrast": 29.379,
+    "norm_sharpness": 0.03668411468267341,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 171.945,
+    "contrast": 29.272,
+    "norm_sharpness": 0.03856100906456923,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 172.424,
+    "contrast": 31.055,
+    "norm_sharpness": 0.03763325365706254,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 170.044,
+    "contrast": 29.631,
+    "norm_sharpness": 0.04277809137254302,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 170.064,
+    "contrast": 30.17,
+    "norm_sharpness": 0.041618102875002096,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 181.461,
+    "contrast": 36.058,
+    "norm_sharpness": 0.03170101075377474,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.114,
+    "contrast": 35.229,
+    "norm_sharpness": 0.03789031126901585,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.1,
+    "contrast": 35.75,
+    "norm_sharpness": 0.031136192478849817,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.937,
+    "contrast": 34.031,
+    "norm_sharpness": 0.041410611276670714,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.522,
+    "contrast": 33.956,
+    "norm_sharpness": 0.04188515509895831,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.822,
+    "contrast": 34.789,
+    "norm_sharpness": 0.03110451335362781,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.642,
+    "contrast": 32.222,
+    "norm_sharpness": 0.04665799195105863,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 180.831,
+    "contrast": 35.391,
+    "norm_sharpness": 0.0290469743522394,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 180.662,
+    "contrast": 34.728,
+    "norm_sharpness": 0.031314208804252064,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 188.699,
+    "contrast": 34.036,
+    "norm_sharpness": 0.03338601018926253,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.65,
+    "contrast": 34.947,
+    "norm_sharpness": 0.04012796901680602,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.727,
+    "contrast": 34.396,
+    "norm_sharpness": 0.03215999350633201,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.502,
+    "contrast": 32.955,
+    "norm_sharpness": 0.045817249265738734,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.908,
+    "contrast": 35.156,
+    "norm_sharpness": 0.04028498577948902,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 191.582,
+    "contrast": 34.155,
+    "norm_sharpness": 0.039346318775774006,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.947,
+    "contrast": 31.136,
+    "norm_sharpness": 0.04346379745418172,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.663,
+    "contrast": 34.696,
+    "norm_sharpness": 0.031441775725961615,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 191.568,
+    "contrast": 36.287,
+    "norm_sharpness": 0.029894899220337244,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 176.114,
+    "contrast": 31.004,
+    "norm_sharpness": 0.0431376703096363,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 184.664,
+    "contrast": 34.653,
+    "norm_sharpness": 0.038623272405820634,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.97,
+    "contrast": 35.028,
+    "norm_sharpness": 0.036410291659329845,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.814,
+    "contrast": 35.753,
+    "norm_sharpness": 0.03498459229504925,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.302,
+    "contrast": 33.373,
+    "norm_sharpness": 0.037996614251077004,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.188,
+    "contrast": 34.127,
+    "norm_sharpness": 0.04303860247354598,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.027,
+    "contrast": 33.236,
+    "norm_sharpness": 0.039531728229532895,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.947,
+    "contrast": 32.87,
+    "norm_sharpness": 0.03911565774919387,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 189.727,
+    "contrast": 36.186,
+    "norm_sharpness": 0.03627847497913506,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.429,
+    "contrast": 31.825,
+    "norm_sharpness": 0.04313258201488526,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 193.023,
+    "contrast": 34.965,
+    "norm_sharpness": 0.03671093618183565,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.871,
+    "contrast": 36.178,
+    "norm_sharpness": 0.03733436716689794,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 184.19,
+    "contrast": 33.565,
+    "norm_sharpness": 0.04600796695943973,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.364,
+    "contrast": 32.258,
+    "norm_sharpness": 0.04255228920898663,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.004,
+    "contrast": 35.071,
+    "norm_sharpness": 0.033509623062343105,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.333,
+    "contrast": 36.586,
+    "norm_sharpness": 0.03241976277181691,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.23,
+    "contrast": 33.755,
+    "norm_sharpness": 0.03371072420329286,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.633,
+    "contrast": 33.693,
+    "norm_sharpness": 0.04177610784690619,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.509,
+    "contrast": 35.158,
+    "norm_sharpness": 0.038280540074589885,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.458,
+    "contrast": 34.334,
+    "norm_sharpness": 0.03792934046187315,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.109,
+    "contrast": 34.001,
+    "norm_sharpness": 0.03465972586849587,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 187.318,
+    "contrast": 32.304,
+    "norm_sharpness": 0.04209962789115095,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.805,
+    "contrast": 34.057,
+    "norm_sharpness": 0.05038110652499483,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.697,
+    "contrast": 34.848,
+    "norm_sharpness": 0.038288576188886106,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 185.764,
+    "contrast": 30.302,
+    "norm_sharpness": 0.05075629636947884,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 188.891,
+    "contrast": 33.75,
+    "norm_sharpness": 0.04346205761316872,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 188.681,
+    "contrast": 32.454,
+    "norm_sharpness": 0.04339660499096504,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 186.546,
+    "contrast": 34.999,
+    "norm_sharpness": 0.03532691661129459,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_search:tile": [
+   {
+    "brightness": 97.932,
+    "contrast": 29.188,
+    "norm_sharpness": 0.1720192887347154,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 116.483,
+    "contrast": 33.947,
+    "norm_sharpness": 0.11705149202388664,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.714,
+    "contrast": 31.414,
+    "norm_sharpness": 0.11357167179815346,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 114.538,
+    "contrast": 32.02,
+    "norm_sharpness": 0.11526212731658578,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 109.425,
+    "contrast": 29.386,
+    "norm_sharpness": 0.16434269829477,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 123.287,
+    "contrast": 32.699,
+    "norm_sharpness": 0.14596465499768277,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 113.09,
+    "contrast": 34.771,
+    "norm_sharpness": 0.11257193860473595,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 114.085,
+    "contrast": 31.874,
+    "norm_sharpness": 0.1447342177061938,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.859,
+    "contrast": 28.688,
+    "norm_sharpness": 0.13998883578979915,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.253,
+    "contrast": 29.302,
+    "norm_sharpness": 0.1474282994718502,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 116.138,
+    "contrast": 31.327,
+    "norm_sharpness": 0.11141749015992952,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.65,
+    "contrast": 29.908,
+    "norm_sharpness": 0.12503459183795576,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 117.753,
+    "contrast": 31.969,
+    "norm_sharpness": 0.09923318679639799,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 112.731,
+    "contrast": 30.72,
+    "norm_sharpness": 0.1061852773030599,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 110.63,
+    "contrast": 28.709,
+    "norm_sharpness": 0.14735745632714667,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.579,
+    "contrast": 29.137,
+    "norm_sharpness": 0.11544059727642242,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 117.757,
+    "contrast": 28.253,
+    "norm_sharpness": 0.13074143710516123,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.775,
+    "contrast": 29.376,
+    "norm_sharpness": 0.10813959960497149,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 114.025,
+    "contrast": 28.452,
+    "norm_sharpness": 0.13703121166537985,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 105.858,
+    "contrast": 30.42,
+    "norm_sharpness": 0.0953503893118519,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 130.272,
+    "contrast": 31.072,
+    "norm_sharpness": 0.10920804283277881,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.584,
+    "contrast": 30.117,
+    "norm_sharpness": 0.11410381031613478,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.213,
+    "contrast": 27.393,
+    "norm_sharpness": 0.14297357032323385,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 117.828,
+    "contrast": 31.076,
+    "norm_sharpness": 0.11975548433935009,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 123.058,
+    "contrast": 31.917,
+    "norm_sharpness": 0.09963729188789519,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 117.556,
+    "contrast": 30.314,
+    "norm_sharpness": 0.13206431912671562,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.353,
+    "contrast": 27.758,
+    "norm_sharpness": 0.1279327193376123,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 105.774,
+    "contrast": 29.36,
+    "norm_sharpness": 0.1359880446807089,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.849,
+    "contrast": 28.365,
+    "norm_sharpness": 0.15027097129661507,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 97.983,
+    "contrast": 28.179,
+    "norm_sharpness": 0.13114439614218615,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.024,
+    "contrast": 29.657,
+    "norm_sharpness": 0.1407284840401414,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.724,
+    "contrast": 31.45,
+    "norm_sharpness": 0.11066800457990957,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 116.959,
+    "contrast": 32.603,
+    "norm_sharpness": 0.126703315603841,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 105.543,
+    "contrast": 30.428,
+    "norm_sharpness": 0.10735927480188044,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.03,
+    "contrast": 30.634,
+    "norm_sharpness": 0.1175160587129589,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 114.198,
+    "contrast": 29.545,
+    "norm_sharpness": 0.13811665681118787,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 106.013,
+    "contrast": 30.641,
+    "norm_sharpness": 0.12164931548239166,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 116.999,
+    "contrast": 29.643,
+    "norm_sharpness": 0.13308297332984143,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.729,
+    "contrast": 29.03,
+    "norm_sharpness": 0.13586500904370488,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.152,
+    "contrast": 26.908,
+    "norm_sharpness": 0.1597728383313118,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 115.189,
+    "contrast": 27.629,
+    "norm_sharpness": 0.09018006185092027,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 107.475,
+    "contrast": 30.177,
+    "norm_sharpness": 0.11342980206642843,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 117.912,
+    "contrast": 30.932,
+    "norm_sharpness": 0.15786454417543327,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 138.487,
+    "contrast": 40.087,
+    "norm_sharpness": 0.3676253406704562,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 119.416,
+    "contrast": 33.439,
+    "norm_sharpness": 0.27569323447965505,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 111.839,
+    "contrast": 37.424,
+    "norm_sharpness": 0.319738783469913,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 115.256,
+    "contrast": 30.205,
+    "norm_sharpness": 0.20285046060439887,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 110.484,
+    "contrast": 32.89,
+    "norm_sharpness": 0.23839288132650727,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_search:toothbrush": [
+   {
+    "brightness": 48.124,
+    "contrast": 52.865,
+    "norm_sharpness": 0.0216627265266663,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 49.551,
+    "contrast": 54.48,
+    "norm_sharpness": 0.015423151688046215,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 48.543,
+    "contrast": 52.646,
+    "norm_sharpness": 0.021000134349770237,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 48.302,
+    "contrast": 54.216,
+    "norm_sharpness": 0.01797048902635704,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 43.615,
+    "contrast": 51.882,
+    "norm_sharpness": 0.02260134950441111,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 43.778,
+    "contrast": 52.049,
+    "norm_sharpness": 0.02219003930525741,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 41.234,
+    "contrast": 51.063,
+    "norm_sharpness": 0.02412912359986762,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.182,
+    "contrast": 57.744,
+    "norm_sharpness": 0.020791636695183625,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 53.189,
+    "contrast": 56.61,
+    "norm_sharpness": 0.015535345813721076,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 54.471,
+    "contrast": 58.337,
+    "norm_sharpness": 0.015031416399283636,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 52.174,
+    "contrast": 54.997,
+    "norm_sharpness": 0.02151342123483858,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.95,
+    "contrast": 54.449,
+    "norm_sharpness": 0.019614505856654293,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 50.154,
+    "contrast": 56.657,
+    "norm_sharpness": 0.01842420924596558,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 49.341,
+    "contrast": 55.295,
+    "norm_sharpness": 0.0184262690980823,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 44.563,
+    "contrast": 51.958,
+    "norm_sharpness": 0.02169627628053329,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 43.776,
+    "contrast": 51.073,
+    "norm_sharpness": 0.02307039404222673,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 51.935,
+    "contrast": 55.1,
+    "norm_sharpness": 0.022142878317265094,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:transistor": [
+   {
+    "brightness": 77.062,
+    "contrast": 40.726,
+    "norm_sharpness": 0.045593076922336724,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.492,
+    "contrast": 41.994,
+    "norm_sharpness": 0.03701681130402042,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 82.12,
+    "contrast": 41.683,
+    "norm_sharpness": 0.05338444239389623,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 80.756,
+    "contrast": 43.104,
+    "norm_sharpness": 0.045885938272462276,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.304,
+    "contrast": 40.514,
+    "norm_sharpness": 0.04685679330130457,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.125,
+    "contrast": 40.499,
+    "norm_sharpness": 0.03937947855411272,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 80.789,
+    "contrast": 42.06,
+    "norm_sharpness": 0.050162698081607476,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 80.804,
+    "contrast": 41.516,
+    "norm_sharpness": 0.04825194313660453,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.154,
+    "contrast": 39.203,
+    "norm_sharpness": 0.05447351841563864,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.022,
+    "contrast": 40.01,
+    "norm_sharpness": 0.03930659424621475,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.87,
+    "contrast": 41.089,
+    "norm_sharpness": 0.049229822016361925,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.965,
+    "contrast": 40.636,
+    "norm_sharpness": 0.05137818480432217,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.997,
+    "contrast": 42.606,
+    "norm_sharpness": 0.052965087582096185,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.518,
+    "contrast": 40.279,
+    "norm_sharpness": 0.04251300036092688,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 72.602,
+    "contrast": 39.128,
+    "norm_sharpness": 0.03906400065279148,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 74.439,
+    "contrast": 39.985,
+    "norm_sharpness": 0.05076619250538322,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.047,
+    "contrast": 41.108,
+    "norm_sharpness": 0.045675174242519864,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.072,
+    "contrast": 41.226,
+    "norm_sharpness": 0.05219456539234214,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 82.087,
+    "contrast": 41.441,
+    "norm_sharpness": 0.04740599922072905,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.05,
+    "contrast": 40.873,
+    "norm_sharpness": 0.06196628042247635,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 75.622,
+    "contrast": 40.277,
+    "norm_sharpness": 0.06414538528180494,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.919,
+    "contrast": 40.794,
+    "norm_sharpness": 0.04575307517450905,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.448,
+    "contrast": 41.062,
+    "norm_sharpness": 0.047833213605684474,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.698,
+    "contrast": 40.558,
+    "norm_sharpness": 0.039413931268061496,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.316,
+    "contrast": 40.292,
+    "norm_sharpness": 0.04556297747775498,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.542,
+    "contrast": 41.12,
+    "norm_sharpness": 0.0402039347681267,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.04,
+    "contrast": 40.429,
+    "norm_sharpness": 0.045763117204798635,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 81.353,
+    "contrast": 41.383,
+    "norm_sharpness": 0.04791502213453941,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.683,
+    "contrast": 40.529,
+    "norm_sharpness": 0.04087118379308305,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 76.997,
+    "contrast": 41.133,
+    "norm_sharpness": 0.05109450299800134,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 75.003,
+    "contrast": 39.069,
+    "norm_sharpness": 0.038578033762178304,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 80.982,
+    "contrast": 41.623,
+    "norm_sharpness": 0.04679088630708205,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 77.649,
+    "contrast": 40.981,
+    "norm_sharpness": 0.0507412472013977,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.365,
+    "contrast": 41.013,
+    "norm_sharpness": 0.05378385325577522,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.565,
+    "contrast": 40.7,
+    "norm_sharpness": 0.0660058316077972,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 79.207,
+    "contrast": 41.473,
+    "norm_sharpness": 0.038457922001672584,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.998,
+    "contrast": 40.831,
+    "norm_sharpness": 0.04032160930173718,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.155,
+    "contrast": 34.831,
+    "norm_sharpness": 0.04153071197056917,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 99.571,
+    "contrast": 34.97,
+    "norm_sharpness": 0.04180224252022384,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   },
+   {
+    "brightness": 78.449,
+    "contrast": 39.162,
+    "norm_sharpness": 0.08909849644834837,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": false
+   }
+  ],
+  "dev_search:wood": [
+   {
+    "brightness": 142.145,
+    "contrast": 16.302,
+    "norm_sharpness": 0.6130416170514577,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 117.485,
+    "contrast": 13.886,
+    "norm_sharpness": 0.6828716930805606,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 137.887,
+    "contrast": 19.367,
+    "norm_sharpness": 0.6075146140088272,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 146.14,
+    "contrast": 15.375,
+    "norm_sharpness": 0.6494589199550532,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 133.635,
+    "contrast": 11.693,
+    "norm_sharpness": 1.6247794525541326,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 121.604,
+    "contrast": 13.529,
+    "norm_sharpness": 1.0533134143210163,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 120.451,
+    "contrast": 14.357,
+    "norm_sharpness": 0.7202868024976624,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 136.063,
+    "contrast": 15.15,
+    "norm_sharpness": 0.6430306396976331,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 128.225,
+    "contrast": 12.584,
+    "norm_sharpness": 0.8776621863947762,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 127.908,
+    "contrast": 12.548,
+    "norm_sharpness": 0.526159337750942,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 130.498,
+    "contrast": 10.702,
+    "norm_sharpness": 0.8217907596150357,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 130.051,
+    "contrast": 11.402,
+    "norm_sharpness": 0.8228491442568893,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 129.013,
+    "contrast": 11.399,
+    "norm_sharpness": 0.8108070605584309,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 126.708,
+    "contrast": 11.409,
+    "norm_sharpness": 0.7528812541033886,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 138.59,
+    "contrast": 14.353,
+    "norm_sharpness": 0.9493583833673669,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 125.354,
+    "contrast": 15.869,
+    "norm_sharpness": 0.823718325747442,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 126.044,
+    "contrast": 22.52,
+    "norm_sharpness": 0.6368485561679533,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 134.331,
+    "contrast": 19.825,
+    "norm_sharpness": 0.5588165044390625,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 138.624,
+    "contrast": 17.13,
+    "norm_sharpness": 0.8204694092665238,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 128.197,
+    "contrast": 15.147,
+    "norm_sharpness": 0.7609980192397988,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 144.396,
+    "contrast": 17.69,
+    "norm_sharpness": 0.656961596952221,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 126.075,
+    "contrast": 15.692,
+    "norm_sharpness": 0.8152165614279312,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 134.622,
+    "contrast": 12.738,
+    "norm_sharpness": 0.9894941497742304,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 149.414,
+    "contrast": 18.565,
+    "norm_sharpness": 0.7401368699764237,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 119.419,
+    "contrast": 14.8,
+    "norm_sharpness": 0.7968772826880934,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 132.131,
+    "contrast": 17.385,
+    "norm_sharpness": 0.8093681730694388,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 132.384,
+    "contrast": 16.248,
+    "norm_sharpness": 0.7779467490722941,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 145.605,
+    "contrast": 16.917,
+    "norm_sharpness": 0.6025091003319885,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 121.055,
+    "contrast": 13.996,
+    "norm_sharpness": 0.9116586284686246,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 128.408,
+    "contrast": 16.187,
+    "norm_sharpness": 0.7810121564137593,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 128.877,
+    "contrast": 15.893,
+    "norm_sharpness": 0.8386164904021023,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 143.901,
+    "contrast": 17.705,
+    "norm_sharpness": 0.6662072350353281,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ],
+  "dev_search:zipper": [
+   {
+    "brightness": 105.147,
+    "contrast": 84.333,
+    "norm_sharpness": 0.035599275308123964,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.308,
+    "contrast": 82.765,
+    "norm_sharpness": 0.03300007409805094,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.275,
+    "contrast": 80.697,
+    "norm_sharpness": 0.03638479555293652,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.03,
+    "contrast": 83.009,
+    "norm_sharpness": 0.033633001824793236,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.857,
+    "contrast": 79.525,
+    "norm_sharpness": 0.04887238664891876,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.609,
+    "contrast": 81.194,
+    "norm_sharpness": 0.041164568005948414,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.212,
+    "contrast": 83.114,
+    "norm_sharpness": 0.02754295531504873,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 97.133,
+    "contrast": 80.067,
+    "norm_sharpness": 0.033070989146980326,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.111,
+    "contrast": 79.631,
+    "norm_sharpness": 0.04094323653326474,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.052,
+    "contrast": 82.9,
+    "norm_sharpness": 0.04127169362712644,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.603,
+    "contrast": 83.08,
+    "norm_sharpness": 0.04136252590156212,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.16,
+    "contrast": 83.05,
+    "norm_sharpness": 0.03549880551128503,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.678,
+    "contrast": 83.562,
+    "norm_sharpness": 0.03595690974049781,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.11,
+    "contrast": 81.9,
+    "norm_sharpness": 0.04254346928339602,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.845,
+    "contrast": 82.811,
+    "norm_sharpness": 0.038661137102770186,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.818,
+    "contrast": 81.033,
+    "norm_sharpness": 0.047257629819756855,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.796,
+    "contrast": 81.433,
+    "norm_sharpness": 0.042226047063458116,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.692,
+    "contrast": 80.583,
+    "norm_sharpness": 0.047848966417997255,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.084,
+    "contrast": 82.27,
+    "norm_sharpness": 0.04308463289495441,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.05,
+    "contrast": 83.181,
+    "norm_sharpness": 0.0407810070887557,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.929,
+    "contrast": 83.369,
+    "norm_sharpness": 0.04053038656458238,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.92,
+    "contrast": 81.608,
+    "norm_sharpness": 0.03803139774562275,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.465,
+    "contrast": 80.943,
+    "norm_sharpness": 0.04370498854850619,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.0,
+    "contrast": 82.234,
+    "norm_sharpness": 0.038799510038191966,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.355,
+    "contrast": 80.942,
+    "norm_sharpness": 0.04757092155927311,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.074,
+    "contrast": 82.618,
+    "norm_sharpness": 0.036154646921159425,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.184,
+    "contrast": 83.618,
+    "norm_sharpness": 0.041405927534993794,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.978,
+    "contrast": 83.442,
+    "norm_sharpness": 0.03696064778210741,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.565,
+    "contrast": 83.264,
+    "norm_sharpness": 0.03849720069326735,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.986,
+    "contrast": 81.19,
+    "norm_sharpness": 0.04960287044415575,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.114,
+    "contrast": 82.321,
+    "norm_sharpness": 0.04549675502636192,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.182,
+    "contrast": 84.698,
+    "norm_sharpness": 0.038953678773273506,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.539,
+    "contrast": 81.875,
+    "norm_sharpness": 0.046245137229765164,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.922,
+    "contrast": 82.322,
+    "norm_sharpness": 0.04535413981056684,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.231,
+    "contrast": 82.19,
+    "norm_sharpness": 0.045369519324538934,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.544,
+    "contrast": 81.913,
+    "norm_sharpness": 0.046325643015430136,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 99.034,
+    "contrast": 82.89,
+    "norm_sharpness": 0.03996694917867871,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.603,
+    "contrast": 84.085,
+    "norm_sharpness": 0.04089013512460239,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.542,
+    "contrast": 84.87,
+    "norm_sharpness": 0.03603248567257522,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.466,
+    "contrast": 81.74,
+    "norm_sharpness": 0.04313883458080127,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.139,
+    "contrast": 82.79,
+    "norm_sharpness": 0.04008894362787833,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.604,
+    "contrast": 83.312,
+    "norm_sharpness": 0.037997868418401914,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.101,
+    "contrast": 84.037,
+    "norm_sharpness": 0.0388627233713797,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.233,
+    "contrast": 82.382,
+    "norm_sharpness": 0.0395351624057946,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.309,
+    "contrast": 80.79,
+    "norm_sharpness": 0.04405744418807952,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.158,
+    "contrast": 81.621,
+    "norm_sharpness": 0.04730840358519363,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.767,
+    "contrast": 81.386,
+    "norm_sharpness": 0.046548739316732646,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.873,
+    "contrast": 81.409,
+    "norm_sharpness": 0.04314707263766434,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.302,
+    "contrast": 82.048,
+    "norm_sharpness": 0.036769403114511864,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 106.498,
+    "contrast": 82.696,
+    "norm_sharpness": 0.03164479583269699,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 104.324,
+    "contrast": 82.252,
+    "norm_sharpness": 0.03719533449782155,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 103.803,
+    "contrast": 82.627,
+    "norm_sharpness": 0.03566546262368764,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.229,
+    "contrast": 83.367,
+    "norm_sharpness": 0.03476245026639666,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.522,
+    "contrast": 83.316,
+    "norm_sharpness": 0.03616264209457079,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.505,
+    "contrast": 83.576,
+    "norm_sharpness": 0.037707511701802594,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.037,
+    "contrast": 81.862,
+    "norm_sharpness": 0.04292529264632637,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.345,
+    "contrast": 82.986,
+    "norm_sharpness": 0.03351762060979003,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 100.829,
+    "contrast": 81.929,
+    "norm_sharpness": 0.04285645516426863,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 102.54,
+    "contrast": 81.634,
+    "norm_sharpness": 0.04546938781032321,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 98.907,
+    "contrast": 83.512,
+    "norm_sharpness": 0.034798129662193165,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.793,
+    "contrast": 80.846,
+    "norm_sharpness": 0.04444884248951072,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   },
+   {
+    "brightness": 101.435,
+    "contrast": 84.293,
+    "norm_sharpness": 0.03804380185306679,
+    "flags": [],
+    "duplicate": false,
+    "duplicate_checked": true
+   }
+  ]
+ }
+}

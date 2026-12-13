@@ -20,7 +20,7 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
 - **Araştırma soruları:** RQ1–RQ5 ([needs.md](../needs.md) §3). Ana soru RQ1.
 - **Katkılar:**
   - D-BADE sezgiseli ve ön kayıtlı değerlendirmesi;
-  - uçtan uca yerel prototip (30 ajan, 3D ofis, PostgreSQL, Docker);
+  - uçtan uca yerel prototip (28 ajan, 3D ofis, PostgreSQL, Docker);
   - final testi bir kez açan ön kayıt düzeni.
 - **Katkı olmayanlar** ([literature_matrix.md](literature_matrix.md) §2):
   - yeni bir anomali modeli değil;
@@ -55,7 +55,7 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
   - worker (torch);
   - Vite/Three.js arayüzü;
   - Docker Compose. API imajı ile worker imajı ayrı.
-- **30 rol:** Supervisor ve uzmanlar. Koşullu yönlendirme: standart / kalite / belirsiz ([DEC-005](decisions/DEC-005-conditional-routing-and-messages.md), [DEC-006](decisions/DEC-006-thirty-agent-roster.md)).
+- **28 rol** (30'dan ölçümle sadeleşti, DEC-019): Supervisor ve uzmanlar. Koşullu yönlendirme: standart / kalite / belirsiz ([DEC-005](decisions/DEC-005-conditional-routing-and-messages.md), [DEC-006](decisions/DEC-006-thirty-agent-roster.md)).
 - **Bileşenler:** MCP, A2A, TAG, RAG (BM25 + TF-IDF), CAG önbelleği, JSON Schema sözleşmeleri, Ed25519 imzalı mesajlar, WebSocket, Hakem (9 DoD kontrolü). Ayrıntılar: [architecture_components.md](architecture_components.md), DEC-011. LLM bilinçli olarak dışarıda.
 - **Güvenilirlik:**
   - 60 dakikalık oturum ve devam etme;
@@ -94,6 +94,13 @@ Hazır tablolar aşağıda, §2'de.
   - **Geri besleme döngüsü:** "reddet: aslında sağlam" → aday kuyruğu → ikinci insan onayı → bankaya ekleme + `dev_search` eşiği + `dev_confirm` güvenlik kapısı. Simülasyonda 11 üründe 47 görüntü eklendi; dengeli doğruluk −0,013, AUROC +0,0007: **ölçülebilir kazanç yok** ([feedback_loop.md](results/feedback_loop.md)).
   - **Değerlendirici çalışması:** 60 vakalık set (15 ürün × 2 sağlam + 2 kusurlu, `dev_confirm`) ve iki aşamalı (önce yalnız görüntü, sonra model önerisi) değerlendirme sayfası hazır; kappa hesabı otomatik. Kararlar bekleniyor, uydurulmadı ([rater_study.md](results/rater_study.md)).
   - **HITL haritası:** insanın karar verdiği 7 nokta tek şemada ([hitl_map.md](results/hitl_map.md)).
+- **Neden ajan? (Öncelik 8, [DEC-019](decisions/DEC-019-agent-ablation-preregistration.md), ön kayıtlı):**
+  - **Ablasyon:** aynı 90 vaka (5 ürün; 40 temiz + 50 kasıtlı hatalı) düz hatla (skor → eşik) ve ajan zinciriyle çalıştırıldı. Temiz vakalarda doğruluk **aynı** (%97,5): ajanlar doğruluk kazandırmıyor, katkıları **denetlenebilirlik ve güvenlik**. Hatalı vakaların **41/50'sini** ajan zinciri yakaladı (25'i hata koduyla durduruldu), düz hat 45'inde uyarısız karar verdi, 5'inde çöktü. Bedel: vaka başına 0,10 → 1,03 sn ([agent_ablation.md](results/agent_ablation.md)).
+  - **Hata enjeksiyonu tablosu:** bozuk/değiştirilmiş/küçültülmüş dosya → Bütünlük Denetçisi; final test kaynağı ve split dışı kaynak → Split Bekçisi; karanlık/parlak/düşük kontrast/bulanık → Kalite Ölçümcüsü; eğitim kopyası → Tekrar Avcısı.
+  - **R1b güvenlik eki:** enjeksiyon, kalite uyarısı alan vakanın otomatik geçebildiğini gösterdi; ön kayıtlı ek (kalite/tekrar uyarısı → insan) geliştirme verisinde otomatik oranı değiştirmeden yakalananları 34 → 41'e çıkardı.
+  - **Öğrenen yönlendirici:** lojistik regresyon `dev_confirm`de otomatik oranı %40,9 → %77,5'e çıkardı ama 2 hatayı daha kaçırdı; karar ağacı kurala ulaşamadı ve bandın yarısını yeniden keşfetti. Kural tabanlı yönlendirici kaldı ([learned_router.md](results/learned_router.md)).
+  - **Açıklama ajanı:** kararı değiştirmeyen Türkçe açıklama (şablon); LLM'li sürüm isteğe bağlı, kapalı, yalnız sayı gönderir (DEC-011 korunur). AnomalyGPT gibi görsel-dil modelleri yalnız bağlam olarak anılır, burada ölçülmedi.
+  - **Sadeleştirme:** iş yapmayan 2 rol birleşti (Kuyruk Sorumlusu → Koordinatör, Bakım Danışmanı → Raporlayıcı): 30 → 28 ajan, her birinin ölçülmüş işi var.
 - **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
 
 ### 7. Tartışma ve sınırlar
@@ -276,6 +283,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 7. **Doğruluk araması kazanç getirmedi (DEC-016).** Daha büyük girdi, farklı coreset/k ve 3 omurgalı ensemble geliştirme verisinde v3'ü en çok 0,003 geçti; seçilen aday doğrulamada terfi kuralını geçemedi. Literatürdeki ensemble kazancı bu veride görülmedi.
 8. **"Ek kanıt" gerçek başka açı değil.** MVTec AD'de aynı nesnenin ikinci fotoğrafı yok; dönüşüm kopyaları yalnız kararın kırılgan olup olmadığını gösterir. Tutarsızlık özgül de değil: doğru kararların ~%19'unda da kopyalar tutarsız (en çok transistörde, ±5° döndürme normali de "farklı" gösteriyor).
 9. **Geri besleme döngüsü doğruluğu artırmadı (DEC-018).** İnsan onaylı 47 sağlam görüntü bankaya eklenince AUROC değişmedi, dengeli doğruluk 0,013 düştü; az sayıda sağlamla yeniden seçilen eşik tek tek görüntüleri sınırın öbür yanına itiyor. Yönlendirmede de klasik modelle çelişki sinyali ek hata yakalamadan iş yükünü artırdı.
+10. **Ajanlar doğruluk kazandırmadı; öğrenen yönlendirici kuralı geçemedi (DEC-019).** Aynı model ve eşikle ajan zinciri ile düz hat temiz vakalarda aynı kararı veriyor; ajanların katkısı hatalı girdiyi durdurma ve insana yönlendirmeyle sınırlı. Kalite ölçüsü karanlık/parlak/düşük kontrastlı görüntülerin bir kısmında uyarı eşiğine ulaşmıyor (9/50 hatalı vaka uyarısız geçti).
 
 **Geçerlilik tehditleri**
 - **Dış:**
@@ -318,6 +326,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-016 | Muayene doğruluğu araması (21 aday); terfi kuralı sağlanmadı | — (geliştirme; final açılmadı) |
 | DEC-017 | Real-IAD ile gerçek çok açılı ek kanıt (plan; lisans kontrol edildi; uygulanmadı, gelecek çalışma) | — |
 | DEC-018 | İnsan döngüde: belirsizliğe göre yönlendirme, geri besleme döngüsü, 60 vakalık değerlendirici çalışması, HITL haritası (ön kayıt) | — |
+| DEC-019 | Ajan ablasyonu, hata enjeksiyonu, R1b, öğrenen yönlendirici, açıklama ajanı, 30 → 28 rol (ön kayıt) | — |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 

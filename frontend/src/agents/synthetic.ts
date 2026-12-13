@@ -13,10 +13,10 @@ type Step =
   | { role: string; status: string; summary: string; type?: string; progress?: [number, number] };
 
 // Zincir: [rol, çalışırken yazan, bitince yazan]. Her halka bir önceki rolden görev devri alır.
-// 30 ajanın ve iki istasyonun hepsi en az bir kez çalışır (DEC-006).
+// 28 ajanın ve iki istasyonun hepsi en az bir kez çalışır (DEC-006).
 const CHAIN: [string, string, string][] = [
   ["supervisor", "Örnek vaka kabul ediliyor", "Vaka kabul edildi"],
-  ["queue_manager", "İş kuyruğa alınıyor", "İş sahiplenildi (örnek)"],
+  ["supervisor", "İş kuyruğa alınıyor", "İş sahiplenildi (örnek)"],
   ["router", "Rota kuralla belirleniyor", "Rota: kalite → görsel → ikinci görüş → deney → kanıt"],
   ["integrity_checker", "Parmak izi ve açılabilirlik", "Dosya sağlam"],
   ["split_guardian", "Bölüm kontrolü", "Araştırmaya açık bölüm (dev)"],
@@ -44,7 +44,7 @@ const CHAIN: [string, string, string][] = [
   ["schema_gatekeeper", "Mesaj şeması denetleniyor", "Şema geçerli"],
   ["permission_gatekeeper", "Eylem izni denetleniyor", "İzinli eylem"],
   ["validator", "İddialar kaynaklarla karşılaştırılıyor", "Desteksiz 1 iddia çıkarıldı (örnek)"],
-  ["maintenance_advisor", "İnceleme önceliği hazırlanıyor", "Öneri: ek fotoğraf ve uzman incelemesi (örnek)"],
+  ["reporter", "İnceleme önceliği hazırlanıyor", "Öneri: ek fotoğraf ve uzman incelemesi (örnek)"],
   ["reporter", "Rapor yazılıyor", "Örnek rapor hazır"],
 ];
 

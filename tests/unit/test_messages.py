@@ -40,7 +40,7 @@ def test_out_of_catalog_action_is_denied():
 
 def test_every_role_in_the_office_has_a_permission_entry_except_tools_and_later_roles():
     permissions = load_permissions()
-    later = {"dbade_decision", "evidence_researcher", "maintenance_advisor"}
+    later = {"dbade_decision", "evidence_researcher"}
     for agent in load_layout().agents:
         if agent.role_id not in later:
             assert agent.role_id in permissions, agent.role_id

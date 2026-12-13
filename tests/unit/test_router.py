@@ -83,3 +83,10 @@ def test_near_boundary_disagreement_blur_and_insufficient_evidence_go_to_the_hum
                   [])["route"] == "human"
     assert triage(_analysis(2.0), _classic(True), {}, ["blur_warning"])["route"] == "human"
     assert triage(_analysis(2.0), _classic(True), {}, [], enabled=False)["route"] == "human"
+    # DEC-019 R1b: kalite uyarısı ve yakın tekrar da insana gönderir
+    dark = triage(_analysis(2.0), _classic(True), {}, ["underexposed"])
+    assert dark["route"] == "human" and "çok karanlık" in dark["reasons"][0]
+    assert triage(_analysis(0.3), _classic(False), {}, ["low_contrast"])["route"] == "human"
+    copy = triage(_analysis(0.3), _classic(False), {}, [], duplicate=True)
+    assert copy["route"] == "human" and "yakın kopyası" in copy["reasons"][0]
+    assert triage(_analysis(0.3), _classic(False), {}, [])["route"] == "auto"

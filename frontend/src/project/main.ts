@@ -1,5 +1,5 @@
 // Proje sayfası: bütün çalışmayı tek bakışta gösterir. Her sayı sunucudaki kayıtlı dosyalardan gelir
-// (/api/project/summary): kilitli split, galeri, 30 ajan, model kaydı, final sonuçları, kararlar.
+// (/api/project/summary): kilitli split, galeri, 28 ajan, model kaydı, final sonuçları, kararlar.
 
 import "../shared/shell.css";
 import "./style.css";

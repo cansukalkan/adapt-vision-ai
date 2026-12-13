@@ -109,14 +109,14 @@ def test_event_cursor_returns_only_newer_events(client):
 def test_office_state_shows_idle_agents_in_live_mode(client):
     state = client.get("/api/office/state").json()
     assert state["mode"] == "live"
-    assert len(state["agents"]) == 32  # 30 ajan + sunucu + onay masası
+    assert len(state["agents"]) == 30  # 28 ajan + sunucu + onay masası
     assert {a["status"] for a in state["agents"]} == {"idle"}
 
 
 def test_office_layout_lists_departments_agents_and_stations(client):
     layout = client.get("/api/office/layout").json()
     assert len(layout["departments"]) == 5
-    assert len(layout["agents"]) == 30
+    assert len(layout["agents"]) == 28  # DEC-019 §4
     assert {s["kind"] for s in layout["stations"]} == {"server_rack", "review_desk"}
 
 
@@ -202,6 +202,47 @@ def test_case_detail_shows_analysis_quality_and_agent_trail(client, session_fact
     assert [s["step"] for s in detail["trail"]] == list(STEPS)
     overlay = client.get(analysis["overlay_url"])
     assert overlay.status_code == 200 and overlay.headers["content-type"] == "image/png"
+    # DEC-019 §3: şablon açıklaması; LLM varsayılan kapalı
+    explanation = detail["explanation"]
+    assert explanation["source"] == "template" and explanation["decision_input"] is False
+    assert "kusurlu" in explanation["text"] and explanation["llm_available"] is False
+    refused = client.post(f"/api/cases/{case['id']}/explanation")
+    assert refused.status_code == 409
+
+
+def test_optional_llm_explanation_never_changes_the_case(database_url, session_factory):
+    from types import SimpleNamespace
+
+    from adapt_vision.agents.pipeline import CasePipeline
+    from adapt_vision.storage import jobs
+    from tests.integration.test_pipeline import FakeTools
+
+    with session_scope(session_factory) as session:
+        repo.seed_fixtures(session, FIXTURES, MVTEC_SOURCE)
+    settings = Settings(_env_file=None, database_url=database_url, explain_llm=True)
+    app = create_app(settings)
+    sent = []
+
+    def create(**kwargs):
+        sent.append(kwargs)
+        return SimpleNamespace(stop_reason="end_turn",
+                               content=[SimpleNamespace(type="text", text="Kısa açıklama.")])
+
+    app.state.explain_client = SimpleNamespace(beta=SimpleNamespace(
+        messages=SimpleNamespace(create=create)))
+    with TestClient(app) as llm_client:
+        asset = next(a for a in llm_client.get("/api/assets").json() if a["is_anomaly"])
+        case = llm_client.post("/api/cases", json={"asset_id": asset["id"]}).json()
+        with session_scope(session_factory) as session:
+            job = jobs.claim_next(session, "api:test", 60)
+        CasePipeline(session_factory, PROJECT_ROOT, FakeTools(), "api:test").run(job)
+        before = llm_client.get(f"/api/cases/{case['id']}").json()
+        assert before["explanation"]["llm_available"] is True
+        out = llm_client.post(f"/api/cases/{case['id']}/explanation").json()
+        after = llm_client.get(f"/api/cases/{case['id']}").json()
+    assert out["source"] == "llm" and out["text"] == "Kısa açıklama."
+    assert after["status"] == before["status"] and after["triage"] == before["triage"]
+    assert "image" not in str(sent[0]["messages"]) and asset["sha256"] not in str(sent)
 
 
 def test_stream_sends_existing_and_newly_written_events(client, engine):
@@ -355,7 +396,7 @@ def test_gallery_images_are_served_and_seeded_without_duplicates(client, session
 
 def test_project_summary_endpoint(client):
     body = client.get("/api/project/summary").json()
-    assert body["agents"]["total"] == 30
+    assert body["agents"]["total"] == 28
     assert body["final"]["available"] is True
     assert {"split", "gallery", "models", "decisions", "current_sprint"} <= body.keys()
 
@@ -368,7 +409,7 @@ def test_architecture_endpoint_reports_all_ten_components(client):
     for key in ("1", "4", "6", "8", "9"):
         assert components[key]["ok"] is True, components[key]
     assert body["case_graph"]["nodes"][0] == {"step": "claim", "requires": "queue.claim",
-                                              "role": "queue_manager", "optional": False}
+                                              "role": "supervisor", "optional": False}
 
 
 class FakeFeedbackTools:

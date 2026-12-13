@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "adapt-vision/case/1.3",
- "x-version": "1.3",
- "description": "API: vaka ayrıntısı (Hakem, ek kanıt ve yönlendirme alanı ile)",
+ "$id": "adapt-vision/case/1.4",
+ "x-version": "1.4",
+ "description": "API: vaka ayrıntısı (Hakem, ek kanıt, yönlendirme ve açıklama alanı ile)",
  "$defs": {
   "AnalysisOut": {
    "description": "Görsel modelin sonucu. Skor bir olasılık değildir.\n\nv1'de karar sınırı normal referans üst sınırıdır (kalibre edilmemiş). v3'te (DEC-010)\nsınır, dev_search'te kalibre edilmiş eşiktir ve ``model_metrics`` o eşikle ölçülmüş\nbaşarıyı (dev_confirm, varsa final) taşır.",
@@ -516,6 +516,19 @@
    ],
    "default": null,
    "title": "Triage"
+  },
+  "explanation": {
+   "anyOf": [
+    {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Explanation"
   },
   "reviews": {
    "default": [],

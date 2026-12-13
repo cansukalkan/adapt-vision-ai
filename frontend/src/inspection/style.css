@@ -244,6 +244,11 @@ dl.kv dd { margin: 0; word-break: break-all; }
 .triage-auto { background: var(--ok-soft, rgba(47, 174, 107, .12)); border-color: var(--ok-line, rgba(47, 174, 107, .45)); }
 .triage-human { background: var(--warn-soft); border-color: var(--warn-line); }
 
+/* Açıklama ajanı (DEC-019 §3): karar vermez */
+.explanation { align-self: start; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; border: 1px dashed var(--line); background: var(--surface-2); }
+.explanation p { margin: 4px 0 0; }
+.explanation .chip { margin-top: 8px; }
+
 .consistency-box { border-radius: var(--radius-lg); padding: 14px 16px; border: 1px solid var(--line); background: var(--surface-2); margin-top: 12px; }
 .consistency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
 .consistency-grid figure { margin: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }

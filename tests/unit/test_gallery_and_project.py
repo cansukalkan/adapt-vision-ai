@@ -87,7 +87,7 @@ def test_committed_gallery_never_touches_final_test_or_fixtures():
 
 def test_project_summary_reads_real_files():
     summary = project_summary(ROOT, load_layout())
-    assert summary["agents"]["total"] == 30
+    assert summary["agents"]["total"] == 28  # DEC-019 §4
     assert len(summary["agents"]["departments"]) == 5
     assert summary["split"]["available"] and summary["split"]["total_images"] > 0
     assert summary["gallery"]["total"] >= 30

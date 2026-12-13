@@ -122,6 +122,7 @@ class CaseOut(BaseModel):
     # "Ek kanıt iste": dönüşüm altında tutarlılık (gerçek başka açı değil; Öncelik 6)
     consistency: dict[str, Any] | None = None
     triage: dict[str, Any] | None = None  # DEC-018 §1: insana mı, otomatik mi
+    explanation: dict[str, Any] | None = None  # DEC-019 §3: açıklama (karar vermez)
     reviews: list[ReviewOut] = []  # İnsan Onay Masası kararları (en yeni önce)
     created_at: datetime
     asset: AssetOut

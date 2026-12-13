@@ -17,7 +17,7 @@ from pydantic import BaseModel, model_validator
 from adapt_vision.config import PROJECT_ROOT
 
 LAYOUT_PATH = PROJECT_ROOT / "configs" / "office" / "layout.json"
-MIN_AGENTS_PER_DEPARTMENT = 6
+MIN_AGENTS_PER_DEPARTMENT = 5  # DEC-006: 6; DEC-019 §4 sadeleştirmesiyle 5
 AGENT_STATUSES = (
     "idle", "queued", "assigned", "running", "waiting_tool", "waiting_human", "paused",
     "completed", "failed", "cancelled",
@@ -89,11 +89,11 @@ class Layout(BaseModel):
         for agent in self.agents:
             if agent.department_id not in departments:
                 raise ValueError(f"{agent.role_id}: bilinmeyen departman {agent.department_id}")
-        for department in departments:  # DEC-006: her departmanda en az 6 ajan
+        for department in departments:  # DEC-006: her departmanda en az 5 ajan (DEC-019 §4)
             count = sum(1 for a in self.agents if a.department_id == department)
             if count < MIN_AGENTS_PER_DEPARTMENT:
                 raise ValueError(f"{department}: {count} ajan var, en az "
-                                 f"{MIN_AGENTS_PER_DEPARTMENT} olmalı (DEC-006)")
+                                 f"{MIN_AGENTS_PER_DEPARTMENT} olmalı (DEC-006, DEC-019)")
         return self
 
     def role_ids(self) -> list[str]:

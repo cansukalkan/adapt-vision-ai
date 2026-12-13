@@ -89,3 +89,45 @@ R1 (DEC-018) pozlama/kontrast uyarısını ve yakın tekrar uyarısını yönlen
 - `reports/agents/learned_router.json`, `docs/results/learned_router.md`
 - Vaka görünümünde açıklama alanı; isteğe bağlı LLM arka ucu
 - Sadeleştirme sonucu bu belgenin sonuna "Sonuç" olarak eklenir.
+
+## Sonuç (13 Aralık 2026, ölçümden sonra eklendi)
+
+**1. Ablasyon** ([agent_ablation.md](../results/agent_ablation.md)):
+- Temiz vakalarda doğruluk iki kolda aynı: %97,5 (39/40). Ajanlar doğruluk kazandırmıyor. Kurala göre katkı **denetlenebilirlik ve güvenlik** olarak yazılır.
+- 50 hatalı vakada düz hat 45 uyarısız karar verdi, 5'inde çöktü. Ajan zinciri 41/50'yi yakaladı.
+  - 25 vakayı hata koduyla durdurdu: bozuk, değiştirilmiş ve küçültülmüş dosyalarda Bütünlük Denetçisi; final test ve split dışı kaynakta Split Bekçisi.
+  - Kalan yakalananlar uyarı alıp insana gitti.
+- Bedel: vaka başına ortanca süre 0,10 sn → 1,03 sn.
+
+**R1b (§1.5) uygulandı.** Geliştirme verisinde otomatik oranı 0,0 puan düşürdü; sınır 2 puandı. Hata enjeksiyonunda yakalananlar 34/50'den 41/50'ye çıktı. Temiz vakalarda otomatik karar 22/40'ta kaldı.
+
+**Kalan açık (eşik değiştirilmedi):**
+- Karanlık, parlak ve düşük kontrastlı görüntülerin bir kısmı kalite uyarı eşiğine ulaşmıyor: sırasıyla 2/5, 3/5 ve 2/5 yakalanmadı.
+- Fındık ve vidada yakın tekrar ölçüsü güvenilir değil.
+
+**2. Öğrenen yönlendirici** ([learned_router.md](../results/learned_router.md)), `dev_confirm`:
+
+| Yönlendirici | Otomatik karar | Otomatik doğruluk | İnsana giden v3 hatası |
+|---|---|---|---|
+| Lojistik regresyon | %77,5 | %98,9 | 11/14 |
+| R1 (kural) | %40,9 | %99,3 | 13/14 |
+
+- Lojistik regresyon kuralı geçemedi: daha fazla vakayı otomatik geçirdi ama 2 hatayı daha kaçırdı. Ürün kuralı R1(b) kaldı.
+- Karar ağacı hiçbir eşikte R1'in otomatik doğruluğunu tutturamadı. Öğrendiği tek kural, bandın eşik altındaki yarısı (oran 0,84–1,00).
+
+**3. Açıklama ajanı:**
+- Vaka ayrıntısında `explanation` alanı (şablon, LLM yok) ve isteğe bağlı LLM ucu eklendi.
+- LLM ucu varsayılan olarak kapalı ve kararı, durumu, yönlendirmeyi değiştirmez; bu testle doğrulandı.
+
+**4. Sadeleştirme: 30 → 28 rol.**
+- **Ölçüt dışı kalan iki rol** birleştirildi:
+  - Kuyruk Sorumlusu yalnız işi sahiplenme kaydı tutuyordu; Koordinatör'e katıldı.
+  - Bakım Danışmanı yalnız öneri metni yazıyordu; Raporlayıcı'ya katıldı.
+- **Kalan roller ölçütlerden en az birini sağlıyor:**
+  - Zinciri durdurdu: Bütünlük Denetçisi, Split Bekçisi.
+  - Yönlendirmeyi değiştirdi: Kalite Ölçümcüsü, Tekrar Avcısı, Veri Uzmanı, Hata Analisti, Denetçi, Yönlendirici, Hakem.
+  - Karar için sayı üretti: Banka, Özellik, Eşleştirici, Isı Haritası, Görsel Analist.
+  - Mesaj reddetti (imza/izin testleri): Şema Kapısı, İzin Kapısı.
+  - Kampanyalarda gerçek iş yapıyor: Bütçe, Lineage, Raporlayıcı, Oturum ve deney rolleri. Bütçe Sorumlusu vaka zincirinde hiç reddetmedi; sınır, vakadaki en fazla 4 ek adımın üstünde. Kampanyada gerçek bütçeyi saydığı için kaldı.
+- **Değişmeyenler:** adımlar, imzalı mesajlar ve Hakem denetimi aynı. Departman alt sınırı 6'dan 5'e indi.
+

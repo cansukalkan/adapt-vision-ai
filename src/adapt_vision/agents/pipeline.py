@@ -1,8 +1,11 @@
-"""Vaka zinciri (DEC-005, DEC-006): 30 ajanlık ofiste her alt rol gerçek bir adımı yürütür.
+"""Vaka zinciri (DEC-005, DEC-006): 28 ajanlık ofiste her alt rol gerçek bir adımı yürütür.
+
+DEC-019 §4 ile kadro 30'dan 28'e indi (Kuyruk Sorumlusu → Koordinatör, Bakım Danışmanı →
+Raporlayıcı).
 
 Standart akış::
 
-    claim        Kuyruk Sorumlusu     işi sahiplendi, deneme sayısı
+    claim        Koordinatör          işi sahiplendi, deneme sayısı
     intake       Koordinatör          vakayı kabul eder
     route        Yönlendirici         ilk rota (rule_router_v2)
     integrity    Bütünlük Denetçisi   varlık, parmak izi, açılabilirlik, boyut (engelleyici)
@@ -24,7 +27,7 @@ Standart akış::
     validate     Denetçi              iddia sınırları ve son karar (açık / yetersiz kanıt)
     evidence     Kanıt Araştırmacısı  iddialar için onaylı koleksiyonda pasaj (BM25, LLM yok)
     claim_check  Denetçi              her iddianın dayanağı var mı (araç sonucu / pasaj)
-    maintenance  Bakım Danışmanı      inceleme önceliği önerisi (komut değil)
+    maintenance  Raporlayıcı          inceleme önceliği önerisi (komut değil)
     report       Raporlayıcı          vaka özeti
     finalize     Koordinatör          İnsan Onay Masası'na gönderir
 
@@ -387,6 +390,7 @@ class CasePipeline:
                     details={"bank": data.get("bank"),
                              "reference_scores": data.get("reference_scores"),
                              "grid_max_position": data.get("grid_max_position"),
+                             "grid_shape": data.get("grid_shape"),
                              "decision_threshold": data.get("decision_threshold"),
                              "threshold_source": data.get("threshold_source"),
                              "model_metrics": data.get("model_metrics")}))
@@ -433,7 +437,8 @@ class CasePipeline:
                     classic = self.tools.classic(path, category)
                 return router.triage(done["vision"], classic,
                                      done["validate"].get("verdict", {}),
-                                     done["quality"].get("flags", []), self.auto_route)
+                                     done["quality"].get("flags", []), self.auto_route,
+                                     bool(done.get("duplicates", {}).get("duplicate")))
 
             return self._call(decide, _triage_summary), None
         if step == "evidence":
@@ -541,7 +546,8 @@ class CasePipeline:
                 "reference_scores": bank["reference_scores"],
                 "heatmap_uri": heat["heatmap_uri"], "overlay_uri": heat["overlay_uri"],
                 "model_version": bank["model_version"], "bank": bank["bank"],
-                "grid_max_position": match.get("grid_max_position")}
+                "grid_max_position": match.get("grid_max_position"),
+                "grid_shape": match.get("grid_shape")}
 
     def _gate_messages(self, job: Job, done: dict[str, dict[str, Any]]) -> ToolResult:
         """Şema Kapısı: kapıya kadarki bütün adımların mesajını kurar, denetler ve yazar."""
