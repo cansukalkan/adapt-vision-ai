@@ -27,11 +27,23 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
   - MVTec AD'de en iyi sonuç iddiası yok;
   - ajanlar LLM tabanlı değil.
 
-### 2. İlgili çalışmalar
-- **Endüstriyel anomali tespiti:** MVTec AD; bellek bankası yöntemleri (PatchCore, PaDiM, SPADE); tarama makalesi (Liu vd.).
-- **Dayanıklılık:** aydınlatma kayması (MVTec AD 2).
+### 2. İlgili çalışmalar (Öncelik 9'da yeniden yazıldı)
+Tam karşılaştırma tablosu ve notları: [literature_matrix.md](literature_matrix.md). Sütunlar: yöntem / yıl / eğitim gerekiyor mu / GPU / I-AUROC / P-AUROC / ajan var mı / insan onayı var mı.
+- **Klasik yöntemler:** PaDiM (I/P-AUROC 95,3 / 97,5), PatchCore (99,1 / 98,1; ensemble 99,6), SimpleNet (99,6 / 98,1), EfficientAD (S 98,8, M 99,1; piksel ölçüsü AU-PRO). PaDiM ve PatchCore eğitimsiz; SimpleNet ve EfficientAD eğitim ve GPU istiyor.
+- **LLM ve ajan tabanlı yöntemler (projeye en yakın grup):**
+  - **AnomalyGPT:** görsel-dil modeli. Denetimsizde 97,4 / 93,1; VisA'da eğitilmiş modelle MVTec'te tek örnekte 94,1 / 95,3. Ajan değil.
+  - **AutoIAD:** Yönetici ajan, Veri Hazırlama, Veri Yükleyici, Model Tasarımı ve Eğitici alt ajanlarını yönetir; modeli uçtan uca LLM'lerle geliştirir. Boru hattı düzeyinde AUROC en iyi %63,69. İnsan katılımı yok.
+  - **IndusAgent:** araç kullanan 8B görsel-dil ajanı; SFT ve pekiştirmeli öğrenmeyle eğitilir. Son sürümde (v3) ana metrik dengeli doğruluk: 5 veri setinde %83,5. AUROC raporlamıyor.
+- **Veri setleri:** MVTec AD (kullanıldı); VisA, MVTec LOCO, Real-IAD, MVTec AD 2 (kullanılmadı; rolleri matriste).
+- **Konumlandırma:**
+  - AutoIAD ve IndusAgent ajanları modeli geliştirmek ya da LLM ile çıkarım yapmak için kullanıyor. Bu tezde ajanlar deterministik, imzalı ve denetlenebilir.
+  - Bu tezin eklediği dört şey:
+    - CPU'da eğitimsiz çalışma;
+    - bütçeli ve önceden kayıtlı deney seçimi (D-BADE);
+    - kilitli final test;
+    - zorunlu insan onayı.
+  - **İddia doğrulukta en iyi olmak değil** (final ortalaması %97,9; klasik yöntemler %99'un üstünde). İddia güvenilirlik, tekrarlanabilirlik ve düşük maliyet.
 - **Bütçeli deney seçimi ve veri merkezli yapay zekâ:** Bayesçi optimizasyon ve bandit yöntemleri. Bu kaynaklar henüz matriste yok; tez yazılırken eklenecek (bkz. §6).
-- **Konumlandırma:** D-BADE'nin farkı, veri ve model eylemlerini tek bütçede karşılaştırması.
 
 ### 3. Yöntem
 - **Veri:** MVTec AD, 15 ürün, CC BY-NC-SA 4.0 lisanslı. `split_v1` kilitli: train / dev_search / dev_confirm / final_test. Sızıntı önlemi SHA-256 grup kimliğiyle sağlanıyor ([data_card.md](data_card.md)).
@@ -342,8 +354,16 @@ Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.l
 6. Heckler-Kram, L. vd. (2025). The MVTec AD 2 Dataset. arXiv:2503.21622.
 7. Zagoruyko, S., Komodakis, N. (2016). Wide Residual Networks. BMVC. (v3 omurgası)
 8. Howard, A. vd. (2019). Searching for MobileNetV3. ICCV. (v1 omurgası)
+9. Liu, Z., Zhou, Y., Xu, Y., Wang, Z. (2023). SimpleNet: A Simple Network for Image Anomaly Detection and Localization. CVPR. arXiv:2303.15140.
+10. Batzner, K., Heckler, L., König, R. (2024). EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies. WACV, s. 128–138. arXiv:2303.14535.
+11. Gu, Z. vd. (2024). AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models. AAAI. arXiv:2308.15366.
+12. Ji, D., Hu, B., Zhou, Y. (2025). AutoIAD: Manager-Driven Multi-Agent Collaboration for Automated Industrial Anomaly Detection. arXiv:2508.05503 (ön baskı).
+13. Tan, R. vd. (2026). IndusAgent: Agentic Reinforcement Learning for Cross-Category Industrial Anomaly Detection. arXiv:2605.20682v3 (ön baskı; v1 başlığı "Reinforcing Open-Vocabulary Industrial Anomaly Detection with Agentic Tools").
+14. Zou, Y., Jeong, J., Pemula, L., Zhang, D., Dabeer, O. (2022). SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation (VisA veri seti). ECCV. arXiv:2207.14315.
+15. Bergmann, P., Batzner, K., Fauser, M., Sattlegger, D., Steger, C. (2022). Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (MVTec LOCO AD). IJCV.
+16. Wang, C. vd. (2024). Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection. CVPR. arXiv:2403.12580.
 
-Künyeleri yazmadan önce yayın yerini ve yılını kontrol et. 1–6 [literature_matrix.md](literature_matrix.md)'den, 7–8 model kartından geliyor.
+Künyeleri yazmadan önce yayın yerini ve yılını kontrol et. 1–6 ve 9–16 [literature_matrix.md](literature_matrix.md)'den, 7–8 model kartından geliyor. 9, 10, 13, 14 ve 16 arXiv üst verisinden; 11 ve 12 arXiv sayfalarından doğrulandı (15 Aralık 2026). 15 (MVTec LOCO) arXiv'de yok; künyesi dergiden kontrol edilmeli.
 
 ## 6. Tez yazarken eklenecekler
 - Bütçeli deney seçimi literatürü (Bayesçi optimizasyon, Hyperband ve bandit yöntemleri) ve veri merkezli yapay zekâ. Özgünlük iddiası bunlarla karşılaştırılmadan kurulmamalı (AC-17).
