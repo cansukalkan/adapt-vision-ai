@@ -48,7 +48,7 @@ from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from adapt_vision.agents import router
+from adapt_vision.agents import certification, router
 from adapt_vision.agents.case_tools import CaseTools, artifact_lineage
 from adapt_vision.agents.data_checks import FLAG_LABELS, check_integrity, check_quality
 from adapt_vision.agents.judge import judge_case
@@ -158,8 +158,10 @@ class CasePipeline:
     def __init__(self, session_factory: sessionmaker[Session], project_root: Path,
                  tools: CaseTools, worker_id: str,
                  evidence_search: Callable[[str], list[dict[str, Any]]] | None = None,
-                 keystore: KeyStore | None = None, auto_route: bool = True):
+                 keystore: KeyStore | None = None, auto_route: bool = True,
+                 audit_rate: float = certification.AUDIT_RATE):
         self.factory = session_factory
+        self.audit_rate = audit_rate  # DEC-021 §B
         self.auto_route = auto_route  # DEC-018 §1
         if evidence_search is None:
             # RAG + CAG (DEC-011 §4–5): karma dizin, iki katmanlı bağlam önbelleğiyle
@@ -435,10 +437,15 @@ class CasePipeline:
                 classic = done.get("second_opinion", {}).get("classic")
                 if classic is None:  # çelişki için klasik model her vakada (ucuz) çağrılır
                     classic = self.tools.classic(path, category)
-                return router.triage(done["vision"], classic,
-                                     done["validate"].get("verdict", {}),
-                                     done["quality"].get("flags", []), self.auto_route,
-                                     bool(done.get("duplicates", {}).get("duplicate")))
+                routed = router.triage(done["vision"], classic,
+                                       done["validate"].get("verdict", {}),
+                                       done["quality"].get("flags", []), self.auto_route,
+                                       bool(done.get("duplicates", {}).get("duplicate")))
+                # DEC-021 §B: otomatik karar alan vaka rastgele denetime seçilebilir
+                routed["audit"] = (routed["route"] == "auto"
+                                   and certification.audit_selected(job.case_id,
+                                                                    self.audit_rate))
+                return routed
 
             return self._call(decide, _triage_summary), None
         if step == "evidence":
@@ -479,10 +486,12 @@ class CasePipeline:
             def auto_close(session: Session) -> None:
                 self._set_case(session, job.case_id, "auto_decided")
                 word = "kusurlu" if triaged.get("decision") == "defect" else "sağlam"
+                audit = (" Rastgele denetime seçildi: lütfen inceleyip onayla ya da reddet."
+                         if triaged.get("audit") else "")
                 self._event(session, job, event_type="auto_decided", role_id="router",
                             status="completed",
                             summary=f"Net vaka: otomatik karar \"{word}\". İnsan kuyruğuna "
-                                    "girmedi; istersen açıp düzeltebilirsin.")
+                                    "girmedi; istersen açıp düzeltebilirsin." + audit)
                 jobs.finish(session, job.id, self.worker_id, "completed")
 
             if auto:

@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from adapt_vision.agents import explainer
+from adapt_vision.agents import certification, explainer
 from adapt_vision.agents.validator import STANDARD_NOTES
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.schemas import (
@@ -162,7 +162,7 @@ def case_out(session: Session, case: Case, asset: Asset, detailed: bool = False,
                if latest.get("judge") else None),
         consistency=_consistency(latest.get("consistency"), case.id),
         triage=({k: latest["triage"].output.get(k) for k in
-                 ("route", "reasons", "decision", "rule", "ratio", "classic_above")}
+                 ("route", "reasons", "decision", "rule", "ratio", "classic_above", "audit")}
                 if "triage" in latest else None),
         explanation=(_template_explanation(_explanation_facts(
             prediction, asset, quality, latest.get("triage"), verdict_step), llm_available)
@@ -266,6 +266,18 @@ def build_case_router() -> APIRouter:
                                   + (f" — {body.note}" if body.note else ""))
         session.flush()
         return case_out(session, case, repo.get_asset(session, case.asset_id), detailed=True)
+
+    @router.get("/certification")
+    def certification_status(request: Request, session: Session = SESSION) -> dict:
+        """Kendini Kanıtlayan Sistem (DEC-021 §B): garanti kartı."""
+        settings = request.app.state.settings
+        lab = certification.load_lab(settings.project_root) or {}
+        production, pending = certification.production_audits(session)
+        return certification.status(
+            lab.get("outcomes", []), production, pending,
+            alpha=lab.get("alpha", certification.ALPHA),
+            delta=lab.get("delta", certification.DELTA),
+            band=lab.get("rule"), audit_rate=settings.audit_rate)
 
     @router.get("/bank-candidates")
     def bank_candidates(session: Session = SESSION) -> list[dict]:

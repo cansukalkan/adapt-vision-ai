@@ -127,3 +127,24 @@ Garanti için eksik olan veri, sistem kullanıldıkça toplanır:
 - Lee, K., Lee, K., Lee, H., Shin, J. (2018). A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (Mahalanobis OOD). NeurIPS.
 - Waudby-Smith, I., Ramdas, A. (2024). Estimating means of bounded random variables by betting. *JRSS-B*. arXiv:2010.09686.
 - Ramdas, A., Grünwald, P., Vovk, V., Shafer, G. (2023). Game-theoretic statistics and safe anytime-valid inference. *Statistical Science*. arXiv:2210.01948.
+
+## Sonuç (15 Aralık 2026)
+
+Ölçümler ön kayıtta yazılan sırayla yapıldı. Final test açılmadı; GMK-1 eşik seçiminde kullanılmadı.
+
+### A. Görüntü Bekçisi: ölçüldü, ürüne alınmadı
+
+- **Eşikler (`dev_search`, 695 görüntü):** M* = 2,747, N* = 0,549 (`configs/models/image_guard.json`).
+- **GMK-1:** sessiz hata R1b'de %18 (9/50), R1d'de **%0** (0/50). Kaçan 9 vakanın 7'si (karanlık, parlak, düşük kontrast) `ood`, 2'si (eğitim kopyası) `memorized` bayrağı aldı. Temiz vakalarda bayrak 3/40; temiz otomatik oran %55 → %48, temiz otomatik doğruluk %100.
+- **`dev_confirm` (342):** bayrak 5 (%1,5); insana giden ek vaka 3 (%0,9); otomatik hata 1 → 1; otomatik doğruluk %99,29 → %99,27.
+- **A.4 kuralı:** sessiz hata kesin düşük ✅; ek insan payı ≤ 5 puan ✅; otomatik doğruluk düşmedi ❌.
+- **Karar:** bekçi ürüne alınmadı, yönlendirme R1b olarak kaldı. Düşüşün nedeni yeni bir hata değil, v3'ün doğru verdiği üç kararın insana gitmesi (hata sayısı sabitken payda küçüldü). Kural sonradan değiştirilmedi. Bekçiyi ürüne almak, ürün sahibinin ayrı ve açıkça kayda geçirilmiş bir kararını gerektirir.
+- Ayrıntı: [image_guard.md](../results/image_guard.md).
+
+### B. Kendini Kanıtlayan Sistem: ürüne girdi
+
+- **Laboratuvar başlangıcı (R1b, `dev_confirm`):** 140 otomatik karar, 1 hata; E = 0,72; garanti için **476 hatasız denetim** gerekli (%10 denetim oranıyla yaklaşık 4.760 otomatik karar).
+- **Simülasyon (1.000 akış, havuz 438 karar / 2 hata):** sıfırdan başlayan akışların %96,0'ı 5.000 denetim içinde garantiye ulaşıyor (ortanca 1.181); laboratuvar kanıtının üstüne %95,8 (ortanca 1.369). Laboratuvar kanıtı 1'in altında olduğu için başlangıç garantiyi biraz geciktiriyor.
+- **Geçerlilik:** gerçek hata tam %1 iken yanlış garanti oranı %4,7 (δ = %5 altında).
+- **Üründe:** vaka zinciri denetim seçimini `triage.audit` olarak kaydeder; "Rastgele denetim" rozeti; `GET /api/certification`; Muayene sayfasında garanti kartı. Denetim oranı `ADAPT_AUDIT_RATE` ile ayarlanır (varsayılan 0,10).
+- Ayrıntı: [self_certification.md](../results/self_certification.md).

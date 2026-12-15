@@ -1,0 +1,86 @@
+{
+ "version": "image_guard_v1",
+ "decision": "DEC-021 §A.2",
+ "calibrated_on": "dev_search",
+ "n": 695,
+ "ood_threshold": 2.746780657236819,
+ "memo_threshold": 0.5489728246855413,
+ "rule": "OOD oranı > M* → ood; ezber oranı < N* → memorized (oran = skor / ürünün dev_search medyanı)",
+ "categories": {
+  "bottle": {
+   "median_ood": 87.79759550716908,
+   "median_nearest": 0.12100498124788786,
+   "n": 34
+  },
+  "cable": {
+   "median_ood": 57.91253215150647,
+   "median_nearest": 0.15440040776054587,
+   "n": 60
+  },
+  "capsule": {
+   "median_ood": 59.598729793241674,
+   "median_nearest": 0.07657495084631369,
+   "n": 54
+  },
+  "carpet": {
+   "median_ood": 100.93648393166931,
+   "median_nearest": 0.14380651385307205,
+   "n": 46
+  },
+  "grid": {
+   "median_ood": 26.79452766027366,
+   "median_nearest": 0.25330157948548093,
+   "n": 34
+  },
+  "hazelnut": {
+   "median_ood": 61.61392976731552,
+   "median_nearest": 0.16649038135318261,
+   "n": 44
+  },
+  "leather": {
+   "median_ood": 128.8456344032096,
+   "median_nearest": 0.18290153483526897,
+   "n": 48
+  },
+  "metal_nut": {
+   "median_ood": 85.54615754349064,
+   "median_nearest": 0.13259281503389134,
+   "n": 46
+  },
+  "pill": {
+   "median_ood": 64.12324632424999,
+   "median_nearest": 0.11105532310032652,
+   "n": 67
+  },
+  "screw": {
+   "median_ood": 58.820808858331006,
+   "median_nearest": 0.10318498703047485,
+   "n": 63
+  },
+  "tile": {
+   "median_ood": 142.95981017156646,
+   "median_nearest": 0.21049456140779782,
+   "n": 48
+  },
+  "toothbrush": {
+   "median_ood": 87.07777374164213,
+   "median_nearest": 0.10612301601166185,
+   "n": 17
+  },
+  "transistor": {
+   "median_ood": 51.22916686115033,
+   "median_nearest": 0.122195621422682,
+   "n": 40
+  },
+  "wood": {
+   "median_ood": 76.89702315349844,
+   "median_nearest": 0.2649922421924124,
+   "n": 32
+  },
+  "zipper": {
+   "median_ood": 52.77692825340452,
+   "median_nearest": 0.11856965038097268,
+   "n": 62
+  }
+ }
+}

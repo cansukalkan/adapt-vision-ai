@@ -2,7 +2,7 @@
 
 import type {
   Asset, Campaign, Case, EventPage, ExperimentCatalog, HealthReport, Layout, ModelQuality,
-  Architecture, BankCandidate, Explanation, MatrixResponse, MetricsExtended, OfficeState, ProjectSummary, WorkSession,
+  Architecture, BankCandidate, Certification, Explanation, MatrixResponse, MetricsExtended, OfficeState, ProjectSummary, WorkSession,
 } from "./types";
 
 export class ApiError extends Error {
@@ -46,6 +46,7 @@ export const api = {
     request<EventPage>(`/api/office/events?trace_id=${encodeURIComponent(traceId)}&limit=500`),
   assets: () => request<Asset[]>("/api/assets"),
   cases: () => request<Case[]>("/api/cases"),
+  certification: () => request<Certification>("/api/certification"),
   caseDetail: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}`),
   analyze: (id: string) => request<Case>(`/api/cases/${encodeURIComponent(id)}/analyze`, { method: "POST" }),
   review: (id: string, decision: "approve" | "reject" | "needs_evidence", note?: string) =>

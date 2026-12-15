@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     auto_route: bool = True
     # DEC-019 §3: isteğe bağlı LLM açıklaması (karar vermez). Varsayılan kapalı.
     explain_llm: bool = False
+    # DEC-021 §B: otomatik kararların rastgele denetime seçilme olasılığı.
+    audit_rate: float = Field(default=0.10, ge=0.0, le=1.0)
 
     @model_validator(mode="after")
     def _resolve_paths(self) -> Settings:

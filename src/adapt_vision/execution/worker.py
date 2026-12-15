@@ -129,7 +129,8 @@ class Worker:
         self._campaigns: CampaignPipeline | None = None
         tools = make_case_tools(settings)
         self.pipeline = CasePipeline(self.factory, settings.project_root, tools,
-                                     self.worker_id, auto_route=settings.auto_route)
+                                     self.worker_id, auto_route=settings.auto_route,
+                                     audit_rate=settings.audit_rate)
         # "Ek kanıt iste" işi aynı araçları (aynı model ve önbellek) kullanır.
         self.evidence = ConsistencyRunner(self.factory, settings.project_root, tools,
                                           self.worker_id, ROLE_OF["heatmap"])

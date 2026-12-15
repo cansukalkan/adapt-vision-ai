@@ -50,6 +50,19 @@ export interface Triage {
   rule: string;
   ratio: number;
   classic_above: boolean | null;
+  /** DEC-021 §B: otomatik karar rastgele denetime seçildi mi? */
+  audit?: boolean;
+}
+
+/** DEC-021 §B: Kendini Kanıtlayan Sistem (garanti kartı). */
+export interface Certification {
+  target: { alpha: number; delta: number; band: string | null; audit_rate: number };
+  lab: { n: number; errors: number };
+  production: { n: number; errors: number; pending: number; evidence: number };
+  evidence: number;
+  threshold: number;
+  certified: boolean;
+  needed_clean_audits: number | null;
 }
 
 /** DEC-019 §3: açıklama ajanı (kararı vermez). */

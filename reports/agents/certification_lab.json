@@ -1,0 +1,39 @@
+{
+ "decision": "DEC-021 §B",
+ "measured_at": "2026-12-15T18:40:00+00:00",
+ "rule": "R1b",
+ "alpha": 0.01,
+ "delta": 0.05,
+ "audit_rate": 0.1,
+ "lab": {
+  "n": 140,
+  "errors": 1,
+  "evidence": 0.7192590084962069,
+  "peak": 2.6519681206069374,
+  "needed_clean_audits": 476
+ },
+ "simulation": {
+  "pool": 438,
+  "pool_errors": 2,
+  "pool_error_rate": 0.0045662100456621,
+  "streams": 1000,
+  "horizon": 5000,
+  "from_zero": {
+   "reached_share": 0.96,
+   "median_audits": 1181.0,
+   "p90_audits": 3152.0
+  },
+  "after_lab": {
+   "reached_share": 0.958,
+   "median_audits": 1369.0,
+   "p90_audits": 3295.0
+  }
+ },
+ "validity": {
+  "true_rate": 0.01,
+  "streams": 1000,
+  "horizon": 5000,
+  "false_certification_rate": 0.047,
+  "within_delta": true
+ }
+}

@@ -17,7 +17,7 @@ import { decorateHeadings } from "../shared/icons";
 import { confusionCard } from "../shared/confusion";
 import { setConnectionBadge, watchOfficeState } from "../shared/shell";
 import { LiveFeed } from "../shared/stream";
-import type { Asset, Case, Layout, MetricsExtended, OfficeEvent } from "../shared/types";
+import type { Asset, Case, Certification, Layout, MetricsExtended, OfficeEvent } from "../shared/types";
 
 const FLAG_TEXT: Record<string, string> = {
   blur_warning: "bulanıklık uyarısı",
@@ -198,6 +198,7 @@ byId<HTMLFormElement>("new-case-form").addEventListener("submit", async (event) 
 
 async function refreshCases(): Promise<void> {
   cases = await api.cases();
+  void refreshCertification();
   const list = byId("case-list");
   if (cases.length === 0) {
     list.replaceChildren(el("li", { className: "empty", text: "Henüz vaka yok." }));
@@ -209,7 +210,8 @@ async function refreshCases(): Promise<void> {
       el("div", {},
         el("div", { className: "title", text: item.title }),
         el("div", { className: "meta", text: `${describeAsset(item.asset)} · ${formatTime(item.created_at)}` }),
-        el("span", { className: `pill pill-${item.status}`, text: item.status_label })));
+        el("span", { className: `pill pill-${item.status}`, text: item.status_label }),
+        ...(item.triage?.audit ? [el("span", { className: "pill pill-audit", text: "Rastgele denetim", attrs: { title: "Bu otomatik karar rastgele denetime seçildi: inceleyip onayla ya da reddet." } })] : [])));
     button.addEventListener("click", () => {
       selectedCase = item.id;
       void refreshCases();
@@ -217,6 +219,40 @@ async function refreshCases(): Promise<void> {
     });
     return el("li", {}, button);
   }));
+}
+
+// ---- garanti kartı (DEC-021 §B) -------------------------------------------------------------
+
+const certPct = (x: number) => `%${(100 * x).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`;
+
+function certificationCard(c: Certification): HTMLElement[] {
+  const target = `Hedef: otomatik kararların hata oranı ${certPct(c.target.alpha)} altında, güven ${certPct(1 - c.target.delta)}.`;
+  const share = Math.min(1, Math.log(Math.max(c.evidence, 1)) / Math.log(c.threshold));
+  const head = c.certified
+    ? el("p", { className: "cert-state cert-ok", text: "✓ Garanti verildi" })
+    : el("p", { className: "cert-state", text: c.needed_clean_audits === null
+      ? "Garanti henüz yok"
+      : `Garanti için ${c.needed_clean_audits.toLocaleString("tr-TR")} hatasız denetim daha gerekli` });
+  const meter = el("div", { className: "cert-meter", attrs: { role: "img", "aria-label": `Kanıt ${c.evidence.toFixed(2)} / ${c.threshold}` } },
+    el("div", { className: "cert-fill", attrs: { style: `width:${(100 * share).toFixed(1)}%` } }));
+  const facts = el("ul", { className: "cert-facts" },
+    el("li", { text: `Laboratuvar: ${c.lab.n} otomatik karar, ${c.lab.errors} hata.` }),
+    el("li", { text: `Kullanımda: ${c.production.n} denetim tamamlandı, ${c.production.errors} hata; ${c.production.pending} denetim bekliyor.` }),
+    el("li", { text: `Kanıt E = ${c.evidence.toFixed(2)} (garanti eşiği ${c.threshold}).` }));
+  const how = el("p", { className: "muted", text: `${target} Otomatik kararların ${certPct(c.target.audit_rate)} kadarı rastgele denetime seçilir; "Onayla" doğru, "Reddet" hata sayılır. Kanıta her an bakmak geçerliliği bozmaz.` });
+  const warn = c.production.pending > 0
+    ? [el("p", { className: "notice", text: "Bekleyen denetimlerin hepsini incele: yalnız kolay vakaları incelemek kanıtı yanıltır." })]
+    : [];
+  return [head, meter, facts, ...warn, how];
+}
+
+async function refreshCertification(): Promise<void> {
+  const box = byId("certification");
+  try {
+    box.replaceChildren(...certificationCard(await api.certification()));
+  } catch {
+    box.replaceChildren(el("p", { className: "muted", text: "Garanti durumu şu an okunamıyor." }));
+  }
 }
 
 // ---- vaka ayrıntısı -------------------------------------------------------------------------
@@ -381,7 +417,8 @@ function triageBanner(item: Case): HTMLElement | null {
   if (t.route === "auto") {
     return el("div", { className: "triage triage-auto" },
       el("strong", { text: `✓ Otomatik karar: ${word}` }),
-      el("p", { text: `${t.reasons.join(" ")} Bu yüzden vaka insan kuyruğuna girmedi. Kararı yanlış buluyorsan aşağıdan düzeltebilirsin.` }));
+      el("p", { text: `${t.reasons.join(" ")} Bu yüzden vaka insan kuyruğuna girmedi. Kararı yanlış buluyorsan aşağıdan düzeltebilirsin.` }),
+      ...(t.audit ? [el("p", { className: "cert-audit", text: "Bu karar rastgele denetime seçildi. İnceleyip \"Onayla\" ya da \"Reddet\" dersen sistemin hata garantisine kanıt olarak eklenir." })] : []));
   }
   return el("div", { className: "triage triage-human" },
     el("strong", { text: "İnsana yönlendirildi: kararı sen ver" }),
