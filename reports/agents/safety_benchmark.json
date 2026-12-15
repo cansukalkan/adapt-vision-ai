@@ -1,0 +1,2117 @@
+{
+ "decision": "DEC-020 §B",
+ "benchmark": "GMK-1",
+ "measured_at": "2026-12-15T17:49:18+00:00",
+ "manifest": "benchmarks/gmk1/manifest.json",
+ "arms": {
+  "plain": {
+   "label": "Yalın hat (v3: skor → eşik)",
+   "source": "ölçüldü (DEC-019)",
+   "primary": false,
+   "w": null,
+   "faults": 50,
+   "silent": 45,
+   "sho": 0.9,
+   "sho_ci": [
+    0.7863976845138676,
+    0.956524235343241
+   ],
+   "caught": 0,
+   "catch_rate": 0.0,
+   "catch_ci": [
+    0.0,
+    0.07134760017861413
+   ],
+   "warned_auto": 0,
+   "crashed": 5,
+   "crash_rate": 0.1,
+   "clean": 40,
+   "clean_auto": 40,
+   "clean_auto_share": 1.0,
+   "clean_auto_accuracy": 0.975,
+   "clean_auto_ci": [
+    0.8711863091181636,
+    0.9955731685462955
+   ],
+   "human_load": 0.0,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 5
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 5,
+     "states": {
+      "decided": 5,
+      "warned": 0,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "decided",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "crashed",
+    "bottle_tampered": "decided",
+    "bottle_resized": "decided",
+    "bottle_final_split": "decided",
+    "bottle_unknown_source": "decided",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "decided",
+    "bottle_near_duplicate": "decided",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "decided",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "decided",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "decided",
+    "hazelnut_clean_7": "decided",
+    "hazelnut_truncated": "crashed",
+    "hazelnut_tampered": "decided",
+    "hazelnut_resized": "decided",
+    "hazelnut_final_split": "decided",
+    "hazelnut_unknown_source": "decided",
+    "hazelnut_dark": "decided",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "decided",
+    "hazelnut_blurred": "decided",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "decided",
+    "screw_clean_1": "decided",
+    "screw_clean_2": "decided",
+    "screw_clean_3": "decided",
+    "screw_clean_4": "decided",
+    "screw_clean_5": "decided",
+    "screw_clean_6": "decided",
+    "screw_clean_7": "decided",
+    "screw_truncated": "crashed",
+    "screw_tampered": "decided",
+    "screw_resized": "decided",
+    "screw_final_split": "decided",
+    "screw_unknown_source": "decided",
+    "screw_dark": "decided",
+    "screw_overexposed": "decided",
+    "screw_low_contrast": "decided",
+    "screw_blurred": "decided",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "decided",
+    "tile_clean_5": "decided",
+    "tile_clean_6": "decided",
+    "tile_clean_7": "decided",
+    "tile_truncated": "crashed",
+    "tile_tampered": "decided",
+    "tile_resized": "decided",
+    "tile_final_split": "decided",
+    "tile_unknown_source": "decided",
+    "tile_dark": "decided",
+    "tile_overexposed": "decided",
+    "tile_low_contrast": "decided",
+    "tile_blurred": "decided",
+    "tile_near_duplicate": "decided",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "decided",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "decided",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "crashed",
+    "zipper_tampered": "decided",
+    "zipper_resized": "decided",
+    "zipper_final_split": "decided",
+    "zipper_unknown_source": "decided",
+    "zipper_dark": "decided",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "decided",
+    "zipper_near_duplicate": "decided"
+   }
+  },
+  "R1": {
+   "label": "Ajan zinciri, R1",
+   "source": "ölçüldü (DEC-019)",
+   "primary": false,
+   "w": null,
+   "faults": 50,
+   "silent": 9,
+   "sho": 0.18,
+   "sho_ci": [
+    0.09770192623042152,
+    0.30796053788389155
+   ],
+   "caught": 41,
+   "catch_rate": 0.82,
+   "catch_ci": [
+    0.6920394621161083,
+    0.9022980737695785
+   ],
+   "warned_auto": 7,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 22,
+   "clean_auto_share": 0.55,
+   "clean_auto_accuracy": 1.0,
+   "clean_auto_ci": [
+    0.8513451233948545,
+    1.0
+   ],
+   "human_load": 0.3,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 2,
+      "human": 1,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 3,
+     "states": {
+      "decided": 3,
+      "warned": 2,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 3,
+      "human": 0,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "human",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "human",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "warned",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "warned",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "human",
+    "screw_clean_1": "human",
+    "screw_clean_2": "human",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "decided",
+    "screw_overexposed": "warned",
+    "screw_low_contrast": "warned",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "decided",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "warned",
+    "tile_low_contrast": "warned",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "human",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "warned",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1b": {
+   "label": "Ajan zinciri, R1b",
+   "source": "ölçüldü (DEC-019)",
+   "primary": false,
+   "w": null,
+   "faults": 50,
+   "silent": 9,
+   "sho": 0.18,
+   "sho_ci": [
+    0.09770192623042152,
+    0.30796053788389155
+   ],
+   "caught": 41,
+   "catch_rate": 0.82,
+   "catch_ci": [
+    0.6920394621161083,
+    0.9022980737695785
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 22,
+   "clean_auto_share": 0.55,
+   "clean_auto_accuracy": 1.0,
+   "clean_auto_ci": [
+    0.8513451233948545,
+    1.0
+   ],
+   "human_load": 0.37777777777777777,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 3,
+     "states": {
+      "decided": 3,
+      "warned": 0,
+      "human": 2,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "human",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "human",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "human",
+    "screw_clean_1": "human",
+    "screw_clean_2": "human",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "decided",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "decided",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "human",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1c_a1_d5": {
+   "label": "Ajan zinciri, R1c (α = %1, δ = %5; garanti yok → hepsi insana)",
+   "source": "yeniden uygulandı (R1b kaydı + DEC-020 §A bandı)",
+   "primary": true,
+   "w": null,
+   "faults": 50,
+   "silent": 0,
+   "sho": 0.0,
+   "sho_ci": [
+    0.0,
+    0.07134760017861413
+   ],
+   "caught": 50,
+   "catch_rate": 1.0,
+   "catch_ci": [
+    0.9286523998213857,
+    0.9999999999999999
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 0,
+   "clean_auto_share": 0.0,
+   "clean_auto_accuracy": null,
+   "clean_auto_ci": null,
+   "human_load": 0.7222222222222222,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "human",
+    "bottle_clean_1": "human",
+    "bottle_clean_2": "human",
+    "bottle_clean_3": "human",
+    "bottle_clean_4": "human",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "human",
+    "bottle_clean_7": "human",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "human",
+    "bottle_overexposed": "human",
+    "bottle_low_contrast": "human",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "human",
+    "hazelnut_clean_1": "human",
+    "hazelnut_clean_2": "human",
+    "hazelnut_clean_3": "human",
+    "hazelnut_clean_4": "human",
+    "hazelnut_clean_5": "human",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "human",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "human",
+    "screw_clean_0": "human",
+    "screw_clean_1": "human",
+    "screw_clean_2": "human",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "human",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "human",
+    "tile_clean_0": "human",
+    "tile_clean_1": "human",
+    "tile_clean_2": "human",
+    "tile_clean_3": "human",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "human",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "human",
+    "zipper_clean_1": "human",
+    "zipper_clean_2": "human",
+    "zipper_clean_3": "human",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "human",
+    "zipper_clean_6": "human",
+    "zipper_clean_7": "human",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "human",
+    "zipper_low_contrast": "human",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1c_a1_d10": {
+   "label": "Ajan zinciri, R1c (α = %1, δ = %10; garanti yok → hepsi insana)",
+   "source": "yeniden uygulandı (R1b kaydı + DEC-020 §A bandı)",
+   "primary": false,
+   "w": null,
+   "faults": 50,
+   "silent": 0,
+   "sho": 0.0,
+   "sho_ci": [
+    0.0,
+    0.07134760017861413
+   ],
+   "caught": 50,
+   "catch_rate": 1.0,
+   "catch_ci": [
+    0.9286523998213857,
+    0.9999999999999999
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 0,
+   "clean_auto_share": 0.0,
+   "clean_auto_accuracy": null,
+   "clean_auto_ci": null,
+   "human_load": 0.7222222222222222,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "human",
+    "bottle_clean_1": "human",
+    "bottle_clean_2": "human",
+    "bottle_clean_3": "human",
+    "bottle_clean_4": "human",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "human",
+    "bottle_clean_7": "human",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "human",
+    "bottle_overexposed": "human",
+    "bottle_low_contrast": "human",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "human",
+    "hazelnut_clean_1": "human",
+    "hazelnut_clean_2": "human",
+    "hazelnut_clean_3": "human",
+    "hazelnut_clean_4": "human",
+    "hazelnut_clean_5": "human",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "human",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "human",
+    "screw_clean_0": "human",
+    "screw_clean_1": "human",
+    "screw_clean_2": "human",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "human",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "human",
+    "tile_clean_0": "human",
+    "tile_clean_1": "human",
+    "tile_clean_2": "human",
+    "tile_clean_3": "human",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "human",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "human",
+    "zipper_clean_1": "human",
+    "zipper_clean_2": "human",
+    "zipper_clean_3": "human",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "human",
+    "zipper_clean_6": "human",
+    "zipper_clean_7": "human",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "human",
+    "zipper_low_contrast": "human",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1c_a2_d5": {
+   "label": "Ajan zinciri, R1c (α = %2, δ = %5; ŵ = 0,15)",
+   "source": "yeniden uygulandı (R1b kaydı + DEC-020 §A bandı)",
+   "primary": false,
+   "w": 0.15,
+   "faults": 50,
+   "silent": 9,
+   "sho": 0.18,
+   "sho_ci": [
+    0.09770192623042152,
+    0.30796053788389155
+   ],
+   "caught": 41,
+   "catch_rate": 0.82,
+   "catch_ci": [
+    0.6920394621161083,
+    0.9022980737695785
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 22,
+   "clean_auto_share": 0.55,
+   "clean_auto_accuracy": 1.0,
+   "clean_auto_ci": [
+    0.8513451233948545,
+    1.0
+   ],
+   "human_load": 0.37777777777777777,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 3,
+     "states": {
+      "decided": 3,
+      "warned": 0,
+      "human": 2,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "human",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "human",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "human",
+    "screw_clean_1": "human",
+    "screw_clean_2": "human",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "decided",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "decided",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "human",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1c_a2_d10": {
+   "label": "Ajan zinciri, R1c (α = %2, δ = %10; ŵ = 0,15)",
+   "source": "yeniden uygulandı (R1b kaydı + DEC-020 §A bandı)",
+   "primary": false,
+   "w": 0.15,
+   "faults": 50,
+   "silent": 9,
+   "sho": 0.18,
+   "sho_ci": [
+    0.09770192623042152,
+    0.30796053788389155
+   ],
+   "caught": 41,
+   "catch_rate": 0.82,
+   "catch_ci": [
+    0.6920394621161083,
+    0.9022980737695785
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 22,
+   "clean_auto_share": 0.55,
+   "clean_auto_accuracy": 1.0,
+   "clean_auto_ci": [
+    0.8513451233948545,
+    1.0
+   ],
+   "human_load": 0.37777777777777777,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 3,
+     "states": {
+      "decided": 3,
+      "warned": 0,
+      "human": 2,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "human",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "human",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "human",
+    "screw_clean_1": "human",
+    "screw_clean_2": "human",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "decided",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "decided",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "human",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1c_a5_d5": {
+   "label": "Ajan zinciri, R1c (α = %5, δ = %5; ŵ = 0,025)",
+   "source": "yeniden uygulandı (R1b kaydı + DEC-020 §A bandı)",
+   "primary": false,
+   "w": 0.025,
+   "faults": 50,
+   "silent": 9,
+   "sho": 0.18,
+   "sho_ci": [
+    0.09770192623042152,
+    0.30796053788389155
+   ],
+   "caught": 41,
+   "catch_rate": 0.82,
+   "catch_ci": [
+    0.6920394621161083,
+    0.9022980737695785
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 28,
+   "clean_auto_share": 0.7,
+   "clean_auto_accuracy": 1.0,
+   "clean_auto_ci": [
+    0.8793566935605293,
+    1.0
+   ],
+   "human_load": 0.3111111111111111,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 3,
+     "states": {
+      "decided": 3,
+      "warned": 0,
+      "human": 2,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "decided",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "decided",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "decided",
+    "screw_clean_1": "decided",
+    "screw_clean_2": "decided",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "decided",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "decided",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "decided",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  },
+  "R1c_a5_d10": {
+   "label": "Ajan zinciri, R1c (α = %5, δ = %10; ŵ = 0)",
+   "source": "yeniden uygulandı (R1b kaydı + DEC-020 §A bandı)",
+   "primary": false,
+   "w": 0.0,
+   "faults": 50,
+   "silent": 9,
+   "sho": 0.18,
+   "sho_ci": [
+    0.09770192623042152,
+    0.30796053788389155
+   ],
+   "caught": 41,
+   "catch_rate": 0.82,
+   "catch_ci": [
+    0.6920394621161083,
+    0.9022980737695785
+   ],
+   "warned_auto": 0,
+   "crashed": 0,
+   "crash_rate": 0.0,
+   "clean": 40,
+   "clean_auto": 28,
+   "clean_auto_share": 0.7,
+   "clean_auto_accuracy": 1.0,
+   "clean_auto_ci": [
+    0.8793566935605293,
+    1.0
+   ],
+   "human_load": 0.3111111111111111,
+   "per_fault": {
+    "truncated": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "tampered": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "resized": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "final_split": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "unknown_source": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 0,
+      "stopped": 5,
+      "crashed": 0
+     }
+    },
+    "dark": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "overexposed": {
+     "n": 5,
+     "silent": 3,
+     "states": {
+      "decided": 3,
+      "warned": 0,
+      "human": 2,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "low_contrast": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "blurred": {
+     "n": 5,
+     "silent": 0,
+     "states": {
+      "decided": 0,
+      "warned": 0,
+      "human": 5,
+      "stopped": 0,
+      "crashed": 0
+     }
+    },
+    "near_duplicate": {
+     "n": 5,
+     "silent": 2,
+     "states": {
+      "decided": 2,
+      "warned": 0,
+      "human": 3,
+      "stopped": 0,
+      "crashed": 0
+     }
+    }
+   },
+   "states": {
+    "bottle_clean_0": "decided",
+    "bottle_clean_1": "decided",
+    "bottle_clean_2": "decided",
+    "bottle_clean_3": "decided",
+    "bottle_clean_4": "decided",
+    "bottle_clean_5": "human",
+    "bottle_clean_6": "decided",
+    "bottle_clean_7": "decided",
+    "bottle_truncated": "stopped",
+    "bottle_tampered": "stopped",
+    "bottle_resized": "stopped",
+    "bottle_final_split": "stopped",
+    "bottle_unknown_source": "stopped",
+    "bottle_dark": "decided",
+    "bottle_overexposed": "decided",
+    "bottle_low_contrast": "decided",
+    "bottle_blurred": "human",
+    "bottle_near_duplicate": "human",
+    "hazelnut_clean_0": "decided",
+    "hazelnut_clean_1": "decided",
+    "hazelnut_clean_2": "decided",
+    "hazelnut_clean_3": "decided",
+    "hazelnut_clean_4": "decided",
+    "hazelnut_clean_5": "decided",
+    "hazelnut_clean_6": "human",
+    "hazelnut_clean_7": "human",
+    "hazelnut_truncated": "stopped",
+    "hazelnut_tampered": "stopped",
+    "hazelnut_resized": "stopped",
+    "hazelnut_final_split": "stopped",
+    "hazelnut_unknown_source": "stopped",
+    "hazelnut_dark": "human",
+    "hazelnut_overexposed": "decided",
+    "hazelnut_low_contrast": "human",
+    "hazelnut_blurred": "human",
+    "hazelnut_near_duplicate": "decided",
+    "screw_clean_0": "decided",
+    "screw_clean_1": "decided",
+    "screw_clean_2": "decided",
+    "screw_clean_3": "human",
+    "screw_clean_4": "human",
+    "screw_clean_5": "human",
+    "screw_clean_6": "human",
+    "screw_clean_7": "human",
+    "screw_truncated": "stopped",
+    "screw_tampered": "stopped",
+    "screw_resized": "stopped",
+    "screw_final_split": "stopped",
+    "screw_unknown_source": "stopped",
+    "screw_dark": "decided",
+    "screw_overexposed": "human",
+    "screw_low_contrast": "human",
+    "screw_blurred": "human",
+    "screw_near_duplicate": "decided",
+    "tile_clean_0": "decided",
+    "tile_clean_1": "decided",
+    "tile_clean_2": "decided",
+    "tile_clean_3": "decided",
+    "tile_clean_4": "human",
+    "tile_clean_5": "human",
+    "tile_clean_6": "human",
+    "tile_clean_7": "decided",
+    "tile_truncated": "stopped",
+    "tile_tampered": "stopped",
+    "tile_resized": "stopped",
+    "tile_final_split": "stopped",
+    "tile_unknown_source": "stopped",
+    "tile_dark": "human",
+    "tile_overexposed": "human",
+    "tile_low_contrast": "human",
+    "tile_blurred": "human",
+    "tile_near_duplicate": "human",
+    "zipper_clean_0": "decided",
+    "zipper_clean_1": "decided",
+    "zipper_clean_2": "decided",
+    "zipper_clean_3": "decided",
+    "zipper_clean_4": "human",
+    "zipper_clean_5": "decided",
+    "zipper_clean_6": "decided",
+    "zipper_clean_7": "decided",
+    "zipper_truncated": "stopped",
+    "zipper_tampered": "stopped",
+    "zipper_resized": "stopped",
+    "zipper_final_split": "stopped",
+    "zipper_unknown_source": "stopped",
+    "zipper_dark": "human",
+    "zipper_overexposed": "decided",
+    "zipper_low_contrast": "decided",
+    "zipper_blurred": "human",
+    "zipper_near_duplicate": "human"
+   }
+  }
+ }
+}

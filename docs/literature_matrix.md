@@ -72,6 +72,10 @@ I-AUROC: görüntü düzeyi AUROC. P-AUROC: piksel düzeyi AUROC. Değerler MVTe
    - İnsana giden vakalar: belirsiz, kalite uyarılı ya da tekrar şüpheli olanlar.
    - Bellek bankasına görüntü eklemek iki insan adımı ister: reddeden kişi ve ayrı bir onay (DEC-018).
    - Net vakalar otomatik karar alır ama insan düzeltebilir.
+6. **Garanti ve güvenlik ölçüsü (DEC-020, bu tezin kendi katkısı).**
+   - *Garantili yönlendirme:* otomatik kararların hata oranı için "%(1 − δ) güvenle en fazla α" üst sınırı (Learn then Test). Garanti verilemiyorsa sistem güvenli tarafta kalır ve bunu söyler. Ürün sahibinin %1 / %95 hedefi bu veriyle verilemedi; en az 299 hatasız otomatik karar gerekir ([certified_router.md](results/certified_router.md)).
+   - *Güvenli Muayene Kıyası (GMK-1):* 10 hata türlü 90 vaka, manifestli. Yeni ölçü sessiz hata oranı: yalın hat %90, ajan zinciri %18 ([safety_benchmark.md](results/safety_benchmark.md)).
+   - *Özgünlük sınırı:* Konformal risk kontrolü (Angelopoulos vd. 2021, 2022), seçici risk kontrolü (Xu vd. 2025) ve anomali eşiği için dağılımdan bağımsız sertifika sınırları (Thai ve Anh 2026) literatürde var. Katkı yöntem değil; bunların deterministik bir ajan zincirindeki insan yönlendirmesine bağlanması, veri yetmezliği sınırının ölçülmesi ve güvenlik kıyasıyla birlikte raporlanması.
 
 ### 3.3 İddia
 
@@ -79,7 +83,7 @@ I-AUROC: görüntü düzeyi AUROC. P-AUROC: piksel düzeyi AUROC. Değerler MVTe
   - MVTec AD'de PatchCore, SimpleNet ve EfficientAD %99'un üstünde I-AUROC raporluyor; bizim 15 üründeki final ortalamamız %97,9.
   - Daha büyük girdi ve ensemble denemesi (DEC-016) bu farkı kapatmadı.
 - **Kurulan iddia:** **güvenilirlik, tekrarlanabilirlik ve düşük maliyet.**
-  - *Güvenilirlik:* hatalı girdiler sessizce karara dönüşmez (41/50); otomatik kararların doğruluğu %99,3.
+  - *Güvenilirlik:* hatalı girdiler sessizce karara dönüşmez (sessiz hata %90 → %18); otomatik kararların doğruluğu %99,3; garanti istenip veri yetmediğinde sistem güvenli tarafta kalır.
   - *Tekrarlanabilirlik:* deterministik ajanlar, ön kayıtlı kurallar, tek açılışlı final, hash doğrulamalı kayıtlar.
   - *Düşük maliyet:* GPU yok, eğitim yok, LLM çağrısı yok. Vaka başına yaklaşık 1 saniye, yalnız CPU.
 

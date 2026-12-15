@@ -21,7 +21,9 @@ Buradaki her sayı deponun bir ölçüm dosyasından alındı; kaynağı satır�
 - **Katkılar:**
   - D-BADE sezgiseli ve ön kayıtlı değerlendirmesi;
   - uçtan uca yerel prototip (28 ajan, 3D ofis, PostgreSQL, Docker);
-  - final testi bir kez açan ön kayıt düzeni.
+  - final testi bir kez açan ön kayıt düzeni;
+  - **garantili insan yönlendirmesi** (DEC-020): otomatik kararların hata oranı için sonlu örnekte geçerli üst sınır; veri yetmediğinde sistemin güvenli tarafta kalması ve gereken veri miktarının sayısal sınırı;
+  - **Güvenli Muayene Kıyası (GMK-1)** (DEC-020): 10 hata türlü 90 vakalık manifest ve yeni ölçü "sessiz hata oranı"; başka sistemlerin de koşabileceği biçimde.
 - **Katkı olmayanlar** ([literature_matrix.md](literature_matrix.md) §2):
   - yeni bir anomali modeli değil;
   - MVTec AD'de en iyi sonuç iddiası yok;
@@ -113,6 +115,13 @@ Hazır tablolar aşağıda, §2'de.
   - **Öğrenen yönlendirici:** lojistik regresyon `dev_confirm`de otomatik oranı %40,9 → %77,5'e çıkardı ama 2 hatayı daha kaçırdı; karar ağacı kurala ulaşamadı ve bandın yarısını yeniden keşfetti. Kural tabanlı yönlendirici kaldı ([learned_router.md](results/learned_router.md)).
   - **Açıklama ajanı:** kararı değiştirmeyen Türkçe açıklama (şablon); LLM'li sürüm isteğe bağlı, kapalı, yalnız sayı gönderir (DEC-011 korunur). AnomalyGPT gibi görsel-dil modelleri yalnız bağlam olarak anılır, burada ölçülmedi.
   - **Sadeleştirme:** iş yapmayan 2 rol birleşti (Kuyruk Sorumlusu → Koordinatör, Bakım Danışmanı → Raporlayıcı): 30 → 28 ajan, her birinin ölçülmüş işi var.
+- **Garantili yönlendirme ve güvenlik kıyası (Öncelik 10, [DEC-020](decisions/DEC-020-certified-routing-and-safety-benchmark-preregistration.md), ön kayıtlı):**
+  - **Soru:** Otomatik verilen kararların hatası için "%95 güvenle en fazla %1" garantisi verilebilir mi? (Hedef ürün sahibinin seçimi.)
+  - **Yöntem:** Learn then Test (Angelopoulos vd., 2021); sabit sıra ürün bandından (0,15) daralarak; kalibrasyon `dev_search`, değerlendirme `dev_confirm`, 1.000 tekrarlı bölme.
+  - **Ana sonuç: garanti verilemedi, sistem güvenli tarafta kaldı.** Ailedeki hiçbir bant, çoklu test düzeltmesi yapılmasa bile, %1'i %95 güvenle kanıtlayamıyor (en iyi sınır %1,20). %1 / %95 için en az 299 hatasız otomatik karar gerekir; 695 görüntülük kalibrasyonda hatasız en geniş otomatik bölge 249 vaka. Eksik olan model değil, etiketli kalibrasyon verisi ([certified_router.md](results/certified_router.md)).
+  - **Gevşetilmiş hedefler:** %2 / %5'te ürün bandı (0,15) garanti aldı; `dev_confirm`de otomatik oran %40,9, otomatik hata %0,71. %5 / %5'te bant 0,025'e daraldı; otomatik oran %55,0, hata %2,66. Seçilen bandın havuz riski hiçbir hücrede δ'dan sık α'yı aşmadı.
+  - **GMK-1:** sessiz hata oranı yalın hatta %90 (45/50; kalan 5 çöktü), ajan zincirinde (R1b) %18 (9/50), temiz vakalarda otomatik doğruluk %100. Yalın hatlarda SHO = 1 − çökme oranıdır ve modelden bağımsızdır (PaDiM, PatchCore, SimpleNet aynı sonucu verir). Ana R1c hücresi güvenli tarafta kaldığı için SHO %0, ama insan yükü %72 ([safety_benchmark.md](results/safety_benchmark.md)).
+  - **Tezdeki cümle:** Literatür doğruluğu ölçüyor; bu tez güvenliği ölçülebilir hale getiriyor ve garantinin bu veride nerede bittiğini sayıyla gösteriyor.
 - **Diğer sonuçlar:** insan incelemesi, performans, yeniden üretilebilirlik.
 
 ### 7. Tartışma ve sınırlar
@@ -296,6 +305,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 8. **"Ek kanıt" gerçek başka açı değil.** MVTec AD'de aynı nesnenin ikinci fotoğrafı yok; dönüşüm kopyaları yalnız kararın kırılgan olup olmadığını gösterir. Tutarsızlık özgül de değil: doğru kararların ~%19'unda da kopyalar tutarsız (en çok transistörde, ±5° döndürme normali de "farklı" gösteriyor).
 9. **Geri besleme döngüsü doğruluğu artırmadı (DEC-018).** İnsan onaylı 47 sağlam görüntü bankaya eklenince AUROC değişmedi, dengeli doğruluk 0,013 düştü; az sayıda sağlamla yeniden seçilen eşik tek tek görüntüleri sınırın öbür yanına itiyor. Yönlendirmede de klasik modelle çelişki sinyali ek hata yakalamadan iş yükünü artırdı.
 10. **Ajanlar doğruluk kazandırmadı; öğrenen yönlendirici kuralı geçemedi (DEC-019).** Aynı model ve eşikle ajan zinciri ile düz hat temiz vakalarda aynı kararı veriyor; ajanların katkısı hatalı girdiyi durdurma ve insana yönlendirmeyle sınırlı. Kalite ölçüsü karanlık/parlak/düşük kontrastlı görüntülerin bir kısmında uyarı eşiğine ulaşmıyor (9/50 hatalı vaka uyarısız geçti).
+11. **%1 hata garantisi bu veriyle verilemedi (DEC-020).** Ürün sahibinin hedefi (%95 güvenle en fazla %1 otomatik hata) 695 görüntülük kalibrasyon kümesiyle kanıtlanamadı; sistem güvenli tarafta kaldı (her vaka insana). %90 güvenle w = 0,20 bandı kanıtlanabilirdi, ama ön kayıtlı sıra bu banda ulaşmıyor; sonradan seçmek garantiyi geçersiz kılacağı için seçilmedi. `dev_confirm` değerlendirmesi kör değildir (ön kayıttan önce uygulanabilirlik sayımı yapıldı, DEC-020 §0).
 
 **Geçerlilik tehditleri**
 - **Dış:**
@@ -339,6 +349,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-017 | Real-IAD ile gerçek çok açılı ek kanıt (plan; lisans kontrol edildi; uygulanmadı, gelecek çalışma) | — |
 | DEC-018 | İnsan döngüde: belirsizliğe göre yönlendirme, geri besleme döngüsü, 60 vakalık değerlendirici çalışması, HITL haritası (ön kayıt) | — |
 | DEC-019 | Ajan ablasyonu, hata enjeksiyonu, R1b, öğrenen yönlendirici, açıklama ajanı, 30 → 28 rol (ön kayıt) | — |
+| DEC-020 | Garantili insan yönlendirmesi (Learn then Test) ve Güvenli Muayene Kıyası GMK-1 (ön kayıt) | — |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 
@@ -362,8 +373,12 @@ Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.l
 14. Zou, Y., Jeong, J., Pemula, L., Zhang, D., Dabeer, O. (2022). SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation (VisA veri seti). ECCV. arXiv:2207.14315.
 15. Bergmann, P., Batzner, K., Fauser, M., Sattlegger, D., Steger, C. (2022). Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (MVTec LOCO AD). IJCV.
 16. Wang, C. vd. (2024). Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection. CVPR. arXiv:2403.12580.
+17. Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., Lei, L. (2021). Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control. arXiv:2110.01052.
+18. Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., Schuster, T. (2022). Conformal Risk Control. arXiv:2208.02814.
+19. Xu, Y., Guo, W., Wei, Z. (2025). Selective Conformal Risk Control. arXiv:2512.12844.
+20. Thai, G. H., Anh, N. T. (2026). How Many Categories Are Enough? Distribution-Free Certification Limits for Few-Shot Anomaly Thresholds. arXiv:2610.00236.
 
-Künyeleri yazmadan önce yayın yerini ve yılını kontrol et. 1–6 ve 9–16 [literature_matrix.md](literature_matrix.md)'den, 7–8 model kartından geliyor. 9, 10, 13, 14 ve 16 arXiv üst verisinden; 11 ve 12 arXiv sayfalarından doğrulandı (15 Aralık 2026). 15 (MVTec LOCO) arXiv'de yok; künyesi dergiden kontrol edilmeli.
+Künyeleri yazmadan önce yayın yerini ve yılını kontrol et. 1–6 ve 9–16 [literature_matrix.md](literature_matrix.md)'den, 7–8 model kartından geliyor. 9, 10, 13, 14 ve 16 arXiv üst verisinden; 11 ve 12 arXiv sayfalarından doğrulandı (15 Aralık 2026). 15 (MVTec LOCO) arXiv'de yok; künyesi dergiden kontrol edilmeli. 17–20 [DEC-020](decisions/DEC-020-certified-routing-and-safety-benchmark-preregistration.md)'den; arXiv üst verisinden doğrulandı (yayın yerleri arXiv'de yazmıyor, ön baskı olarak verildi).
 
 ## 6. Tez yazarken eklenecekler
 - Bütçeli deney seçimi literatürü (Bayesçi optimizasyon, Hyperband ve bandit yöntemleri) ve veri merkezli yapay zekâ. Özgünlük iddiası bunlarla karşılaştırılmadan kurulmamalı (AC-17).

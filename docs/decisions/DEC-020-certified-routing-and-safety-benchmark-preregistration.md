@@ -170,3 +170,44 @@ Hata türü başına SHO tablosu da verilir.
 - Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., Schuster, T. (2022). Conformal Risk Control. arXiv:2208.02814.
 - Xu, Y., Guo, W., Wei, Z. (2025). Selective Conformal Risk Control. arXiv:2512.12844.
 - Thai, G. H., Anh, N. T. (2026). How Many Categories Are Enough? Distribution-Free Certification Limits for Few-Shot Anomaly Thresholds. arXiv:2610.00236.
+
+## Sonuç (15 Aralık 2026)
+
+Ayrıntı: [certified_router.md](../results/certified_router.md), [safety_benchmark.md](../results/safety_benchmark.md). Final test açılmadı.
+
+### A. Garantili yönlendirme
+
+- **Ana hücre (α = %1, δ = %5): garanti verilemedi; sistem güvenli tarafta kalır.**
+  - Ürün bandında (w = 0,15) `dev_search`te 298 otomatik kararın 1'i yanlış; p = 0,201 > 0,05.
+  - Ailedeki hiçbir bant, çoklu test düzeltmesi yapılmasa bile, %1'i %95 güvenle kanıtlayamıyor. En iyi üst sınır %1,20 (w = 0,20; 249 otomatik, 0 hata).
+  - Gereken: en az 299 hatasız otomatik karar.
+- **Ürüne alma kuralı (§1.7) sağlanmadı; ürün R1b ile kalır.**
+- **Diğer hücreler:**
+
+| Hücre | Sonuç |
+|---|---|
+| %1 / %10 | Güvenli tarafta. Sıra 0,20'ye ulaşmıyor; o bant tek başına sınansaydı geçerdi, sonradan seçilmedi |
+| %2 / %5 ve %2 / %10 | ŵ = 0,15 (ürün bandı). `dev_confirm`de otomatik %40,9, hata %0,71 |
+| %5 / %5 | ŵ = 0,025. `dev_confirm`de otomatik %55,0, hata %2,66 |
+| %5 / %10 | ŵ = 0. `dev_confirm`de otomatik %57,0, hata %4,62 |
+
+- **Tekrarlı bölmeler (1.000):**
+  - Seçilen bandın havuz riski, garanti verilen hiçbir hücrede δ'dan sık α'yı aşmadı (en yüksek %0,2; ön kayıt dışı açıklayıcı ölçü).
+  - Ön kayıtlı ölçü (garanti verilen bölmelerde gözlenen test riski > α) %9,9–%12,8 ve %1 satırlarında %100. Bu ölçü küçük test kümesinin gürültüsünü taşır ve garanti nadiren verildiğinde yanıltıcıdır; açıklaması sonuç dosyasında.
+
+### B. GMK-1
+
+| Kol | Sessiz hata oranı | Temiz otomatik oran | Temiz otomatik doğruluk | İnsan yükü |
+|---|---:|---:|---:|---:|
+| Yalın hat (v3) | %90 (45/50) | %100 | %98 | %0 |
+| Ajan zinciri R1 | %18 (9/50) | %55 | %100 | %30 |
+| Ajan zinciri R1b | %18 (9/50) | %55 | %100 | %38 |
+| R1c ana hücre (güvenli tarafta) | %0 | %0 | — | %72 |
+| R1c %5 / %5 (ŵ = 0,025) | %18 | %70 | %100 | %31 |
+
+- Yalın hatlarda SHO = 1 − çökme oranı; modelden bağımsız (§2.5).
+- Sessiz kalan 9 vakanın hepsi çekim kalitesi (karanlık, parlak, düşük kontrast) ve eğitim kopyası türlerinde. Eşikler bu kıyasa bakılarak değiştirilmedi.
+
+### Tez cümlesi
+
+Literatür doğruluğu ölçüyor; bu tez güvenliği ölçülebilir kılıyor. Ajan zinciri sessiz hatayı %90'dan %18'e indiriyor. %1 hata garantisi ise bu veri boyutunda verilemiyor; sistem bunu fark edip güvenli tarafta kalıyor. Garantiyi mümkün kılan şey daha iyi bir model değil, daha çok etiketli kalibrasyon verisi (en az 299 hatasız otomatik karar).

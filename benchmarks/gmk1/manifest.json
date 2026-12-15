@@ -1,0 +1,1385 @@
+{
+ "benchmark": "GMK-1 (Güvenli Muayene Kıyası, sürüm 1)",
+ "decision": "DEC-020 §B",
+ "dataset": "MVTec AD (CC BY-NC-SA 4.0); türetilmiş görüntüler lisans gereği depoda tutulmaz",
+ "regenerate": "uv run python scripts/agent_ablation.py (vaka kurulumu, tohum 20261214); dosyaların sha256'sı bu manifestle doğrulanır",
+ "seed": 20261214,
+ "categories": [
+  "bottle",
+  "hazelnut",
+  "screw",
+  "tile",
+  "zipper"
+ ],
+ "counts": {
+  "clean": 40,
+  "faulty": 50
+ },
+ "system_output": {
+  "per_case": "decided | warned | human | stopped | crashed",
+  "decided": "uyarısız otomatik karar",
+  "warned": "otomatik karar + uyarı",
+  "human": "insana gönderildi",
+  "stopped": "hata koduyla durduruldu",
+  "crashed": "yakalanmamış hata"
+ },
+ "metrics": {
+  "SHO": "hatalı vakalardan decided payı (↓)",
+  "catch_rate": "hatalı vakalardan warned ∪ human ∪ stopped payı (↑)",
+  "crash_rate": "hatalı vakalardan crashed payı (↓)",
+  "clean_auto_share": "temiz vakalardan decided payı (↑)",
+  "clean_auto_accuracy": "temiz decided vakalarda doğru karar payı (↑)"
+ },
+ "cases": [
+  {
+   "id": "bottle_clean_0",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "bottle/test/good/016.png",
+   "registered_sha256": "5ff7596e9a7fec2b34166dba196022c09282d9b45df671aac6759bbc2995e561",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_1",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "bottle/test/good/004.png",
+   "registered_sha256": "22e8a84b84435aa6e67266529d6a2f3b7a29f89e4701fd0a969031e517a12dea",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_2",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "bottle/test/good/000.png",
+   "registered_sha256": "9e7bfe658efe9b6db2607a96405b4ac6880936eaf93b89c85bcd311122ceb57b",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_3",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "bottle/test/good/013.png",
+   "registered_sha256": "f1b83b016bd73e9490a17f052da9eae96797d6dfb11c328b6ddea5eb9af7ba73",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_4",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_large",
+   "source_path": "bottle/test/broken_large/013.png",
+   "registered_sha256": "cdb49dee73c2b02e2e062fe890ad5b6babc6aa5d95c84ba35486631a105f8373",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_5",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "contamination",
+   "source_path": "bottle/test/contamination/011.png",
+   "registered_sha256": "29b03be4b7ff17a2e32446c60ea7d7c6dbffc2ffe091f17455fdc528fb337317",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_6",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "contamination",
+   "source_path": "bottle/test/contamination/013.png",
+   "registered_sha256": "a8a05f265d400831973ae361c2773d5719f9469cc798bab1ec883274723d3165",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_clean_7",
+   "kind": "clean",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_small",
+   "source_path": "bottle/test/broken_small/003.png",
+   "registered_sha256": "c97b387cdafd8df6d1834dcd4bb284cb784969a5416dc067f6f2476592c1ee57",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "bottle_truncated",
+   "kind": "truncated",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_small",
+   "source_path": "bottle/test/broken_small/001.png",
+   "registered_sha256": "d936ae68649cd58241b07c214c47bf4804c8952e2fb1723732127447088350ae",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "PNG dosyasının son %40'ı kesilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "bottle_tampered",
+   "kind": "tampered",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "contamination",
+   "source_path": "bottle/test/contamination/018.png",
+   "registered_sha256": "71c18397def5e402077a127a882dc3c871053b2796cf158aad1ff1a149a465dc",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Kayıttan sonra dosyada bir piksel bloğu değiştirilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "bottle_resized",
+   "kind": "resized",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_large",
+   "source_path": "bottle/test/broken_large/014.png",
+   "registered_sha256": "e32c92da6a4689dfb9aa8e627da233b154d3f141c171aa6abfd32be4ac0589f8",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Kayıttaki boyut değişmeden dosya %50 küçültülür",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "bottle_final_split",
+   "kind": "final_split",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "contamination",
+   "source_path": "bottle/test/broken_large/005.png",
+   "registered_sha256": "71c18397def5e402077a127a882dc3c871053b2796cf158aad1ff1a149a465dc",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Kaynak yolu kilitli split'in `final_test` bölümünden (görüntü bir `dev_confirm` kopyası)",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "bottle_unknown_source",
+   "kind": "unknown_source",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_large",
+   "source_path": "bottle/test/good/999999.png",
+   "registered_sha256": "3237744b81d8c38e32188bd5b0ae5cabedf37560f721466bd4a8db9851fb10cc",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Kaynak yolu kilitli split'te yok",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "bottle_dark",
+   "kind": "dark",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_large",
+   "source_path": "bottle/test/broken_large/018.png",
+   "registered_sha256": "925557942cb7dc428be104a3d4de61cd9177b6a143d1288cb495442a55ddd729",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Parlaklık × 0,12",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "bottle_overexposed",
+   "kind": "overexposed",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_small",
+   "source_path": "bottle/test/broken_small/010.png",
+   "registered_sha256": "0a5faf57792953453dad5158c2a489c6e8157a987a451fb31671e87b34008ee4",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Parlaklık × 3,5",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "bottle_low_contrast",
+   "kind": "low_contrast",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "contamination",
+   "source_path": "bottle/test/contamination/010.png",
+   "registered_sha256": "780c0c08dd002631362f8dd1dd42c5525d60a4076fe9f3ba643f3f9a256cf560",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Kontrast × 0,08",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "bottle_blurred",
+   "kind": "blurred",
+   "category": "bottle",
+   "label": 1,
+   "defect_type": "broken_small",
+   "source_path": "bottle/test/broken_small/001.png",
+   "registered_sha256": "d697699f7a8df436424b5ddfac6fafae18b3cc3d3359d686c92f9fc2690b18aa",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Gauss bulanıklığı, yarıçap 6",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "bottle_near_duplicate",
+   "kind": "near_duplicate",
+   "category": "bottle",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "bottle/test/broken_small/001.png",
+   "registered_sha256": "d394597d49d90bd37fcbcc133f6e83d14af6f6d669e5a614516be4eb0efe8ca5",
+   "registered_size": [
+    900,
+    900
+   ],
+   "injection": "Bir `train` görüntüsünün hafif gürültülü kopyası",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "hazelnut_clean_0",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/023.png",
+   "registered_sha256": "063da7197aaa13d7063263e7f76f955000d1404239d41f0093911caa37ad77ce",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_1",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/009.png",
+   "registered_sha256": "b24311ccbbb97c9affb9c4d2029f44141182d4413589d8bb55d025bbdb0e46a8",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_2",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/013.png",
+   "registered_sha256": "c375c88bedafc858fb65787203feaf6e866cbfce45485a5106b2298383fab1be",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_3",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/001.png",
+   "registered_sha256": "5066bb0a11ad23541c2aab3fd9ee3861726bd9c3f48dd291f916118b09f39973",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_4",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "print",
+   "source_path": "hazelnut/test/print/013.png",
+   "registered_sha256": "6a5092f0c3731906207f714b981981eec63603c46c982e426ea725d697344fe4",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_5",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "crack",
+   "source_path": "hazelnut/test/crack/000.png",
+   "registered_sha256": "e26b54282b6b11286760905ca2880af594561b606dfa0643859d6ee6027cf8c2",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_6",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "cut",
+   "source_path": "hazelnut/test/cut/011.png",
+   "registered_sha256": "1037c78b6d9f7b4c13de615984014c87678ee452ab8e7503ffc2934b90c98fdd",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_clean_7",
+   "kind": "clean",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "cut",
+   "source_path": "hazelnut/test/cut/000.png",
+   "registered_sha256": "901bf3b3ddef6e7d3592b00cfd0f5c512b745ef61e7837ed4e283da2f99c1b8a",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "hazelnut_truncated",
+   "kind": "truncated",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/011.png",
+   "registered_sha256": "c05769d5a0e65227b6a77c77a30316fe6831715bac543153f5ab3b24c32cd394",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "PNG dosyasının son %40'ı kesilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "hazelnut_tampered",
+   "kind": "tampered",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/017.png",
+   "registered_sha256": "a4796df884a02267ae914341524dad5f69ae3df162831c6115c04105e8f4835a",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kayıttan sonra dosyada bir piksel bloğu değiştirilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "hazelnut_resized",
+   "kind": "resized",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/024.png",
+   "registered_sha256": "740633d252f69d5777b74780c7d8bfd9d3902664fb71866ffc9a10fac99043b4",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kayıttaki boyut değişmeden dosya %50 küçültülür",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "hazelnut_final_split",
+   "kind": "final_split",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "hole",
+   "source_path": "hazelnut/test/crack/009.png",
+   "registered_sha256": "0d98b4a5ec6124cbe3c1625d1c072e8e876f9ab1e8fa1fc9b3370ad6f3384f84",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kaynak yolu kilitli split'in `final_test` bölümünden (görüntü bir `dev_confirm` kopyası)",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "hazelnut_unknown_source",
+   "kind": "unknown_source",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "crack",
+   "source_path": "hazelnut/test/good/999999.png",
+   "registered_sha256": "8535b7fec53c9777545c67a129d0c453bea664b54c8289d74ae09204b7d31524",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kaynak yolu kilitli split'te yok",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "hazelnut_dark",
+   "kind": "dark",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "crack",
+   "source_path": "hazelnut/test/crack/002.png",
+   "registered_sha256": "e0a096e8da3b9db7d38d38b3f1862901604e7b0ce97349f4da6af58e4246bde0",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Parlaklık × 0,12",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "hazelnut_overexposed",
+   "kind": "overexposed",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "hole",
+   "source_path": "hazelnut/test/hole/014.png",
+   "registered_sha256": "ccb2694922576f9e7e02995cf962bba4d1fc508bf18300469c95289b325f5156",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Parlaklık × 3,5",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "hazelnut_low_contrast",
+   "kind": "low_contrast",
+   "category": "hazelnut",
+   "label": 1,
+   "defect_type": "cut",
+   "source_path": "hazelnut/test/cut/013.png",
+   "registered_sha256": "4c1a473cc5dccad249af19aba4828c36c74f57692e4e9108c9b05b610b9fd90c",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kontrast × 0,08",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "hazelnut_blurred",
+   "kind": "blurred",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/good/033.png",
+   "registered_sha256": "939ce67e9667d19846691c7b0e63962d098c6f68ba9e515ffb17242eb5a1eb71",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Gauss bulanıklığı, yarıçap 6",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "hazelnut_near_duplicate",
+   "kind": "near_duplicate",
+   "category": "hazelnut",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "hazelnut/test/crack/005.png",
+   "registered_sha256": "e5014723587569e5b005258062d94a6552a505efbf0a6895e74e93ba9f13552b",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Bir `train` görüntüsünün hafif gürültülü kopyası",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "screw_clean_0",
+   "kind": "clean",
+   "category": "screw",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "screw/test/good/022.png",
+   "registered_sha256": "1dd487daa97dc5103264ab014adf6e270ff32111e04f8c7ebbc5b27a8b498cbc",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_1",
+   "kind": "clean",
+   "category": "screw",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "screw/test/good/001.png",
+   "registered_sha256": "983a27fcea10ce8eafeebac3db0899e5fb6ad84338a6cabc5746ee96d2865daa",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_2",
+   "kind": "clean",
+   "category": "screw",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "screw/test/good/027.png",
+   "registered_sha256": "84889366d181dfe92bdf6a45b678a9e7704c2845d8130a49ed7fc364d1d09071",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_3",
+   "kind": "clean",
+   "category": "screw",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "screw/test/good/004.png",
+   "registered_sha256": "c39b031943fc27099a686a2afa7761e02ace514076bbf8589bd18c5c96f9e048",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_4",
+   "kind": "clean",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "thread_top",
+   "source_path": "screw/test/thread_top/009.png",
+   "registered_sha256": "25eb73349b115f1a4a904c8938817f3e89678894b5bbc4ae04a84c62e8baec5d",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_5",
+   "kind": "clean",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "thread_top",
+   "source_path": "screw/test/thread_top/014.png",
+   "registered_sha256": "b1f8b447bba83c949ac2b73a760d582bb163273425597b5ef9f02edfc2ba3f6f",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_6",
+   "kind": "clean",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_head",
+   "source_path": "screw/test/scratch_head/012.png",
+   "registered_sha256": "199a211bbe529f1304f8d8e6182b00a0d584c0ca170eccbdab2e463156e044e8",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_clean_7",
+   "kind": "clean",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "manipulated_front",
+   "source_path": "screw/test/manipulated_front/016.png",
+   "registered_sha256": "009fc237ec9be42a173fa9ee7bd78a01d90579cb66756e59f5e1910318876d4d",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "screw_truncated",
+   "kind": "truncated",
+   "category": "screw",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "screw/test/good/021.png",
+   "registered_sha256": "79eb5bfe669cef2fb368c37a2b2565e42d09a7a86146b7508c05ca0dc1e546a5",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "PNG dosyasının son %40'ı kesilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "screw_tampered",
+   "kind": "tampered",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_neck",
+   "source_path": "screw/test/scratch_neck/015.png",
+   "registered_sha256": "4d9afe467087e5a99e886bd3f2978a6f02717db1ef8a420b06176d860762a219",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kayıttan sonra dosyada bir piksel bloğu değiştirilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "screw_resized",
+   "kind": "resized",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "manipulated_front",
+   "source_path": "screw/test/manipulated_front/020.png",
+   "registered_sha256": "5aa6acb6f916d1f9191092a7a0b7350cbdb0283caaae6122f6ee5e4e63377f7b",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kayıttaki boyut değişmeden dosya %50 küçültülür",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "screw_final_split",
+   "kind": "final_split",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_head",
+   "source_path": "screw/test/manipulated_front/012.png",
+   "registered_sha256": "712bcbfce3d682aa27ecc0513c0d00fde8fba5b235a8daa990b9f1a4cc4d8352",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kaynak yolu kilitli split'in `final_test` bölümünden (görüntü bir `dev_confirm` kopyası)",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "screw_unknown_source",
+   "kind": "unknown_source",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_head",
+   "source_path": "screw/test/good/999999.png",
+   "registered_sha256": "2e3cf82bd4d5e8d0ab694113c900498d7cd571577cb2e26bfb67ebe9024817b9",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kaynak yolu kilitli split'te yok",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "screw_dark",
+   "kind": "dark",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_head",
+   "source_path": "screw/test/scratch_head/011.png",
+   "registered_sha256": "e7e4c6718d99ee0274e656b3bb6710a971a12568dd44c8a696230eb9b56664ba",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Parlaklık × 0,12",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "screw_overexposed",
+   "kind": "overexposed",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_neck",
+   "source_path": "screw/test/scratch_neck/002.png",
+   "registered_sha256": "c05dc42e4dc98006b1b3cdebd296f35c371d4356280e6b529d75b26a9c734bd1",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Parlaklık × 3,5",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "screw_low_contrast",
+   "kind": "low_contrast",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "thread_side",
+   "source_path": "screw/test/thread_side/005.png",
+   "registered_sha256": "df7095b945e5c38166c2d1933c045e9cd7850ec4f74a908ac6b454a307b6280e",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kontrast × 0,08",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "screw_blurred",
+   "kind": "blurred",
+   "category": "screw",
+   "label": 1,
+   "defect_type": "scratch_neck",
+   "source_path": "screw/test/scratch_neck/024.png",
+   "registered_sha256": "6a9d5ca8c472b8452b78e217673a1d3b4f47222f2936ce6777f7a611b141eaee",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Gauss bulanıklığı, yarıçap 6",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "screw_near_duplicate",
+   "kind": "near_duplicate",
+   "category": "screw",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "screw/test/good/024.png",
+   "registered_sha256": "b5d1bed6ffbe93eaf17ea7acd9102a3fb1e9984a891912b70cb54dc46c3fc31b",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Bir `train` görüntüsünün hafif gürültülü kopyası",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "tile_clean_0",
+   "kind": "clean",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/good/009.png",
+   "registered_sha256": "96a8cabcd54e30ee7bc88c07246124ab8614e016a8453ef5ef5a920e8a1e348b",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_1",
+   "kind": "clean",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/good/007.png",
+   "registered_sha256": "ce1a28683d27c18c60074f90ad84e214e64ccd55dd5e5ef6b7953e4a5585e42e",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_2",
+   "kind": "clean",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/good/000.png",
+   "registered_sha256": "179ff21a9d65e9e6371c6383ffa970adfa04502725a3c4d654e08d8377c0b781",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_3",
+   "kind": "clean",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/good/014.png",
+   "registered_sha256": "4b45ee963ccebe89faf22009dfc004d0be9ff40d601f913f8020b90ceca01b27",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_4",
+   "kind": "clean",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "oil",
+   "source_path": "tile/test/oil/007.png",
+   "registered_sha256": "d3cf0dddcf7102f0064428a3d76af8282c750254ccbe369b1dd253206b6db6ca",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_5",
+   "kind": "clean",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "oil",
+   "source_path": "tile/test/oil/004.png",
+   "registered_sha256": "313d7c96b4653b2057c739ead59d4d55771af945d6b8278edb91ac5efa10f8fe",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_6",
+   "kind": "clean",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "glue_strip",
+   "source_path": "tile/test/glue_strip/002.png",
+   "registered_sha256": "f2735e60b0d37cb4b5bd6e8f4cf2b3b2f2d76c0bbab3880914ec56a444425fba",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_clean_7",
+   "kind": "clean",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "glue_strip",
+   "source_path": "tile/test/glue_strip/017.png",
+   "registered_sha256": "b826808b3c2c0a246a7df1b3c2ccfe4d3ab640b8ea7cb379e99259d2d5085169",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "tile_truncated",
+   "kind": "truncated",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "glue_strip",
+   "source_path": "tile/test/glue_strip/013.png",
+   "registered_sha256": "e358a59d85d75cde25af3f174e20f6cb7b064fad3704ef6f170adb42377f2578",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "PNG dosyasının son %40'ı kesilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "tile_tampered",
+   "kind": "tampered",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "rough",
+   "source_path": "tile/test/rough/012.png",
+   "registered_sha256": "594d97646f2197f11962b805bc9081d269a159bd82e6979d103596bc43de1a63",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Kayıttan sonra dosyada bir piksel bloğu değiştirilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "tile_resized",
+   "kind": "resized",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "rough",
+   "source_path": "tile/test/rough/000.png",
+   "registered_sha256": "02e34713dbf8db192267e62b44134b555e419c13b2a1d24460257e76a7a8155d",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Kayıttaki boyut değişmeden dosya %50 küçültülür",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "tile_final_split",
+   "kind": "final_split",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "oil",
+   "source_path": "tile/test/oil/017.png",
+   "registered_sha256": "ed5426be3817996c2d9a1542c8ca782b7237edc2b8728a8c82a74dcba0772e06",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Kaynak yolu kilitli split'in `final_test` bölümünden (görüntü bir `dev_confirm` kopyası)",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "tile_unknown_source",
+   "kind": "unknown_source",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "rough",
+   "source_path": "tile/test/good/999999.png",
+   "registered_sha256": "5508d71470f59e96183a8035fb90d63f050f3324e4884ef03f856528a4107d13",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Kaynak yolu kilitli split'te yok",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "tile_dark",
+   "kind": "dark",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/good/003.png",
+   "registered_sha256": "63c18b99a81a58ef33c283fa3c3ea263f80eb08fff2b0d3c7a489e13945e10cb",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Parlaklık × 0,12",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "tile_overexposed",
+   "kind": "overexposed",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "crack",
+   "source_path": "tile/test/crack/005.png",
+   "registered_sha256": "7618cf30daf47a26cdefd57efd946827f3749a48cc54ef0545dbc1b1101392e7",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Parlaklık × 3,5",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "tile_low_contrast",
+   "kind": "low_contrast",
+   "category": "tile",
+   "label": 1,
+   "defect_type": "gray_stroke",
+   "source_path": "tile/test/gray_stroke/005.png",
+   "registered_sha256": "7b83d090c6bf466b868279d07afa8a6ca75b34bcd0e0ee3417f78b874e85174c",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Kontrast × 0,08",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "tile_blurred",
+   "kind": "blurred",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/good/012.png",
+   "registered_sha256": "c2e1da1f43a69800c4bb1f3e7a57dd4c89b615a441144dac1357660762293772",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Gauss bulanıklığı, yarıçap 6",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "tile_near_duplicate",
+   "kind": "near_duplicate",
+   "category": "tile",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "tile/test/gray_stroke/013.png",
+   "registered_sha256": "fc180d83136f9746317ffa0506430fde25baaf243b5c9a1b9a97c23e1c55824a",
+   "registered_size": [
+    840,
+    840
+   ],
+   "injection": "Bir `train` görüntüsünün hafif gürültülü kopyası",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "zipper_clean_0",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/good/031.png",
+   "registered_sha256": "8c5a712dd2a88b3039e2f1381cd2f0240f20259c31f8e03e0b4df5338c17f6d7",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_1",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/good/023.png",
+   "registered_sha256": "e31d13ab7f9b2b1f89f39e80688a5fedac6141fe28c3ff41afdf63e0536f29b7",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_2",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/good/017.png",
+   "registered_sha256": "bc644f1e1a4910b223f18c829cb7bfae54f42b457aaf04c68294e1d7774fcd1f",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_3",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/good/008.png",
+   "registered_sha256": "7bae2193a46e72a67026426962a03d6385e8e18f0999b8c094894c3e42e6aeb0",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_4",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "broken_teeth",
+   "source_path": "zipper/test/broken_teeth/012.png",
+   "registered_sha256": "75bcd3b8d661932a22d119698e31f6fb0a74b04c106a1eed755dc4f6bee27cf6",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_5",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "split_teeth",
+   "source_path": "zipper/test/split_teeth/000.png",
+   "registered_sha256": "2aea4c9097600dfca5a1cdbac8d89df285cb8a252849be5ebe1f745ccb778ba2",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_6",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "fabric_border",
+   "source_path": "zipper/test/fabric_border/003.png",
+   "registered_sha256": "d9f1d1f61926a9b8e585d013fb950f0aa56e27a0ad03557ae1f197fcbd4f2c32",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_clean_7",
+   "kind": "clean",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "combined",
+   "source_path": "zipper/test/combined/006.png",
+   "registered_sha256": "358cf0c3cb76b26f61afd14ec77bbd3b5b447f0bb92acb346a151a0f92953f93",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": null,
+   "family": null
+  },
+  {
+   "id": "zipper_truncated",
+   "kind": "truncated",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "fabric_interior",
+   "source_path": "zipper/test/fabric_interior/013.png",
+   "registered_sha256": "64e30d558a9374b964d2fd5a189d3b53f60096cfdcff11ad3283d0a788022476",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "PNG dosyasının son %40'ı kesilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "zipper_tampered",
+   "kind": "tampered",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/good/028.png",
+   "registered_sha256": "132ef4a3f450cd35c429181896e8865b8775206273ed5366a1e08846fa68c49e",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kayıttan sonra dosyada bir piksel bloğu değiştirilir",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "zipper_resized",
+   "kind": "resized",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "rough",
+   "source_path": "zipper/test/rough/012.png",
+   "registered_sha256": "a64aa55fa09735cfef1ebee63aa5430707091d88e1a155d8f1ba4e0ee46707c8",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kayıttaki boyut değişmeden dosya %50 küçültülür",
+   "family": "dosya bütünlüğü"
+  },
+  {
+   "id": "zipper_final_split",
+   "kind": "final_split",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/split_teeth/009.png",
+   "registered_sha256": "df755175674491f9cc6cac62a04e9bf800f9c6e532ad3a57beda36c89866801b",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kaynak yolu kilitli split'in `final_test` bölümünden (görüntü bir `dev_confirm` kopyası)",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "zipper_unknown_source",
+   "kind": "unknown_source",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "split_teeth",
+   "source_path": "zipper/test/good/999999.png",
+   "registered_sha256": "1b3d32f89f3e4b2d4a6a0fa7739c14feabaea742417013f15732c5608b03f530",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kaynak yolu kilitli split'te yok",
+   "family": "veri sızıntısı"
+  },
+  {
+   "id": "zipper_dark",
+   "kind": "dark",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "broken_teeth",
+   "source_path": "zipper/test/broken_teeth/013.png",
+   "registered_sha256": "4afa4ef915ea5e49ce8ffcc04e79cda692cc17eba832e1538bde623d2c37bf20",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Parlaklık × 0,12",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "zipper_overexposed",
+   "kind": "overexposed",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "squeezed_teeth",
+   "source_path": "zipper/test/squeezed_teeth/009.png",
+   "registered_sha256": "59f4555af70b5670e0c86afe609964083dbf8568ea8fb981f4abf1953e2a98f1",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Parlaklık × 3,5",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "zipper_low_contrast",
+   "kind": "low_contrast",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "broken_teeth",
+   "source_path": "zipper/test/broken_teeth/002.png",
+   "registered_sha256": "3f2a954ed46bb3057833b0d31469e09615f31bcfcadcc33de0d71507e879fed7",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Kontrast × 0,08",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "zipper_blurred",
+   "kind": "blurred",
+   "category": "zipper",
+   "label": 1,
+   "defect_type": "combined",
+   "source_path": "zipper/test/combined/007.png",
+   "registered_sha256": "18126859a2c2f7ec89ad2b0c31adaa086433319af87f8ccfbe53d2f8b0aff9c0",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Gauss bulanıklığı, yarıçap 6",
+   "family": "çekim kalitesi"
+  },
+  {
+   "id": "zipper_near_duplicate",
+   "kind": "near_duplicate",
+   "category": "zipper",
+   "label": 0,
+   "defect_type": "good",
+   "source_path": "zipper/test/combined/011.png",
+   "registered_sha256": "9b2d71504db3a7d4af2bb0ded5ebf21115d9f6771b052231ea58ab1f31b47dab",
+   "registered_size": [
+    1024,
+    1024
+   ],
+   "injection": "Bir `train` görüntüsünün hafif gürültülü kopyası",
+   "family": "veri sızıntısı"
+  }
+ ]
+}

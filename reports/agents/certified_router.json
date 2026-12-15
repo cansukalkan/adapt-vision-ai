@@ -1,0 +1,529 @@
+{
+ "decision": "DEC-020",
+ "measured_at": "2026-12-15T17:47:01+00:00",
+ "seed": 20261215,
+ "sequence": [
+  0.15,
+  0.125,
+  0.1,
+  0.075,
+  0.05,
+  0.025,
+  0.0
+ ],
+ "product_band": [
+  0.85,
+  1.15
+ ],
+ "n": {
+  "dev_search": 695,
+  "dev_confirm": 342
+ },
+ "r1b": {
+  "dev_search": {
+   "n": 695,
+   "n_auto": 298,
+   "auto_share": 0.4287769784172662,
+   "errors": 1,
+   "risk": 0.003355704697986577,
+   "ci": [
+    8.495547827455932e-05,
+    0.018554003969444822
+   ]
+  },
+  "dev_confirm": {
+   "n": 342,
+   "n_auto": 140,
+   "auto_share": 0.4093567251461988,
+   "errors": 1,
+   "risk": 0.007142857142857143,
+   "ci": [
+    0.0001808251347662645,
+    0.039153708311087596
+   ]
+  }
+ },
+ "boundary": {
+  "dev_search": [
+   {
+    "w": 0.0,
+    "n_auto": 421,
+    "errors": 14,
+    "ucb95": 0.051499275924106636,
+    "ucb90": 0.047461131017269766
+   },
+   {
+    "w": 0.025,
+    "n_auto": 406,
+    "errors": 12,
+    "ucb95": 0.04744887985372363,
+    "ucb90": 0.0434845904596489
+   },
+   {
+    "w": 0.05,
+    "n_auto": 389,
+    "errors": 7,
+    "ucb95": 0.033533008239434885,
+    "ucb90": 0.030073897992022952
+   },
+   {
+    "w": 0.075,
+    "n_auto": 369,
+    "errors": 5,
+    "ucb95": 0.02827820166575113,
+    "ucb90": 0.024989176209869485
+   },
+   {
+    "w": 0.1,
+    "n_auto": 351,
+    "errors": 3,
+    "ucb95": 0.02194100312626767,
+    "ucb90": 0.018933945294488844
+   },
+   {
+    "w": 0.125,
+    "n_auto": 325,
+    "errors": 3,
+    "ucb95": 0.02368343081141604,
+    "ucb90": 0.020440069489464734
+   },
+   {
+    "w": 0.15,
+    "n_auto": 298,
+    "errors": 1,
+    "ucb95": 0.01581935968230996,
+    "ucb90": 0.012989629049025583
+   },
+   {
+    "w": 0.2,
+    "n_auto": 249,
+    "errors": 0,
+    "ucb95": 0.011958969556349652,
+    "ucb90": 0.009204704628058002
+   },
+   {
+    "w": 0.25,
+    "n_auto": 202,
+    "errors": 0,
+    "ucb95": 0.01472092965446539,
+    "ucb90": 0.01133421438478464
+   },
+   {
+    "w": 0.3,
+    "n_auto": 186,
+    "errors": 0,
+    "ucb95": 0.01597707800636821,
+    "ucb90": 0.0123031790843537
+   },
+   {
+    "w": 0.4,
+    "n_auto": 146,
+    "errors": 0,
+    "ucb95": 0.020309637820788727,
+    "ucb90": 0.01564741770980789
+   },
+   {
+    "w": 0.5,
+    "n_auto": 105,
+    "errors": 0,
+    "ucb95": 0.028127624003676396,
+    "ucb90": 0.02169068098217122
+   }
+  ]
+ },
+ "cells": [
+  {
+   "alpha": 0.01,
+   "delta": 0.05,
+   "primary": true,
+   "calibration": {
+    "w": null,
+    "fail_closed": true,
+    "chain": [
+     {
+      "w": 0.15,
+      "n_auto": 298,
+      "errors": 1,
+      "p": 0.2006519118982956,
+      "rejected": false
+     }
+    ]
+   },
+   "dev_search": {
+    "n": 695,
+    "n_auto": 0,
+    "auto_share": 0.0,
+    "errors": 0,
+    "risk": null,
+    "ci": null
+   },
+   "dev_confirm": {
+    "n": 342,
+    "n_auto": 0,
+    "auto_share": 0.0,
+    "errors": 0,
+    "risk": null,
+    "ci": null
+   },
+   "splits": {
+    "splits": 1000,
+    "fail_closed_rate": 0.983,
+    "certified": 17,
+    "violation_rate": 1.0,
+    "violation_rate_all_splits": 0.017,
+    "population_violation_rate": 0.0,
+    "mean_auto_share": 0.3977834612105712,
+    "mean_test_risk": 0.015689947743714135
+   },
+   "n_required_zero_errors": 299
+  },
+  {
+   "alpha": 0.01,
+   "delta": 0.1,
+   "primary": false,
+   "calibration": {
+    "w": null,
+    "fail_closed": true,
+    "chain": [
+     {
+      "w": 0.15,
+      "n_auto": 298,
+      "errors": 1,
+      "p": 0.2006519118982956,
+      "rejected": false
+     }
+    ]
+   },
+   "dev_search": {
+    "n": 695,
+    "n_auto": 0,
+    "auto_share": 0.0,
+    "errors": 0,
+    "risk": null,
+    "ci": null
+   },
+   "dev_confirm": {
+    "n": 342,
+    "n_auto": 0,
+    "auto_share": 0.0,
+    "errors": 0,
+    "risk": null,
+    "ci": null
+   },
+   "splits": {
+    "splits": 1000,
+    "fail_closed_rate": 0.903,
+    "certified": 97,
+    "violation_rate": 1.0,
+    "violation_rate_all_splits": 0.097,
+    "population_violation_rate": 0.0,
+    "mean_auto_share": 0.42569849096070517,
+    "mean_test_risk": 0.014003940244270404
+   },
+   "n_required_zero_errors": 230
+  },
+  {
+   "alpha": 0.02,
+   "delta": 0.05,
+   "primary": false,
+   "calibration": {
+    "w": 0.15,
+    "fail_closed": false,
+    "chain": [
+     {
+      "w": 0.15,
+      "n_auto": 298,
+      "errors": 1,
+      "p": 0.01719902988506363,
+      "rejected": true
+     },
+     {
+      "w": 0.125,
+      "n_auto": 325,
+      "errors": 3,
+      "p": 0.10943092346376487,
+      "rejected": false
+     }
+    ]
+   },
+   "dev_search": {
+    "n": 695,
+    "n_auto": 298,
+    "auto_share": 0.4287769784172662,
+    "errors": 1,
+    "risk": 0.003355704697986577,
+    "ci": [
+     8.495547827455932e-05,
+     0.018554003969444822
+    ]
+   },
+   "dev_confirm": {
+    "n": 342,
+    "n_auto": 140,
+    "auto_share": 0.4093567251461988,
+    "errors": 1,
+    "risk": 0.007142857142857143,
+    "ci": [
+     0.0001808251347662645,
+     0.039153708311087596
+    ]
+   },
+   "splits": {
+    "splits": 1000,
+    "fail_closed_rate": 0.437,
+    "certified": 563,
+    "violation_rate": 0.0994671403197158,
+    "violation_rate_all_splits": 0.056,
+    "population_violation_rate": 0.0,
+    "mean_auto_share": 0.4489973485726053,
+    "mean_test_risk": 0.011638972383371155
+   },
+   "n_required_zero_errors": 149
+  },
+  {
+   "alpha": 0.02,
+   "delta": 0.1,
+   "primary": false,
+   "calibration": {
+    "w": 0.15,
+    "fail_closed": false,
+    "chain": [
+     {
+      "w": 0.15,
+      "n_auto": 298,
+      "errors": 1,
+      "p": 0.01719902988506363,
+      "rejected": true
+     },
+     {
+      "w": 0.125,
+      "n_auto": 325,
+      "errors": 3,
+      "p": 0.10943092346376487,
+      "rejected": false
+     }
+    ]
+   },
+   "dev_search": {
+    "n": 695,
+    "n_auto": 298,
+    "auto_share": 0.4287769784172662,
+    "errors": 1,
+    "risk": 0.003355704697986577,
+    "ci": [
+     8.495547827455932e-05,
+     0.018554003969444822
+    ]
+   },
+   "dev_confirm": {
+    "n": 342,
+    "n_auto": 140,
+    "auto_share": 0.4093567251461988,
+    "errors": 1,
+    "risk": 0.007142857142857143,
+    "ci": [
+     0.0001808251347662645,
+     0.039153708311087596
+    ]
+   },
+   "splits": {
+    "splits": 1000,
+    "fail_closed_rate": 0.0,
+    "certified": 1000,
+    "violation_rate": 0.128,
+    "violation_rate_all_splits": 0.128,
+    "population_violation_rate": 0.002,
+    "mean_auto_share": 0.4411159420289855,
+    "mean_test_risk": 0.006775461487507844
+   },
+   "n_required_zero_errors": 114
+  },
+  {
+   "alpha": 0.05,
+   "delta": 0.05,
+   "primary": false,
+   "calibration": {
+    "w": 0.025,
+    "fail_closed": false,
+    "chain": [
+     {
+      "w": 0.15,
+      "n_auto": 298,
+      "errors": 1,
+      "p": 3.8365427102637345e-06,
+      "rejected": true
+     },
+     {
+      "w": 0.125,
+      "n_auto": 325,
+      "errors": 3,
+      "p": 5.701436530771772e-05,
+      "rejected": true
+     },
+     {
+      "w": 0.1,
+      "n_auto": 351,
+      "errors": 3,
+      "p": 1.8680879821733715e-05,
+      "rejected": true
+     },
+     {
+      "w": 0.075,
+      "n_auto": 369,
+      "errors": 5,
+      "p": 0.00017870651804100554,
+      "rejected": true
+     },
+     {
+      "w": 0.05,
+      "n_auto": 389,
+      "errors": 7,
+      "p": 0.0009069457674376031,
+      "rejected": true
+     },
+     {
+      "w": 0.025,
+      "n_auto": 406,
+      "errors": 12,
+      "p": 0.03081761950701284,
+      "rejected": true
+     },
+     {
+      "w": 0.0,
+      "n_auto": 421,
+      "errors": 14,
+      "p": 0.0652572232941835,
+      "rejected": false
+     }
+    ]
+   },
+   "dev_search": {
+    "n": 695,
+    "n_auto": 406,
+    "auto_share": 0.5841726618705037,
+    "errors": 12,
+    "risk": 0.029556650246305417,
+    "ci": [
+     0.015363690248837915,
+     0.05105998313668927
+    ]
+   },
+   "dev_confirm": {
+    "n": 342,
+    "n_auto": 188,
+    "auto_share": 0.5497076023391813,
+    "errors": 5,
+    "risk": 0.026595744680851064,
+    "ci": [
+     0.008690757169143607,
+     0.06097123866482109
+    ]
+   },
+   "splits": {
+    "splits": 1000,
+    "fail_closed_rate": 0.0,
+    "certified": 1000,
+    "violation_rate": 0.114,
+    "violation_rate_all_splits": 0.114,
+    "population_violation_rate": 0.0,
+    "mean_auto_share": 0.5727420289855072,
+    "mean_test_risk": 0.029562106453096846
+   },
+   "n_required_zero_errors": 59
+  },
+  {
+   "alpha": 0.05,
+   "delta": 0.1,
+   "primary": false,
+   "calibration": {
+    "w": 0.0,
+    "fail_closed": false,
+    "chain": [
+     {
+      "w": 0.15,
+      "n_auto": 298,
+      "errors": 1,
+      "p": 3.8365427102637345e-06,
+      "rejected": true
+     },
+     {
+      "w": 0.125,
+      "n_auto": 325,
+      "errors": 3,
+      "p": 5.701436530771772e-05,
+      "rejected": true
+     },
+     {
+      "w": 0.1,
+      "n_auto": 351,
+      "errors": 3,
+      "p": 1.8680879821733715e-05,
+      "rejected": true
+     },
+     {
+      "w": 0.075,
+      "n_auto": 369,
+      "errors": 5,
+      "p": 0.00017870651804100554,
+      "rejected": true
+     },
+     {
+      "w": 0.05,
+      "n_auto": 389,
+      "errors": 7,
+      "p": 0.0009069457674376031,
+      "rejected": true
+     },
+     {
+      "w": 0.025,
+      "n_auto": 406,
+      "errors": 12,
+      "p": 0.03081761950701284,
+      "rejected": true
+     },
+     {
+      "w": 0.0,
+      "n_auto": 421,
+      "errors": 14,
+      "p": 0.0652572232941835,
+      "rejected": true
+     }
+    ]
+   },
+   "dev_search": {
+    "n": 695,
+    "n_auto": 421,
+    "auto_share": 0.6057553956834533,
+    "errors": 14,
+    "risk": 0.0332541567695962,
+    "ci": [
+     0.018297305955800765,
+     0.055165824541474305
+    ]
+   },
+   "dev_confirm": {
+    "n": 342,
+    "n_auto": 195,
+    "auto_share": 0.5701754385964912,
+    "errors": 9,
+    "risk": 0.046153846153846156,
+    "ci": [
+     0.021318709729737643,
+     0.08580377930440343
+    ]
+   },
+   "splits": {
+    "splits": 1000,
+    "fail_closed_rate": 0.0,
+    "certified": 1000,
+    "violation_rate": 0.114,
+    "violation_rate_all_splits": 0.114,
+    "population_violation_rate": 0.0,
+    "mean_auto_share": 0.5796579710144928,
+    "mean_test_risk": 0.032321139609271715
+   },
+   "n_required_zero_errors": 45
+  }
+ ],
+ "adopt_r1c": false
+}
