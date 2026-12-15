@@ -437,10 +437,18 @@ class CasePipeline:
                 classic = done.get("second_opinion", {}).get("classic")
                 if classic is None:  # çelişki için klasik model her vakada (ucuz) çağrılır
                     classic = self.tools.classic(path, category)
+                # DEC-022: Görüntü Bekçisi yönlendirmeye girer (R1d)
+                checker = getattr(self.tools, "image_guard", None)
+                try:
+                    guard = checker(path, category) if checker else None
+                except Exception as exc:  # bekçi çalışamazsa vaka sessizce geçmez
+                    guard = {"checked": False, "flags": ["error"],
+                             "reason": f"Bekçi çalışamadı: {type(exc).__name__}"}
                 routed = router.triage(done["vision"], classic,
                                        done["validate"].get("verdict", {}),
                                        done["quality"].get("flags", []), self.auto_route,
-                                       bool(done.get("duplicates", {}).get("duplicate")))
+                                       bool(done.get("duplicates", {}).get("duplicate")), guard)
+                routed["guard"] = guard
                 # DEC-021 §B: otomatik karar alan vaka rastgele denetime seçilebilir
                 routed["audit"] = (routed["route"] == "auto"
                                    and certification.audit_selected(job.case_id,

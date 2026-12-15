@@ -61,6 +61,8 @@ Temiz vakalarda bekçi bayrağı: 3/40.
 
 **Sonuç: bekçi ürüne alınmadı; yalnız ölçüm olarak raporlanır.**
 
+> **Sonradan verilen ürün sahibi kararı:** bekçi [DEC-022](../decisions/DEC-022-image-guard-deployment-owner-decision.md) ile ürüne alındı; yönlendirme R1d. Bu, ön kayıtlı kuralın sonucu değil, ölçümden sonra gerekçesiyle kayda geçirilmiş ayrı bir karardır.
+
 ### Neden üçüncü koşul tutmadı?
 
 Otomatik hata sayısı değişmedi (1 → 1). Bekçinin insana gönderdiği 3 vakanın hepsinde v3 zaten doğruydu; doğru kararlar paydadan çıkınca oran %99,29 → %99,27 oldu.

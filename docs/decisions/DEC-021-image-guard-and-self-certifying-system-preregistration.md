@@ -140,6 +140,7 @@ Garanti için eksik olan veri, sistem kullanıldıkça toplanır:
 - **A.4 kuralı:** sessiz hata kesin düşük ✅; ek insan payı ≤ 5 puan ✅; otomatik doğruluk düşmedi ❌.
 - **Karar:** bekçi ürüne alınmadı, yönlendirme R1b olarak kaldı. Düşüşün nedeni yeni bir hata değil, v3'ün doğru verdiği üç kararın insana gitmesi (hata sayısı sabitken payda küçüldü). Kural sonradan değiştirilmedi. Bekçiyi ürüne almak, ürün sahibinin ayrı ve açıkça kayda geçirilmiş bir kararını gerektirir.
 - Ayrıntı: [image_guard.md](../results/image_guard.md).
+- **Sonradan:** ürün sahibi bekçiyi ayrı bir kararla ürüne aldı ([DEC-022](DEC-022-image-guard-deployment-owner-decision.md)). Bu ön kayıtlı sonucu değiştirmez; B bölümündeki laboratuvar kanıtı R1d ile yeniden hesaplandı (137 otomatik karar, 1 hata, E = 0,71, 479 hatasız denetim).
 
 ### B. Kendini Kanıtlayan Sistem: ürüne girdi
 

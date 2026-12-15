@@ -50,3 +50,37 @@ def test_certification_card_counts_pending_then_reviewed_audits(database_url, se
         assert after["production"]["n"] == 1 and after["production"]["pending"] == 0
         assert after["evidence"] > before["evidence"]
         assert after["needed_clean_audits"] == before["needed_clean_audits"] - 1
+
+
+class GuardedTools(FakeTools):
+    def image_guard(self, path, category):
+        return {"checked": True, "flags": ["ood"], "ood_ratio": 9.0}
+
+
+class BrokenGuardTools(FakeTools):
+    def image_guard(self, path, category):
+        raise OSError("bozuk")
+
+
+def _run_with(session_factory, tools):
+    case, _ = _setup(session_factory, tools)
+    pipeline = CasePipeline(session_factory, PROJECT_ROOT, tools, WORKER, audit_rate=1.0)
+    pipeline.run(_claim(session_factory))
+    return case
+
+
+def test_image_guard_flag_routes_a_clear_case_to_the_human(session_factory):
+    case = _run_with(session_factory, GuardedTools())
+    with session_scope(session_factory) as session:
+        assert session.get(Case, case.id).status == "awaiting_review"
+        triage = session.scalars(select(AgentResult).where(AgentResult.step == "triage")).one()
+        assert triage.output["route"] == "human" and triage.output["audit"] is False
+        assert triage.output["guard"]["flags"] == ["ood"]
+
+
+def test_broken_image_guard_fails_closed(session_factory):
+    case = _run_with(session_factory, BrokenGuardTools())
+    with session_scope(session_factory) as session:
+        assert session.get(Case, case.id).status == "awaiting_review"
+        triage = session.scalars(select(AgentResult).where(AgentResult.step == "triage")).one()
+        assert triage.output["guard"]["flags"] == ["error"]

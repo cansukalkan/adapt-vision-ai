@@ -77,7 +77,9 @@ def calibrate(search: dict[str, list[dict]]) -> dict:
         cats[cat] = {"median_ood": mo, "median_nearest": mn, "n": len(rows)}
         ood_r += [r["ood"] / mo for r in rows]
         memo_r += [r["nearest"] / mn for r in rows]
-    return {"version": GUARD_VERSION, "decision": "DEC-021 §A.2",
+    previous = json.loads(CONFIG.read_text(encoding="utf-8")) if CONFIG.is_file() else {}
+    deployment = {k: previous[k] for k in ("deployed", "deployment_decision") if k in previous}
+    return {**deployment, "version": GUARD_VERSION, "decision": "DEC-021 §A.2",
             "calibrated_on": "dev_search", "n": len(ood_r),
             "ood_threshold": float(np.percentile(ood_r, OOD_Q)),
             "memo_threshold": float(np.percentile(memo_r, MEMO_Q)),
@@ -109,6 +111,7 @@ def eval_confirm(confirm: dict[str, list[dict]], cfg: dict, lr) -> dict:
         "flag_ood": sum("ood" in f for f in flags), "flag_memorized": sum("memorized" in f for f in flags),
         "flagged_wrong": sum(r["wrong"] for r in flagged),
         "extra_human": extra, "extra_human_share": extra / len(rows),
+        "flagged_paths": [r["path"] for r in flagged],
         "R1b": lr.cell(rows, r1b), "R1d": lr.cell(rows, r1d),
     }
 
@@ -160,6 +163,8 @@ def analyze() -> dict:
     return {"decision": "DEC-021 §A", "version": GUARD_VERSION,
             "measured_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "thresholds": {k: cfg[k] for k in ("ood_threshold", "memo_threshold", "n")},
+            "dev_search_flagged_paths": [r["path"] for cat, rows in search.items()
+                                         for r in rows if flags_for(r, cat, cfg)],
             "dev_confirm": conf, "gmk1": gmk, "adoption": {**rule, "adopted": all(rule.values())}}
 
 
@@ -218,6 +223,9 @@ def render(st: dict) -> None:
           f"- `dev_confirm`de otomatik doğruluk düşmedi: {yes(a['auto_accuracy_not_lower'])}", "",
           ("**Sonuç: bekçi ürüne alındı; yönlendirme R1d.**" if a["adopted"]
            else "**Sonuç: bekçi ürüne alınmadı; yalnız ölçüm olarak raporlanır.**"), ""]
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8")) if CONFIG.is_file() else {}
+    if cfg.get("deployed") and not a["adopted"]:
+        L += ["> **Sonradan verilen ürün sahibi kararı:** bekçi [DEC-022](../decisions/DEC-022-image-guard-deployment-owner-decision.md) ile ürüne alındı; yönlendirme R1d. Bu, ön kayıtlı kuralın sonucu değil, ölçümden sonra gerekçesiyle kayda geçirilmiş ayrı bir karardır.", ""]
     if not a["auto_accuracy_not_lower"] and c["R1d"]["auto_errors"] == c["R1b"]["auto_errors"]:
         L += ["### Neden üçüncü koşul tutmadı?", "",
               f"Otomatik hata sayısı değişmedi ({c['R1b']['auto_errors']} → {c['R1d']['auto_errors']}). Bekçinin insana gönderdiği {c['extra_human']} vakanın hepsinde v3 zaten doğruydu; doğru kararlar paydadan çıkınca oran {pct(c['R1b']['auto_accuracy'], 2)} → {pct(c['R1d']['auto_accuracy'], 2)} oldu.",

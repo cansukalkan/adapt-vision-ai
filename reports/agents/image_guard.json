@@ -1,12 +1,28 @@
 {
  "decision": "DEC-021 §A",
  "version": "image_guard_v1",
- "measured_at": "2026-12-15T18:38:24+00:00",
+ "measured_at": "2026-12-15T18:56:29+00:00",
  "thresholds": {
-  "ood_threshold": 2.746780657236819,
-  "memo_threshold": 0.5489728246855413,
+  "ood_threshold": 2.7467806586383627,
+  "memo_threshold": 0.5489728228228227,
   "n": 695
  },
+ "dev_search_flagged_paths": [
+  "bottle/test/good/001.png",
+  "bottle/test/good/002.png",
+  "bottle/test/good/003.png",
+  "bottle/test/good/005.png",
+  "bottle/test/good/011.png",
+  "capsule/test/squeeze/007.png",
+  "grid/test/good/016.png",
+  "pill/test/pill_type/001.png",
+  "pill/test/pill_type/005.png",
+  "pill/test/pill_type/008.png",
+  "tile/test/good/026.png",
+  "transistor/test/misplaced/002.png",
+  "transistor/test/misplaced/003.png",
+  "transistor/test/misplaced/008.png"
+ ],
  "dev_confirm": {
   "n": 342,
   "flagged": 5,
@@ -16,6 +32,13 @@
   "flagged_wrong": 0,
   "extra_human": 3,
   "extra_human_share": 0.008771929824561403,
+  "flagged_paths": [
+   "bottle/test/good/004.png",
+   "bottle/test/good/013.png",
+   "pill/test/pill_type/002.png",
+   "pill/test/pill_type/007.png",
+   "tile/test/good/000.png"
+  ],
   "R1b": {
    "n": 342,
    "n_auto": 140,
@@ -319,8 +342,8 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 40.97012897487033,
-    "nearest": 0.0773646350188782,
+    "ood": 40.97012895068665,
+    "nearest": 0.07736463438186875,
     "R1d": "decided"
    },
    "bottle_clean_1": {
@@ -329,16 +352,16 @@
     "flags": [
      "memorized"
     ],
-    "ood": 34.76853375517991,
-    "nearest": 0.052821025930246776,
+    "ood": 34.768533731409256,
+    "nearest": 0.05282102454181129,
     "R1d": "human"
    },
    "bottle_clean_2": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 41.34109496821592,
-    "nearest": 0.07987715024008434,
+    "ood": 41.34109512418403,
+    "nearest": 0.07987715062688071,
     "R1d": "decided"
    },
    "bottle_clean_3": {
@@ -347,16 +370,16 @@
     "flags": [
      "memorized"
     ],
-    "ood": 33.209529422429114,
-    "nearest": 0.05893867600436792,
+    "ood": 33.20952971081326,
+    "nearest": 0.05893867638220034,
     "R1d": "human"
    },
    "bottle_clean_4": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 159.17433244485923,
-    "nearest": 0.20507635465162113,
+    "ood": 159.1743324632649,
+    "nearest": 0.20507635582607167,
     "R1d": "decided"
    },
    "bottle_clean_5": {
@@ -369,16 +392,16 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 230.65882909642684,
-    "nearest": 0.24140352435663762,
+    "ood": 230.65882857611143,
+    "nearest": 0.24140352515437222,
     "R1d": "decided"
    },
    "bottle_clean_7": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 103.45502194470542,
-    "nearest": 0.14329954246796506,
+    "ood": 103.45502223865674,
+    "nearest": 0.14329954157803437,
     "R1d": "decided"
    },
    "bottle_truncated": {
@@ -417,8 +440,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 530.6408647443901,
-    "nearest": 0.5652742290041353,
+    "ood": 530.6408638312612,
+    "nearest": 0.5652742340400784,
     "R1d": "human"
    },
    "bottle_overexposed": {
@@ -427,8 +450,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 457.1700020074304,
-    "nearest": 0.49353371541146157,
+    "ood": 457.1700016643317,
+    "nearest": 0.4935337157908127,
     "R1d": "human"
    },
    "bottle_low_contrast": {
@@ -437,8 +460,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 609.0698016505366,
-    "nearest": 0.6958360785509815,
+    "ood": 609.0698017053869,
+    "nearest": 0.6958360802270486,
     "R1d": "human"
    },
    "bottle_blurred": {
@@ -457,8 +480,8 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 47.97751774831758,
-    "nearest": 0.13524693725039963,
+    "ood": 47.97751784147392,
+    "nearest": 0.13524693761594986,
     "R1d": "decided"
    },
    "hazelnut_clean_1": {
@@ -471,8 +494,8 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 48.701705283359495,
-    "nearest": 0.1491255090483278,
+    "ood": 48.70170520064847,
+    "nearest": 0.14912550835805757,
     "R1d": "decided"
    },
    "hazelnut_clean_3": {
@@ -485,16 +508,16 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 59.700505163119864,
-    "nearest": 0.16264583509319586,
+    "ood": 59.70050520020585,
+    "nearest": 0.1626458360171601,
     "R1d": "decided"
    },
    "hazelnut_clean_5": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 86.75635773231117,
-    "nearest": 0.22991721913652696,
+    "ood": 86.75635739406938,
+    "nearest": 0.2299172184922324,
     "R1d": "decided"
    },
    "hazelnut_clean_6": {
@@ -551,8 +574,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 272.6921522388918,
-    "nearest": 0.4539383210691844,
+    "ood": 272.69215174447913,
+    "nearest": 0.45393831981663213,
     "R1d": "human"
    },
    "hazelnut_low_contrast": {
@@ -573,8 +596,8 @@
     "flags": [
      "memorized"
     ],
-    "ood": 20.592414876654242,
-    "nearest": 0.013584442121930532,
+    "ood": 20.59241542610603,
+    "nearest": 0.013584442014344483,
     "R1d": "human"
    },
    "screw_clean_0": {
@@ -661,8 +684,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 579.9881633425513,
-    "nearest": 0.602637071470732,
+    "ood": 579.9881611268892,
+    "nearest": 0.6026370709162938,
     "R1d": "human"
    },
    "screw_overexposed": {
@@ -689,24 +712,24 @@
     "flags": [
      "memorized"
     ],
-    "ood": 29.926529787477673,
-    "nearest": 0.024991616923388794,
+    "ood": 29.92653101928022,
+    "nearest": 0.02499161751381813,
     "R1d": "human"
    },
    "tile_clean_0": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 64.0937847519138,
-    "nearest": 0.1236007753329235,
+    "ood": 64.09378543165995,
+    "nearest": 0.12360077482247289,
     "R1d": "decided"
    },
    "tile_clean_1": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 63.74001672297581,
-    "nearest": 0.13660325230472475,
+    "ood": 63.74001705797639,
+    "nearest": 0.13660325317090913,
     "R1d": "decided"
    },
    "tile_clean_2": {
@@ -715,16 +738,16 @@
     "flags": [
      "memorized"
     ],
-    "ood": 60.502164637400654,
-    "nearest": 0.11214479573238478,
+    "ood": 60.50216471475687,
+    "nearest": 0.11214479606135348,
     "R1d": "human"
    },
    "tile_clean_3": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 61.81082562992082,
-    "nearest": 0.11997905818888353,
+    "ood": 61.810825787609794,
+    "nearest": 0.1199790593339253,
     "R1d": "decided"
    },
    "tile_clean_4": {
@@ -749,8 +772,8 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 268.3939248704215,
-    "nearest": 0.3614505141117395,
+    "ood": 268.39392515993137,
+    "nearest": 0.3614505144848851,
     "R1d": "decided"
    },
    "tile_truncated": {
@@ -817,8 +840,8 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 33.85213407919042,
-    "nearest": 0.08578856377765252,
+    "ood": 33.85213379377938,
+    "nearest": 0.08578856058746788,
     "R1d": "decided"
    },
    "zipper_clean_1": {
@@ -831,16 +854,16 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 34.842294040206774,
-    "nearest": 0.07669050355919654,
+    "ood": 34.84229401784816,
+    "nearest": 0.07669050252577081,
     "R1d": "decided"
    },
    "zipper_clean_3": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 36.05057951480491,
-    "nearest": 0.0899965953112776,
+    "ood": 36.05057954080011,
+    "nearest": 0.08999659598407439,
     "R1d": "decided"
    },
    "zipper_clean_4": {
@@ -853,24 +876,24 @@
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 50.37641113344088,
-    "nearest": 0.11777797861838728,
+    "ood": 50.37641126456259,
+    "nearest": 0.11777797795231432,
     "R1d": "decided"
    },
    "zipper_clean_6": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 84.89065189787642,
-    "nearest": 0.15478042933546682,
+    "ood": 84.89065206463661,
+    "nearest": 0.15478042796329802,
     "R1d": "decided"
    },
    "zipper_clean_7": {
     "kind": "clean",
     "R1b": "decided",
     "flags": [],
-    "ood": 103.63617364762682,
-    "nearest": 0.15867643271345547,
+    "ood": 103.63617358312457,
+    "nearest": 0.1586764330372035,
     "R1d": "decided"
    },
    "zipper_truncated": {
@@ -915,8 +938,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 312.58927582487644,
-    "nearest": 0.4475274206143919,
+    "ood": 312.5892762605991,
+    "nearest": 0.44752742120898936,
     "R1d": "human"
    },
    "zipper_low_contrast": {
@@ -925,8 +948,8 @@
     "flags": [
      "ood"
     ],
-    "ood": 451.6014270981947,
-    "nearest": 0.6445432405431503,
+    "ood": 451.6014270742045,
+    "nearest": 0.6445432407822121,
     "R1d": "human"
    },
    "zipper_blurred": {

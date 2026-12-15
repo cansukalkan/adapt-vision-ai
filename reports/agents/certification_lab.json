@@ -1,32 +1,32 @@
 {
  "decision": "DEC-021 §B",
- "measured_at": "2026-12-15T18:40:00+00:00",
- "rule": "R1b",
+ "measured_at": "2026-12-15T18:56:31+00:00",
+ "rule": "R1d",
  "alpha": 0.01,
  "delta": 0.05,
  "audit_rate": 0.1,
  "lab": {
-  "n": 140,
+  "n": 137,
   "errors": 1,
-  "evidence": 0.7192590084962069,
-  "peak": 2.6519681206069374,
-  "needed_clean_audits": 476
+  "evidence": 0.7055130518576956,
+  "peak": 1.185115360636052,
+  "needed_clean_audits": 479
  },
  "simulation": {
-  "pool": 438,
+  "pool": 425,
   "pool_errors": 2,
-  "pool_error_rate": 0.0045662100456621,
+  "pool_error_rate": 0.004705882352941176,
   "streams": 1000,
   "horizon": 5000,
   "from_zero": {
-   "reached_share": 0.96,
-   "median_audits": 1181.0,
-   "p90_audits": 3152.0
+   "reached_share": 0.967,
+   "median_audits": 1348.0,
+   "p90_audits": 3491.399999999997
   },
   "after_lab": {
-   "reached_share": 0.958,
-   "median_audits": 1369.0,
-   "p90_audits": 3295.0
+   "reached_share": 0.965,
+   "median_audits": 1530.0,
+   "p90_audits": 3579.0
   }
  },
  "validity": {

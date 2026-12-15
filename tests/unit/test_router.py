@@ -90,3 +90,19 @@ def test_near_boundary_disagreement_blur_and_insufficient_evidence_go_to_the_hum
     copy = triage(_analysis(0.3), _classic(False), {}, [], duplicate=True)
     assert copy["route"] == "human" and "yakın kopyası" in copy["reasons"][0]
     assert triage(_analysis(0.3), _classic(False), {}, [])["route"] == "auto"
+
+
+def test_image_guard_flags_send_the_case_to_the_human():
+    """DEC-022 R1d: Görüntü Bekçisi bayrağı ya da bekçi hatası vakayı insana gönderir."""
+    from adapt_vision.agents.router import triage
+
+    clear = (_analysis(0.3), _classic(False), {}, [])
+    assert triage(*clear, guard={"checked": True, "flags": []})["route"] == "auto"
+    assert triage(*clear, guard=None)["route"] == "auto"
+    odd = triage(*clear, guard={"checked": True, "flags": ["ood"]})
+    assert odd["route"] == "human" and "normal çekimlerine benzemiyor" in odd["reasons"][0]
+    memo = triage(*clear, guard={"checked": True, "flags": ["memorized"]})
+    assert memo["route"] == "human" and "eğitim görüntüsüne fazla yakın" in memo["reasons"][0]
+    broken = triage(*clear, guard={"checked": False, "flags": ["error"]})
+    assert broken["route"] == "human" and "denetleyemedi" in broken["reasons"][0]
+    assert "R1d" in odd["rule"]

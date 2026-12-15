@@ -29,6 +29,7 @@ from adapt_vision.files import write_json_atomic
 
 ROOT = get_settings().project_root
 GUARD = ROOT / "reports" / "agents" / "image_guard.json"
+GUARD_CONFIG = ROOT / "configs" / "models" / "image_guard.json"
 LAB = ROOT / cert.LAB_EVIDENCE
 OUT = ROOT / "reports" / "agents" / "certification_lab.json"
 MD = ROOT / "docs" / "results" / "self_certification.md"
@@ -44,10 +45,13 @@ def _load(name: str):
     return mod
 
 
-def auto_outcomes(lr, partition: str, rule: str) -> list[dict]:
+def auto_outcomes(lr, partition: str, rule: str, flagged: set[str] = frozenset()) -> list[dict]:
+    """Dağıtımdaki yönlendiricinin otomatik kararları. R1d = R1b ∨ Görüntü Bekçisi bayrağı."""
     rows = lr.dataset(partition)
+    base = "R1b" if rule == "R1d" else rule
     return [{"path": r["path"], "category": r["category"], "error": int(r["wrong"])}
-            for r in rows if not lr.rule_human(r, rule)]
+            for r in rows if not lr.rule_human(r, base)
+            and not (rule == "R1d" and r["path"] in flagged)]
 
 
 def first_hits(streams: np.ndarray, alpha: float, delta: float) -> np.ndarray:
@@ -62,11 +66,13 @@ def first_hits(streams: np.ndarray, alpha: float, delta: float) -> np.ndarray:
 def analyze() -> dict:
     lr = _load("learned_router")
     guard = json.loads(GUARD.read_text(encoding="utf-8")) if GUARD.is_file() else None
-    adopted = bool(guard and guard["adoption"]["adopted"])
-    rule = "R1d" if adopted else "R1b"
-    if adopted:
-        raise SystemExit("R1d laboratuvar akışı bu sürümde yok (bekçi ürüne alınmadı).")
-    lab = auto_outcomes(lr, "dev_confirm", rule)
+    config = json.loads(GUARD_CONFIG.read_text(encoding="utf-8")) if GUARD_CONFIG.is_file() else {}
+    # Dağıtımdaki yönlendirici: A.4 kuralı ya da ürün sahibinin ayrı kararı (DEC-022)
+    deployed = bool(guard and (guard["adoption"]["adopted"] or config.get("deployed")))
+    rule = "R1d" if deployed else "R1b"
+    flagged = (set(guard["dev_confirm"]["flagged_paths"]) | set(guard["dev_search_flagged_paths"])
+               if deployed else set())
+    lab = auto_outcomes(lr, "dev_confirm", rule, flagged)
     order = np.random.default_rng(SEED).permutation(len(lab))
     lab = [lab[i] for i in order]
     outcomes = [c["error"] for c in lab]
@@ -81,7 +87,7 @@ def analyze() -> dict:
     }, LAB)
 
     rng = np.random.default_rng(SEED)
-    pool = np.array([c["error"] for c in auto_outcomes(lr, "dev_search", rule)] + outcomes)
+    pool = np.array([c["error"] for c in auto_outcomes(lr, "dev_search", rule, flagged)] + outcomes)
     boot = pool[rng.integers(len(pool), size=(STREAMS, HORIZON))]
     hits = first_hits(boot.astype(float), cert.ALPHA, cert.DELTA)
     reached = hits[hits > 0]
@@ -136,7 +142,8 @@ def render(st: dict) -> None:
         "- İnsan denetimde \"Onayla\" derse karar doğru, \"Reddet\" derse yanlış sayılır.",
         "- Her sonuç, her an geçerli bir kanıt sayacını (e-süreci) günceller. Sayaç 1/δ = 20'yi geçtiği anda garanti verilir.",
         "- Sabit örneklemli testlerden farkı: kanıta **her gün bakmak** geçerliliği bozmaz.", "",
-        f"Hedef: otomatik kararların hata oranı < %{num(100 * st['alpha'], 0)}, güven %{num(100 * (1 - st['delta']), 0)}. Yönlendirici: {st['rule']} (bekçi ürüne alınmadığı için).", "",
+        f"Hedef: otomatik kararların hata oranı < %{num(100 * st['alpha'], 0)}, güven %{num(100 * (1 - st['delta']), 0)}. Yönlendirici: {st['rule']} "
+        + ("(Görüntü Bekçisi üründe, DEC-022)." if st["rule"] == "R1d" else "(bekçi ürüne alınmadığı için)."), "",
         "## Laboratuvar başlangıcı (`dev_confirm`)", "",
         f"- {lab['n']} otomatik karar, {lab['errors']} hata (tohumlu sıra).",
         f"- Kanıt E = **{num(lab['evidence'])}** (garanti eşiği 20; en yüksek değer {num(lab['peak'])}).",

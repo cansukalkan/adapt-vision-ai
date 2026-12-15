@@ -115,19 +115,27 @@ def plan_after_vision(flags: list[str], ratio: float | None) -> Plan:
     return plan
 
 
-TRIAGE_RULE = ("DEC-019 R1b: 0,85–1,15 bandı, model çelişkisi, kalite uyarısı veya yakın "
-               "tekrar → insan")
+TRIAGE_RULE = ("DEC-022 R1d: 0,85–1,15 bandı, model çelişkisi, kalite uyarısı, yakın tekrar "
+               "veya Görüntü Bekçisi bayrağı → insan")
+GUARD_REASONS = {"ood": "Görüntü Bekçisi: görüntü bu ürünün normal çekimlerine benzemiyor "
+                        "(ışık, kontrast, ürün ya da çekim düzeni farklı olabilir).",
+                 "memorized": "Görüntü Bekçisi: görüntü bir eğitim görüntüsüne fazla yakın "
+                              "(sızıntı şüphesi).",
+                 "error": "Görüntü Bekçisi bu görüntüyü denetleyemedi; güvenli tarafta "
+                          "kalmak için insan görmeli."}
 QUALITY_ROUTE_FLAGS = {"underexposed": "çok karanlık", "overexposed": "çok parlak",
                        "low_contrast": "düşük kontrast"}
 
 
 def triage(analysis: dict[str, Any], classic: dict[str, Any] | None, verdict: dict[str, Any],
-           flags: list[str], enabled: bool = True, duplicate: bool = False) -> dict[str, Any]:
-    """Vaka insana mı gider, otomatik karar mı alır (DEC-018 §1 R1 + DEC-019 §1.5 R1b)?
+           flags: list[str], enabled: bool = True, duplicate: bool = False,
+           guard: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Vaka insana mı gider, otomatik karar mı alır (DEC-018 R1, DEC-019 R1b, DEC-022 R1d)?
 
     İnsana gider: oran sınıra yakın (0,85–1,15), etkin model ile klasik model çelişiyor,
     Denetçinin hükmü "yetersiz kanıt", görüntü bulanık, pozlama/kontrast uyarısı var ya da
-    görüntü bir eğitim görüntüsünün yakın kopyası. Diğerleri otomatik karar alır.
+    görüntü bir eğitim görüntüsünün yakın kopyası ya da Görüntü Bekçisi bayrak koydu.
+    Diğerleri otomatik karar alır.
     """
     limit = boundary(analysis)
     ratio = analysis["score"] / max(limit, 1e-9)
@@ -151,6 +159,9 @@ def triage(analysis: dict[str, Any], classic: dict[str, Any] | None, verdict: di
         reasons.append("Kalite uyarısı: " + ", ".join(quality) + ".")
     if duplicate:  # R1b: eğitim verisinin sızmış kopyası olabilir
         reasons.append("Görüntü bir eğitim görüntüsünün yakın kopyası (sızıntı şüphesi).")
+    for flag in (guard or {}).get("flags", []):  # R1d: Görüntü Bekçisi (DEC-021 §A, DEC-022)
+        if flag in GUARD_REASONS:
+            reasons.append(GUARD_REASONS[flag])
     route = "human" if reasons else "auto"
     return {"route": route, "rule": TRIAGE_RULE, "ratio": round(ratio, 4),
             "decision": "defect" if above else "normal", "classic_above": classic_above,

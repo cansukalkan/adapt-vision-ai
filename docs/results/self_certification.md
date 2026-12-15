@@ -11,25 +11,25 @@
 - Her sonuç, her an geçerli bir kanıt sayacını (e-süreci) günceller. Sayaç 1/δ = 20'yi geçtiği anda garanti verilir.
 - Sabit örneklemli testlerden farkı: kanıta **her gün bakmak** geçerliliği bozmaz.
 
-Hedef: otomatik kararların hata oranı < %1, güven %95. Yönlendirici: R1b (bekçi ürüne alınmadığı için).
+Hedef: otomatik kararların hata oranı < %1, güven %95. Yönlendirici: R1d (Görüntü Bekçisi üründe, DEC-022).
 
 ## Laboratuvar başlangıcı (`dev_confirm`)
 
-- 140 otomatik karar, 1 hata (tohumlu sıra).
-- Kanıt E = **0,72** (garanti eşiği 20; en yüksek değer 2,65).
-- Garanti için **476 hatasız denetim** daha gerekli.
-- Denetim oranı %10 olduğu için bu yaklaşık 4.760 otomatik karara karşılık gelir.
+- 137 otomatik karar, 1 hata (tohumlu sıra).
+- Kanıt E = **0,71** (garanti eşiği 20; en yüksek değer 1,19).
+- Garanti için **479 hatasız denetim** daha gerekli.
+- Denetim oranı %10 olduğu için bu yaklaşık 4.790 otomatik karara karşılık gelir.
 
 Tek bir hata kanıtı çok düşürür: bahis payı c olan bileşen hatada (1 − c) ile çarpılır. Bu, garantinin dürüst tarafıdır; %1 hedefi gerçekten çok veri ister.
 
 ## Simülasyon (1000 akış, 5000 denetime kadar)
 
-Havuz: `dev_search` ∪ `dev_confirm` otomatik kararları (438 karar, 2 hata, gözlenen hata %0,46). Akışlar havuzdan iadeli örneklenir.
+Havuz: `dev_search` ∪ `dev_confirm` otomatik kararları (425 karar, 2 hata, gözlenen hata %0,47). Akışlar havuzdan iadeli örneklenir.
 
 | Başlangıç | Garantiye ulaşan akış | Ortanca denetim | %90 akışta en çok |
 |---|---:|---:|---:|
-| Sıfırdan | %96,0 | 1181 | 3152 |
-| Laboratuvar kanıtının üstüne | %95,8 | 1369 | 3295 |
+| Sıfırdan | %96,7 | 1348 | 3491 |
+| Laboratuvar kanıtının üstüne | %96,5 | 1530 | 3579 |
 
 Bu sayılar, gerçek hata oranının havuzdaki gibi olduğu varsayımına dayanır.
 Laboratuvar kanıtı 1'in altında olduğu için (içindeki tek hata yüzünden) laboratuvar başlangıcı garantiyi hızlandırmıyor, biraz geciktiriyor. Ön kayıt gereği yine de kullanıldı; kart üretim kanıtını ayrıca da gösteriyor.

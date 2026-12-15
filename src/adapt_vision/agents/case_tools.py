@@ -54,6 +54,7 @@ class CaseTools(Protocol):
     def classic(self, path: Path, category: str) -> dict[str, Any]: ...
     def error_profile(self, category: str) -> dict[str, Any]: ...
     def apply_feedback(self, category: str, image: str) -> dict[str, Any]: ...
+    def image_guard(self, path: Path, category: str) -> dict[str, Any]: ...
 
 
 class RealCaseTools:
@@ -77,6 +78,7 @@ class RealCaseTools:
         self._classic: Analyzer | None = None
         self.registry_path = registry.REGISTRY_PATH
         self._train_vectors: dict[str, list[tuple[str, Any]]] = {}
+        self._image_guard = None
 
     def _variant(self, name: str | None):
         return (name, VARIANTS[name]) if name else None
@@ -137,6 +139,21 @@ class RealCaseTools:
         return {"checked": True, "threshold": threshold, "nearest_distance": round(nearest[0], 5),
                 "nearest_train_image": nearest[1], "duplicate": nearest[0] <= threshold,
                 "compared": len(self._train_vectors[category])}
+
+    def image_guard(self, path: Path, category: str) -> dict[str, Any]:
+        """Görüntü Bekçisi (DEC-021 §A, ürüne alma DEC-022): normal çekime benziyor mu,
+        eğitim kopyası mı? Yalnız PatchCore özellikleriyle çalışır."""
+        if not self.patchcore:
+            return {"checked": False, "flags": [],
+                    "reason": "Bekçi yalnız PatchCore özellikleriyle çalışır."}
+        if self._image_guard is None:
+            from adapt_vision.vision.image_guard import CONFIG_PATH, ImageGuard
+
+            self._image_guard = ImageGuard(
+                lambda p: self.analyzer.features(p), lambda c: self.analyzer.train_paths(c),
+                self.paths.cache_dir, self.analyzer.encoder.version,
+                Path(self.paths.project_root) / CONFIG_PATH)
+        return self._image_guard.check(path, category)
 
     def bank(self, category: str, progress: Progress) -> dict[str, Any]:
         bank = self.analyzer.bank_for(category, progress)
