@@ -824,3 +824,158 @@ Prova et:
 | 10 | 8 — Demo + Ek C | 10 dakikalık demo provası; 12 jüri sorusuna sesli cevap |
 
 **Son tavsiye:** Her bölümün sonunda soruları sesli cevapla, mümkünse birine anlat. Takıldığın yerde ilgili sonuç dosyasına dön; tezdeki her sayının kaynağı `docs/results/` klasöründe.
+
+# Ek E — Yeni eklenenler (22 Aralık 2026)
+
+Bu ek, kitap yazıldıktan sonra bir dış değerlendirmeye cevap olarak eklenen çalışmaları anlatır. Hiçbiri projenin yönünü değiştirmez: model, eşikler ve yönlendirme kuralı (R1d) aynı kaldı. Final teste dokunulmadı; yeni sayıların hepsi ya kayıtlı final skorlarından ya da geliştirme verisinden hesaplandı.
+
+## E.1 Değerlendirme ne dedi, biz ne yaptık?
+
+Değerlendirme projeye 13 alanda puan verdi. En düşük puanlar test (68), ölçeklenme (73) ve deney tasarımı (76) alanlarındaydı. Önerilerin bir kısmı zaten projede vardı ama değerlendiren kişi testleri çalıştıramadığı için görememişti:
+
+- entegrasyon testleri gerçek PostgreSQL üzerinde koşuyor;
+- iki işçinin aynı işi almaması, işçinin yeniden başlaması ve veri tabanı kopunca yeniden bağlanması test ediliyor;
+- ajan imza anahtarları yenilenebiliyor;
+- ürün bazında karışıklık matrisi, özgüllük, ışık sağlamlığı ve hata görselleri raporlanıyor;
+- her ajan adımının süresi kaydediliyor.
+
+Eksik olanları ekledik. Projenin yönünü değiştirecek olanları (EfficientAD, Redis, yeni veri seti) bilinçli olarak eklemedik; nedenleri E.9'da.
+
+## E.2 Sürekli entegrasyon (CI) ve test kapsamı
+
+**Ne demek?** CI, kod GitHub'a her gönderildiğinde testlerin temiz bir bilgisayarda otomatik çalışmasıdır. "Benim bilgisayarımda çalışıyor" ile "her yerde çalışıyor" arasındaki farkı kapatır.
+
+- GitHub Actions iki iş çalıştırır:
+  - Python: kod denetimi (ruff) ve testler; testler gerçek PostgreSQL ile, compose dosyasındaki aynı veri tabanı üzerinde çalışır.
+  - Arayüz: tsc, vitest ve vite build.
+- **Test kapsamı (coverage):** testler çalışırken kodun hangi satırlarının gerçekten çalıştığını ölçer. Sonuç **%80** (7.972 satırın yaklaşık 6.400'ü). Hiç test edilmeyen iki dosya var: komut satırı (`cli.py`) ve gerçek modelle vaka analizi (`patchcore_case.py`).
+- Ham MVTec verisi lisans ve boyut yüzünden GitHub'da yok. Bu veriye bakan 3 test GitHub'da gerekçesi yazılarak atlanır; senin bilgisayarında çalışır.
+- Test sayısı: **384 Python + 33 arayüz testi**.
+
+**Okunacak dosyalar:** `.github/workflows/ci.yml`, README'deki CI rozeti.
+
+## E.3 Mimari bağımlılık testi
+
+**Ne demek?** Katmanlı bir sistemde alt katmanlar üst katmanları bilmemelidir. Örneğin model kodu (vision) veri tabanını ya da API'yi import etmemelidir. Aksi halde parçalar birbirine dolanır ve değiştirilemez hale gelir.
+
+- `tests/unit/test_architecture.py` bütün kaynak kodu okur ve 9 katman kuralını denetler. Fonksiyonların içindeki importlar da sayılır.
+- Test ilk çalıştığında **gerçek bir ihlal buldu:** model kaydı, işçi sürecindeki bir yardımcı fonksiyonu kullanıyordu. Bu fonksiyon model katmanına taşındı (`AnalyzerPaths.from_settings`); davranış değişmedi.
+- Tek izinli istisna, gerekçesiyle yazıldı: şema dışa aktarıcısı Hakem raporunun şemasını okur.
+
+**Okunacak dosya:** `docs/architecture_components.md` → "Katman kuralları".
+
+## E.4 İşletim ve güvenlik eklemeleri
+
+| Ekleme | Sade anlatım |
+|---|---|
+| `/api/health/live` | "Süreç ayakta mı?" Veri tabanına bakmaz. |
+| `/api/health/ready` | "İş almaya hazır mı?" Veri tabanı ve şema kontrol edilir; ajan sürecinin (worker) açık olup olmadığı da yazılır. |
+| `X-Request-ID` | Her isteğe bir kimlik verilir. Bir hatayı loglarda baştan sona izlemeyi sağlar. |
+| JSON log (`ADAPT_LOG_FORMAT=json`) | Loglar makinenin okuyabileceği tek satırlık kayıtlar olur; merkezi log sistemine aktarılabilir. |
+| API anahtarı (`ADAPT_API_KEY`) | Ayarlanırsa veri değiştiren istekler anahtar ister. Varsayılan kapalı; demo değişmez. |
+| İstek sınırı | Aynı kaynaktan dakikada en fazla 240 yazma isteği; aşılırsa "429: çok fazla istek". |
+| Dekompresyon bombası koruması | Küçük dosya boyutunda ama milyarlarca pikselden oluşan bir görüntü belleği doldurabilir. Pillow bunu fark ediyordu, ama hatası yakalanmıyordu; artık görüntü reddedilip vaka durduruluyor. **Bu gerçek bir açıktı.** |
+| Tahmindeki model izi | Her tahmin kaydına model sürümü (v3.2), banka anahtarı ve bankanın SHA-256 özeti yazılır. "Bu karar hangi modelle verildi?" sorusu sonradan kanıtlanabilir. |
+
+**Okunacak dosyalar:** `src/adapt_vision/interfaces/guards.py`, `src/adapt_vision/logging_setup.py`, `tests/integration/test_ops_api.py`, `tests/unit/test_hardening.py`.
+
+## E.5 Güven aralıkları ve MCC
+
+**Güven aralığı ne demek?** 0,979 tek bir sayıdır. Aynı deney başka görüntülerle tekrarlansa sonuç biraz değişirdi. %95 güven aralığı, sonucun büyük olasılıkla hangi aralıkta olacağını gösterir. **Bootstrap** ile hesaplandı: görüntüler 2.000 kez yerine koyarak yeniden seçildi ve ölçü her seferinde yeniden hesaplandı. Her üründe sağlam ve kusurlu görüntüler ayrı ayrı seçildi (tabakalı).
+
+**MCC ne demek?** Matthews korelasyon katsayısı, −1 ile +1 arasında bir ölçüdür ve karışıklık matrisinin dört hücresine de bakar. Kusurlu görüntüler sağlamlardan çok fazla olduğunda doğruluk yanıltabilir; MCC yanıltmaz. 1 kusursuz, 0 rastgele demektir.
+
+| Ölçü (15 ürün, 688 final görüntüsü) | Değer | %95 güven aralığı |
+|---|---:|---|
+| AUROC | 0,979 | [0,960; 0,993] |
+| Dengeli doğruluk (ürün ortalaması) | 0,940 | [0,918; 0,961] |
+| Dengeli doğruluk (bütün görüntüler toplanarak) | 0,953 | [0,936; 0,968] |
+| F1 | 0,966 | [0,955; 0,976] |
+| **MCC** | **0,880** | [0,847; 0,915] |
+
+- **İki dengeli doğruluk neden farklı?** Model kartındaki %94,0 ürünlerin ortalamasıdır; her ürün eşit ağırlıktadır. %95,3 ise bütün görüntüler tek havuzda toplanarak hesaplanır. İkisi de doğrudur; jüri sorarsa farkı böyle anlat.
+- **En zayıf ürünler (MCC):** diş fırçası 0,207 [−0,251; 0,609], hap 0,712, vida 0,778. Diş fırçasında yalnız 17 final görüntüsü var; aralığın bu kadar geniş olması, bu ürün hakkında kesin bir şey söylenemeyeceğini gösterir.
+- **Kesinlik–duyarlılık eğrileri:** 15 ürün tek şekilde gösterildi; kırmızı nokta dondurulmuş eşiğin eğri üstündeki yeri.
+- **Sınır:** aralık yalnız görüntü örneklemesinin belirsizliğini içerir; eşik seçimi belirsizliği dahil değildir.
+
+**Okunacak dosyalar:** `docs/results/metrics_ci.md`, `docs/results/figures/pr_curves.png`.
+
+## E.6 İkinci model: PaDiM karşılaştırması (DEC-023)
+
+**Neden?** "Neden PatchCore?" sorusuna şimdiye kadar tek cevabımız, MobileNetV3 (v1) ile yaptığımız karşılaştırmaydı. Literatürün standart ikinci eğitimsiz yöntemi PaDiM eksikti.
+
+**Nasıl?** Proje kuralına uyuldu: önce ön kayıt yazıldı ve commit edildi, sonra ölçüldü.
+- İki model de **aynı WideResNet-50-2 özelliklerini** kullanır; fark yalnız karar başlığındadır:
+  - **PatchCore:** her patch'i bellek bankasındaki en yakın normal patch'le karşılaştırır, konuma bakmaz;
+  - **PaDiM:** her patch *konumu* için normal görüntülerden bir ortalama ve kovaryans öğrenir; skor Mahalanobis uzaklığıdır.
+- Ayarlar önceden sabitlendi: 100 rastgele boyut ve ε = 0,01. Hiçbir ayar aranmadı.
+- Ölçüm yalnız dev_confirm'de (342 görüntü) yapıldı. Sonuç ne çıkarsa çıksın ürün değişmeyecekti.
+
+**Sonuç:**
+- Ortalama AUROC farkı (PatchCore − PaDiM) **+0,090**, %95 güven aralığı **[+0,057; +0,125]**. Aralık sıfırı içermediği için fark anlamlıdır.
+- PatchCore **8 üründe önde, 7 üründe eşit, hiçbirinde geride değil.**
+- En büyük farklar parçanın konumu ve yönü değişen ürünlerde: vida 0,985'e karşı **0,400**, kapsül 0,971'e karşı 0,695, ızgara 0,975'e karşı 0,750.
+- **Neden?** PaDiM "bu konumda normalde ne olur" diye öğrenir. Vida her fotoğrafta farklı açıda durursa aynı konumdaki normal görüntüler de birbirine benzemez. PatchCore konumdan bağımsız karşılaştırdığı için etkilenmez.
+- PaDiM'in karar başlığı yaklaşık 4 kat hızlıdır (26 ms'ye karşı 100 ms). Ama özellik çıkarma zaten görüntü başına yaklaşık 250 ms sürdüğü için bu fark önemsizdir.
+
+**Okunacak dosyalar:** `docs/decisions/DEC-023-padim-comparison-preregistration.md`, `docs/results/padim_comparison.md`.
+
+## E.7 D-BADE ve klasik optimizasyon yöntemleri
+
+**Soru:** "D-BADE'i Optuna/TPE veya Bayesçi optimizasyon gibi güçlü klasik yöntemlerle karşılaştırdınız mı?"
+
+**Cevabın özü:** Bu deney düzeninde klasik yöntemler rastgele aramayla aynı davranır. Rastgele arama (B1) ise zaten ölçüldü.
+- Eylem kataloğu yalnız **6 eylem**; bütçe kampanya başına **en fazla 4 denemeye** yetiyor (2.560 kampanyanın hiçbiri 4'ü geçmedi).
+- **TPE** ilk 10 denemeyi rastgele seçer, sonra öğrenmeye başlar; 4 denemede hep rastgeledir.
+- **Bandit (UCB1)** önce her eylemi bir kez dener (6 deneme); 4'te bu aşama bitmez.
+- **Gauss süreçli Bayesçi optimizasyon** başlangıç tasarımında bütçeyi tüketir.
+- D-BADE'in farkı: her kampanyaya **önceki kampanyalardan öğrenilmiş öncüllerle** ve **görüntünün kalite sinyaliyle** başlar. Klasik yöntemler her kampanyaya sıfırdan başlar.
+
+| D-BADE − rastgele arama | Fark | %95 güven aralığı |
+|---|---:|---|
+| Arama verimliliği (AUC_norm) | +0,013 | [+0,010; +0,017] (anlamlı) |
+| Bütçe sonundaki AUROC kazancı | +0,001 | [−0,003; +0,005] (fark yok) |
+| Ortalama harcama | 9,8 sn | rastgele aramada 18,3 sn |
+
+**Jüriye cümle:** "D-BADE aynı sonuca yaklaşık yarı maliyetle ve daha erken ulaşıyor; katkısı doğruluk değil arama verimliliği. Klasik yöntemlerin öğrenebileceği büyüklükte bir eylem alanı ileri çalışma."
+
+**Okunacak dosya:** `docs/results/dbade_vs_classical.md`.
+
+## E.8 Ajan başına süre ve hata oranı
+
+- `agent_results` tablosundaki kayıtlardan her ajanın çağrı sayısı, başarısızlık oranı, medyan ve %95'lik süresi çıkarıldı.
+- **Günlük kullanımda (156 iş) denetim ve kontrol katmanı toplam sürenin yalnız %2,0'ını alır.** Bu katman bütünlük, kalite, bölüm koruması, şema, imza, Hakem, yönlendirme ve raporlamadan oluşur. Sürenin geri kalanı, ajan olmasa da yapılacak model işidir (banka, eşleştirme, ısı haritası, kopya taraması).
+- Hata enjeksiyonu verisinde bu pay %18,6'dır. Orada model önbellekten çalıştığı için kendi işi çok kısa sürer.
+- Bir ajanın "başarısız" görünmesi hata enjeksiyonu verisinde çoğunlukla görevini yaptığı anlamına gelir; örneğin Bütünlük Denetçisi bozuk dosyayı durdurmuştur.
+- **Jüriye cümle:** "Ajanlar sessiz hatayı %90'dan %0'a indiriyor ve bunun süre bedeli yaklaşık %2."
+
+**Okunacak dosya:** `docs/results/agent_metrics.md`.
+
+## E.9 Belgelerdeki düzeltmeler ve ölçeklenme planı
+
+- **Sürüm:** model kartı "etkin sürüm v3.1" diyordu; doğrusu **v3.2**. Model aynıdır; v3.1 ve v3.2 yalnız yeni final sonuçlarını kayda ekler.
+- **Ajan sayısı:** 28 ajan, 28 masa. Ofiste ajan olmayan 2 istasyon daha var (İnsan Onay Masası ve Deney Sunucusu); bu yüzden 30 çalışma noktası görünür.
+- **Ölçeklenme planı** (`docs/scaling_plan.md`) tek makineden çok makineye geçişi anlatır:
+  - **Zaten hazır olanlar:** veri tabanındaki iş kuyruğu birden çok işçiyle çalışabiliyor, adım sonuçları kalıcı, sağlık kontrolleri ve JSON log var.
+  - **Eklenmesi gerekenler:** ortak dosya deposu ve çok sunuculu istek sınırı.
+  - **Ertelenenler:** Redis ve çok makineli yük testi.
+- **Bilinçli olarak eklenmeyenler:**
+  - EfficientAD: eğitim ve GPU ister, tezin "eğitimsiz ve CPU'da çalışır" iddiasıyla çelişir;
+  - Redis ve ayrı çıkarım servisi: mimariyi değiştirir;
+  - diş fırçası ve ağır aydınlatma iyileştirmesi: modeli değiştirmek gerekir;
+  - gerçek kamera verisi: elimizde yok.
+
+## E.10 Kendini sına
+
+1. CI nedir ve bu projede hangi kontrolleri çalıştırır? Ham veri gerektiren testler GitHub'da ne olur?
+2. Test kapsamı %80 ne demek? Hangi iki dosya hiç test edilmiyor?
+3. Mimari bağımlılık testi ne buldu ve nasıl düzeltildi?
+4. Canlılık ile hazırlık kontrolünün farkı nedir? Worker kapalıyken hazırlık ne söyler?
+5. Dekompresyon bombası nedir, neden gerçek bir açıktı?
+6. MCC'yi bir cümleyle anlat. Genel MCC ve aralığı kaç?
+7. Model kartındaki %94,0 ile raporlardaki %95,3 neden farklı?
+8. Diş fırçasının güven aralığı neden bu kadar geniş?
+9. PaDiM ile PatchCore'un farkı nedir? Fark kaç ve aralık nedir? Vida neden 0,400?
+10. TPE neden bu deneyde rastgele aramayla aynıdır? D-BADE'in rastgele aramaya karşı neyi anlamlı, neyi anlamsız?
+11. Denetim katmanının süre payı kaç? Bunu jüriye nasıl bir cümleyle söylersin?
+12. Değerlendirmenin hangi önerilerini bilinçli olarak uygulamadık, neden?
