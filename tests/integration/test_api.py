@@ -267,6 +267,11 @@ def test_stream_sends_existing_and_newly_written_events(client, engine):
     assert seen == [2, 3]
 
 
+# Ham MVTec verisi git'te yoktur (lisans ve boyut); CI'da bu testler atlanır, yerelde koşar.
+NEEDS_RAW = pytest.mark.skipif(not (PROJECT_ROOT / "data/raw/mvtec_ad").is_dir(),
+                               reason="yerel MVTec ham verisi gerekli (git'te yok)")
+
+
 def _raw_asset(engine, image_path: str, asset_id: str) -> None:
     with engine.begin() as connection:
         connection.execute(text(
@@ -282,6 +287,7 @@ def _first_in(partition: str) -> str:
                 if a["category"] == "capsule" and a["split"] == partition)
 
 
+@NEEDS_RAW
 def test_final_test_images_cannot_become_cases_or_be_served(client, engine):
     _raw_asset(engine, _first_in("final_test"), "ast_final")
     created = client.post("/api/cases", json={"asset_id": "ast_final"})
@@ -290,6 +296,7 @@ def test_final_test_images_cannot_become_cases_or_be_served(client, engine):
     assert image.status_code == 403 and image.json()["error"]["code"] == "SPLIT_VIOLATION"
 
 
+@NEEDS_RAW
 def test_development_images_from_raw_data_are_served(client, engine):
     _raw_asset(engine, _first_in("dev_search"), "ast_dev")
     assert client.get("/api/assets/ast_dev/image").status_code == 200

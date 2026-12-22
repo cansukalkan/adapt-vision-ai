@@ -41,6 +41,41 @@ Karar kaydı: [DEC-011](decisions/DEC-011-architecture-components-no-llm.md). Si
 | Notlar | evet | Sınırlılık notları eşik türüne uygun mu |
 | A2A | evet | Görev devirleri yaşam döngüsü kurallarına uyuyor mu |
 
+## Ajan sayısı ve 3D ofis
+
+- **28 mantıksal ajan rolü**, ofiste **28 masa**: her rolün tek bir masası vardır (`configs/office/layout.json`). Roller 5 bölüme ayrılır: Koordinasyon Merkezi, Veri Güvenilirliği, Görsel Analiz, Araştırma & Deney, Kanıt & Doğrulama.
+- Ofiste ajan olmayan **2 istasyon** daha vardır: **İnsan Onay Masası** (insan kararı burada verilir) ve **Deney Sunucusu** (onaylı deneyleri çalıştıran araç servisi). Bu yüzden ofiste 30 çalışma noktası görünür ama ajan sayısı 28'dir.
+- Ajan sayısı 30'dan 28'e ölçümle indi (DEC-019): Kuyruk görevlisi Koordinatör'e, Bakım danışmanı Raporlayıcı'ya katıldı.
+- Ajanların süre ve hata oranları: [agent_metrics.md](results/agent_metrics.md).
+
+## Katman kuralları (otomatik testle korunur)
+
+Kod katmanları arasındaki bağımlılıklar `tests/unit/test_architecture.py` ile denetlenir. Yasak bir import eklenirse test (ve CI) düşer.
+
+| Katman | Bağlanamayacağı katmanlar |
+|---|---|
+| `domain` (iş kavramları, şemalar) | storage, vision, agents, execution, interfaces, experiments, evaluation |
+| `vision` (model) | storage, agents, execution, interfaces |
+| `storage` (veri tabanı) | vision, agents, execution, interfaces |
+| `agents`, `experiments`, `evaluation`, `evidence`, `data` | execution, interfaces |
+| `office` | storage, vision, agents, execution, interfaces |
+
+Tek gerekçeli istisna: `domain/contracts.py`, JSON Schema dışa aktarırken Hakem raporu şemasını okur (yalnız `adapt contracts export` komutunda).
+
+## İşletim uçları ve koruma
+
+| Uç / ayar | Ne yapar |
+|---|---|
+| `GET /api/health` | Veri tabanı ve şema sürümü (eski uç, değişmedi) |
+| `GET /api/health/live` | Canlılık: süreç ayakta mı (veri tabanına bakmaz) |
+| `GET /api/health/ready` | Hazırlık: veri tabanı + şema; ajan sürecinin (worker) çevrimiçi olup olmadığı da yazılır |
+| `X-Request-ID` | Her yanıtta istek kimliği; her istek yöntem, yol, durum ve süreyle loglanır |
+| `ADAPT_LOG_FORMAT=json` | API ve worker logları tek satırlık JSON (merkezi log toplayıcıya hazır) |
+| `ADAPT_API_KEY` | Ayarlanırsa yazma istekleri `X-API-Key` ister (varsayılan kapalı; yerel demo değişmez) |
+| `ADAPT_RATE_LIMIT_PER_MINUTE` | İstemci başına dakikada yazma isteği sınırı (varsayılan 240; 0 = kapalı) |
+
+Her tahmin kaydı (`predictions.details.provenance`) model kaydının sürümünü, banka anahtarını ve bankanın SHA-256 özetini taşır; bir kararın hangi model dosyasıyla verildiği sonradan doğrulanabilir. Çok makineye geçiş: [scaling_plan.md](scaling_plan.md).
+
 ## Bilinçli olarak yapılmayanlar
 
 - **gRPC:** Bütün süreçler aynı makinede ve aynı veri tabanında buluşuyor. Ek bir RPC katmanı yalnız karmaşıklık ekler.

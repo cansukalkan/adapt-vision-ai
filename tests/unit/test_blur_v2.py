@@ -1,5 +1,6 @@
 """PB-48: vaka zincirinin bulanıklık kuralı v2 (ürün başına, kontrasta göre normalize)."""
 
+import pytest
 from PIL import Image, ImageEnhance, ImageFilter
 
 from adapt_vision.agents.data_checks import (
@@ -34,6 +35,7 @@ def test_normalized_measure_is_far_less_sensitive_to_brightness_than_absolute():
     assert normalized_sharpness(very_dark) > normalized_sharpness(bright)
 
 
+@pytest.mark.skipif(not DARK_TILE.is_file(), reason="demo/derived yerel üretilir (git'te yok)")
 def test_dark_but_sharp_image_is_not_called_blurry():
     m = measure_quality(_rgb(DARK_TILE))
     assert "blur_warning" in quality_flags(m)  # v1'in hatası (PB-48)

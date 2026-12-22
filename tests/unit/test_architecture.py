@@ -1,7 +1,7 @@
 """Mimari bağımlılık kuralları (katmanlar arası import sınırları).
 
 Kaynak kod ``ast`` ile taranır; yasak bir import eklenirse test düşer. Kurallar bugünkü
-mimariyi korur (docs/architecture.md):
+mimariyi korur (docs/architecture_components.md):
 
 - ``domain`` saf iş kavramlarıdır: veri tabanı, model, ajan veya arayüz katmanına bağlanmaz.
 - ``vision`` (model) ve ``storage`` (veri tabanı) birbirinden ve ajanlardan bağımsızdır.

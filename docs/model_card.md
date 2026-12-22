@@ -1,8 +1,8 @@
 # Model Kartı: ADAPT-Vision Muayene Modelleri
 
-Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry.json`; geçiş ve geri dönüş için `adapt model list / promote / rollback`.
+Teslim paketi madde 4. Etkin sürüm: **v3.2**. Kayıt: `configs/models/registry.json`; geçiş ve geri dönüş için `adapt model list / promote / rollback`.
 
-## v3 / v3.1: PatchCore 256 (etkin)
+## v3 / v3.1 / v3.2: PatchCore 256 (etkin)
 
 | | |
 |---|---|
@@ -12,13 +12,13 @@ Teslim paketi madde 4. Etkin sürüm: **v3.1**. Kayıt: `configs/models/registry
 | **Eğitim** | Yalnız sağlam görüntüler: kilitli `split_v1`'in `train` bölmesi, %90'ı bankaya. Ayrılan %10 normal referans içindir. Etiketli kusur görülmez; gradyanla eğitim yoktur. |
 | **Karar eşiği** | Ürün başına, `dev_search`'te dengeli doğruluğu en yüksek yapan skor (Youden). Final açılmadan seçildi ve donduruldu. |
 | **Seçim** | Ön kayıtlı aday araması (DEC-010): v1, pc224, pc256, pc320. pc256, en yüksek ortalamaya 0,005'ten yakın olan en hızlı aday olarak seçildi. |
-| **v3 → v3.1** | Model aynıdır. v3.1, DEC-013'ün 9 ürününün ön kayıtlı eşiklerini ve final sonuçlarını ekler. |
+| **v3 → v3.1 → v3.2** | Model ve bankalar aynıdır; sürümler yalnız kayıt ekler. v3.1, DEC-013'ün 9 ürününün ön kayıtlı eşiklerini ve final sonuçlarını ekler. v3.2, DEC-014 ile kapsül, fayans ve fermuarın ikinci final sonucunu ekler (15 ürün). |
 | **Hız** | İşlemcide görüntü başına yaklaşık 250 ms. Banka kurulumu ürün başına 1,5–3 dakika (bir kez, önbellekli). |
 | **Veri** | MVTec AD (Bergmann vd., CVPR 2019), CC BY-NC-SA 4.0. Ticari olmayan kullanım. |
 
 ### Final test başarısı (her ürün bir kez · [final_v3_all.md](results/final_v3_all.md))
 
-**15 ürün ortalaması:** AUROC **0,979**, dengeli doğruluk **%94,0**, doğruluk **%93,6**. Final görüntüleri ilk kez açılan 12 ürünün (DEC-010 + DEC-013) ortalaması ayrıca: AUROC 0,976, dengeli doğruluk %93,3, doğruluk %92,6.
+**15 ürün ortalaması:** AUROC **0,979**, dengeli doğruluk **%94,0** (ürün ortalaması; bütün görüntüler toplanınca %95,3), doğruluk **%93,6**. Güven aralıkları ve MCC: [metrics_ci.md](results/metrics_ci.md). Final görüntüleri ilk kez açılan 12 ürünün (DEC-010 + DEC-013) ortalaması ayrıca: AUROC 0,976, dengeli doğruluk %93,3, doğruluk %92,6.
 
 | Ürün | AUROC | Dengeli doğruluk | Ön kayıt |
 |---|---:|---:|---|
