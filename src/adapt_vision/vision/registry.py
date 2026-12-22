@@ -166,9 +166,10 @@ def verify(version: str, analyzer_factory, project_root: Path = PROJECT_ROOT,
             rebuilt.append(category)
     if entry.get("type") == "patchcore":
         from adapt_vision.config import get_settings
-        from adapt_vision.execution.worker import analyzer_paths
+        from adapt_vision.vision.analyzer import AnalyzerPaths
 
-        actual = _patchcore_hashes(entry, analyzer_paths(get_settings()), project_root,
+        actual = _patchcore_hashes(entry, AnalyzerPaths.from_settings(get_settings()),
+                                   project_root,
                                    tuple(entry["banks"]))
         field = "content_sha256"
     else:

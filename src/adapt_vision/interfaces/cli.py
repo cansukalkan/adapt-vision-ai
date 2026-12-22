@@ -1038,9 +1038,16 @@ def eval_dev(
 @app.command("worker")
 def worker(once: bool = typer.Option(False, help="Tek iş yapıp çık (test için)")) -> None:
     """Ajan sürecini başlatır: vakaları kuyruktan alır ve ajan zincirini çalıştırır."""
-    from adapt_vision.execution.worker import Worker
+    import logging
 
-    Worker(get_settings(), log=typer.echo).run(once=once)
+    from adapt_vision.execution.worker import Worker
+    from adapt_vision.logging_setup import configure_logging
+
+    settings = get_settings()
+    configure_logging(settings.log_format)
+    log = (logging.getLogger("adapt.worker").info if settings.log_format == "json"
+           else typer.echo)
+    Worker(settings, log=log).run(once=once)
 
 
 @app.command("serve")
@@ -1048,7 +1055,10 @@ def serve() -> None:
     """API'yi ve 3D ofisi başlatır (yalnız bu bilgisayardan erişilir)."""
     import uvicorn
 
+    from adapt_vision.logging_setup import configure_logging
+
     settings = get_settings()
+    configure_logging(settings.log_format)
     typer.echo(f"Ofis adresi: http://{settings.api_host}:{settings.api_port}  (durdurmak: Ctrl+C)")
     uvicorn.run("adapt_vision.interfaces.api:create_app", factory=True, host=settings.api_host,
                 port=settings.api_port, log_level="info")

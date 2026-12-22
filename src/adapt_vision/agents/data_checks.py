@@ -126,6 +126,9 @@ def check_asset(project_root: Path, asset: _AssetLike) -> ToolResult:
             size = image.size
             mode = image.mode
             measurements = measure_quality(image)
+    except Image.DecompressionBombError as exc:  # aşırı büyük piksel sayısı: bellek saldırısı
+        return ToolResult(False, "Görüntü reddedildi: piksel sayısı güvenli sınırın üstünde.",
+                          {"reason": str(exc)}, "QUALITY_BLOCKED")
     except (UnidentifiedImageError, OSError) as exc:
         return ToolResult(False, "Görüntü açılamadı (bozuk dosya).", {"reason": str(exc)},
                           "QUALITY_BLOCKED")

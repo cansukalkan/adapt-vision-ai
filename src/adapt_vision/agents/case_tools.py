@@ -157,9 +157,14 @@ class RealCaseTools:
 
     def bank(self, category: str, progress: Progress) -> dict[str, Any]:
         bank = self.analyzer.bank_for(category, progress)
+        registered = (self.model_entry.get("banks") or {}).get(category) or {}
         return {"bank": bank.meta, "normal_reference_max": round(bank.normal_reference_max, 4),
                 "reference_scores": [round(s, 4) for s in bank.reference_scores],
-                "model_version": f"{bank.meta['encoder']}+{bank.meta['bank_version']}"}
+                "model_version": f"{bank.meta['encoder']}+{bank.meta['bank_version']}",
+                "provenance": {"registry_version": self.model_entry.get("version"),
+                               "bank_key": registered.get("bank_key"),
+                               "bank_sha256": registered.get("content_sha256")
+                               or registered.get("sha256")}}
 
     def features(self, path: Path, category: str, variant: str | None) -> dict[str, Any]:
         self.analyzer.guard.assert_research_access(path)

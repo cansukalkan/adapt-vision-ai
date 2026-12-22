@@ -19,10 +19,11 @@ from adapt_vision.data.split_guard import SplitGuard
 from adapt_vision.data.split_lock import load_locked_split
 from adapt_vision.domain.errors import AppError, ErrorCode
 from adapt_vision.domain.schemas import Health
+from adapt_vision.interfaces import guards
 from adapt_vision.interfaces.routes_a2a import build_a2a_router
 from adapt_vision.interfaces.routes_cases import build_case_router
 from adapt_vision.interfaces.routes_experiments import build_experiment_router
-from adapt_vision.interfaces.routes_office import build_office_router
+from adapt_vision.interfaces.routes_office import _worker_status, build_office_router
 from adapt_vision.interfaces.routes_project import build_project_router
 from adapt_vision.office.layout import load_layout
 from adapt_vision.storage.db import (
@@ -51,6 +52,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.guard = (SplitGuard(load_locked_split(settings.locked_split_file),
                                   settings.raw_root / "mvtec_ad")
                        if settings.locked_split_file.is_file() else None)
+
+    guards.install(app, settings.api_key, settings.rate_limit_per_minute)
 
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:
@@ -86,6 +89,29 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         body = Health(status="ok" if ok else "schema_mismatch", database="ok",
                       schema_revision=revision, expected_revision=EXPECTED_REVISION)
         return JSONResponse(body.model_dump(), status_code=200 if ok else 503)
+
+    @app.get("/api/health/live")
+    def live() -> dict[str, str]:
+        """Canlılık: süreç ayakta mı? Veri tabanına bakmaz (orkestratör yeniden başlatma
+        kararı için)."""
+        return {"status": "alive"}
+
+    @app.get("/api/health/ready")
+    def ready() -> JSONResponse:
+        """Hazırlık: veri tabanı ve şema hazır mı; ajan süreci (worker) çevrimiçi mi?
+        Worker kapalıysa API yine istek alabilir (vakalar kuyrukta bekler); bu yüzden
+        hazırlığı düşürmez ama yanıtta açıkça bildirilir."""
+        try:
+            revision = current_revision(app.state.engine)
+            with app.state.session_factory() as session:
+                worker = _worker_status(session).model_dump(mode="json")
+        except DBAPIError:
+            return JSONResponse({"status": "not_ready", "database": "unavailable",
+                                 "schema": None, "worker": None}, status_code=503)
+        schema_ok = revision == EXPECTED_REVISION
+        body = {"status": "ready" if schema_ok else "not_ready", "database": "ok",
+                "schema": "ok" if schema_ok else "mismatch", "worker": worker}
+        return JSONResponse(body, status_code=200 if schema_ok else 503)
 
     app.include_router(build_case_router())
     app.include_router(build_office_router())

@@ -36,6 +36,16 @@ class AnalyzerPaths:
     # Vaka galerisi (isteğe bağlı): yalnız köken eşlemesi için; banka/deney hariç tutmasına girmez.
     gallery_file: Path | None = None
 
+    @classmethod
+    def from_settings(cls, settings) -> AnalyzerPaths:
+        """Projenin standart yerleşimi (worker, CLI ve model kaydı aynı yolları kullanır)."""
+        root = settings.project_root
+        return cls(project_root=root, raw_root=settings.raw_root / "mvtec_ad",
+                   split_file=settings.locked_split_file,  # kilitli split zorunlu (DEC-003)
+                   fixtures_file=root / "demo" / "fixtures" / "fixtures.json",
+                   cache_dir=root / "cache", artifacts_dir=root / "artifacts",
+                   gallery_file=root / "demo" / "gallery" / "gallery.json")
+
 
 class Analyzer:
     def __init__(self, paths: AnalyzerPaths, config: BankConfig = DEFAULT_BANK_CONFIG,

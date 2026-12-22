@@ -37,6 +37,11 @@ class Settings(BaseSettings):
     explain_llm: bool = False
     # DEC-021 §B: otomatik kararların rastgele denetime seçilme olasılığı.
     audit_rate: float = Field(default=0.10, ge=0.0, le=1.0)
+    # API koruması (interfaces/guards.py). Anahtar ayarlı değilse yazma istekleri açıktır.
+    api_key: str | None = None
+    rate_limit_per_minute: int = Field(default=240, ge=0)  # 0 = kapalı
+    # "json": API ve ajan süreci logları tek satırlık JSON (logging_setup.py).
+    log_format: str = "text"
 
     @model_validator(mode="after")
     def _resolve_paths(self) -> Settings:

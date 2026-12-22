@@ -52,16 +52,7 @@ def default_worker_id() -> str:
 
 
 def analyzer_paths(settings: Settings) -> AnalyzerPaths:
-    root = settings.project_root
-    return AnalyzerPaths(
-        project_root=root,
-        raw_root=settings.raw_root / "mvtec_ad",
-        split_file=settings.locked_split_file,  # kilitli split zorunlu (DEC-003)
-        fixtures_file=root / "demo" / "fixtures" / "fixtures.json",
-        cache_dir=root / "cache",
-        artifacts_dir=root / "artifacts",
-        gallery_file=root / "demo" / "gallery" / "gallery.json",
-    )
+    return AnalyzerPaths.from_settings(settings)
 
 
 def make_case_tools(settings: Settings) -> RealCaseTools:

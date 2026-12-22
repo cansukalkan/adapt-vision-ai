@@ -395,7 +395,8 @@ class CasePipeline:
                              "grid_shape": data.get("grid_shape"),
                              "decision_threshold": data.get("decision_threshold"),
                              "threshold_source": data.get("threshold_source"),
-                             "model_metrics": data.get("model_metrics")}))
+                             "model_metrics": data.get("model_metrics"),
+                             "provenance": data.get("provenance")}))
 
             return ToolResult(True, summary, {**analysis, "proposed_action": "report_finding",
                                               "hypotheses": [summary]}), save_prediction
@@ -564,7 +565,8 @@ class CasePipeline:
                 "heatmap_uri": heat["heatmap_uri"], "overlay_uri": heat["overlay_uri"],
                 "model_version": bank["model_version"], "bank": bank["bank"],
                 "grid_max_position": match.get("grid_max_position"),
-                "grid_shape": match.get("grid_shape")}
+                "grid_shape": match.get("grid_shape"),
+                "provenance": bank.get("provenance")}
 
     def _gate_messages(self, job: Job, done: dict[str, dict[str, Any]]) -> ToolResult:
         """Şema Kapısı: kapıya kadarki bütün adımların mesajını kurar, denetler ve yazar."""
