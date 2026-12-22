@@ -36,3 +36,6 @@ demo/derived/
 
 # --- Ajan anahtarları (DEC-011 §7; özel anahtarlar asla git'e girmez) ---
 secrets/
+
+# çalışma kitabı PDF ara çıktıları
+build/

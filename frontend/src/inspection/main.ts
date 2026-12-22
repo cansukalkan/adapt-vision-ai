@@ -100,8 +100,14 @@ function confusionFor(category: string, metrics: MetricsExtended | null): HTMLEl
   return null;
 }
 
+// DEC-019 §4 ile birleştirilen iki rolün eski kayıtları: kayıt değiştirilmez, yalnız adı okunur gösterilir.
+const LEGACY_ROLES: Record<string, string> = {
+  queue_manager: "Koordinatör (eski kayıt: Kuyruk Sorumlusu)",
+  maintenance_advisor: "Raporlayıcı (eski kayıt: Bakım Danışmanı)",
+};
+
 function roleName(roleId: string): string {
-  return layout?.agents.find((a) => a.role_id === roleId)?.display_name ?? roleId;
+  return layout?.agents.find((a) => a.role_id === roleId)?.display_name ?? LEGACY_ROLES[roleId] ?? roleId;
 }
 
 // ---- görüntü seçimi ve vaka oluşturma ------------------------------------------------------
@@ -404,7 +410,7 @@ function evidenceSection(item: Case): HTMLElement {
   })));
   if (item.advice) {
     box.append(el("div", { className: `advice advice-${item.advice.priority}` },
-      el("strong", { text: `Bakım Danışmanı önerisi — öncelik: ${item.advice.priority}` }),
+      el("strong", { text: `Raporlayıcı: inceleme önceliği önerisi — öncelik: ${item.advice.priority}` }),
       el("p", { text: item.advice.advice }), el("p", { className: "muted", text: item.advice.limits })));
   }
   return box;
