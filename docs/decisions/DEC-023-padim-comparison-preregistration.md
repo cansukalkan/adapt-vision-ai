@@ -1,7 +1,7 @@
 # DEC-023: İkinci Model Karşılaştırması (PaDiM, aynı özellikler) — Ön Kayıt
 
 - **Tarih:** 2026-12-22
-- **Durum:** Ön kayıt (sonuçlardan önce yazıldı ve commit edildi)
+- **Durum:** Tamamlandı. Ön kayıt `98532d1` ile sonuçlardan önce commit edildi; sonuç aşağıda.
 - **Bağlam:** Dış değerlendirme, model seçiminin daha güçlü savunulması için ikinci bir anomali
   tespit modeliyle karşılaştırma önerdi. Projede v1 MobileNetV3 ile PatchCore karşılaştırması
   zaten var ([model_v3_dev.md](../results/model_v3_dev.md)); literatürün standart ikinci
@@ -32,3 +32,12 @@
 - PaDiM'in özgün hâli üç katman ve 550 boyut kullanır; burada PatchCore'un özellikleri
   paylaşıldığı için "aynı özelliklerde PaDiM-tipi başlık" ölçülür, özgün makalenin sayısı değil.
 - dev_confirm küçüktür (342 görüntü); güven aralıkları geniş olabilir.
+
+## Sonuç (2026-12-22)
+
+[padim_comparison.md](../results/padim_comparison.md): 15 ürün, dev_confirm. Ortalama AUROC
+farkı (PatchCore − PaDiM) **+0,090**, %95 güven aralığı **[+0,057; +0,125]**: PatchCore anlamlı
+biçimde daha iyi. PatchCore 8 üründe önde, 7 üründe eşit, hiçbir üründe geride değil. En büyük
+farklar konumu ve yönü değişen ürünlerde (vida 0,985'e karşı 0,400; kapsül, ızgara, hap). Ön
+kayıt gereği etkin model değişmedi; sonuç, PatchCore seçiminin ikinci bir gerekçesi olarak
+tezde kullanılır.

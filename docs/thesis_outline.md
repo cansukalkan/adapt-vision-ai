@@ -103,6 +103,8 @@ Hazır tablolar aşağıda, §2'de.
   - v2 (DEC-015, 2.560 kampanya): AUC_norm'da D-BADE sabit sıradan +0,022 [+0,017, +0,027], rastgeleden +0,013, kuraldan +0,010 iyi; üçü de Holm p < 0,001. Kazanç hız ve maliyetten geliyor (yarı bütçe); bütçe sonundaki AUROC farkı anlamlı değil ([dbade_v2_findings.md](results/dbade_v2_findings.md)).
 - **Sağlamlık:** AUROC temizde 0,988; en ağır şiddette aydınlatma 0,652, JPEG 0,836, bulanıklık 0,890, kontrast 0,916, gürültü 0,927. Sabit eşik ağır aydınlatmada çöker (dengeli doğruluk 0,50).
 - **Muayene doğruluğu:** v3, 15 üründe final ortalama AUROC 0,979 (ilk kez açılan 12 üründe 0,976).
+  - **Güven aralıkları ve MCC** (kayıtlı final skorlarından, final yeniden açılmadan; [metrics_ci.md](results/metrics_ci.md)): AUROC 0,979 [0,960; 0,993], dengeli doğruluk 0,940 [0,918; 0,961] (ürün ortalaması), F1 0,966 [0,955; 0,976], **MCC 0,880 [0,847; 0,915]**. En zayıf MCC: diş fırçası 0,207 [−0,251; 0,609] (17 görüntü), hap 0,712, vida 0,778.
+  - **İkinci model (DEC-023, ön kayıtlı, dev_confirm):** aynı özellikler üzerinde PaDiM başlığı; PatchCore − PaDiM = **+0,090 [+0,057; +0,125]**, 8 üründe önde, 7 eşit, 0 geride. Fark konumu/yönü değişen ürünlerde (vida 0,985'e karşı 0,400). Model seçiminin ikinci gerekçesi ([padim_comparison.md](results/padim_comparison.md)).
   - Doğruluk araması (DEC-016, yalnız geliştirme verisi): 21 aday (girdi 256/320/448 × coreset %1/%10 × k 1/3/9 ve 3 omurgalı ensemble). En iyi `dev_search` ortalaması 0,9917, v3 0,9885. Kural gereği seçilen 320 / %1 / k=1, `dev_confirm`de AUROC'u 0,9880 → 0,9896 yaptı ama dengeli doğruluğu 0,955 → 0,932 düşürdü ve ızgarada AUROC 0,05 düştü. **Terfi kuralı sağlanmadı; v3 etkin kaldı, final açılmadı** ([accuracy_search.md](results/accuracy_search.md)).
 - **Ek kanıt (Öncelik 6):** MVTec AD'de her örnek tek fotoğraf olduğu için "ek kanıt" gerçek başka açı olamaz; bunun yerine **dönüşüm altında tutarlılık** kuruldu (döndürülmüş, aynalanmış, yakınlaştırılmış 5–8 kopya). `dev_confirm`de modelin yanıldığı görüntülerin %50'sinde (7/14) kopyalar tutarsız, doğru bildiklerinin %19'unda. Kopyaların ortalaması AUROC'u düşürdüğü için (0,988 → 0,974; en çok vida) karar için kullanılmadı ([tta_consistency.md](results/tta_consistency.md)). Gerçek çok açılı kanıt (Real-IAD) gelecek çalışmaya bırakıldı: [DEC-017](decisions/DEC-017-real-iad-multiview-evidence-plan.md).
 - **İnsan döngüde (Öncelik 7, [DEC-018](decisions/DEC-018-human-in-the-loop-preregistration.md), ön kayıtlı):**
@@ -299,6 +301,10 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | Docker imajları | API 1,14 GB, worker 3,46 GB | releases/sprint-06/acceptance.md |
 | Veri sağlığı | 5 hata türünde recall 1,00, 0 yanlış alarm | acceptance.md AC-02 |
 | Kabul ölçütleri | AC-01–AC-34: 31'i karşılandı; AC-18, AC-19, AC-34 kapsam dışı (iddia yok) | releases/sprint-06/acceptance.md |
+| Testler ve kapsam | 384 Python testi (gerçek PostgreSQL) + 33 arayüz testi; satır kapsamı %80 | pytest-cov, .github/workflows/ci.yml |
+| Sürekli entegrasyon | Her gönderide ruff, pytest, tsc, vitest, vite build (GitHub Actions) | .github/workflows/ci.yml |
+| Mimari bağımlılıklar | 9 katman kuralı otomatik testle korunur | tests/unit/test_architecture.py |
+| Ajan denetim katmanının süresi | Zincir süresinin %2,0'ı (günlük kullanım, 156 iş) | results/agent_metrics.md |
 
 ---
 
@@ -311,7 +317,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 3. **Kalite sinyalinin katkısı görülmedi.** Kalite sinyalsiz ablation, D-BADE ile birebir aynı sonucu verdi (RQ3 desteklenmedi). v2'de de 64 kümenin 58'inde birebir aynı.
 4. **Diş fırçası zayıf:** dengeli doğruluk %60,8, 12 kusurun 7'si kaçtı. Eşik 5 sağlam görüntülü küçük bir setten seçildi.
 5. **Fayansta v1 klasik referansın gerisinde:** final AUROC 0,909'a karşı 0,952. Geliştirmede sıralama tersti.
-6. **İkincil karşılaştırmalar (B2–B4) çalıştırılmadı.** RQ2 (tek ajan / statik / dinamik maliyet karşılaştırması) ve RQ4 (doğrulayıcı açık/kapalı) için ölçülmüş üstünlük yok. Bunlar yalnız işlevsel olarak gösterildi.
+6. **İkincil karşılaştırmalar (B2–B4) çalıştırılmadı.** RQ2 (tek ajan / statik / dinamik maliyet karşılaştırması) ve RQ4 (doğrulayıcı açık/kapalı) için ölçülmüş üstünlük yok. Bunlar yalnız işlevsel olarak gösterildi. B2 (Optuna/TPE) için gerekçe: kampanya başına en fazla 4 deneme yapılabiliyor, TPE ilk 10 denemeyi rastgele seçtiği için bu bütçede rastgele aramaya (B1) eşittir; D-BADE B1'e karşı AUC_norm'da +0,013 [+0,010; +0,017], son kazançta fark yok ([dbade_vs_classical.md](results/dbade_vs_classical.md)).
 7. **Doğruluk araması kazanç getirmedi (DEC-016).** Daha büyük girdi, farklı coreset/k ve 3 omurgalı ensemble geliştirme verisinde v3'ü en çok 0,003 geçti; seçilen aday doğrulamada terfi kuralını geçemedi. Literatürdeki ensemble kazancı bu veride görülmedi.
 8. **"Ek kanıt" gerçek başka açı değil.** MVTec AD'de aynı nesnenin ikinci fotoğrafı yok; dönüşüm kopyaları yalnız kararın kırılgan olup olmadığını gösterir. Tutarsızlık özgül de değil: doğru kararların ~%19'unda da kopyalar tutarsız (en çok transistörde, ±5° döndürme normali de "farklı" gösteriyor).
 9. **Geri besleme döngüsü doğruluğu artırmadı (DEC-018).** İnsan onaylı 47 sağlam görüntü bankaya eklenince AUROC değişmedi, dengeli doğruluk 0,013 düştü; az sayıda sağlamla yeniden seçilen eşik tek tek görüntüleri sınırın öbür yanına itiyor. Yönlendirmede de klasik modelle çelişki sinyali ek hata yakalamadan iş yükünü artırdı.
@@ -365,6 +371,7 @@ Kaynak: [visual_analysis.md](results/visual_analysis.md); şekiller `docs/result
 | DEC-020 | Garantili insan yönlendirmesi (Learn then Test) ve Güvenli Muayene Kıyası GMK-1 (ön kayıt) | — |
 | DEC-021 | Görüntü Bekçisi (Mahalanobis OOD + ezber) ve Kendini Kanıtlayan Sistem (rastgele denetim + e-süreci) (ön kayıt) | — |
 | DEC-022 | Görüntü Bekçisi ürüne alındı (ürün sahibi kararı, ölçümden sonra; ön kayıt değil) | — |
+| DEC-023 | İkinci model: PaDiM (aynı özellikler, d = 100, ε = 0,01), yalnız dev_confirm; ürün değişmez | `98532d1` |
 
 Her finalde ikinci çalıştırma reddedildi (`releases/sprint-06/final_v4_run.log`).
 

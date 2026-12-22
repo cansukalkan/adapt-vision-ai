@@ -1,5 +1,7 @@
 # ADAPT-Vision AI
 
+[![CI](https://github.com/cansukalkan/adapt-vision-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/cansukalkan/adapt-vision-ai/actions/workflows/ci.yml)
+
 **Veri Farkındalıklı Çok Ajanlı Yapay Zekâ ile Endüstriyel Görsel Anomali Tespitinde Adaptif Deney Planlama ve Güvenilir Veri Yönetimi**
 *Data-Aware Multi-Agent Adaptive Experimentation and Reliable Data Management for Industrial Visual Anomaly Detection*
 
@@ -69,7 +71,8 @@ Uygulamanın dört bölümü (sekmesi) var:
 | **Garantili yönlendirme ve güvenlik kıyası** ([DEC-020](docs/decisions/DEC-020-certified-routing-and-safety-benchmark-preregistration.md)): otomatik kararların hatası için istatistiksel garanti (Learn then Test). %1 / %95 hedefi bu veriyle verilemedi, sistem güvenli tarafta kalıyor; gereken veri en az 299 hatasız otomatik karar ([certified_router](docs/results/certified_router.md)). Güvenli Muayene Kıyası GMK-1: sessiz hata oranı yalın hatta %90, ajan zincirinde %18 ([safety_benchmark](docs/results/safety_benchmark.md), manifest `benchmarks/gmk1/`) | ✅ |
 | **Literatür ve konumlandırma** ([literature_matrix](docs/literature_matrix.md)): PaDiM, PatchCore, SimpleNet, EfficientAD, AnomalyGPT, AutoIAD, IndusAgent ve bu tez tek tabloda (yıl, eğitim, GPU, I-AUROC, P-AUROC, ajan, insan onayı); her sayı makalenin kendisinden. Veri setleri: MVTec AD, VisA, MVTec LOCO, Real-IAD. Doğrulukta en iyi iddiası yok (final %97,9; klasik yöntemler %99 üstü); iddia güvenilirlik, tekrarlanabilirlik ve düşük maliyet (CPU, eğitimsiz, deterministik ajanlar, kilitli final, insan onayı) | ✅ |
 | **Görüntü Bekçisi ve Kendini Kanıtlayan Sistem** ([DEC-021](docs/decisions/DEC-021-image-guard-and-self-certifying-system-preregistration.md)): eğitimsiz Mahalanobis bekçisi GMK-1'de sessiz hatayı %18'den %0'a indirdi, ön kayıtlı kuralı küçük farkla geçemedi, ürün sahibi kararıyla ürüne alındı; yönlendirme R1d ([DEC-022](docs/decisions/DEC-022-image-guard-deployment-owner-decision.md), [image_guard](docs/results/image_guard.md)). Rastgele denetim + e-süreci: %1 / %95 garantisine kullanımda ulaşılır; bugün 479 hatasız denetim gerekli, Muayene sayfasında garanti kartı ([self_certification](docs/results/self_certification.md)) | ✅ |
-| Testler: 362 Python + 33 arayüz testi geçiyor (15 Aralık 2026) | ✅ |
+| **Dış değerlendirme sonrası eklemeler** (22 Aralık 2026): güven aralıkları ve MCC ([metrics_ci](docs/results/metrics_ci.md); MCC 0,880 [0,847; 0,915]); ikinci model karşılaştırması, PatchCore PaDiM'den +0,090 [+0,057; +0,125] iyi ([DEC-023](docs/decisions/DEC-023-padim-comparison-preregistration.md), [padim_comparison](docs/results/padim_comparison.md)); D-BADE ile klasik yöntemler ([dbade_vs_classical](docs/results/dbade_vs_classical.md)); ajan başına süre ve hata oranı ([agent_metrics](docs/results/agent_metrics.md)); canlılık/hazırlık uçları, JSON log, isteğe bağlı API anahtarı ve istek sınırı; ölçeklenme planı ([scaling_plan](docs/scaling_plan.md)) | ✅ |
+| Testler: 384 Python + 33 arayüz testi geçiyor; satır kapsamı %80; her gönderide GitHub Actions'ta otomatik (CI) | ✅ |
 | Kaynaklı kanıt: rapordaki her iddia ya ölçülen sonuca ya da lisanslı bir pasaja dayanır; dayanağı yoksa "kanıt yok" yazar | ✅ (Sprint 5) |
 
 Bütün plan: [Sprint takvimi](#sprint-takvimi).
@@ -178,6 +181,7 @@ uv run adapt backup verify                    # yedeği geçici boş veri taban�
 
 ```powershell
 uv run pytest                  # Python testleri (veri tabanı testleri gerçek PostgreSQL'de koşar)
+uv run pytest --cov=adapt_vision   # aynısı, kapsam raporuyla
 uv run ruff check .            # kod stili
 cd frontend; npm test          # arayüz testleri
 ```
