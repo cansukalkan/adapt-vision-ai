@@ -1,8 +1,9 @@
 # ruff: noqa: E501  (CSS kalıbı ve düzenli ifadeler uzun satırlardır)
-"""Çalışma kitabını (docs/calisma_kitabi.md) PDF'e çevirir.
+"""Çalışma kitabını (docs/calisma_kitabi.md) ya da başka bir docs belgesini PDF'e çevirir.
 
-Kullanım:  uv run --with markdown python scripts/build_study_book.py
-Çıktı:     docs/calisma_kitabi.pdf  (ara HTML: build/calisma_kitabi.html)
+Kullanım:  uv run --with markdown python scripts/build_study_book.py [kaynak.md ...]
+Çıktı:     her kaynak için yanına aynı adlı .pdf (ara HTML: build/<ad>.html).
+           Kaynak verilmezse docs/calisma_kitabi.md.
 
 Markdown → HTML (python-markdown) → Microsoft Edge ekransız "PDF olarak yazdır".
 Her "Bölüm" ve "Ek" yeni sayfada başlar; görseller docs/ klasörüne göre çözülür.
@@ -18,9 +19,8 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "docs" / "calisma_kitabi.md"
-HTML = ROOT / "build" / "calisma_kitabi.html"
-PDF = ROOT / "docs" / "calisma_kitabi.pdf"
+DEFAULT_SRC = ROOT / "docs" / "calisma_kitabi.md"
+URL = re.compile(r"(?<![\"'=])(https?://[^\s<]*[^\s<.,;:)])")
 EDGE = [Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
         Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe")]
 
@@ -44,6 +44,7 @@ blockquote { border-left: 4px solid #b91c1c; background: #fef2f2; margin: 8px 0;
 p:has(> img) { text-align: center; page-break-inside: avoid; }
 img { max-width: 100%; max-height: 225mm; border: 1px solid #cbd5e1; border-radius: 4px; }
 hr { border: none; }
+a { color: #1e3a8a; text-decoration: none; word-break: break-all; }
 li { margin: 2px 0; }
 """
 
@@ -70,36 +71,45 @@ def normalize(md: str) -> str:
     return "\n".join(out)
 
 
-def build_html() -> None:
-    text = SRC.read_text(encoding="utf-8")
+def build_html(src: Path, html: Path) -> None:
+    text = src.read_text(encoding="utf-8")
     text = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", r"\1", text)  # bağlantılar düz metin; görseller kalır
     body = markdown.markdown(normalize(text), extensions=["tables", "fenced_code", "sane_lists"])
     body = re.sub(r"<h1>(Bölüm|Ek)", r'<h1 class="newpage">\1', body)
-    base = SRC.parent.as_uri() + "/"
-    HTML.parent.mkdir(parents=True, exist_ok=True)
-    HTML.write_text(
+    body = URL.sub(r'<a href="\1">\1</a>', body)  # açık yazılmış adresler PDF'te tıklanabilir
+    title = re.search(r"^# (.+)$", text, re.M)
+    base = src.parent.as_uri() + "/"
+    html.parent.mkdir(parents=True, exist_ok=True)
+    html.write_text(
         "<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'>"
-        f"<base href='{base}'><title>ADAPT-Vision AI — Çalışma Kitabı</title>"
+        f"<base href='{base}'><title>{title.group(1) if title else src.stem}</title>"
         f"<style>{CSS}</style></head><body>{body}</body></html>", encoding="utf-8")
 
 
-def print_pdf() -> None:
+def print_pdf(html: Path, pdf: Path) -> None:
     edge = next((p for p in EDGE if p.exists()), None)
     if edge is None:
-        sys.exit("Microsoft Edge bulunamadı; HTML hazır: " + str(HTML))
+        sys.exit("Microsoft Edge bulunamadı; HTML hazır: " + str(html))
     profile = ROOT / "build" / "edge-pdf-profile"
     subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--user-data-dir={profile}", "--allow-file-access-from-files",
-                    f"--print-to-pdf={PDF}", HTML.as_uri()], check=False, timeout=180,
+                    f"--print-to-pdf={pdf}", html.as_uri()], check=False, timeout=180,
                    capture_output=True)
-    if not PDF.exists():
-        sys.exit("PDF üretilemedi; HTML hazır: " + str(HTML))
+    if not pdf.exists():
+        sys.exit("PDF üretilemedi; HTML hazır: " + str(html))
+
+
+def build(src: Path) -> None:
+    html = ROOT / "build" / f"{src.stem}.html"
+    pdf = src.with_suffix(".pdf")
+    before = pdf.stat().st_mtime if pdf.exists() else 0
+    build_html(src, html)
+    print_pdf(html, pdf)
+    if pdf.stat().st_mtime <= before:
+        sys.exit(f"PDF güncellenmedi: {pdf}")
+    print(f"Kaydedildi: {pdf}")
 
 
 if __name__ == "__main__":
-    before = PDF.stat().st_mtime if PDF.exists() else 0
-    build_html()
-    print_pdf()
-    if PDF.stat().st_mtime <= before:
-        sys.exit("PDF güncellenmedi.")
-    print(f"Kaydedildi: {PDF}")
+    for arg in sys.argv[1:] or [str(DEFAULT_SRC)]:
+        build(Path(arg).resolve())

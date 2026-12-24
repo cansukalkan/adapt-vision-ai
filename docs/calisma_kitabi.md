@@ -9,7 +9,7 @@ Her bölüm aynı sırayı izler:
 2. **Oku:** projede açıp bakacağın dosyalar.
 3. **Kendini sına:** kitabı kapatıp sesli cevaplayacağın sorular.
 
-**Önerilen tempo:** günde bir bölüm; Bölüm 4 ve 6 için ikişer gün. Toplam yaklaşık 10 gün. Sonda yedi ek var: sayı kartı, sözlük, jüri soruları, 10 günlük plan, yeni eklenenler, web sitesini anlatma rehberi (Ek F) ve bütün soruların cevap anahtarı (Ek G).
+**Önerilen tempo:** günde bir bölüm; Bölüm 4 ve 6 için ikişer gün. Toplam yaklaşık 10 gün. Sonda sekiz ek var: sayı kartı, sözlük, jüri soruları, 10 günlük plan, yeni eklenenler, web sitesini anlatma rehberi (Ek F), bütün soruların cevap anahtarı (Ek G) ve PatchCore ile literatür karşılaştırması (Ek H).
 
 ---
 
@@ -1504,3 +1504,160 @@ Günlük kullanımda (156 iş) toplam sürenin **%2,0**'ı. Hata enjeksiyonu ver
 - **Diş fırçası ve ağır aydınlatma iyileştirmesi:** modeli değiştirmek ve finali yeniden açmak gerekir.
 - **Gerçek kamera verisi ve yeni veri setleri:** elimizde yok; gelecek çalışma.
 - **Playwright testleri ve Docker'ı root olmayan kullanıcıyla çalıştırma:** demoyu bozma riski var.
+
+# Ek H — PatchCore ile literatür karşılaştırması (24 Aralık 2026)
+
+Hocan, modelimizin sonuçlarını PatchCore'un literatürdeki sonuçlarıyla karşılaştıran bir tablo ve kullanılan kaynakları istedi. Bu ek o çalışmayı anlatıyor. Ayrıntılı belgeler: `docs/patchcore_karsilastirma.md` ve `docs/patchcore_kaynaklar.md` (ikisinin PDF'i de aynı klasörde).
+
+## H.1 Neyi neyle karşılaştırdık?
+
+Üç sonuç yan yana konuldu:
+
+1. **PatchCore'un orijinal makalesi.** Roth vd., *Towards Total Recall in Industrial Anomaly Detection*, CVPR 2022. Modelimizin dayandığı yöntemin kendisi.
+2. **anomalib.** Intel'in açık kaynak anomali tespiti kütüphanesi (Akcay vd., ICIP 2022). PatchCore'u makaleden bağımsız olarak yeniden uyguluyor ve kendi sonuç tablosunu yayımlıyor. "Makalenin sayısını başka biri tekrarlarsa ne çıkıyor?" sorusunun cevabı.
+3. **Bu proje.** Kilitli final testi (688 görüntü, tek açılış) ve ayarlamada kullanılmayan `dev_confirm` bölmesi (342 görüntü).
+
+Bu iş için final test yeniden açılmadı; daha önce kaydedilmiş sonuçlar kullanıldı.
+
+## H.2 Kısaca sonuç
+
+| Kaynak | Görüntü AUROC, 15 ürün ortalaması |
+|---|---:|
+| Makale, coreset %10 (bizimle aynı bellek bankası oranı) | %99,0 |
+| Makale, coreset %25 (makalenin ana sonucu) | %99,1 |
+| Makale, 3 omurgalı ensemble (en yüksek sonuç) | %99,6 |
+| anomalib, WRN-50 | %98,0 |
+| **Bu proje, kilitli final** | **%97,9** |
+| Bu proje, `dev_confirm` | %98,8 |
+
+Üç cümlede:
+- Makalenin aynı ayarından **1,1 puan** gerideyiz; bağımsız yeniden üretimle (anomalib) **aynı düzeydeyiz**.
+- **15 ürünün 12'sinde** makaleyle aynı ya da öndeyiz. Farkın çoğu **diş fırçasından** geliyor (final testte 17 görüntü).
+- Piksel düzeyinde ortalamalar neredeyse aynı: makale **98,1**, anomalib **98,0**, biz **97,9**.
+
+## H.3 En önemli uyarı: aynı görüntüler değil
+
+MVTec AD'nin resmî bölünmesinde 3.629 sağlam eğitim görüntüsü ve **1.725 test görüntüsü** var. Literatür sonucu bu 1.725 görüntünün **tamamında** raporlar ve eşik seçmez; yalnız AUROC verir.
+
+Biz eşik seçmek ve deney yapmak için etiketli veriye ihtiyaç duyduk. Bu yüzden resmî test setini üçe böldük (`split_v1`):
+
+| Bölme | Görüntü | Ne için |
+|---|---:|---|
+| `dev_search` | 695 | Eşik seçimi ve deneyler |
+| `dev_confirm` | 342 | Ayarlamada kullanılmayan doğrulama |
+| `final_test` | 688 | Kilitli final (resmî test setinin %40'ı) |
+
+Bu yüzden tablo **yan yana bir okumadır, yarış değildir.** Jüri "makaleden kötüsünüz" derse ilk cevabın bu: "Aynı görüntülerde ölçülmedi; biz daha küçük ve kilitli bir bölmede, eşiği ayrı seçerek ölçtük."
+
+## H.4 Kurulum farkları: neden "daha hafif" bir PatchCore?
+
+| | Makale | Bu proje |
+|---|---|---|
+| Omurga ve katmanlar | WideResNet-50-2, layer2 + layer3 | Aynı |
+| Özellik boyutu | 1024 | **512** |
+| Girdi | 256'ya boyutlandır, 224 merkez kırp | 256 × 256, **kırpma yok** |
+| Bellek bankası | Açgözlü coreset (%25 / %10 / %1) | Açgözlü coreset %10, en fazla 20.000 patch |
+| Görüntü skoru | En uzak patch mesafesi + komşuluğa göre **yeniden ağırlıklandırma** (Denklem 7) | En uzak patch mesafesi (yeniden ağırlıklandırma yok) |
+| Donanım | GPU (faiss) | **Yalnız CPU** |
+| Hız | 0,22 sn/görüntü (%10, GPU) | Yaklaşık 1 sn/vaka, 28 ajanlık zincir dahil |
+
+Neden böyle? Tezin iddiası "doğrulukta en iyi" değil; **güvenilirlik, tekrarlanabilirlik ve düşük maliyet.**
+- **Daha yüksek doğruluk için de denendi.** Daha büyük girdi ve ensemble (DEC-016) AUROC'u yalnız 0,9880'den 0,9896'ya çıkardı ama dengeli doğruluğu düşürdü; terfi kuralı sağlanmadığı için model değişmedi.
+- **Girdi boyutu da ön kayıtlı bir aramayla seçildi** (DEC-010): en yüksek ortalamaya 0,005'ten yakın olan en hızlı aday, yani 256.
+
+## H.5 Ürün başına görüntü AUROC (%)
+
+| Ürün | Makale %10 | anomalib | **Proje final** (görüntü) | Fark (proje − makale) |
+|---|---:|---:|---:|---:|
+| Şişe | 100,0 | 100,0 | **100,0** (33) | ±0,0 |
+| Kablo | 99,4 | 99,0 | **100,0** (60) | +0,6 |
+| Kapsül² | 97,8 | 98,2 | **99,5** (52) | +1,7 |
+| Halı | 98,7 | 98,4 | **99,5** (48) | +0,8 |
+| Izgara | 97,9 | 95,9 | **98,9** (30) | +1,0 |
+| Fındık | 100,0 | 100,0 | **100,0** (44) | ±0,0 |
+| Deri | 100,0 | 100,0 | **100,0** (51) | ±0,0 |
+| Metal somun | 100,0 | 99,4 | **100,0** (46) | ±0,0 |
+| Hap | 96,0 | 92,4 | **94,9** (67) | −1,1 |
+| Vida | 97,0 | 96,0 | **97,3** (64) | +0,3 |
+| Fayans² | 98,9 | 100,0 | **100,0** (45) | +1,1 |
+| Diş fırçası | 99,7 | 93,3 | **81,7** (17) | **−18,0** |
+| Transistör | 100,0 | 100,0 | **100,0** (40) | ±0,0 |
+| Ahşap | 99,0 | 98,9 | **99,5** (31) | +0,5 |
+| Fermuar² | 99,5 | 98,2 | **97,5** (60) | −2,0 |
+| **Ortalama** | **99,0** | **98,0** | **97,9** (688) | **−1,1** |
+
+² Kapsül, fayans ve fermuar finalleri daha önce v1 ile bir kez görülmüştü; v3 sonucu bunlarda "ikinci değerlendirme"dir (DEC-014).
+
+Kaynaklar: makale ek Tablo S1 (ortalama Tablo 1), anomalib PatchCore README'si (WRN-50, seed 42), proje `final_v3_all.md`. Makalenin %25 ve %1 sütunları ile projenin `dev_confirm` sütunu ayrıntılı belgede.
+
+**Tabloyu nasıl anlatırsın?**
+- **7 üründe önde, 5'inde eşit, 3'ünde gerideyiz** (diş fırçası, fermuar, hap).
+- **Diş fırçası ortalamayı tek başına yaklaşık 1,2 puan düşürüyor.** Final testte yalnız 17 görüntü var; %95 güven aralığı [0,53; 1,00]. Aynı ürün `dev_confirm`de 100,0. Yani sorun büyük olasılıkla küçük örneklem.
+- Diş fırçası çıkarılınca proje 99,1, makale 98,9. **Bunu "aslında daha iyiyiz" diye kullanma.** Yalnız farkın nerede toplandığını gösterir; tezde raporlanan sayı yine 97,9.
+- **Hapta herkes zorlanıyor:** makale 96,0, anomalib 92,4, biz 94,9.
+
+## H.6 Piksel düzeyi ve bölge düzeyi
+
+| Ölçü (ortalama) | Makale %10 | anomalib | Proje (`dev_confirm`) |
+|---|---:|---:|---:|
+| Piksel AUROC | 98,1 | 98,0 | 97,9 |
+| PRO / AUPRO | 93,5 | raporlanmadı | 92,4 |
+
+- **Piksel AUROC**, ısı haritasının kusurlu pikselleri ne kadar iyi gösterdiğini ölçer. **PRO**, büyük ve küçük kusurları eşit ağırlıkla sayar.
+- Projede bu iki ölçü **finalden değil, `dev_confirm`den**; çünkü final ısı haritaları saklanmadı.
+- Belirgin geri kaldığımız tek ürün **ahşap** (piksel AUROC 89,4; makale 95,1). anomalib de ahşapta geride (93,4). Merkez kırpma yapmamamız doku kenarlarında yanlış alarmı artırıyor olabilir; bu bir tahmin, ayrıca ölçülmedi.
+
+## H.7 Kaynaklar nereden bulundu?
+
+Hocan sorarsa: **Web of Science'tan ya da Google Scholar'dan dışa aktarım yapılmadı.**
+- **Makaleler doğrudan okundu.** arXiv ve CVF açık erişim sayfasından; sayılar makalenin tablolarından elle aktarıldı.
+- **Yayın bilgisi Crossref'ten doğrulandı.** DOI, sayfa ve yayın yeri; Crossref DOI'lerin resmî kayıt kurumu.
+- **Kod ve yeniden üretim sonuçları GitHub'dan.** Resmî PatchCore deposu ve anomalib.
+- **WoS kontrolü sende.** CVPR ve ICIP bildirileri IEEE Xplore'da yayımlanmış hakemli çalışmalar. WoS'ta olup olmadıklarını kütüphane erişiminle kontrol edebilirsin; kaynak belgesinde her biri için Google Scholar arama bağlantısı da var.
+
+**Okunacak ana kaynaklar:**
+
+| Kaynak | Bağlantı |
+|---|---|
+| PatchCore makalesi, ücretsiz hakemli sürüm (CVF) | https://openaccess.thecvf.com/content/CVPR2022/papers/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.pdf |
+| PatchCore makalesi, ekleri içeren sürüm (arXiv; Tablo S1, S2) | https://arxiv.org/abs/2106.08265 |
+| PatchCore, yayıncı kaydı (IEEE, DOI) | https://doi.org/10.1109/CVPR52688.2022.01392 |
+| PatchCore resmî kodu | https://github.com/amazon-science/patchcore-inspection |
+| anomalib PatchCore sonuç tablosu | https://github.com/open-edge-platform/anomalib/blob/main/src/anomalib/models/image/patchcore/README.md |
+| anomalib makalesi (IEEE, DOI) | https://doi.org/10.1109/ICIP46576.2022.9897283 |
+| MVTec AD veri seti makalesi (CVPR 2019, DOI) | https://doi.org/10.1109/CVPR.2019.00982 |
+
+**Künye (kaynakça için):** Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., Gehler, P. (2022). Towards Total Recall in Industrial Anomaly Detection. *IEEE/CVF CVPR*, s. 14298–14308. DOI: 10.1109/CVPR52688.2022.01392
+
+## H.8 Hocaya kısa cevap
+
+> "Modelimiz PatchCore'un CPU'da çalışan, daha hafif bir uygulaması. Makalenin aynı ayarı MVTec AD'de %99,0 görüntü AUROC'u raporluyor; bizim kilitli final testimizde %97,9. Bağımsız bir yeniden üretim olan anomalib %98,0 buluyor; yani biz yeniden üretimle aynı düzeydeyiz. Farkın büyük kısmı yalnız 17 görüntülü diş fırçasından geliyor; 15 ürünün 12'sinde makaleyle aynı ya da öndeyiz. Ölçümler aynı görüntülerde yapılmadı: makale resmî test setinin tamamını kullanıyor; biz eşiği ayrı bir bölmede seçip sonucu test setinin %40'ı olan, bir kez açılan kilitli bir bölmede raporluyoruz. Piksel düzeyinde ortalamalar neredeyse aynı: 98,1 ile 97,9."
+
+## H.9 Kendini sına
+
+1. Karşılaştırmada hangi üç sonuç yan yana konuldu? anomalib neden eklendi?
+2. Makalenin %99,0'ı ile bizim %97,9 neden doğrudan yarıştırılmamalı? İki neden söyle.
+3. Makaleyle kurulum farklarımızdan üçünü say. Neden daha hafif kurduk?
+4. Farkın çoğu hangi üründen geliyor? Bu üründe neden kesin bir yargıya varılamaz?
+5. "Diş fırçası hariç 99,1'iz" cümlesini neden iddia olarak kullanmamalısın?
+6. Piksel AUROC sonucumuz neden finalden değil? Hangi üründe belirgin geri kalıyoruz?
+7. Kaynakları nereden buldun, nasıl doğruladın? WoS sorusuna ne dersin?
+
+## H.10 Cevaplar
+
+**1.** Üç sonuç: PatchCore'un orijinal makalesi (Roth vd., CVPR 2022), anomalib kütüphanesinin yeniden üretimi ve projenin kilitli final testi. anomalib, makalenin sayısını bağımsız birinin tekrarladığında ne çıktığını gösterdiği için eklendi. Orada %98,0 çıkıyor; bizim %97,9'umuz buna çok yakın.
+
+**2.**
+- **Görüntüler farklı.** Makale resmî test setinin tamamını (1.725 görüntü) kullanıyor; biz onun %40'ı olan 688 görüntülük kilitli final bölmesini.
+- **Yöntem farklı.** Makale eşik seçmeden yalnız AUROC raporluyor; biz eşiği ayrı bir bölmede (`dev_search`) seçiyoruz ve finale dokunmuyoruz.
+- **Örneklem küçük.** Bizim bölmemizde bazı ürünlerde görüntü sayısı çok az (diş fırçası 17); bu da sonucu oynak yapıyor.
+
+**3.** Özellik boyutu 512 (makale 1024), merkez kırpma yok (makale 224 kırpıyor), skor yeniden ağırlıklandırması yok, yalnız CPU (makale GPU ve faiss). Nedeni tezin iddiası: güvenilirlik, tekrarlanabilirlik ve düşük maliyet. Daha büyük girdi ve ensemble de denendi (DEC-016); ön kayıtlı terfi kuralını geçemedi.
+
+**4.** Diş fırçası: final 81,7, makale 99,7. Final testte yalnız 17 diş fırçası görüntüsü var; %95 güven aralığı [0,53; 1,00], yani çok geniş. Aynı ürün `dev_confirm`de 100,0.
+
+**5.** Çünkü bir ürünü sonradan çıkarmak, sonucu beğenilen yöne çekmek olur (seçici raporlama). Bu hesap yalnız farkın nerede toplandığını gösterir. Tezde raporlanan sayı 15 ürünün tamamıyla 97,9'dur.
+
+**6.** Final ısı haritaları saklanmadı. Final yeniden açılamayacağı için piksel ölçüleri ayarlamada kullanılmamış `dev_confirm`den alındı. Belirgin geri kalınan ürün ahşap: 89,4, makalede 95,1. anomalib de ahşapta geride (93,4).
+
+**7.** Makaleler arXiv ve CVF açık erişim sayfasından okundu, sayılar tablolardan elle aktarıldı. DOI, sayfa ve yayın yeri Crossref'ten, arXiv numaraları arXiv'in kendi sisteminden doğrulandı. Kod ve yeniden üretim sonuçları GitHub'dan alındı. WoS'tan ya da Scholar'dan dışa aktarım yapılmadı. Makaleler IEEE Xplore'da yayımlanmış hakemli bildiriler; WoS kaydını kütüphane erişimiyle kontrol edebilirim.

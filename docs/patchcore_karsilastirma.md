@@ -21,7 +21,7 @@
 - Farkın çoğu tek üründen geliyor: diş fırçası (final testte yalnız 17 görüntü). Diş fırçası çıkarılınca proje ortalaması %99,1, makaleninki %98,9 (Bölüm 4).
 - Proje bilerek daha hafif çalışıyor: GPU yok, özellik boyutu yarı yarıya (512 / 1024), merkez kırpma ve skor yeniden ağırlıklandırması yok.
 
-**Önemli uyarı:** Sayılar aynı test görüntüleri üzerinde ölçülmedi. Makale MVTec AD'nin resmî test setinin tamamını (1.725 görüntü) kullanıyor. Proje bu test setini dörde bölüyor ve sonucu yalnız kilitli final bölmesinde (688 görüntü) raporluyor (Bölüm 3). Bu yüzden tablo yan yana bir okuma sunar; "biri diğerinden kesin şu kadar iyi" diye okunmamalı.
+**Önemli uyarı:** Sayılar aynı test görüntüleri üzerinde ölçülmedi. Makale MVTec AD'nin resmî test setinin tamamını (1.725 görüntü) kullanıyor. Proje bu test setini üç bölmeye ayırıyor ve sonucu yalnız kilitli final bölmesinde (688 görüntü) raporluyor (Bölüm 3). Bu yüzden tablo yan yana bir okuma sunar; "biri diğerinden kesin şu kadar iyi" diye okunmamalı.
 
 ## 2. Kurulum karşılaştırması
 
