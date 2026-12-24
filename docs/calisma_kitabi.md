@@ -1535,6 +1535,22 @@ Bu iş için final test yeniden açılmadı; daha önce kaydedilmiş sonuçlar k
 - **15 ürünün 12'sinde** makaleyle aynı ya da öndeyiz. Farkın çoğu **diş fırçasından** geliyor (final testte 17 görüntü).
 - Piksel düzeyinde ortalamalar neredeyse aynı: makale **98,1**, anomalib **98,0**, biz **97,9**.
 
+### Web of Science dergilerindeki yeniden üretimler
+
+Hocan yalnız arXiv değil, Web of Science'ta dizinlenen kaynak da istedi. PatchCore'u MVTec AD'de **kendisi yeniden çalıştıran** ve Web of Science Core Collection'da SCIE kapsamındaki dergilerde yayımlanmış üç çalışma eklendi. Dergilerin SCIE'de olduğu Clarivate'in Master Journal List kaydından kontrol edildi.
+
+| Çalışma | Dergi (SCIE) | Görüntü AUROC | Piksel AUROC |
+|---|---|---:|---:|
+| Xie vd. (2024), IM-IAD | IEEE Transactions on Cybernetics | 99,2 | 99,4 |
+| Jiang vd. (2024), FR-PatchCore | Sensors | 98,7 | 97,5 |
+| Titko vd. (2026), dayanıklılık çalışması | Electronics | 98,3 | 97,9 |
+| **Bu proje** | — | **97,9** | **97,9** |
+
+- Aynı yöntem farklı ekiplerce çalıştırılınca sonuç **98,3 ile 99,2** arasında değişiyor; yani uygulama ayrıntıları yaklaşık 1 puan oynatıyor.
+- Biz bu aralığın **0,4 puan altındayız**; nedenleri küçük test bölmesi ve bilinçli olarak hafif kurulum.
+- Piksel düzeyinde Sensors'taki yeniden üretimin (97,5) **üzerindeyiz**.
+- Titko vd. PatchCore'un parlaklık artışında AUROC'ta en fazla 0,100 kaybettiğini ölçmüş. Bizim aydınlatma testimiz görüntüyü karartıyor, yön farklı olduğu için sayılar karşılaştırılmaz; ama iki çalışma da PatchCore'un ışığa duyarlı olduğunu gösteriyor.
+
 ## H.3 En önemli uyarı: aynı görüntüler değil
 
 MVTec AD'nin resmî bölünmesinde 3.629 sağlam eğitim görüntüsü ve **1.725 test görüntüsü** var. Literatür sonucu bu 1.725 görüntünün **tamamında** raporlar ve eşik seçmez; yalnız AUROC verir.
@@ -1609,11 +1625,11 @@ Kaynaklar: makale ek Tablo S1 (ortalama Tablo 1), anomalib PatchCore README'si (
 
 ## H.7 Kaynaklar nereden bulundu?
 
-Hocan sorarsa: **Web of Science'tan ya da Google Scholar'dan dışa aktarım yapılmadı.**
-- **Makaleler doğrudan okundu.** arXiv ve CVF açık erişim sayfasından; sayılar makalenin tablolarından elle aktarıldı.
-- **Yayın bilgisi Crossref'ten doğrulandı.** DOI, sayfa ve yayın yeri; Crossref DOI'lerin resmî kayıt kurumu.
+Hocan sorarsa:
+- **Makaleler doğrudan okundu.** Dergi ve yayıncı sayfalarından (IEEE, MDPI, CVF) ve arXiv'den; sayılar makalelerin tablolarından elle aktarıldı.
+- **Web of Science dizini kontrol edildi.** Dergilerin Web of Science Core Collection'da SCIE kapsamında olduğu, Clarivate'in herkese açık Master Journal List kaydından ISSN ile doğrulandı: IEEE Transactions on Cybernetics, Sensors, Electronics, IEEE Access ve International Journal of Computer Vision. Web of Science veritabanının kendisinden dışa aktarım yapılmadı; o abonelik gerektiriyor.
+- **Yayın bilgisi Crossref'ten doğrulandı.** DOI, cilt, sayfa ve yayın yeri; Crossref DOI'lerin resmî kayıt kurumu.
 - **Kod ve yeniden üretim sonuçları GitHub'dan.** Resmî PatchCore deposu ve anomalib.
-- **WoS kontrolü sende.** CVPR ve ICIP bildirileri IEEE Xplore'da yayımlanmış hakemli çalışmalar. WoS'ta olup olmadıklarını kütüphane erişiminle kontrol edebilirsin; kaynak belgesinde her biri için Google Scholar arama bağlantısı da var.
 
 **Okunacak ana kaynaklar:**
 
@@ -1626,12 +1642,15 @@ Hocan sorarsa: **Web of Science'tan ya da Google Scholar'dan dışa aktarım yap
 | anomalib PatchCore sonuç tablosu | https://github.com/open-edge-platform/anomalib/blob/main/src/anomalib/models/image/patchcore/README.md |
 | anomalib makalesi (IEEE, DOI) | https://doi.org/10.1109/ICIP46576.2022.9897283 |
 | MVTec AD veri seti makalesi (CVPR 2019, DOI) | https://doi.org/10.1109/CVPR.2019.00982 |
+| IM-IAD, IEEE Transactions on Cybernetics (DOI) | https://doi.org/10.1109/TCYB.2024.3357213 |
+| FR-PatchCore, Sensors (açık erişim, DOI) | https://doi.org/10.3390/s24051368 |
+| Dayanıklılık çalışması, Electronics (açık erişim, DOI) | https://doi.org/10.3390/electronics15245878 |
 
 **Künye (kaynakça için):** Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., Gehler, P. (2022). Towards Total Recall in Industrial Anomaly Detection. *IEEE/CVF CVPR*, s. 14298–14308. DOI: 10.1109/CVPR52688.2022.01392
 
 ## H.8 Hocaya kısa cevap
 
-> "Modelimiz PatchCore'un CPU'da çalışan, daha hafif bir uygulaması. Makalenin aynı ayarı MVTec AD'de %99,0 görüntü AUROC'u raporluyor; bizim kilitli final testimizde %97,9. Bağımsız bir yeniden üretim olan anomalib %98,0 buluyor; yani biz yeniden üretimle aynı düzeydeyiz. Farkın büyük kısmı yalnız 17 görüntülü diş fırçasından geliyor; 15 ürünün 12'sinde makaleyle aynı ya da öndeyiz. Ölçümler aynı görüntülerde yapılmadı: makale resmî test setinin tamamını kullanıyor; biz eşiği ayrı bir bölmede seçip sonucu test setinin %40'ı olan, bir kez açılan kilitli bir bölmede raporluyoruz. Piksel düzeyinde ortalamalar neredeyse aynı: 98,1 ile 97,9."
+> "Modelimiz PatchCore'un CPU'da çalışan, daha hafif bir uygulaması. Makalenin aynı ayarı MVTec AD'de %99,0 görüntü AUROC'u raporluyor; bizim kilitli final testimizde %97,9. Web of Science'ta dizinlenen dergilerdeki üç yeniden üretim 98,3 ile 99,2 arasında, anomalib kütüphanesi %98,0 buluyor; biz bu aralığın alt sınırındayız. Farkın büyük kısmı yalnız 17 görüntülü diş fırçasından geliyor; 15 ürünün 12'sinde makaleyle aynı ya da öndeyiz. Ölçümler aynı görüntülerde yapılmadı: makale resmî test setinin tamamını kullanıyor; biz eşiği ayrı bir bölmede seçip sonucu test setinin %40'ı olan, bir kez açılan kilitli bir bölmede raporluyoruz. Piksel düzeyinde ortalamalar neredeyse aynı: 98,1 ile 97,9."
 
 ## H.9 Kendini sına
 
@@ -1642,6 +1661,7 @@ Hocan sorarsa: **Web of Science'tan ya da Google Scholar'dan dışa aktarım yap
 5. "Diş fırçası hariç 99,1'iz" cümlesini neden iddia olarak kullanmamalısın?
 6. Piksel AUROC sonucumuz neden finalden değil? Hangi üründe belirgin geri kalıyoruz?
 7. Kaynakları nereden buldun, nasıl doğruladın? WoS sorusuna ne dersin?
+8. Web of Science dergilerindeki üç yeniden üretim hangileri, PatchCore'a ne sonuç veriyorlar? Biz neredeyiz?
 
 ## H.10 Cevaplar
 
@@ -1660,4 +1680,6 @@ Hocan sorarsa: **Web of Science'tan ya da Google Scholar'dan dışa aktarım yap
 
 **6.** Final ısı haritaları saklanmadı. Final yeniden açılamayacağı için piksel ölçüleri ayarlamada kullanılmamış `dev_confirm`den alındı. Belirgin geri kalınan ürün ahşap: 89,4, makalede 95,1. anomalib de ahşapta geride (93,4).
 
-**7.** Makaleler arXiv ve CVF açık erişim sayfasından okundu, sayılar tablolardan elle aktarıldı. DOI, sayfa ve yayın yeri Crossref'ten, arXiv numaraları arXiv'in kendi sisteminden doğrulandı. Kod ve yeniden üretim sonuçları GitHub'dan alındı. WoS'tan ya da Scholar'dan dışa aktarım yapılmadı. Makaleler IEEE Xplore'da yayımlanmış hakemli bildiriler; WoS kaydını kütüphane erişimiyle kontrol edebilirim.
+**7.** Makaleler dergi ve yayıncı sayfalarından (IEEE, MDPI, CVF) ve arXiv'den okundu, sayılar tablolardan elle aktarıldı. DOI, sayfa ve yayın yeri Crossref'ten, arXiv numaraları arXiv'in kendi sisteminden doğrulandı. Kod ve yeniden üretim sonuçları GitHub'dan alındı. Dergilerin Web of Science Core Collection'da (SCIE) olduğu Clarivate'in Master Journal List kaydından ISSN ile doğrulandı. Web of Science veritabanının kendisinden dışa aktarım yapılmadı, çünkü abonelik gerektiriyor.
+
+**8.** IM-IAD (Xie vd., *IEEE Transactions on Cybernetics* 2024): görüntü AUROC 99,2. FR-PatchCore (Jiang vd., *Sensors* 2024): 98,7. Dayanıklılık çalışması (Titko vd., *Electronics* 2026): 98,3. Üç dergi de SCIE kapsamında. Aynı yöntem farklı ekiplerde 98,3–99,2 arasında çıkıyor; biz 97,9 ile bu aralığın 0,4 puan altındayız. Piksel düzeyinde 97,9 ile Sensors'taki yeniden üretimin (97,5) üzerindeyiz.
