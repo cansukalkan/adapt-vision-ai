@@ -3,6 +3,7 @@
 - **İlk sürüm:** 16 Kasım 2026. **Yeniden yazıldı:** 15 Aralık 2026 (Öncelik 9).
 - **Kural:** Tablodaki her sayı makalenin kendisinden okundu (arXiv sayfası; tablo ya da bölüm numarası satırın notunda). Makalede olmayan bir değer tahmin edilmedi; "raporlanmadı" yazıldı.
 - **Uyarı:** Bu tezin sayıları kendi kilitli bölmemizde (`split_v1`, final bir kez açıldı) ölçüldü. MVTec AD'nin standart test kümesinin tamamı değil. Bu yüzden literatürdeki sayılarla **yan yana konur ama yarıştırılmaz**.
+- **PatchCore ile ayrıntılı karşılaştırma:** ürün başına tablolar [patchcore_karsilastirma.md](patchcore_karsilastirma.md), kaynak bağlantıları [patchcore_kaynaklar.md](patchcore_kaynaklar.md).
 
 ## 1. Karşılaştırma tablosu
 
