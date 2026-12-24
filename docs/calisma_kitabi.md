@@ -1511,11 +1511,12 @@ Hocan, modelimizin sonuçlarını PatchCore'un literatürdeki sonuçlarıyla kar
 
 ## H.1 Neyi neyle karşılaştırdık?
 
-Üç sonuç yan yana konuldu:
+Dört grup sonuç yan yana konuldu:
 
 1. **PatchCore'un orijinal makalesi.** Roth vd., *Towards Total Recall in Industrial Anomaly Detection*, CVPR 2022. Modelimizin dayandığı yöntemin kendisi.
-2. **anomalib.** Intel'in açık kaynak anomali tespiti kütüphanesi (Akcay vd., ICIP 2022). PatchCore'u makaleden bağımsız olarak yeniden uyguluyor ve kendi sonuç tablosunu yayımlıyor. "Makalenin sayısını başka biri tekrarlarsa ne çıkıyor?" sorusunun cevabı.
-3. **Bu proje.** Kilitli final testi (688 görüntü, tek açılış) ve ayarlamada kullanılmayan `dev_confirm` bölmesi (342 görüntü).
+2. **Web of Science dergi makaleleri.** Web of Science Core Collection'da yapılan taramada bulunan ve PatchCore'u MVTec AD'de kendisi çalıştıran dört makale (H.2'nin sonunda).
+3. **anomalib.** Intel'in açık kaynak anomali tespiti kütüphanesi (Akcay vd., ICIP 2022). PatchCore'u makaleden bağımsız olarak yeniden uyguluyor ve kendi sonuç tablosunu yayımlıyor.
+4. **Bu proje.** Kilitli final testi (688 görüntü, tek açılış) ve ayarlamada kullanılmayan `dev_confirm` bölmesi (342 görüntü).
 
 Bu iş için final test yeniden açılmadı; daha önce kaydedilmiş sonuçlar kullanıldı.
 
@@ -1537,19 +1538,26 @@ Bu iş için final test yeniden açılmadı; daha önce kaydedilmiş sonuçlar k
 
 ### Web of Science dergilerindeki yeniden üretimler
 
-Hocan yalnız arXiv değil, Web of Science'ta dizinlenen kaynak da istedi. PatchCore'u MVTec AD'de **kendisi yeniden çalıştıran** ve Web of Science Core Collection'da SCIE kapsamındaki dergilerde yayımlanmış üç çalışma eklendi. Dergilerin SCIE'de olduğu Clarivate'in Master Journal List kaydından kontrol edildi.
+Hocan kaynakların Web of Science'tan gelmesini istedi. Bu yüzden Web of Science Core Collection'da şu tarama yapıldı (24 Aralık 2026):
+
+- **Sorgu:** `TS=(PatchCore) AND TS=(MVTec*)`; belge türü *Article*, dizin *SCI-EXPANDED*.
+- **Sonuç:** 21 makale. Dışa aktarılan liste: `docs/savedrecs.xlsx`.
+- **Seçim ölçütü:** PatchCore'u MVTec AD'nin 15 ürününde kendisi çalıştırıp AUROC veren makaleler sayısal karşılaştırmaya alındı. Dört makale bu ölçütü sağladı.
 
 | Çalışma | Dergi (SCIE) | Görüntü AUROC | Piksel AUROC |
 |---|---|---:|---:|
-| Xie vd. (2024), IM-IAD | IEEE Transactions on Cybernetics | 99,2 | 99,4 |
-| Jiang vd. (2024), FR-PatchCore | Sensors | 98,7 | 97,5 |
-| Titko vd. (2026), dayanıklılık çalışması | Electronics | 98,3 | 97,9 |
+| Feng vd. (2026), HR-Pro; bizimle aynı omurga ve coreset %10 | IEEE Access | 99,0 | 97,4 |
+| Jiang vd. (2024), FR-PatchCore; resmî kodla | Sensors | 98,7 | 97,5 |
+| Jeon vd. (2025), ViT-Core+ | IEEE Access | 98,7 | 97,6 |
+| Ishida vd. (2023), SA-PatchCore; en çok atıf alan (37) | IEEE Access | 98,6 | — |
 | **Bu proje** | — | **97,9** | **97,9** |
 
-- Aynı yöntem farklı ekiplerce çalıştırılınca sonuç **98,3 ile 99,2** arasında değişiyor; yani uygulama ayrıntıları yaklaşık 1 puan oynatıyor.
-- Biz bu aralığın **0,4 puan altındayız**; nedenleri küçük test bölmesi ve bilinçli olarak hafif kurulum.
-- Piksel düzeyinde Sensors'taki yeniden üretimin (97,5) **üzerindeyiz**.
-- Titko vd. PatchCore'un parlaklık artışında AUROC'ta en fazla 0,100 kaybettiğini ölçmüş. Bizim aydınlatma testimiz görüntüyü karartıyor, yön farklı olduğu için sayılar karşılaştırılmaz; ama iki çalışma da PatchCore'un ışığa duyarlı olduğunu gösteriyor.
+- **Dergi makalelerindeki aralık:** Aynı yöntem farklı ekiplerce çalıştırılınca sonuç **98,6 ile 99,0** arasında çıkıyor.
+- **Bizim yerimiz:** En düşük değerin **0,7 puan altındayız.** Bizimle aynı kurulumu kullanan HR-Pro'nun 1,1 puan gerisindeyiz. Nedenleri küçük test bölmesi ve bilinçli olarak hafif kurulum.
+- **Piksel düzeyi:** Üç dergi yeniden üretiminin de (97,4–97,6) **üzerindeyiz.**
+- **Işık duyarlılığı:** Taramadaki Vo vd. (2026, IEEE Access), ışık değişiminde PatchCore kararlarının %16,5–%32,6'sının değiştiğini ölçmüş ve çözüm olarak **alan kayması tespiti** önermiş. Bizim Görüntü Bekçimiz tam olarak bunu yapıyor.
+- **Kayma ölçümü:** Taramadaki Chen vd. (2026, Measurement Science and Technology) da kaymayı ölçüp kademeli yanıt veren bir çerçeve kurmuş. Bekçinin vakayı insana göndermesi aynı ilkeye dayanıyor.
+- **Kullanılmayanlar:** Kalan 14 makalenin neden kullanılmadığı kaynak belgesinde tek tek yazıyor (ör. değerleri orijinal makaleden aktaranlar, farklı görev ya da veri seti, erişilemeyen tam metin).
 
 ## H.3 En önemli uyarı: aynı görüntüler değil
 
@@ -1626,10 +1634,10 @@ Kaynaklar: makale ek Tablo S1 (ortalama Tablo 1), anomalib PatchCore README'si (
 ## H.7 Kaynaklar nereden bulundu?
 
 Hocan sorarsa:
-- **Makaleler doğrudan okundu.** Dergi ve yayıncı sayfalarından (IEEE, MDPI, CVF) ve arXiv'den; sayılar makalelerin tablolarından elle aktarıldı.
-- **Web of Science dizini kontrol edildi.** Dergilerin Web of Science Core Collection'da SCIE kapsamında olduğu, Clarivate'in herkese açık Master Journal List kaydından ISSN ile doğrulandı: IEEE Transactions on Cybernetics, Sensors, Electronics, IEEE Access ve International Journal of Computer Vision. Web of Science veritabanının kendisinden dışa aktarım yapılmadı; o abonelik gerektiriyor.
-- **Yayın bilgisi Crossref'ten doğrulandı.** DOI, cilt, sayfa ve yayın yeri; Crossref DOI'lerin resmî kayıt kurumu.
-- **Kod ve yeniden üretim sonuçları GitHub'dan.** Resmî PatchCore deposu ve anomalib.
+- **Dergi makaleleri Web of Science'tan.** Web of Science Core Collection'da `TS=(PatchCore) AND TS=(MVTec*)` sorgusuyla, *Article* ve *SCI-EXPANDED* süzgeçleriyle tarama yapıldı. 21 sonuç çıktı ve sonuç listesi `docs/savedrecs.xlsx` olarak dışa aktarıldı.
+- **Seçim ölçütleri açık.** PatchCore'u MVTec AD'nin 15 ürününde kendisi çalıştırıp sonuç veren makaleler alındı. Değerleri orijinal makaleden aktaranlar alınmadı. Kullanılmayan 14 makalenin her birinin nedeni kaynak belgesinde yazıyor.
+- **Makaleler tam metinden okundu.** Sayılar, yayıncı sitelerindeki (IEEE Xplore, MDPI) açık erişimli tam metinlerin tablolarından aktarıldı.
+- **Orijinal makale ve anomalib taramanın dışında.** İkisi de konferans bildirisi; *Article* süzgeci bunları dışarıda bırakıyor. Yöntemin asıl kaynağı oldukları için başvuru noktası olarak kullanıldılar.
 
 **Okunacak ana kaynaklar:**
 
@@ -1638,34 +1646,35 @@ Hocan sorarsa:
 | PatchCore makalesi, ücretsiz hakemli sürüm (CVF) | https://openaccess.thecvf.com/content/CVPR2022/papers/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.pdf |
 | PatchCore makalesi, ekleri içeren sürüm (arXiv; Tablo S1, S2) | https://arxiv.org/abs/2106.08265 |
 | PatchCore, yayıncı kaydı (IEEE, DOI) | https://doi.org/10.1109/CVPR52688.2022.01392 |
-| PatchCore resmî kodu | https://github.com/amazon-science/patchcore-inspection |
-| anomalib PatchCore sonuç tablosu | https://github.com/open-edge-platform/anomalib/blob/main/src/anomalib/models/image/patchcore/README.md |
-| anomalib makalesi (IEEE, DOI) | https://doi.org/10.1109/ICIP46576.2022.9897283 |
-| MVTec AD veri seti makalesi (CVPR 2019, DOI) | https://doi.org/10.1109/CVPR.2019.00982 |
-| IM-IAD, IEEE Transactions on Cybernetics (DOI) | https://doi.org/10.1109/TCYB.2024.3357213 |
+| HR-Pro, IEEE Access (açık erişim, DOI) | https://doi.org/10.1109/ACCESS.2026.3725847 |
 | FR-PatchCore, Sensors (açık erişim, DOI) | https://doi.org/10.3390/s24051368 |
-| Dayanıklılık çalışması, Electronics (açık erişim, DOI) | https://doi.org/10.3390/electronics15245878 |
+| ViT-Core+, IEEE Access (açık erişim, DOI) | https://doi.org/10.1109/ACCESS.2025.3618462 |
+| SA-PatchCore, IEEE Access (açık erişim, DOI) | https://doi.org/10.1109/ACCESS.2023.3234745 |
+| Işık ve tekrarlanabilirlik çalışması (Vo vd.), IEEE Access (DOI) | https://doi.org/10.1109/ACCESS.2026.3735579 |
+| DomainShield-AD, Measurement Science and Technology (DOI) | https://doi.org/10.1088/1361-6501/ae8e9b |
+| anomalib PatchCore sonuç tablosu | https://github.com/open-edge-platform/anomalib/blob/main/src/anomalib/models/image/patchcore/README.md |
 
 **Künye (kaynakça için):** Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., Gehler, P. (2022). Towards Total Recall in Industrial Anomaly Detection. *IEEE/CVF CVPR*, s. 14298–14308. DOI: 10.1109/CVPR52688.2022.01392
 
 ## H.8 Hocaya kısa cevap
 
-> "Modelimiz PatchCore'un CPU'da çalışan, daha hafif bir uygulaması. Makalenin aynı ayarı MVTec AD'de %99,0 görüntü AUROC'u raporluyor; bizim kilitli final testimizde %97,9. Web of Science'ta dizinlenen dergilerdeki üç yeniden üretim 98,3 ile 99,2 arasında, anomalib kütüphanesi %98,0 buluyor; biz bu aralığın alt sınırındayız. Farkın büyük kısmı yalnız 17 görüntülü diş fırçasından geliyor; 15 ürünün 12'sinde makaleyle aynı ya da öndeyiz. Ölçümler aynı görüntülerde yapılmadı: makale resmî test setinin tamamını kullanıyor; biz eşiği ayrı bir bölmede seçip sonucu test setinin %40'ı olan, bir kez açılan kilitli bir bölmede raporluyoruz. Piksel düzeyinde ortalamalar neredeyse aynı: 98,1 ile 97,9."
+> "Modelimiz PatchCore'un CPU'da çalışan, daha hafif bir uygulaması. Makalenin aynı ayarı MVTec AD'de %99,0 görüntü AUROC'u raporluyor; bizim kilitli final testimizde %97,9. Web of Science'ta `PatchCore` ve `MVTec` sorgusuyla 21 SCIE makalesi bulduk; PatchCore'u kendisi çalıştıran dördünde sonuç 98,6 ile 99,0 arasında. Biz bu aralığın 0,7 puan altındayız, piksel düzeyinde ise üçünün de üzerindeyiz. Farkın büyük kısmı yalnız 17 görüntülü diş fırçasından geliyor; 15 ürünün 12'sinde makaleyle aynı ya da öndeyiz. Ölçümler aynı görüntülerde yapılmadı: makaleler resmî test setinin tamamını kullanıyor; biz eşiği ayrı bir bölmede seçip sonucu test setinin %40'ı olan, bir kez açılan kilitli bir bölmede raporluyoruz."
 
 ## H.9 Kendini sına
 
-1. Karşılaştırmada hangi üç sonuç yan yana konuldu? anomalib neden eklendi?
+1. Karşılaştırmada hangi dört grup sonuç yan yana konuldu? anomalib neden eklendi?
 2. Makalenin %99,0'ı ile bizim %97,9 neden doğrudan yarıştırılmamalı? İki neden söyle.
 3. Makaleyle kurulum farklarımızdan üçünü say. Neden daha hafif kurduk?
 4. Farkın çoğu hangi üründen geliyor? Bu üründe neden kesin bir yargıya varılamaz?
 5. "Diş fırçası hariç 99,1'iz" cümlesini neden iddia olarak kullanmamalısın?
 6. Piksel AUROC sonucumuz neden finalden değil? Hangi üründe belirgin geri kalıyoruz?
-7. Kaynakları nereden buldun, nasıl doğruladın? WoS sorusuna ne dersin?
-8. Web of Science dergilerindeki üç yeniden üretim hangileri, PatchCore'a ne sonuç veriyorlar? Biz neredeyiz?
+7. Kaynakları nereden buldun? Web of Science taramasını nasıl yaptın, makaleleri nasıl seçtin?
+8. Web of Science taramasından sayısal karşılaştırmaya giren makaleler hangileri, PatchCore'a ne sonuç veriyorlar? Biz neredeyiz?
+9. Taramadaki hangi iki makale Görüntü Bekçisi'ni destekliyor? Nasıl?
 
 ## H.10 Cevaplar
 
-**1.** Üç sonuç: PatchCore'un orijinal makalesi (Roth vd., CVPR 2022), anomalib kütüphanesinin yeniden üretimi ve projenin kilitli final testi. anomalib, makalenin sayısını bağımsız birinin tekrarladığında ne çıktığını gösterdiği için eklendi. Orada %98,0 çıkıyor; bizim %97,9'umuz buna çok yakın.
+**1.** Dört grup: PatchCore'un orijinal makalesi (Roth vd., CVPR 2022), Web of Science taramasındaki dört dergi makalesi, anomalib kütüphanesi ve projenin kilitli final testi. anomalib, makalenin sayısını bağımsız bir yazılımın tekrarladığında ne çıktığını gösterdiği için eklendi. Orada %98,0 çıkıyor; bizim %97,9'umuz buna çok yakın.
 
 **2.**
 - **Görüntüler farklı.** Makale resmî test setinin tamamını (1.725 görüntü) kullanıyor; biz onun %40'ı olan 688 görüntülük kilitli final bölmesini.
@@ -1680,6 +1689,8 @@ Hocan sorarsa:
 
 **6.** Final ısı haritaları saklanmadı. Final yeniden açılamayacağı için piksel ölçüleri ayarlamada kullanılmamış `dev_confirm`den alındı. Belirgin geri kalınan ürün ahşap: 89,4, makalede 95,1. anomalib de ahşapta geride (93,4).
 
-**7.** Makaleler dergi ve yayıncı sayfalarından (IEEE, MDPI, CVF) ve arXiv'den okundu, sayılar tablolardan elle aktarıldı. DOI, sayfa ve yayın yeri Crossref'ten, arXiv numaraları arXiv'in kendi sisteminden doğrulandı. Kod ve yeniden üretim sonuçları GitHub'dan alındı. Dergilerin Web of Science Core Collection'da (SCIE) olduğu Clarivate'in Master Journal List kaydından ISSN ile doğrulandı. Web of Science veritabanının kendisinden dışa aktarım yapılmadı, çünkü abonelik gerektiriyor.
+**7.** Web of Science Core Collection'da `TS=(PatchCore) AND TS=(MVTec*)` sorgusuyla, belge türü *Article* ve dizin *SCI-EXPANDED* süzgeçleriyle tarama yapıldı. 21 makale çıktı, liste `docs/savedrecs.xlsx` olarak dışa aktarıldı. Seçim ölçütü: PatchCore'u MVTec AD'nin 15 ürününde kendisi çalıştırıp AUROC veren makaleler. Dördü bu ölçütü sağladı. Değerleri orijinal makaleden aktaranlar (WEDGE-Net, FastADnet) alınmadı. Sayılar yayıncı sitelerindeki açık erişimli tam metinlerin tablolarından okundu. Orijinal PatchCore makalesi ve anomalib konferans bildirisi olduğu için taramada çıkmıyor; başvuru noktası olarak ayrıca kullanıldı.
 
-**8.** IM-IAD (Xie vd., *IEEE Transactions on Cybernetics* 2024): görüntü AUROC 99,2. FR-PatchCore (Jiang vd., *Sensors* 2024): 98,7. Dayanıklılık çalışması (Titko vd., *Electronics* 2026): 98,3. Üç dergi de SCIE kapsamında. Aynı yöntem farklı ekiplerde 98,3–99,2 arasında çıkıyor; biz 97,9 ile bu aralığın 0,4 puan altındayız. Piksel düzeyinde 97,9 ile Sensors'taki yeniden üretimin (97,5) üzerindeyiz.
+**8.** HR-Pro (Feng vd., *IEEE Access* 2026): 99,0; bizimle aynı omurga ve coreset %10. FR-PatchCore (Jiang vd., *Sensors* 2024): 98,7. ViT-Core+ (Jeon vd., *IEEE Access* 2025): 98,7. SA-PatchCore (Ishida vd., *IEEE Access* 2023): 98,6. Aralık 98,6–99,0; biz 97,9 ile en düşüğün 0,7 puan altındayız. Piksel düzeyinde 97,9 ile üç yeniden üretimin de (97,4–97,6) üzerindeyiz.
+
+**9.** Vo vd. (2026, *IEEE Access*): ışık değişiminde PatchCore kararlarının %16,5–%32,6'sı değişiyor; yazarlar güvenilir kullanım için alan kayması tespiti öneriyor. Chen vd. (2026, *Measurement Science and Technology*): kaymayı ölçüp izle / ayarla / durdur biçiminde kademeli yanıt veren bir çerçeve. Görüntü Bekçisi de görüntünün normal çekimlere benzemediğini fark edip vakayı insana gönderiyor; yani iki makalenin önerdiği şeyi yapıyor.
